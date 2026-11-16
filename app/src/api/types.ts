@@ -1,0 +1,108 @@
+// Mirrors backend/app/schemas.py. Money values arrive as decimal strings to avoid float rounding.
+
+export type PlatformId = 'shopee' | 'lazada' | 'taobao' | 'aliexpress' | 'tiktok';
+export type CurrencyCode = 'MYR' | 'CNY' | 'USD';
+export type InputType = 'link' | 'image';
+export type JobState = 'pending' | 'running' | 'completed' | 'failed';
+export type PlatformState = 'pending' | 'running' | 'done' | 'failed' | 'timeout' | 'unsupported';
+
+export interface ShopVoucher {
+  amount: string;
+  min_spend: string;
+  label: string | null;
+}
+
+export interface ProductListing {
+  platform: PlatformId;
+  product_id: string;
+  title: string;
+  product_url: string;
+  price: string;
+  currency: CurrencyCode;
+  original_price: string | null;
+  shop_vouchers: ShopVoucher[];
+  shipping_fee: string | null;
+  image_url: string | null;
+  brand_model: string | null;
+  specifications: Record<string, string>;
+  category: string | null;
+  seller: string | null;
+  retrieved_at: string;
+}
+
+export interface SourceProduct {
+  input_type: InputType;
+  title: string;
+  platform: PlatformId | null;
+  product_id: string | null;
+  product_url: string | null;
+  image_url: string | null;
+  brand_model: string | null;
+  specifications: Record<string, string>;
+  category: string | null;
+  search_terms: string;
+}
+
+export interface CurrencyRate {
+  from_currency: CurrencyCode;
+  to_currency: CurrencyCode;
+  rate: string;
+  retrieved_at: string;
+  is_stale: boolean;
+}
+
+export interface MatchScore {
+  title: number | null;
+  image: number | null;
+  specification: number | null;
+  brand_model: number | null;
+  confidence: number;
+  low_confidence: boolean;
+}
+
+export interface LandedCost {
+  currency_in: CurrencyCode;
+  item_price_myr: string;
+  discount_myr: string;
+  voucher_myr: string;
+  after_discount_myr: string;
+  sst_rate: string;
+  sst_myr: string;
+  shipping_myr: string;
+  shipping_estimated: boolean;
+  total_myr: string;
+  fx: CurrencyRate | null;
+}
+
+export interface RankedResult {
+  rank: number;
+  is_best_deal: boolean;
+  is_source: boolean;
+  listing: ProductListing;
+  match: MatchScore;
+  landed_cost: LandedCost;
+}
+
+export interface PlatformStatus {
+  state: PlatformState;
+  result_count: number;
+  message: string | null;
+}
+
+export interface ComparisonJob {
+  id: string;
+  input_type: InputType;
+  state: JobState;
+  source: SourceProduct | null;
+  platforms: Partial<Record<PlatformId, PlatformStatus>>;
+  results: RankedResult[];
+  warnings: string[];
+  error: string | null;
+  created_at: string;
+  completed_at: string | null;
+}
+
+export interface Health {
+  status: string;
+  demo_mode: boolean;
+}

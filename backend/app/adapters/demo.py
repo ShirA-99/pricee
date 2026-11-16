@@ -9,7 +9,7 @@ from decimal import Decimal
 
 from app.adapters.base import PlatformAdapter, SearchQuery
 from app.extraction.url_parser import ParsedSourceUrl
-from app.schemas import Currency, Platform, ProductListing, ShopVoucher
+from app.schemas import Currency, Platform, ProductListing, ShopVoucher, utcnow
 
 TITLE = "Apple AirPods Pro 2nd Generation (USB-C) Wireless Earbuds Active Noise Cancellation"
 SPECS = {"connectivity": "Bluetooth 5.3", "charging": "USB-C", "noise cancellation": "Active"}
@@ -67,11 +67,15 @@ class DemoAdapter(PlatformAdapter):
 
     async def search(self, query: SearchQuery) -> list[ProductListing]:
         await asyncio.sleep(DELAYS[self.platform])
-        return [item.model_copy(deep=True) for item in FIXTURES[self.platform]]
+        return [_fresh(item) for item in FIXTURES[self.platform]]
 
     async def get_product(self, source: ParsedSourceUrl, refresh: bool = False) -> ProductListing:
         await asyncio.sleep(0.4)
-        return FIXTURES[source.platform][0].model_copy(deep=True)
+        return _fresh(FIXTURES[source.platform][0])
+
+
+def _fresh(item: ProductListing) -> ProductListing:
+    return item.model_copy(deep=True, update={"retrieved_at": utcnow()})
 
 
 def demo_adapters() -> dict[Platform, PlatformAdapter]:

@@ -34,6 +34,10 @@ uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 
 Check http://localhost:8000/api/health and the API docs at http://localhost:8000/docs.
 
+**Demo mode.** Run `$env:PRICEE_DEMO_MODE="true"` before `uvicorn` to serve sample listings (AirPods, based on the
+UI mock-up) from all five platforms. Use it for UI work or as a fallback in presentations. Demo listings are
+prefixed `[DEMO]` and the app shows a banner. Never use demo mode for evaluation.
+
 Run the tests with `pytest`.
 
 ### App (web + Android)

@@ -1,0 +1,110 @@
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+
+import { formatRM } from '@/lib/money';
+import { PLATFORMS } from '@/lib/platforms';
+import type { ListingKey, ResultView } from '@/lib/ranking';
+import { space, useColors } from '@/theme';
+
+import { MatchBadge } from './MatchBadge';
+import { PlatformLogo } from './PlatformLogo';
+
+const COLUMNS = [
+  { key: 'rank', label: 'Rank', flex: 0.6 },
+  { key: 'platform', label: 'Platform', flex: 1.5 },
+  { key: 'item', label: 'Item (MYR)', flex: 1 },
+  { key: 'discount', label: 'Discount', flex: 1 },
+  { key: 'after', label: 'After discount', flex: 1.1 },
+  { key: 'sst', label: 'SST', flex: 0.9 },
+  { key: 'shipping', label: 'Shipping', flex: 1 },
+  { key: 'total', label: 'True total', flex: 1.1 },
+  { key: 'match', label: 'Match', flex: 1.3 },
+] as const;
+
+export const MEDALS = ['🥇', '🥈', '🥉'];
+
+export function rankLabel(rank: number): string {
+  return MEDALS[rank - 1] ?? String(rank);
+}
+
+/** Wide-screen ranked table; selecting a row shows its breakdown beside the table. */
+export function ResultsTable({ results, selected, onSelect }: {
+  results: ResultView[];
+  selected: ListingKey | undefined;
+  onSelect: (key: ListingKey) => void;
+}) {
+  const c = useColors();
+  return (
+    <ScrollView horizontal contentContainerStyle={styles.scroll}>
+      <View style={[styles.table, { borderColor: c.border, backgroundColor: c.surface }]} role="table">
+        <View style={[styles.row, styles.header, { borderColor: c.border }]} role="row">
+          {COLUMNS.map((col) => (
+            <Text key={col.key} role="columnheader" style={[styles.cell, styles.headerText, { flex: col.flex, color: c.text }]}>
+              {col.label}
+            </Text>
+          ))}
+        </View>
+        {results.map((r) => {
+          const isSelected = r.key === selected;
+          const reductions = r.cost.discountSen + r.cost.shopVoucherSen + r.cost.myVoucherSen;
+          return (
+            <Pressable
+              key={r.key}
+              role="row"
+              accessibilityRole="button"
+              accessibilityState={{ selected: isSelected }}
+              accessibilityLabel={`Rank ${r.rank}, ${PLATFORMS[r.listing.platform].name}, true total ${formatRM(r.cost.totalSen)}`}
+              accessibilityHint="Shows the cost breakdown"
+              onPress={() => onSelect(r.key)}
+              style={({ pressed }) => [
+                styles.row,
+                { borderColor: c.border },
+                (isSelected || pressed) && { backgroundColor: c.primarySoft },
+                r.match.low_confidence && styles.dimmed,
+              ]}>
+              <Text style={[styles.cell, styles.rank, { flex: 0.6, color: c.text }]}>{rankLabel(r.rank)}</Text>
+              <View style={[styles.cell, { flex: 1.5 }]}>
+                <PlatformLogo platform={r.listing.platform} size={18} />
+              </View>
+              <Money flex={1} sen={r.cost.itemSen} />
+              <View style={[styles.cell, { flex: 1 }]}>
+                <Text style={[styles.money, { color: reductions ? c.success : c.textMuted }]}>{formatRM(-reductions)}</Text>
+                {r.cost.myVoucherSen > 0 && <Text style={[styles.small, { color: c.textMuted }]}>incl. your voucher</Text>}
+              </View>
+              <Money flex={1.1} sen={r.cost.afterDiscountSen} />
+              <Money flex={0.9} sen={r.cost.sstSen} />
+              <View style={[styles.cell, { flex: 1 }]}>
+                <Text style={[styles.money, { color: c.text }]}>{formatRM(r.cost.shippingSen)}</Text>
+                {r.cost.shippingEstimated && <Text style={[styles.small, { color: c.textMuted }]}>estimated</Text>}
+              </View>
+              <Text style={[styles.cell, styles.money, styles.total, { flex: 1.1, color: r.isBestDeal ? c.success : c.text }]}>
+                {formatRM(r.cost.totalSen)}
+              </Text>
+              <View style={[styles.cell, { flex: 1.3 }]}>
+                <MatchBadge match={r.match} isSource={r.isSource} />
+              </View>
+            </Pressable>
+          );
+        })}
+      </View>
+    </ScrollView>
+  );
+}
+
+function Money({ sen, flex, color }: { sen: number; flex: number; color?: string }) {
+  const c = useColors();
+  return <Text style={[styles.cell, styles.money, { flex, color: color ?? c.text }]}>{formatRM(sen)}</Text>;
+}
+
+const styles = StyleSheet.create({
+  scroll: { flexGrow: 1 },
+  table: { flex: 1, minWidth: 820, borderWidth: 1, borderRadius: 12, overflow: 'hidden' },
+  row: { flexDirection: 'row', alignItems: 'center', borderBottomWidth: 1, paddingVertical: space.md, cursor: 'pointer' },
+  header: { paddingVertical: space.sm },
+  headerText: { fontSize: 13, fontWeight: '700' },
+  cell: { paddingHorizontal: space.sm },
+  rank: { fontSize: 18, textAlign: 'center' },
+  money: { fontSize: 14, fontVariant: ['tabular-nums'] },
+  total: { fontWeight: '800', fontSize: 15 },
+  small: { fontSize: 11 },
+  dimmed: { opacity: 0.7 },
+});
