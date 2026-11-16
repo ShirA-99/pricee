@@ -37,8 +37,8 @@ def sniff_image_type(head: bytes) -> str | None:
 
 
 @router.get("/health")
-async def health() -> dict[str, str]:
-    return {"status": "ok"}
+async def health(request: Request) -> dict[str, str | bool]:
+    return {"status": "ok", "demo_mode": _services(request).settings.demo_mode}
 
 
 @router.post("/compare/link", status_code=status.HTTP_202_ACCEPTED)

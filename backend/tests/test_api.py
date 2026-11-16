@@ -23,7 +23,7 @@ def client(settings, fx):
 
 
 async def test_health(client) -> None:
-    assert (await client.get("/api/health")).json() == {"status": "ok"}
+    assert (await client.get("/api/health")).json() == {"status": "ok", "demo_mode": False}
 
 
 async def test_link_comparison_round_trip(client) -> None:

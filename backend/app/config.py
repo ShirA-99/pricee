@@ -48,5 +48,8 @@ class Settings(BaseSettings):
 
     cors_origins: list[str] = ["*"]
 
+    # Fixture adapters for UI development and demos; never enable for evaluation.
+    demo_mode: bool = False
+
 
 settings = Settings()

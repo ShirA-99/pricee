@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 
 from app.adapters.base import PlatformAdapter
+from app.adapters.demo import demo_adapters
 from app.config import Settings
 from app.cost.fx import FxService
 from app.cost.landed import LandedCostEngine
@@ -25,6 +26,8 @@ def build_services(
     adapters: dict[Platform, PlatformAdapter] | None = None,
     fx: FxService | None = None,
 ) -> Services:
+    if adapters is None and settings.demo_mode:
+        adapters = demo_adapters()
     fx = fx or FxService(settings.fx_api_url, settings.fx_cache_ttl_seconds)
     cost_engine = LandedCostEngine(fx, ShippingRules.load(), settings.sst_rate)
     matcher = BasicMatcher(settings.match_weights, settings.match_threshold)
