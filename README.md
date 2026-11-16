@@ -45,14 +45,31 @@ Run the tests with `pytest`. Connector smoke tests against the real websites are
 
 | Platform | Status | Route |
 |---|---|---|
-| Lazada MY | ✅ source links + search | Playwright; reads the catalogue's own `ajax=true` JSON and the product page data |
-| AliExpress | ✅ search | Playwright; reads the search page's embedded data with Malaysia region and MYR prices |
-| Shopee MY | ⏳ week 4 | |
-| Taobao | ⏳ week 4 | |
-| TikTok Shop MY | ⏳ week 4 | |
+| Shopee MY | ✅ source links + search (logged-in Chrome) | reads Shopee's own `search_items` / `pdp/get_pc` JSON |
+| Lazada MY | ✅ source links + search | reads the catalogue's own `ajax=true` JSON and the product page data |
+| Taobao | ✅ search (logged-in Chrome) | reads the search page's mtop JSONP; CNY prices, forwarder shipping estimated |
+| AliExpress | ✅ search | reads the search page's embedded data with Malaysia region and MYR prices |
+| TikTok Shop MY | ❌ not available | No web search for TikTok Shop in Malaysia (tiktok.com search only returns videos); would need the TikTok Shop Partner API |
+
+**Shopee and Taobao need a logged-in session.** Plain or automated browsers are refused (login wall, bot check),
+so Pricee attaches to a normal Google Chrome that you start and log into yourself:
+
+```powershell
+python scripts/start_chrome.py                     # opens Chrome on Pricee's own profile (.data/chrome-profile)
+# log in to spare Shopee and Taobao accounts in that window and leave it open (minimised is fine)
+$env:PRICEE_BROWSER_CDP_URL="http://127.0.0.1:9222"
+uvicorn app.main:app --host 0.0.0.0 --port 8000
+```
+
+Use spare accounts: marketplace terms prohibit automated access and an account could be restricted. Pricee never
+sees your password, and CAPTCHAs are never solved automatically. If a platform asks for a check, its results show
+as unavailable with a message, and you can complete the check by hand in that Chrome window.
+
+Without `PRICEE_BROWSER_CDP_URL`, the backend launches its own browser and only Lazada and AliExpress are searched.
 
 Results are cached for 1 hour (`PRICEE_LISTING_CACHE_TTL_SECONDS`). "Refresh prices" in the app bypasses the cache.
-AliExpress new-user "welcome deal" prices are skipped because they only apply to new accounts.
+AliExpress new-user "welcome deal" prices are skipped because they only apply to new accounts. Shopee's displayed
+"final price" already has a shop voucher deducted; Pricee rebuilds the pre-voucher price so the voucher is applied once.
 
 ### App (web + Android)
 

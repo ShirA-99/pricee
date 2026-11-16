@@ -4,9 +4,11 @@ The search page embeds its results in `window._dida_config_._init_data_`. Prices
 shopper in Malaysia. New-user "welcome deal" items are skipped: that price only applies to new accounts.
 """
 
+import asyncio
+import re
 from decimal import Decimal
 from typing import Any
-from urllib.parse import quote, unquote
+from urllib.parse import unquote
 
 from app.adapters.base import PlatformAdapter, SearchQuery
 from app.adapters.browser import BrowserPool
@@ -85,9 +87,20 @@ class AliExpressAdapter(PlatformAdapter):
         self._browser = browser
 
     async def search(self, query: SearchQuery) -> list[ProductListing]:
-        slug = quote("-".join(query.text.split()), safe="-")
         async with self._browser.page() as page:
-            await page.goto(SEARCH_URL.format(query=slug), wait_until="domcontentloaded")
-            await page.wait_for_function(READ_ITEMS_JS, timeout=15000)
-            items = await page.evaluate(READ_ITEMS_JS)
-        return parse_search(items or [], query.limit)
+            await page.goto(SEARCH_URL.format(query=search_slug(query.text)), wait_until="domcontentloaded")
+            # Polled from Python: in-page waits stall when Chrome throttles a background tab.
+            items = None
+            for _ in range(30):
+                items = await page.evaluate(READ_ITEMS_JS)
+                if items is not None:
+                    break
+                await asyncio.sleep(0.5)
+            if items is None:
+                raise RuntimeError(f"AliExpress search page didn't load ({page.url})")
+        return parse_search(items, query.limit)
+
+
+def search_slug(text: str) -> str:
+    """'Anker Zolo 10000mAh/20000mAh' → 'anker-zolo-10000mah-20000mah' (letters, digits and hyphens only)."""
+    return "-".join(re.findall(r"[a-z0-9]+", text.lower())) or "product"

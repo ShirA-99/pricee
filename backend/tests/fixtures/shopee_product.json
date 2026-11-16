@@ -1,0 +1,97 @@
+{
+ "error": null,
+ "data": {
+  "item": {
+   "item_id": 26061945620,
+   "shop_id": 1067124434,
+   "title": "Anker Zolo Power Bank 10,000mAh/20,000mAh 30W Portable Charger with Built-in USB-C Cable for Travel-A1688",
+   "price": 11000000,
+   "price_min": 11000000,
+   "price_max": 14300000,
+   "price_before_discount": 13500000,
+   "currency": "MYR",
+   "brand": "Anker",
+   "image": "cn-11134207-820l4-mszh57dtoyyo75",
+   "categories": [
+    {
+     "display_name": "Mobile & Gadgets"
+    },
+    {
+     "display_name": "Accessories"
+    },
+    {
+     "display_name": "Powerbanks & Batteries"
+    },
+    {
+     "display_name": "Powerbanks"
+    }
+   ],
+   "attributes": [
+    {
+     "name": "Powerbank Capacity Size",
+     "value": "5000 - 10000mAh"
+    },
+    {
+     "name": "Number of Ports",
+     "value": "3"
+    },
+    {
+     "name": "Powerbank Features",
+     "value": "Built-in Cable, Fast Charging, Multiple Device Charging"
+    },
+    {
+     "name": "Input Type",
+     "value": "Type C"
+    },
+    {
+     "name": "Warranty Type",
+     "value": "Manufacturer Warranty"
+    },
+    {
+     "name": "Mobile Cable Type",
+     "value": "Lightning, Type C, Micro USB"
+    },
+    {
+     "name": "Warranty Duration",
+     "value": "18 Months"
+    }
+   ]
+  },
+  "shop_vouchers": [
+   {
+    "voucher_code": "9LCZ0007",
+    "min_spend": 5000000,
+    "reward_percentage": 10,
+    "reward_value": 0,
+    "reward_cap": 12000000
+   },
+   {
+    "voucher_code": "KER45COFP",
+    "min_spend": 3000000,
+    "reward_percentage": 30,
+    "reward_value": 0,
+    "reward_cap": 1000000
+   },
+   {
+    "voucher_code": "9LCZ0008",
+    "min_spend": 12000000,
+    "reward_percentage": 15,
+    "reward_value": 0,
+    "reward_cap": 3000000
+   }
+  ],
+  "product_shipping": {
+   "ungrouped_channel_infos": [
+    {
+     "name": "Same Day Delivery (Order before 12:00pm)",
+     "price": {
+      "single_value": 519000
+     }
+    }
+   ]
+  },
+  "shop_detailed": {
+   "name": "Anker  Official  Store"
+  }
+ }
+}

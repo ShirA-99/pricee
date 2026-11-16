@@ -9,7 +9,7 @@ import logging
 from dataclasses import dataclass
 from datetime import UTC, datetime
 
-from app.adapters.base import PlatformAdapter, SearchQuery
+from app.adapters.base import AdapterError, PlatformAdapter, SearchQuery
 from app.config import Settings
 from app.cost.fx import FxUnavailable
 from app.cost.landed import LandedCostEngine
@@ -40,7 +40,14 @@ PLATFORM_NAMES = {
     Platform.TIKTOK: "TikTok Shop",
 }
 
-EXACT_MATCH = MatchScore(title=1.0, image=1.0, specification=1.0, brand_model=1.0, confidence=1.0,
+# Why a platform without an adapter is missing, shown to the shopper.
+UNAVAILABLE_REASONS = {
+    Platform.TIKTOK: "No web search in Malaysia",
+    Platform.SHOPEE: "Needs Pricee's Chrome",
+    Platform.TAOBAO: "Needs Pricee's Chrome",
+}
+
+EXACT_MATCH =MatchScore(title=1.0, image=1.0, specification=1.0, brand_model=1.0, confidence=1.0,
                          low_confidence=False)
 
 
@@ -76,6 +83,8 @@ class ComparisonService:
                 source_listing = await adapter.get_product(parsed, refresh=refresh)
         except TimeoutError:
             return self._fail(job, f"{name} took too long to load this product. Please try again.")
+        except AdapterError as exc:
+            return self._fail(job, str(exc))
         except Exception:
             log.exception("Source extraction failed for %s", parsed.canonical_url)
             return self._fail(job, f"Couldn't read this product from {name}. Check the link or try again.")
@@ -109,7 +118,7 @@ class ComparisonService:
         job.state = JobState.RUNNING
         job.platforms = {
             p: PlatformStatus() if p in self._adapters
-            else PlatformStatus(state=PlatformState.UNSUPPORTED, message="Not connected yet")
+            else PlatformStatus(state=PlatformState.UNSUPPORTED, message=UNAVAILABLE_REASONS.get(p, "Not connected"))
             for p in Platform
         }
         candidates = list(seed)
@@ -126,6 +135,11 @@ class ComparisonService:
                 status.state = PlatformState.TIMEOUT
                 status.message = f"No response within {self._settings.adapter_timeout_seconds:g} s"
                 job.warnings.append(f"{name} didn't respond in time, so it's missing from the results.")
+                return
+            except AdapterError as exc:
+                status.state = PlatformState.FAILED
+                status.message = "Unavailable"
+                job.warnings.append(f"{exc} {name} is missing from the results.")
                 return
             except Exception:
                 log.exception("Search failed on %s", platform)

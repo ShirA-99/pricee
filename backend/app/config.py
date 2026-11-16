@@ -35,6 +35,10 @@ class Settings(BaseSettings):
     # Installed Google Chrome ("chrome") rather than Playwright's bundled Chromium (""); marketplaces
     # such as Shopee reject the bundled headless build.
     browser_channel: str = "chrome"
+    # When set (e.g. http://127.0.0.1:9222), attach to a normal Chrome started by scripts/start_chrome.py
+    # instead of launching an automated one; logins done by hand in that window are then reused.
+    browser_cdp_url: str = ""
+    chrome_debug_port: int = 9222
     browser_headless: bool = True
     browser_max_pages: int = 6
     allowed_source_domains: list[str] = [

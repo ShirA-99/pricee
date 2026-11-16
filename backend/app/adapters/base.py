@@ -8,6 +8,10 @@ from app.extraction.url_parser import ParsedSourceUrl
 from app.schemas import Platform, ProductListing
 
 
+class AdapterError(RuntimeError):
+    """A failure with a shopper-facing explanation (e.g. the platform's login session has expired)."""
+
+
 @dataclass(frozen=True)
 class SearchQuery:
     text: str

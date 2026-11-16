@@ -21,7 +21,7 @@ function describe(status: PlatformStatus): { icon: string; text: string } {
     case 'failed':
       return { icon: '✕', text: 'Unavailable' };
     case 'unsupported':
-      return { icon: '–', text: 'Not connected' };
+      return { icon: '–', text: status.message ?? 'Not connected' };
   }
 }
 

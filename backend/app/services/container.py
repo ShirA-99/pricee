@@ -10,6 +10,8 @@ from app.adapters.browser import BrowserPool
 from app.adapters.cache import CachedAdapter, open_cache
 from app.adapters.demo import demo_adapters
 from app.adapters.lazada import LazadaAdapter
+from app.adapters.shopee import ShopeeAdapter
+from app.adapters.taobao import TaobaoAdapter
 from app.config import Settings
 from app.cost.fx import FxService
 from app.cost.landed import LandedCostEngine
@@ -36,8 +38,14 @@ class Services:
 
 
 def live_adapters(settings: Settings, browser: BrowserPool, cache: diskcache.Cache) -> dict[Platform, PlatformAdapter]:
-    """Public-page connectors, each behind the one-hour listing cache."""
+    """Public-page connectors, each behind the one-hour listing cache.
+
+    Shopee and Taobao need a logged-in session, so they're only enabled when the backend is attached to the
+    Chrome started by scripts/start_chrome.py (PRICEE_BROWSER_CDP_URL).
+    """
     connectors: list[PlatformAdapter] = [LazadaAdapter(browser), AliExpressAdapter(browser)]
+    if settings.browser_cdp_url:
+        connectors += [ShopeeAdapter(browser), TaobaoAdapter(browser)]
     return {a.platform: CachedAdapter(a, cache, settings.listing_cache_ttl_seconds) for a in connectors}
 
 
@@ -52,7 +60,7 @@ def build_services(
             adapters = demo_adapters()
         else:
             browser = BrowserPool(settings.browser_profile_dir, settings.browser_headless,
-                                  settings.browser_max_pages, settings.browser_channel)
+                                  settings.browser_max_pages, settings.browser_channel, settings.browser_cdp_url)
             cache = open_cache(settings.data_dir)
             adapters = live_adapters(settings, browser, cache)
     fx = fx or FxService(settings.fx_api_url, settings.fx_cache_ttl_seconds)

@@ -62,13 +62,17 @@ CENT = Decimal("0.01")
 CATEGORY_KEYWORDS = {
     "electronics": ["power bank", "powerbank", "charger", "cable", "earbuds", "earphone", "headphone", "speaker",
                     "phone", "mobile", "tablet", "laptop", "usb", "bluetooth", "electronic", "camera", "watch",
-                    "mouse", "keyboard", "adapter", "airpods"],
+                    "mouse", "keyboard", "adapter", "airpods",
+                    "充电宝", "充电器", "数据线", "耳机", "音箱", "手机", "平板", "键盘", "鼠标"],
     "beauty": ["serum", "cream", "lotion", "lipstick", "makeup", "skincare", "shampoo", "cleanser", "perfume",
-               "sunscreen", "toner", "beauty", "personal care", "moisturi"],
+               "sunscreen", "toner", "beauty", "personal care", "moisturi",
+               "精华", "面霜", "乳液", "口红", "洗面", "防晒", "化妆", "爽肤水", "洗发"],
     "fashion": ["shirt", "t-shirt", "dress", "pants", "jeans", "shoe", "sneaker", "sandal", "jacket", "hoodie",
-                "bag", "wallet", "fashion", "clothing", "skirt", "cap", "sock"],
+                "bag", "wallet", "fashion", "clothing", "skirt", "cap", "sock",
+                "衬衫", "t恤", "连衣裙", "裤", "鞋", "外套", "卫衣", "包", "钱包", "裙", "袜"],
     "household": ["kitchen", "organizer", "organiser", "storage", "rack", "cleaning", "mop", "towel", "bottle",
-                  "container", "home", "household", "pan", "pot", "bedding", "pillow", "furniture"],
+                  "container", "home", "household", "pan", "pot", "bedding", "pillow", "furniture",
+                  "厨房", "收纳", "置物架", "清洁", "拖把", "毛巾", "水杯", "锅", "枕头", "家居"],
 }
 
 
@@ -90,10 +94,14 @@ def infer_category(*texts: str | None) -> str | None:
     return None
 
 
-def build_search_terms(title: str, brand_model: str | None = None, max_words: int = 8) -> str:
-    """Short keyword query for marketplace search boxes: brand/model first, then the leading title words."""
+def build_search_terms(title: str, brand_model: str | None = None, max_words: int = 6) -> str:
+    """Short keyword query for marketplace search boxes: brand/model first, then the leading title words.
+
+    Kept short because marketplace search returns nothing for over-specific queries, and "/" (as in
+    "10000mah/20000mah") is split so it can't end up in a URL path.
+    """
     words: list[str] = []
-    for word in clean_title(f"{brand_model or ''} {title}").split():
+    for word in clean_title(f"{brand_model or ''} {title}").replace("/", " ").split():
         if word not in words:
             words.append(word)
     return " ".join(words[:max_words])

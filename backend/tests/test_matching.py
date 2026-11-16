@@ -14,6 +14,11 @@ def test_thousands_separator_is_kept_in_numbers() -> None:
     assert clean_title("Anker Nano 10,000mAh Power Bank") == "anker nano 10000mah power bank"
 
 
+def test_search_terms_are_short_and_split_slashes() -> None:
+    title = "Anker Zolo Power Bank 10,000mAh/20,000mAh 30W Portable Charger with Built-in USB-C Cable"
+    assert build_search_terms(title, "Anker") == "anker zolo power bank 10000mah 20000mah"
+
+
 def test_search_terms_put_brand_first_without_duplicates() -> None:
     assert build_search_terms("Apple AirPods Pro 2nd Gen USB-C Ready Stock", "Apple AirPods Pro") == \
         "apple airpods pro 2nd gen usb-c"

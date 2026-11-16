@@ -1,8 +1,13 @@
-"""Shared Playwright browser for the public-page connectors.
+"""Shared browser for the public-page connectors.
 
-One persistent Chromium profile is shared by every adapter, so region cookies and any one-time
-developer login (Shopee, Taobao) survive restarts. Pages are opened per request under a concurrency
-limit, and heavy resources (images, fonts, media) are not downloaded.
+Two modes:
+- attach (PRICEE_BROWSER_CDP_URL set): connect to a normal Google Chrome started by
+  scripts/start_chrome.py. Chrome runs without automation switches, so the shopper-style logins done by
+  hand in that window (Shopee, Taobao) work and are reused. Pricee only opens and closes its own tabs.
+- launch (default): start Chrome/Chromium through Playwright with a persistent profile. Enough for
+  Lazada and AliExpress, which don't need a login.
+
+Pages are opened per request under a concurrency limit, and images, fonts and media are not downloaded.
 """
 
 import asyncio
@@ -10,7 +15,7 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from playwright.async_api import BrowserContext, Page, Playwright, Route, async_playwright
+from playwright.async_api import Browser, BrowserContext, Page, Playwright, Route, async_playwright
 
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
@@ -26,23 +31,40 @@ REGION_COOKIES = [
 _BLOCKED_RESOURCES = {"image", "media", "font"}
 
 
+class BrowserUnavailable(RuntimeError):
+    pass
+
+
 class BrowserPool:
-    def __init__(self, profile_dir: Path, headless: bool = True, max_pages: int = 6, channel: str = "") -> None:
+    def __init__(self, profile_dir: Path, headless: bool = True, max_pages: int = 6, channel: str = "",
+                 cdp_url: str = "") -> None:
         self._profile_dir = profile_dir
         self._headless = headless
         self._channel = channel or None
+        self._cdp_url = cdp_url
         self._pages = asyncio.Semaphore(max_pages)
         self._lock = asyncio.Lock()
         self._playwright: Playwright | None = None
+        self._browser: Browser | None = None
         self._context: BrowserContext | None = None
 
     async def _ensure_started(self) -> BrowserContext:
         async with self._lock:
-            if self._context is None:
-                self._playwright = await async_playwright().start()
+            if self._context is not None and (self._browser is None or self._browser.is_connected()):
+                return self._context
+            self._playwright = self._playwright or await async_playwright().start()
+            if self._cdp_url:
+                try:
+                    self._browser = await self._playwright.chromium.connect_over_cdp(self._cdp_url)
+                except Exception as exc:
+                    raise BrowserUnavailable(
+                        f"Chrome isn't reachable at {self._cdp_url}. Start it with scripts/start_chrome.py."
+                    ) from exc
+                self._context = self._browser.contexts[0]
+            else:
                 self._context = await launch_profile(self._playwright, self._profile_dir, self._headless,
                                                      self._channel)
-                await self._context.add_cookies(REGION_COOKIES)
+            await self._context.add_cookies(REGION_COOKIES)
             return self._context
 
     @asynccontextmanager
@@ -59,9 +81,13 @@ class BrowserPool:
 
     async def close(self) -> None:
         async with self._lock:
-            if self._context is not None:
+            if self._browser is not None:
+                # Attached mode: disconnect only; the user's Chrome window stays open.
+                await self._browser.close()
+                self._browser = None
+            elif self._context is not None:
                 await self._context.close()
-                self._context = None
+            self._context = None
             if self._playwright is not None:
                 await self._playwright.stop()
                 self._playwright = None
@@ -69,7 +95,7 @@ class BrowserPool:
 
 async def launch_profile(playwright: Playwright, profile_dir: Path, headless: bool,
                          channel: str | None) -> BrowserContext:
-    """Persistent profile shared by the backend and scripts/browser_login.py."""
+    """Persistent profile for launch mode."""
     profile_dir.mkdir(parents=True, exist_ok=True)
     return await playwright.chromium.launch_persistent_context(
         str(profile_dir),

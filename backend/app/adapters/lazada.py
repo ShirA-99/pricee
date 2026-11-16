@@ -10,8 +10,9 @@ from decimal import Decimal
 from typing import Any
 from urllib.parse import quote_plus
 
-from app.adapters.base import PlatformAdapter, SearchQuery
+from app.adapters.base import AdapterError, PlatformAdapter, SearchQuery
 from app.adapters.browser import BrowserPool
+from app.adapters.taobao import is_blocked  # Lazada runs on the same Alibaba gateway
 from app.extraction.normalizer import infer_category, parse_money
 from app.extraction.url_parser import ParsedSourceUrl
 from app.extraction.vouchers import parse_vouchers
@@ -19,6 +20,7 @@ from app.schemas import Currency, Platform, ProductListing
 
 SEARCH_URL = "https://www.lazada.com.my/catalog/?q={query}"
 GENERIC_BRANDS = {"no brand", "oem", "generic", "none"}
+CHECK_MESSAGE = "Lazada is asking for a verification check; complete it in Pricee's Chrome window."
 
 READ_PRODUCT_JS = """() => {
   const f = (window.__moduleData__ && window.__moduleData__.data && window.__moduleData__.data.root
@@ -50,6 +52,8 @@ def _brand(name: str | None) -> str | None:
 
 
 def parse_search(data: dict[str, Any], limit: int) -> list[ProductListing]:
+    if is_blocked(data):
+        raise AdapterError(CHECK_MESSAGE)
     listings: list[ProductListing] = []
     for item in data.get("mods", {}).get("listItems", []):
         price = parse_money(item.get("price"))

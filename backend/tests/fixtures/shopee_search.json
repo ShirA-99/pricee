@@ -1,0 +1,241 @@
+{
+ "error": null,
+ "items": [
+  {
+   "item_data": {
+    "itemid": 26061945620,
+    "shopid": 1067124434,
+    "is_sold_out": false,
+    "item_card_display_price": {
+     "promotion_type": 201,
+     "promotion_id": 514760844329163,
+     "price": 9900000,
+     "strikethrough_price": 13500000,
+     "discount": 27,
+     "hidden_price_display_text": null,
+     "recommended_shop_voucher_promotion_id": 1546788377088000,
+     "discount_text": null,
+     "model_id": 89648171715,
+     "recommended_platform_voucher_promotion_id": null,
+     "recommended_shop_voucher_info": {
+      "promotion_id": 1546788377088000,
+      "voucher_code": "9LCZ0007",
+      "voucher_discount": 1100000,
+      "time_info": {
+       "start_time": 1794657600,
+       "end_time": 1795622399,
+       "valid_duration": null
+      },
+      "groups": [],
+      "min_spend": 5000000,
+      "percentage_with_decimal": 1000000
+     },
+     "recommended_platform_voucher_info": null,
+     "original_price": 13500000,
+     "display_price_asset": null,
+     "model_selection_logic": 3,
+     "final_price_icon": null,
+     "pix_discount_info": null,
+     "applied_product_promo_price": 11000000,
+     "recommended_ads_voucher_info": null
+    },
+    "global_brand": {
+     "brand_id": 1800466,
+     "display_name": "Anker"
+    },
+    "shop_data": {
+     "shop_name": "Anker  Official  Store",
+     "shop_icon": null
+    }
+   },
+   "item_card_displayed_asset": {
+    "name": "Anker Zolo Power Bank 10,000mAh/20,000mAh 30W Portable Charger with Built-in USB-C Cable for Travel-A1688",
+    "image": "cn-11134207-820l4-mo3gw755tssg38"
+   }
+  },
+  {
+   "item_data": {
+    "itemid": 26556745447,
+    "shopid": 1067124434,
+    "is_sold_out": false,
+    "item_card_display_price": {
+     "promotion_type": 201,
+     "promotion_id": 514760844329163,
+     "price": 21900000,
+     "strikethrough_price": 31900000,
+     "discount": 31,
+     "hidden_price_display_text": null,
+     "recommended_shop_voucher_promotion_id": 1546788387049472,
+     "discount_text": null,
+     "model_id": 256300603073,
+     "recommended_platform_voucher_promotion_id": null,
+     "recommended_shop_voucher_info": {
+      "promotion_id": 1546788387049472,
+      "voucher_code": "9LCZ0008",
+      "voucher_discount": 3000000,
+      "time_info": {
+       "start_time": 1794657600,
+       "end_time": 1795622399,
+       "valid_duration": null
+      },
+      "groups": [],
+      "min_spend": 12000000,
+      "percentage_with_decimal": 1500000
+     },
+     "recommended_platform_voucher_info": null,
+     "original_price": 31900000,
+     "display_price_asset": null,
+     "model_selection_logic": 3,
+     "final_price_icon": null,
+     "pix_discount_info": null,
+     "applied_product_promo_price": 24900000,
+     "recommended_ads_voucher_info": null
+    },
+    "global_brand": {
+     "brand_id": 1800466,
+     "display_name": "Anker"
+    },
+    "shop_data": {
+     "shop_name": "Anker  Official  Store",
+     "shop_icon": null
+    }
+   },
+   "item_card_displayed_asset": {
+    "name": "Anker MagGo Power Bank, Qi2 Certified 15W Ultra-Fast Portable Charger, 10,000mAh Battery Pack with Smart Display and Foldable Stand-A1654",
+    "image": "cn-11134207-820l4-mu794i8drjet92"
+   }
+  },
+  {
+   "item_data": {
+    "itemid": 26821414458,
+    "shopid": 1067124434,
+    "is_sold_out": false,
+    "item_card_display_price": {
+     "promotion_type": 201,
+     "promotion_id": 514760844329163,
+     "price": 31900000,
+     "strikethrough_price": 33900000,
+     "discount": 6,
+     "hidden_price_display_text": null,
+     "recommended_shop_voucher_promotion_id": null,
+     "discount_text": null,
+     "model_id": 237184927160,
+     "recommended_platform_voucher_promotion_id": null,
+     "recommended_shop_voucher_info": null,
+     "recommended_platform_voucher_info": null,
+     "original_price": 33900000,
+     "display_price_asset": null,
+     "model_selection_logic": 3,
+     "final_price_icon": null,
+     "pix_discount_info": null,
+     "applied_product_promo_price": 31900000,
+     "recommended_ads_voucher_info": null
+    },
+    "global_brand": {
+     "brand_id": 1800466,
+     "display_name": "Anker"
+    },
+    "shop_data": {
+     "shop_name": "Anker  Official  Store",
+     "shop_icon": null
+    }
+   },
+   "item_card_displayed_asset": {
+    "name": "[3C Certified] Anker MagGo Qi2 10,000mAh Power Bank Ultra-Slim Magnetic Battery Pack 15W Ultra-Fast Portable Charger - A1664",
+    "image": "cn-11134207-820l4-mu795g9xo8w47d"
+   }
+  },
+  {
+   "item_data": {
+    "itemid": 54900227220,
+    "shopid": 1067124434,
+    "is_sold_out": false,
+    "item_card_display_price": {
+     "promotion_type": 202,
+     "promotion_id": 525359619846645,
+     "price": 8450000,
+     "strikethrough_price": 12500000,
+     "discount": 32,
+     "hidden_price_display_text": null,
+     "recommended_shop_voucher_promotion_id": 1540967657263104,
+     "discount_text": null,
+     "model_id": 297094346007,
+     "recommended_platform_voucher_promotion_id": null,
+     "recommended_shop_voucher_info": {
+      "promotion_id": 1540967657263104,
+      "voucher_code": "KER45COFP",
+      "voucher_discount": 1000000,
+      "time_info": {
+       "start_time": 1793462400,
+       "end_time": 1796054399,
+       "valid_duration": null
+      },
+      "groups": [],
+      "min_spend": 3000000,
+      "percentage_with_decimal": 3000000
+     },
+     "recommended_platform_voucher_info": null,
+     "original_price": 12500000,
+     "display_price_asset": null,
+     "model_selection_logic": 3,
+     "final_price_icon": null,
+     "pix_discount_info": null,
+     "applied_product_promo_price": 9450000,
+     "recommended_ads_voucher_info": null
+    },
+    "global_brand": {
+     "brand_id": 1800466,
+     "display_name": "Anker"
+    },
+    "shop_data": {
+     "shop_name": "Anker  Official  Store",
+     "shop_icon": null
+    }
+   },
+   "item_card_displayed_asset": {
+    "name": "[CCC Certified] Anker Zolo Powerbank 10000mAh/20000mAh 22.5W Fast Charging Power Bank with Built-in USB-C Cable Digital Display for Phone- A110D/ A110E",
+    "image": "cn-11134207-820l4-mu78wibxcqv8bf"
+   }
+  },
+  {
+   "item_data": {
+    "itemid": 27324232488,
+    "shopid": 1067124434,
+    "is_sold_out": false,
+    "item_card_display_price": {
+     "promotion_type": 201,
+     "promotion_id": 514760844329163,
+     "price": 39900000,
+     "strikethrough_price": 43500000,
+     "discount": 8,
+     "hidden_price_display_text": null,
+     "recommended_shop_voucher_promotion_id": null,
+     "discount_text": null,
+     "model_id": 242549892044,
+     "recommended_platform_voucher_promotion_id": null,
+     "recommended_shop_voucher_info": null,
+     "recommended_platform_voucher_info": null,
+     "original_price": 43500000,
+     "display_price_asset": null,
+     "model_selection_logic": 3,
+     "final_price_icon": null,
+     "pix_discount_info": null,
+     "applied_product_promo_price": 39900000,
+     "recommended_ads_voucher_info": null
+    },
+    "global_brand": {
+     "brand_id": 1800466,
+     "display_name": "Anker"
+    },
+    "shop_data": {
+     "shop_name": "Anker  Official  Store",
+     "shop_icon": null
+    }
+   },
+   "item_card_displayed_asset": {
+    "name": "Anker 165W Laptop&Phone Smart Display PowerBank 25000mAh Portable Fast Charging Flight-Approved with Built-in Cable for gaming iphone/ipad and macbook -A1695",
+    "image": "cn-11134207-820l4-mix0c3rdtz43e0"
+   }
+  }
+ ]
+}

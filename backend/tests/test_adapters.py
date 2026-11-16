@@ -4,7 +4,10 @@ import json
 from decimal import Decimal
 from pathlib import Path
 
+import pytest
+
 from app.adapters import aliexpress, lazada
+from app.adapters.base import AdapterError
 from app.schemas import Currency, Platform
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -25,6 +28,12 @@ def test_lazada_search() -> None:
     assert first.product_url == "https://www.lazada.com.my/products/pdp-i14930611673-s128336379210.html"
     assert first.shipping_fee is None  # not on search results → estimated later
     assert listings[-1].original_price is None
+
+
+def test_lazada_verification_check_is_reported() -> None:
+    blocked = {"ret": ["FAIL_SYS_USER_VALIDATE", "RGV587_ERROR::SM::"], "data": {"url": "https://…/punish"}}
+    with pytest.raises(AdapterError, match="verification check"):
+        lazada.parse_search(blocked, limit=5)
 
 
 def test_lazada_search_respects_limit() -> None:
@@ -66,6 +75,11 @@ def test_aliexpress_search_skips_new_user_deals() -> None:
     assert first.currency == Currency.MYR
     assert (first.price, first.original_price) == (Decimal("473.15"), Decimal("525.72"))
     assert first.product_url == "https://www.aliexpress.com/item/1005013590552482.html"
+
+
+def test_aliexpress_search_slug_is_url_safe() -> None:
+    assert aliexpress.search_slug("Anker Zolo 10000mAh/20000mAh USB-C") == "anker-zolo-10000mah-20000mah-usb-c"
+    assert aliexpress.search_slug("充电宝") == "product"
 
 
 def test_aliexpress_free_shipping_is_observed() -> None:
