@@ -41,6 +41,9 @@ class Settings(BaseSettings):
     image_similarity_floor: float = 0.50
     image_similarity_ceiling: float = 0.90
     visual_match_min_similarity: float = 0.88  # indexed product close enough to name a photo
+    # Google Cloud Vision Web Detection (Lens-style identification); empty key = use the local index and CLIP only.
+    google_vision_api_key: str = ""
+    google_vision_timeout_seconds: float = 6.0
 
     # Landed cost
     sst_rate: Decimal = Decimal("0.08")

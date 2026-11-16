@@ -1,9 +1,13 @@
-from fastapi import APIRouter, HTTPException, Request, UploadFile, status
+from typing import Annotated, Any
+
+from fastapi import APIRouter, Form, HTTPException, Query, Request, UploadFile, status
 from pydantic import BaseModel
 
-from app.extraction.url_parser import InvalidSourceUrl, resolve_source_url
-from app.schemas import ComparisonJob, InputType
+from app.extraction.url_parser import InvalidSourceUrl, parse_source_url, resolve_source_url
+from app.schemas import ComparisonJob, InputType, Platform
 from app.services.container import Services
+from app.services.deals import Deal
+from app.services.featured import FeaturedProduct, listing_from_meta, pick_featured
 
 router = APIRouter(prefix="/api")
 
@@ -36,9 +40,51 @@ def sniff_image_type(head: bytes) -> str | None:
     return None
 
 
+class ProductCompareRequest(BaseModel):
+    platform: Platform
+    product_id: str
+    refresh: bool = False
+
+
 @router.get("/health")
-async def health(request: Request) -> dict[str, str | bool]:
-    return {"status": "ok", "demo_mode": _services(request).settings.demo_mode}
+async def health(request: Request) -> dict[str, Any]:
+    services = _services(request)
+    return {
+        "status": "ok",
+        "demo_mode": services.settings.demo_mode,
+        "image_search": services.comparison.image_search_available,
+        "photo_identifier": "google" if services.settings.google_vision_api_key else "local",
+        "platforms": services.comparison.platform_health(),
+    }
+
+
+@router.get("/featured")
+async def featured(request: Request, category: str | None = None, limit: int = Query(12, ge=1, le=24)
+                   ) -> list[FeaturedProduct]:
+    index = _services(request).visual_index
+    return pick_featured(index.items(), category, limit) if index is not None else []
+
+
+@router.get("/deals")
+async def deals(request: Request, limit: int = Query(12, ge=1, le=50)) -> list[Deal]:
+    return _services(request).deals.recent(limit)
+
+
+@router.post("/compare/product", status_code=status.HTTP_202_ACCEPTED)
+async def compare_product(body: ProductCompareRequest, request: Request) -> JobCreated:
+    """Compare a product from 'Popular to compare'. Shopee/Lazada items are re-read live from their page."""
+    services = _services(request)
+    meta = services.visual_index.get(body.platform.value, body.product_id) if services.visual_index else None
+    if meta is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "That product isn't available any more.")
+    job = services.jobs.create(InputType.LINK)
+    if services.comparison.reads_links(body.platform):
+        parsed = parse_source_url(meta["product_url"], services.settings.allowed_source_domains)
+        work = services.comparison.compare_link(job, parsed, body.refresh)
+    else:
+        work = services.comparison.compare_listing(job, listing_from_meta(meta), body.refresh)
+    services.jobs.start(job, work)
+    return JobCreated(job_id=job.id)
 
 
 @router.post("/compare/link", status_code=status.HTTP_202_ACCEPTED)
@@ -54,7 +100,9 @@ async def compare_link(body: LinkCompareRequest, request: Request) -> JobCreated
 
 
 @router.post("/compare/image", status_code=status.HTTP_202_ACCEPTED)
-async def compare_image(file: UploadFile, request: Request, refresh: bool = False) -> JobCreated:
+async def compare_image(file: UploadFile, request: Request, refresh: bool = False,
+                        name: Annotated[str | None, Form(max_length=200)] = None) -> JobCreated:
+    """Photo search. `name` (from 'Not right? Try: …') skips identification and searches for that name."""
     services = _services(request)
     limit = services.settings.max_image_bytes
     data = await file.read(limit + 1)
@@ -67,7 +115,7 @@ async def compare_image(file: UploadFile, request: Request, refresh: bool = Fals
         raise HTTPException(status.HTTP_501_NOT_IMPLEMENTED,
                             "Image search needs the AI models, which aren't installed on this server.")
     job = services.jobs.create(InputType.IMAGE)
-    services.jobs.start(job, services.comparison.compare_image(job, data, refresh))
+    services.jobs.start(job, services.comparison.compare_image(job, data, refresh, name=name or None))
     return JobCreated(job_id=job.id)
 
 

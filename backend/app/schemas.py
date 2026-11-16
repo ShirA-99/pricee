@@ -81,6 +81,7 @@ class SourceProduct(BaseModel):
     category: str | None = None
     search_terms: str = ""
     note: str | None = None  # how a photo was identified, shown to the shopper
+    alternatives: list[str] = []  # other names for a photo ("Not right? Try: …")
 
 
 class CurrencyRate(BaseModel):

@@ -22,6 +22,7 @@ from app.cost.shipping import ShippingRules
 from app.matching.scorer import BasicMatcher, Matcher
 from app.schemas import Platform
 from app.services.comparison import ComparisonService
+from app.services.deals import DealLog
 from app.services.jobs import JobStore
 
 log = logging.getLogger(__name__)
@@ -36,6 +37,7 @@ class Services:
     cache: diskcache.Cache | None = field(default=None, repr=False)
     visual_index: Any = None
     warm_up: Callable[[], None] | None = None  # loads the ML models; run in a thread at startup
+    deals: DealLog = field(default_factory=DealLog)
 
     async def close(self) -> None:
         if self.browser:
@@ -67,6 +69,7 @@ def build_ml(settings: Settings) -> tuple[Matcher, Any, Any, Callable[[], None]]
         from app.matching.embeddings import Encoders
         from app.matching.images import ImageVectors
         from app.matching.ml_matcher import MlMatcher
+        from app.visual.google_vision import GoogleVisionIdentifier
         from app.visual.index import VisualIndex
         from app.visual.search import VisualSearch
     except ImportError:
@@ -79,7 +82,9 @@ def build_ml(settings: Settings) -> tuple[Matcher, Any, Any, Callable[[], None]]
     images = ImageVectors(encoders)
     index = VisualIndex(settings.data_dir / "visual-index")
     matcher = MlMatcher(settings, encoders, images, translator, index)
-    visual = VisualSearch(settings, encoders, images, index, translator)
+    identifier = (GoogleVisionIdentifier(settings.google_vision_api_key, settings.google_vision_timeout_seconds)
+                  if settings.google_vision_api_key else None)
+    visual = VisualSearch(settings, encoders, images, index, translator, identifier=identifier)
 
     def warm_up() -> None:
         encoders.warm_up()
@@ -110,6 +115,7 @@ def build_services(
     if (ml := build_ml(settings)) is not None:
         matcher, visual, index, warm_up = ml
 
-    comparison = ComparisonService(adapters, matcher, cost_engine, settings, visual)
+    deals = DealLog(cache)  # persisted with the listing cache when there is one
+    comparison = ComparisonService(adapters, matcher, cost_engine, settings, visual, deals)
     return Services(settings=settings, jobs=JobStore(), comparison=comparison, browser=browser, cache=cache,
-                    visual_index=index, warm_up=warm_up)
+                    visual_index=index, warm_up=warm_up, deals=deals)

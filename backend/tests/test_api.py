@@ -23,7 +23,18 @@ def client(settings, fx):
 
 
 async def test_health(client) -> None:
-    assert (await client.get("/api/health")).json() == {"status": "ok", "demo_mode": False}
+    health = (await client.get("/api/health")).json()
+    assert health["status"] == "ok" and health["demo_mode"] is False
+    assert health["image_search"] is False and health["photo_identifier"] == "local"
+    assert set(health["platforms"]) == {"shopee", "lazada", "taobao", "aliexpress"}
+    assert health["platforms"]["shopee"]["connected"] and not health["platforms"]["lazada"]["connected"]
+
+
+async def test_storefront_endpoints_without_an_index(client) -> None:
+    assert (await client.get("/api/featured?category=electronics")).json() == []
+    assert (await client.get("/api/deals")).json() == []
+    response = await client.post("/api/compare/product", json={"platform": "aliexpress", "product_id": "1"})
+    assert response.status_code == 404
 
 
 async def test_link_comparison_round_trip(client) -> None:

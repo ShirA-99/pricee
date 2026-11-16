@@ -30,6 +30,7 @@ from app.schemas import (
     RankedResult,
     SourceProduct,
 )
+from app.services.deals import DealLog
 
 if TYPE_CHECKING:  # the ML stack is optional
     from app.visual.search import VisualSearch
@@ -69,20 +70,41 @@ class ComparisonService:
         cost_engine: LandedCostEngine,
         settings: Settings,
         visual: "VisualSearch | None" = None,
+        deals: DealLog | None = None,
     ) -> None:
         self._adapters = adapters
         self._matcher = matcher
         self._costs = cost_engine
         self._settings = settings
         self._visual = visual
+        self._deals = deals
         self._fallback = BasicMatcher(settings)
+        # Last outcome per platform, for the header status dots (GET /api/health).
+        self._last_status: dict[Platform, tuple[PlatformState, str | None, datetime]] = {}
 
     @property
     def image_search_available(self) -> bool:
         return self._visual is not None
 
-    async def compare_image(self, job: ComparisonJob, image: bytes, refresh: bool = False) -> None:
-        """Name the photo (visual index or zero-shot), search with that name, and match on the photo itself.
+    def reads_links(self, platform: Platform) -> bool:
+        return platform in (Platform.SHOPEE, Platform.LAZADA) and platform in self._adapters
+
+    def platform_health(self) -> dict[str, dict]:
+        health = {}
+        for p in Platform:
+            state, message, at = self._last_status.get(p, (None, None, None))
+            health[p.value] = {
+                "connected": p in self._adapters,
+                "last_state": state.value if state else None,
+                "message": message if p in self._adapters else UNAVAILABLE_REASONS.get(p, "Not connected"),
+                "checked_at": at.isoformat() if at else None,
+            }
+        return health
+
+    async def compare_image(self, job: ComparisonJob, image: bytes, refresh: bool = False,
+                            name: str | None = None) -> None:
+        """Name the photo (Google Vision, visual index or zero-shot, or the shopper's chosen `name`), search with
+        that name, and match on the photo itself.
 
         The uploaded bytes stay in memory for this job only and are never written to disk (NFR Privacy).
         """
@@ -90,12 +112,17 @@ class ComparisonService:
         if self._visual is None:
             return self._fail(job, "Image search isn't available on this server.")
         try:
-            source = await self._visual.describe(image)
+            source = await self._visual.describe(image, name=name)
         except ValueError as exc:
             return self._fail(job, str(exc))
         job.source = source
         await self._search_all(job, source, SearchQuery(source.search_terms, self._settings.search_limit, refresh),
                                seed=[], source_image=image)
+
+    async def compare_listing(self, job: ComparisonJob, listing: ProductListing, refresh: bool = False) -> None:
+        """Compare a listing Pricee already knows (e.g. a 'Popular to compare' card) as the source."""
+        job.state = JobState.RUNNING
+        await self._compare_from_source_listing(job, listing, refresh)
 
     async def compare_link(self, job: ComparisonJob, parsed: ParsedSourceUrl, refresh: bool = False) -> None:
         job.state = JobState.RUNNING
@@ -113,7 +140,10 @@ class ComparisonService:
         except Exception:
             log.exception("Source extraction failed for %s", parsed.canonical_url)
             return self._fail(job, f"Couldn't read this product from {name}. Check the link or try again.")
+        await self._compare_from_source_listing(job, source_listing, refresh)
 
+    async def _compare_from_source_listing(self, job: ComparisonJob, source_listing: ProductListing,
+                                           refresh: bool) -> None:
         source = SourceProduct(
             input_type=InputType.LINK,
             title=source_listing.title,
@@ -129,11 +159,12 @@ class ComparisonService:
         job.source = source
 
         seed: list[_Candidate] = []
-        try:
-            seed.append(_Candidate(source_listing, EXACT_MATCH, await self._costs.calculate(source_listing),
-                                   is_source=True))
-        except FxUnavailable:
-            job.warnings.append("Exchange rates are unavailable, so foreign prices can't be converted.")
+        if source_listing.price > 0:  # a known listing without a recorded price is searched for, not ranked
+            try:
+                seed.append(_Candidate(source_listing, EXACT_MATCH, await self._costs.calculate(source_listing),
+                                       is_source=True))
+            except FxUnavailable:
+                job.warnings.append("Exchange rates are unavailable, so foreign prices can't be converted.")
         await self._search_all(job, source, SearchQuery(source.search_terms, self._settings.search_limit, refresh),
                                seed)
 
@@ -164,7 +195,7 @@ class ComparisonService:
                 return
             except AdapterError as exc:
                 status.state = PlatformState.FAILED
-                status.message = "Unavailable"
+                status.message = str(exc)  # e.g. "Shopee is asking for a login or a verification check…"
                 job.warnings.append(f"{exc} {name} is missing from the results.")
                 return
             except Exception:
@@ -186,6 +217,11 @@ class ComparisonService:
             job.warnings.append("No comparable listings were found on the supported platforms.")
         job.state = JobState.COMPLETED
         job.completed_at = datetime.now(UTC)
+        for platform in self._adapters:
+            status = job.platforms[platform]
+            self._last_status[platform] = (status.state, status.message, job.completed_at)
+        if self._deals is not None:
+            self._deals.record(job)
 
     async def _evaluate(
         self, job: ComparisonJob, source: SourceProduct, listings: list[ProductListing],

@@ -14,7 +14,8 @@ import numpy as np
 
 from app.schemas import ProductListing
 
-META_FIELDS = ("platform", "product_id", "title", "brand_model", "category", "image_url", "product_url")
+META_FIELDS = ("platform", "product_id", "title", "brand_model", "category", "image_url", "product_url", "price",
+               "currency")
 
 
 class VisualIndex:
@@ -31,6 +32,15 @@ class VisualIndex:
 
     def __len__(self) -> int:
         return self._index.ntotal
+
+    def items(self) -> list[dict[str, Any]]:
+        """Metadata of every indexed listing (for the home page's 'Popular to compare')."""
+        with self._lock:
+            return list(self._meta)
+
+    def get(self, platform: str, product_id: str) -> dict[str, Any] | None:
+        with self._lock:
+            return next((m for m in self._meta if m["platform"] == platform and m["product_id"] == product_id), None)
 
     def _load(self) -> None:
         index_path, meta_path = self._dir / "index.faiss", self._dir / "meta.jsonl"

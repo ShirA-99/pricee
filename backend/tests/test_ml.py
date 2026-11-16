@@ -103,3 +103,37 @@ async def test_visual_search_falls_back_to_zero_shot(tmp_path) -> None:
     source = await search.describe(png())
     assert source.title == "Anker power bank" and source.category == "electronics"
     assert source.search_terms == "anker power bank"
+    assert len(source.alternatives) == 3 and all(a.startswith("Anker ") for a in source.alternatives)
+
+
+class FakeIdentifier:
+    def __init__(self, result) -> None:
+        self.result = result
+
+    async def identify(self, image):
+        return self.result
+
+
+async def test_google_identification_comes_first(tmp_path) -> None:
+    from app.visual.google_vision import Identification
+    from app.visual.search import VisualSearch
+
+    vector = unit(7)
+    found = Identification(name="Anker Zolo Power Bank A1688", alternatives=["Anker Zolo 20000mAh"], brand=None)
+    search = VisualSearch(Settings(), FakeEncoders(vector), FakeImages(vector), VisualIndex(tmp_path),
+                          identifier=FakeIdentifier(found))
+    source = await search.describe(png())
+    assert source.title == "Anker Zolo Power Bank A1688" and source.brand_model == "Anker"
+    assert source.alternatives == ["Anker Zolo 20000mAh"] and "Google Cloud Vision" in source.note
+
+
+async def test_google_failure_falls_back_and_name_override_skips_identification(tmp_path) -> None:
+    from app.visual.search import VisualSearch
+
+    vector = unit(7)
+    search = VisualSearch(Settings(), FakeEncoders(vector), FakeImages(vector), VisualIndex(tmp_path),
+                          identifier=FakeIdentifier(None))
+    assert (await search.describe(png())).title == "Anker power bank"  # zero-shot fallback
+    chosen = await search.describe(png(), name="Baseus 65W GaN charger")
+    assert chosen.title == "Baseus 65W GaN charger" and chosen.brand_model == "Baseus"
+    assert chosen.search_terms == "baseus 65w gan charger"
