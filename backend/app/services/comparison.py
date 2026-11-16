@@ -1,0 +1,206 @@
+"""Comparison orchestrator: source → parallel platform search → match → landed cost → rank.
+
+Results are republished on the job after every platform finishes, so the client sees partial results
+early and a slow or failing platform never blocks the others (NFR Availability and resilience).
+"""
+
+import asyncio
+import logging
+from dataclasses import dataclass
+from datetime import UTC, datetime
+
+from app.adapters.base import PlatformAdapter, SearchQuery
+from app.config import Settings
+from app.cost.fx import FxUnavailable
+from app.cost.landed import LandedCostEngine
+from app.extraction.normalizer import build_search_terms
+from app.extraction.url_parser import ParsedSourceUrl
+from app.matching.scorer import Matcher
+from app.schemas import (
+    ComparisonJob,
+    InputType,
+    JobState,
+    LandedCost,
+    MatchScore,
+    Platform,
+    PlatformState,
+    PlatformStatus,
+    ProductListing,
+    RankedResult,
+    SourceProduct,
+)
+
+log = logging.getLogger(__name__)
+
+PLATFORM_NAMES = {
+    Platform.SHOPEE: "Shopee",
+    Platform.LAZADA: "Lazada",
+    Platform.TAOBAO: "Taobao",
+    Platform.ALIEXPRESS: "AliExpress",
+    Platform.TIKTOK: "TikTok Shop",
+}
+
+EXACT_MATCH = MatchScore(title=1.0, image=1.0, specification=1.0, brand_model=1.0, confidence=1.0,
+                         low_confidence=False)
+
+
+@dataclass
+class _Candidate:
+    listing: ProductListing
+    match: MatchScore
+    cost: LandedCost
+    is_source: bool = False
+
+
+class ComparisonService:
+    def __init__(
+        self,
+        adapters: dict[Platform, PlatformAdapter],
+        matcher: Matcher,
+        cost_engine: LandedCostEngine,
+        settings: Settings,
+    ) -> None:
+        self._adapters = adapters
+        self._matcher = matcher
+        self._costs = cost_engine
+        self._settings = settings
+
+    async def compare_link(self, job: ComparisonJob, parsed: ParsedSourceUrl, refresh: bool = False) -> None:
+        job.state = JobState.RUNNING
+        name = PLATFORM_NAMES[parsed.platform]
+        adapter = self._adapters.get(parsed.platform)
+        if adapter is None:
+            return self._fail(job, f"Reading {name} links isn't available yet.")
+        try:
+            async with asyncio.timeout(self._settings.source_timeout_seconds):
+                source_listing = await adapter.get_product(parsed, refresh=refresh)
+        except TimeoutError:
+            return self._fail(job, f"{name} took too long to load this product. Please try again.")
+        except Exception:
+            log.exception("Source extraction failed for %s", parsed.canonical_url)
+            return self._fail(job, f"Couldn't read this product from {name}. Check the link or try again.")
+
+        source = SourceProduct(
+            input_type=InputType.LINK,
+            title=source_listing.title,
+            platform=source_listing.platform,
+            product_id=source_listing.product_id,
+            product_url=source_listing.product_url,
+            image_url=source_listing.image_url,
+            brand_model=source_listing.brand_model,
+            specifications=source_listing.specifications,
+            category=source_listing.category,
+            search_terms=build_search_terms(source_listing.title, source_listing.brand_model),
+        )
+        job.source = source
+
+        seed: list[_Candidate] = []
+        try:
+            seed.append(_Candidate(source_listing, EXACT_MATCH, await self._costs.calculate(source_listing),
+                                   is_source=True))
+        except FxUnavailable:
+            job.warnings.append("Exchange rates are unavailable, so foreign prices can't be converted.")
+        await self._search_all(job, source, SearchQuery(source.search_terms, self._settings.search_limit, refresh),
+                               seed)
+
+    async def _search_all(
+        self, job: ComparisonJob, source: SourceProduct, query: SearchQuery, seed: list[_Candidate]
+    ) -> None:
+        job.state = JobState.RUNNING
+        job.platforms = {
+            p: PlatformStatus() if p in self._adapters
+            else PlatformStatus(state=PlatformState.UNSUPPORTED, message="Not connected yet")
+            for p in Platform
+        }
+        candidates = list(seed)
+        self._publish(job, candidates)
+
+        async def search_one(platform: Platform, adapter: PlatformAdapter) -> None:
+            status = job.platforms[platform]
+            status.state = PlatformState.RUNNING
+            name = PLATFORM_NAMES[platform]
+            try:
+                async with asyncio.timeout(self._settings.adapter_timeout_seconds):
+                    listings = await adapter.search(query)
+            except TimeoutError:
+                status.state = PlatformState.TIMEOUT
+                status.message = f"No response within {self._settings.adapter_timeout_seconds:g} s"
+                job.warnings.append(f"{name} didn't respond in time, so it's missing from the results.")
+                return
+            except Exception:
+                log.exception("Search failed on %s", platform)
+                status.state = PlatformState.FAILED
+                status.message = "Search failed"
+                job.warnings.append(f"{name} is unavailable right now, so it's missing from the results.")
+                return
+
+            found = await self._evaluate(job, source, listings[: query.limit])
+            candidates.extend(found)
+            status.state = PlatformState.DONE
+            status.result_count = len(found)
+            self._publish(job, candidates)
+
+        await asyncio.gather(*(search_one(p, a) for p, a in self._adapters.items()))
+        self._publish(job, candidates)
+        if not job.results:
+            job.warnings.append("No comparable listings were found on the supported platforms.")
+        job.state = JobState.COMPLETED
+        job.completed_at = datetime.now(UTC)
+
+    async def _evaluate(
+        self, job: ComparisonJob, source: SourceProduct, listings: list[ProductListing]
+    ) -> list[_Candidate]:
+        if not listings:
+            return []
+        matches = await self._matcher.score_many(source, listings)
+        found: list[_Candidate] = []
+        for listing, match in zip(listings, matches, strict=True):
+            try:
+                cost = await self._costs.calculate(listing)
+            except FxUnavailable:
+                warning = f"No {listing.currency} exchange rate, so some {PLATFORM_NAMES[listing.platform]} " \
+                          "listings were skipped."
+                if warning not in job.warnings:
+                    job.warnings.append(warning)
+                continue
+            found.append(_Candidate(listing, match, cost))
+        return found
+
+    def _publish(self, job: ComparisonJob, candidates: list[_Candidate]) -> None:
+        """Dedupe, keep the best matches per platform, then rank by true total (low-confidence last)."""
+        seen: set[tuple[Platform, str] | str] = set()
+        unique: list[_Candidate] = []
+        for c in candidates:  # source listing comes first, so it wins over its own search hit
+            keys = {(c.listing.platform, c.listing.product_id), c.listing.product_url}
+            if keys & seen:
+                continue
+            seen |= keys
+            unique.append(c)
+
+        per_platform: dict[Platform, list[_Candidate]] = {}
+        for c in sorted(unique, key=lambda c: (not c.is_source, -c.match.confidence)):
+            kept = per_platform.setdefault(c.listing.platform, [])
+            if len(kept) < self._settings.max_results_per_platform:
+                kept.append(c)
+
+        ranked = sorted(
+            (c for kept in per_platform.values() for c in kept),
+            key=lambda c: (c.match.low_confidence, c.cost.total_myr),
+        )
+        job.results = [
+            RankedResult(
+                rank=i,
+                is_best_deal=(i == 1 and not c.match.low_confidence),
+                is_source=c.is_source,
+                listing=c.listing,
+                match=c.match,
+                landed_cost=c.cost,
+            )
+            for i, c in enumerate(ranked, start=1)
+        ]
+
+    @staticmethod
+    def _fail(job: ComparisonJob, message: str) -> None:
+        job.state = JobState.FAILED
+        job.error = message
+        job.completed_at = datetime.now(UTC)

@@ -1,0 +1,30 @@
+# Shipping estimates used when a listing does not show its shipping fee.
+# Every value produced from this file is labelled "estimated" in the results.
+#
+# PROTOTYPE VALUES: calibrate against current published rates (J&T Express, Shopee Xpress,
+# and at least two China→Malaysia forwarders) before evaluation, and record the date checked.
+checked_on: "2026-11-16"
+
+# Weight assumed per in-scope category when the listing has no weight (kg).
+category_weight_kg:
+  electronics: 0.3
+  fashion: 0.5
+  household: 1.0
+  beauty: 0.3
+  default: 0.5
+
+# Domestic delivery to West Malaysia, MYR.
+domestic:
+  shopee: { first_kg: 4.90, additional_kg: 2.00 }
+  lazada: { first_kg: 4.90, additional_kg: 2.00 }
+  tiktok: { first_kg: 4.90, additional_kg: 2.00 }
+
+# Cross-border, MYR unless stated.
+cross_border:
+  # AliExpress ships direct to Malaysia.
+  aliexpress: { first_kg: 8.00, additional_kg: 6.00 }
+  # Taobao goes seller → China consolidation warehouse → forwarder (air) → Malaysia.
+  taobao:
+    china_domestic_cny: 6.00
+    first_kg: 12.00
+    additional_kg: 9.00

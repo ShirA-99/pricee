@@ -1,0 +1,85 @@
+from decimal import Decimal
+
+from app.extraction.url_parser import parse_source_url
+from app.schemas import InputType, JobState, Platform, PlatformState
+from app.services.container import build_services
+from tests.conftest import FakeAdapter, listing
+
+SOURCE_URL = "https://shopee.com.my/product/1/100"
+TITLE = "Anker PowerCore 10000mAh Power Bank"
+
+
+def source_listing():
+    return listing(Platform.SHOPEE, "100", TITLE, "99.00", brand_model="Anker PowerCore",
+                   product_url="https://shopee.com.my/product/1/100", shipping_fee=Decimal("4.90"))
+
+
+async def run(settings, fx, adapters):
+    services = build_services(settings, adapters={a.platform: a for a in adapters}, fx=fx)
+    job = services.jobs.create(InputType.LINK)
+    parsed = parse_source_url(SOURCE_URL, settings.allowed_source_domains)
+    await services.comparison.compare_link(job, parsed)
+    return job
+
+
+async def test_ranks_by_true_total_and_marks_best_deal(settings, fx) -> None:
+    adapters = [
+        FakeAdapter(Platform.SHOPEE, [source_listing()], source=source_listing()),
+        FakeAdapter(Platform.LAZADA, [listing(Platform.LAZADA, "7", f"{TITLE} Black", "85.00",
+                                              shipping_fee=Decimal("4.90"))]),
+    ]
+    job = await run(settings, fx, adapters)
+
+    assert job.state == JobState.COMPLETED
+    assert job.source and job.source.search_terms.startswith("anker powercore")
+    assert [r.listing.platform for r in job.results] == [Platform.LAZADA, Platform.SHOPEE]
+    assert job.results[0].is_best_deal and job.results[0].rank == 1
+    # source listing is not duplicated by its own search hit
+    assert sum(r.is_source for r in job.results) == 1 and len(job.results) == 2
+    assert job.platforms[Platform.TAOBAO].state == PlatformState.UNSUPPORTED
+
+
+async def test_slow_and_failing_platforms_give_partial_results(settings, fx) -> None:
+    adapters = [
+        FakeAdapter(Platform.SHOPEE, [], source=source_listing()),
+        FakeAdapter(Platform.LAZADA, [listing(Platform.LAZADA, "7", TITLE, "80.00")], delay=5),
+        FakeAdapter(Platform.ALIEXPRESS, error=RuntimeError("blocked")),
+    ]
+    job = await run(settings, fx, adapters)
+
+    assert job.state == JobState.COMPLETED
+    assert job.platforms[Platform.LAZADA].state == PlatformState.TIMEOUT
+    assert job.platforms[Platform.ALIEXPRESS].state == PlatformState.FAILED
+    assert [r.listing.platform for r in job.results] == [Platform.SHOPEE]
+    assert any("Lazada" in w for w in job.warnings) and any("AliExpress" in w for w in job.warnings)
+
+
+async def test_low_confidence_results_rank_after_matches(settings, fx) -> None:
+    unrelated = listing(Platform.LAZADA, "8", "Kitchen dish drying rack", "5.00")
+    job = await run(settings, fx, [
+        FakeAdapter(Platform.SHOPEE, [], source=source_listing()),
+        FakeAdapter(Platform.LAZADA, [unrelated]),
+    ])
+    assert job.results[-1].listing.product_id == "8"
+    assert job.results[-1].match.low_confidence and not job.results[-1].is_best_deal
+    assert job.results[0].is_best_deal
+
+
+async def test_caps_results_per_platform(settings, fx) -> None:
+    many = [listing(Platform.LAZADA, str(i), TITLE, f"{90 + i}.00") for i in range(6)]
+    job = await run(settings, fx, [
+        FakeAdapter(Platform.SHOPEE, [], source=source_listing()),
+        FakeAdapter(Platform.LAZADA, many),
+    ])
+    assert sum(r.listing.platform == Platform.LAZADA for r in job.results) == settings.max_results_per_platform
+
+
+async def test_source_failure_fails_job_with_message(settings, fx) -> None:
+    job = await run(settings, fx, [FakeAdapter(Platform.SHOPEE, error=RuntimeError())])
+    assert job.state == JobState.FAILED
+    assert job.error and "Shopee" in job.error
+
+
+async def test_unconnected_source_platform(settings, fx) -> None:
+    job = await run(settings, fx, [])
+    assert job.state == JobState.FAILED and "isn't available yet" in (job.error or "")

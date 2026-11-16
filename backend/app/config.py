@@ -26,8 +26,11 @@ class Settings(BaseSettings):
     fx_api_url: str = "https://open.er-api.com/v6/latest/MYR"
     fx_cache_ttl_seconds: int = 3600
 
-    # Retrieval
+    # Retrieval (source + search timeouts together stay within the 30 s NFR)
+    source_timeout_seconds: float = 10.0
     adapter_timeout_seconds: float = 20.0
+    search_limit: int = 10
+    max_results_per_platform: int = 3
     listing_cache_ttl_seconds: int = 3600
     allowed_source_domains: list[str] = [
         "shopee.com.my",

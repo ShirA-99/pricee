@@ -41,7 +41,7 @@ markers = ["live: hits real marketplace websites (opt-in: pytest -m live)"]
 addopts = "-m 'not live'"
 
 [tool.ruff]
-line-length = 110
+line-length = 120
 target-version = "py312"
 
 [tool.ruff.lint]

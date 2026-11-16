@@ -1,0 +1,159 @@
+"""Domain models, mirroring docs/diagrams/pricee_class.mmd.
+
+Money is held as Decimal and serialised as a string in JSON so no precision is lost.
+"""
+
+from datetime import UTC, datetime
+from decimal import Decimal
+from enum import StrEnum
+
+from pydantic import BaseModel, Field
+
+
+def utcnow() -> datetime:
+    return datetime.now(UTC)
+
+
+class Platform(StrEnum):
+    SHOPEE = "shopee"
+    LAZADA = "lazada"
+    TAOBAO = "taobao"
+    ALIEXPRESS = "aliexpress"
+    TIKTOK = "tiktok"
+
+
+class Currency(StrEnum):
+    MYR = "MYR"
+    CNY = "CNY"
+    USD = "USD"
+
+
+class InputType(StrEnum):
+    LINK = "link"
+    IMAGE = "image"
+
+
+class ShopVoucher(BaseModel):
+    """A publicly visible shop voucher, in the listing's currency."""
+
+    amount: Decimal
+    min_spend: Decimal = Decimal("0")
+    label: str | None = None
+
+
+class ProductListing(BaseModel):
+    """Normalised listing returned by every PlatformAdapter.
+
+    `price` is the price currently shown to buyers; `original_price` is the strike-through price, when
+    the page shows one. `shipping_fee` is only set when the platform shows it; otherwise it is estimated.
+    """
+
+    platform: Platform
+    product_id: str
+    title: str
+    product_url: str
+    price: Decimal
+    currency: Currency = Currency.MYR
+    original_price: Decimal | None = None
+    shop_vouchers: list[ShopVoucher] = []
+    shipping_fee: Decimal | None = None
+    image_url: str | None = None
+    brand_model: str | None = None
+    specifications: dict[str, str] = {}
+    category: str | None = None
+    seller: str | None = None
+    retrieved_at: datetime = Field(default_factory=utcnow)
+
+
+class SourceProduct(BaseModel):
+    """The product the shopper wants to compare, after extraction and normalisation."""
+
+    input_type: InputType
+    title: str
+    platform: Platform | None = None
+    product_id: str | None = None
+    product_url: str | None = None
+    image_url: str | None = None
+    brand_model: str | None = None
+    specifications: dict[str, str] = {}
+    category: str | None = None
+    search_terms: str = ""
+
+
+class CurrencyRate(BaseModel):
+    from_currency: Currency
+    to_currency: Currency = Currency.MYR
+    rate: Decimal
+    retrieved_at: datetime
+    is_stale: bool = False
+
+
+class MatchScore(BaseModel):
+    """Explainable similarity components; None means the component could not be computed."""
+
+    title: float | None = None
+    image: float | None = None
+    specification: float | None = None
+    brand_model: float | None = None
+    confidence: float
+    low_confidence: bool
+
+
+class LandedCost(BaseModel):
+    currency_in: Currency
+    item_price_myr: Decimal
+    discount_myr: Decimal
+    voucher_myr: Decimal
+    after_discount_myr: Decimal
+    sst_rate: Decimal
+    sst_myr: Decimal
+    shipping_myr: Decimal
+    shipping_estimated: bool
+    total_myr: Decimal
+    fx: CurrencyRate | None = None
+
+
+class RankedResult(BaseModel):
+    rank: int
+    is_best_deal: bool = False
+    is_source: bool = False
+    listing: ProductListing
+    match: MatchScore
+    landed_cost: LandedCost
+
+
+class PlatformState(StrEnum):
+    PENDING = "pending"
+    RUNNING = "running"
+    DONE = "done"
+    FAILED = "failed"
+    TIMEOUT = "timeout"
+    UNSUPPORTED = "unsupported"
+
+
+class PlatformStatus(BaseModel):
+    state: PlatformState = PlatformState.PENDING
+    result_count: int = 0
+    message: str | None = None
+
+
+class JobState(StrEnum):
+    PENDING = "pending"
+    RUNNING = "running"
+    COMPLETED = "completed"
+    FAILED = "failed"
+
+
+class ComparisonJob(BaseModel):
+    """Polled by the client; results fill in as each platform finishes."""
+
+    id: str
+    input_type: InputType
+    state: JobState = JobState.PENDING
+    source: SourceProduct | None = None
+    platforms: dict[Platform, PlatformStatus] = {}
+    results: list[RankedResult] = []
+    warnings: list[str] = []
+    error: str | None = None
+    created_at: datetime = Field(default_factory=utcnow)
+    completed_at: datetime | None = None
