@@ -24,9 +24,9 @@ export function RefineBar({ results, active, onToggle, sort, onSort }: {
           return (
             <Pressable key={f.id} onPress={() => onToggle(f.id)} accessibilityRole="checkbox"
               accessibilityState={{ checked: on }} accessibilityLabel={`${f.label}, ${count} results`}
-              style={({ hovered }: { hovered?: boolean }) => [styles.chip, {
+              style={({ pressed }) => [styles.chip, {
                 borderColor: on ? c.primary : c.border,
-                backgroundColor: on ? c.primarySoft : hovered ? c.surfaceMuted : c.surface }]}>
+                backgroundColor: on ? c.primarySoft : pressed ? c.surfaceMuted : c.surface }]}>
               <Ionicons name={on ? 'checkmark-circle' : 'ellipse-outline'} size={14} color={on ? c.primary : c.textMuted}
                 aria-hidden />
               <Text style={[styles.chipText, { color: on ? c.primary : c.text }]}>{f.label}</Text>
