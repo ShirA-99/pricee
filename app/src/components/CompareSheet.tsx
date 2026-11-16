@@ -1,5 +1,4 @@
 import { Ionicons } from '@expo/vector-icons';
-import { Image } from 'expo-image';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 
 import { formatRM } from '@/lib/money';
@@ -9,6 +8,7 @@ import { matchTier, type ResultView } from '@/lib/ranking';
 import { compactCount, deliveryText } from '@/lib/refine';
 import { radius, space, useColors } from '@/theme';
 
+import { ListingImage } from './ListingImage';
 import { PlatformLogo } from './PlatformLogo';
 import { Button } from './ui';
 
@@ -84,10 +84,7 @@ export function CompareSheet({ items, visible, onClose, onRemove }: {
                       <Ionicons name="close-circle" size={20} color={c.textMuted} />
                     </Pressable>
                     <View style={[styles.thumb, { backgroundColor: '#FFFFFF' }]}>
-                      {item.listing.image_url && (
-                        <Image source={item.listing.image_url} contentFit="contain" style={styles.image}
-                          accessibilityLabel="" />
-                      )}
+                      <ListingImage uri={item.listing.image_url} style={styles.image} />
                     </View>
                     <PlatformLogo platform={item.listing.platform} size={14} />
                     <Text style={[styles.itemTitle, { color: c.text }]} numberOfLines={3}>{item.listing.title}</Text>
@@ -131,8 +128,7 @@ export function CompareTray({ items, onOpen, onClear }: {
       <View style={styles.trayThumbs}>
         {items.map((item) => (
           <View key={item.key} style={[styles.trayThumb, { borderColor: c.border, backgroundColor: '#FFFFFF' }]}>
-            {item.listing.image_url && <Image source={item.listing.image_url} contentFit="contain" style={styles.image}
-              accessibilityLabel="" />}
+            <ListingImage uri={item.listing.image_url} style={styles.image} iconSize={16} />
           </View>
         ))}
       </View>

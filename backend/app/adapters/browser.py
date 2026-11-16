@@ -17,6 +17,7 @@ and media.
 
 import asyncio
 import logging
+import time
 from collections.abc import AsyncIterator, Callable
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -60,6 +61,8 @@ class BrowserPool:
         self._browser: Browser | None = None
         self._context: BrowserContext | None = None
         self._warm: dict[str, Page] = {}
+        self._busy: set[str] = set()
+        self._last_used: dict[str, float] = {}
 
     @property
     def attached(self) -> bool:
@@ -93,7 +96,13 @@ class BrowserPool:
         """A tab for one request: the marketplace's warm tab in attach mode, otherwise a fresh one."""
         context = await self._ensure_started()
         if key and self.attached:
-            yield await self._warm_page(key, context)
+            page = await self._warm_page(key, context)
+            self._busy.add(key)
+            try:
+                yield page
+            finally:
+                self._busy.discard(key)
+                self._last_used[key] = time.monotonic()
             return
         async with self._pages:
             page = await self._new_page(context)
@@ -116,6 +125,28 @@ class BrowserPool:
         if self._stealth:
             await stealth_mode.prepare_page(context, page, self._ua_override)
         return page
+
+    async def close_idle(self, max_idle_seconds: float, keep: set[str] = frozenset()) -> list[str]:
+        """Close marketplace tabs nobody has used for a while (the next search opens a fresh one).
+
+        Tabs in use, and those in `keep` (a marketplace waiting for a person to solve a check), stay open.
+        """
+        now = time.monotonic()
+        closed = []
+        for key, page in list(self._warm.items()):
+            if key in self._busy or key in keep or now - self._last_used.get(key, now) < max_idle_seconds:
+                continue
+            self._warm.pop(key, None)
+            self._last_used.pop(key, None)
+            if not page.is_closed():
+                try:
+                    await page.close()
+                except Exception:
+                    log.debug("Couldn't close the idle %s tab", key, exc_info=True)
+            closed.append(key)
+        if closed:
+            log.info("Closed idle tabs: %s", ", ".join(closed))
+        return closed
 
     def warm_page(self, key: str) -> Page | None:
         """The marketplace's open tab, if any (used to watch a verification check being solved)."""

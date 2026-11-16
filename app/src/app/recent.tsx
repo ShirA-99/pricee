@@ -1,11 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
-import { Image } from 'expo-image';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Animated, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { compareLink, compareText } from '@/api/client';
 import { Grid } from '@/components/Grid';
+import { ListingImage } from '@/components/ListingImage';
 import { FadeInUp, useReducedMotion } from '@/components/motion';
 import { PlatformLogo } from '@/components/PlatformLogo';
 import { PriceHistory } from '@/components/PriceHistory';
@@ -148,7 +148,7 @@ function RecentCard({ item, onRemove }: { item: RecentSearch; onRemove: () => vo
       <Card style={styles.card}>
         <View style={styles.cardTop}>
           <View style={[styles.thumb, { backgroundColor: '#FFFFFF', borderColor: c.border }]}>
-            {item.imageUrl ? <Image source={item.imageUrl} contentFit="contain" style={styles.thumbImage} accessibilityLabel="" />
+            {item.imageUrl ? <ListingImage uri={item.imageUrl} style={styles.thumbImage} iconSize={20} />
               : <Ionicons name={KIND[item.inputType].thumb} size={26} color={c.textMuted} />}
           </View>
           <View style={styles.flex}>
@@ -207,7 +207,7 @@ function WatchCard({ item, onRemove }: { item: WatchItem; onRemove: () => void }
     <Card style={styles.card}>
       <View style={styles.cardTop}>
         <View style={[styles.thumb, { backgroundColor: '#FFFFFF', borderColor: c.border }]}>
-          {item.imageUrl ? <Image source={item.imageUrl} contentFit="contain" style={styles.thumbImage} accessibilityLabel="" />
+          {item.imageUrl ? <ListingImage uri={item.imageUrl} style={styles.thumbImage} iconSize={20} />
             : <Ionicons name={item.kind === 'text' ? 'search' : 'link'} size={26} color={c.textMuted} />}
         </View>
         <View style={styles.flex}>

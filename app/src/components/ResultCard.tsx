@@ -1,5 +1,4 @@
 import { Ionicons } from '@expo/vector-icons';
-import { Image } from 'expo-image';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -13,6 +12,7 @@ import { radius, space, useColors } from '@/theme';
 
 import { ResumeButton } from './CheckBanner';
 import { CostBreakdown } from './CostBreakdown';
+import { ListingImage } from './ListingImage';
 import { MatchBadge } from './MatchBadge';
 import { HoverCard, Skeleton } from './motion';
 import { PlatformLogo } from './PlatformLogo';
@@ -39,12 +39,8 @@ export function ResultCard({ view, selected, expanded, onSelect, compared = fals
       style={[styles.card, { backgroundColor: c.surface, borderColor, borderWidth: view.isBestDeal || selected ? 2 : 1 },
         view.match.low_confidence && styles.dimmed]}>
       <View style={[styles.imageBox, { backgroundColor: '#FFFFFF' }]}>
-        {view.listing.image_url ? (
-          <Image source={view.listing.image_url} contentFit="contain" style={styles.image} transition={200}
-            accessibilityLabel={view.listing.title} />
-        ) : (
-          <Ionicons name="cube-outline" size={40} color={c.textMuted} />
-        )}
+        <ListingImage uri={view.listing.image_url} style={styles.image} transition={200} label={view.listing.title}
+          iconSize={40} />
         <View style={styles.rank}><RankBadge rank={view.rank} /></View>
         {view.isBestDeal && <View style={styles.best}><Tag tone="success" icon="trophy" label="Best deal" /></View>}
         {view.isSource && !view.isBestDeal && <View style={styles.best}><Tag label="Your link" /></View>}

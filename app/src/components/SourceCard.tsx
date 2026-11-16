@@ -6,6 +6,7 @@ import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-nati
 import type { PickedImage } from '@/api/client';
 import type { SourceProduct } from '@/api/types';
 import { openListing } from '@/lib/openListing';
+import { listingImageUrl } from '@/components/ListingImage';
 import { startPhotoComparison } from '@/lib/photos';
 import { PLATFORMS } from '@/lib/platforms';
 import { radius, space, useColors } from '@/theme';
@@ -28,7 +29,8 @@ export function SourceCard({ source, photo, onRefresh, refreshing, watched, onTo
   const platform = source.platform;
   const isPhoto = source.input_type === 'image';
   const isName = source.input_type === 'text';
-  const image = isPhoto && photo ? photo.uri : source.image_url;
+  // the shopper's own photo is local; a listing's photo may come from a throttled CDN, so it goes via the relay
+  const image = isPhoto && photo ? photo.uri : source.image_url ? listingImageUrl(source.image_url) : null;
   const [retrying, setRetrying] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 

@@ -1,5 +1,4 @@
 import { Ionicons } from '@expo/vector-icons';
-import { Image } from 'expo-image';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { formatRM } from '@/lib/money';
@@ -8,6 +7,7 @@ import { PLATFORMS } from '@/lib/platforms';
 import type { ResultView } from '@/lib/ranking';
 import { radius, shadow, space, useColors } from '@/theme';
 
+import { ListingImage } from './ListingImage';
 import { MatchBadge } from './MatchBadge';
 import { CountUp, Pulse } from './motion';
 import { PlatformLogo } from './PlatformLogo';
@@ -60,9 +60,7 @@ export function BestDealCard({ best, source, cheaperPossible, searching }: {
           {searching && <Tag label="Still searching" />}
         </View>
         <View style={styles.product}>
-          {best.listing.image_url && (
-            <Image source={best.listing.image_url} contentFit="contain" style={styles.thumb} accessibilityLabel="" />
-          )}
+          <ListingImage uri={best.listing.image_url} style={styles.thumb} iconSize={22} />
           <View style={styles.flex}>
             <PlatformLogo platform={best.listing.platform} size={18} />
             <Text style={[styles.title, { color: c.text }]} numberOfLines={2}>{best.listing.title}</Text>

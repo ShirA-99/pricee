@@ -71,6 +71,9 @@ class Settings(BaseSettings):
     check_cooldown_seconds: float = 600.0
     check_cooldown_max_seconds: float = 7200.0
     check_watch_interval_seconds: float = 10.0  # how often to look whether a check has been solved
+    # Pricee's tab for a marketplace closes after this long unused (the next search opens a fresh one);
+    # a tab waiting for a person to solve a check stays open. 0 keeps tabs open.
+    browser_tab_idle_seconds: float = 120.0
 
     # Installed Google Chrome ("chrome") rather than Playwright's bundled Chromium (""); marketplaces
     # such as Shopee reject the bundled headless build.

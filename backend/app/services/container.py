@@ -133,7 +133,8 @@ def build_services(
                                   settings.browser_stealth)
             cache = open_cache(settings.data_dir)
             adapters, governed = live_adapters(settings, browser, cache)
-    checks = CheckWatcher(governed, browser, settings.check_watch_interval_seconds) if governed else None
+    checks = CheckWatcher(governed, browser, settings.check_watch_interval_seconds,
+                          tab_idle_seconds=settings.browser_tab_idle_seconds) if governed else None
     fx = fx or FxService(settings.fx_api_url, settings.fx_cache_ttl_seconds)
     cost_engine = LandedCostEngine(fx, ShippingRules.load(), settings.sst_rate)
 

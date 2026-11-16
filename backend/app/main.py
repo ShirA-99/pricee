@@ -7,6 +7,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.access import access_key_middleware
+from app.api.images import router as image_router
 from app.api.routes import router
 from app.api.web import mount_web_app
 from app.config import settings
@@ -46,6 +47,7 @@ def create_app(services: Services | None = None, access_key: str | None = None,
         allow_headers=["*"],
     )
     app.include_router(router)
+    app.include_router(image_router)  # /img, before the web app's catch-all route
     mount_web_app(app, web_dir if web_dir is not None else settings.web_dir)  # after the API routes
     return app
 

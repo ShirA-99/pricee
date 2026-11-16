@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { ActivityIndicator, Animated, Platform, StyleSheet, Text, View } from 'react-native';
 
 import type { Deal, FeaturedProduct } from '@/api/types';
+import { ListingImage } from '@/components/ListingImage';
 import { HoverCard, useReducedMotion } from '@/components/motion';
 import { PlatformLogo } from '@/components/PlatformLogo';
 import { Tag, type IconName } from '@/components/ui';
@@ -55,8 +56,7 @@ export function ProductCard({ product, loading, onCompare }: {
       accessibilityLabel={`Compare prices for ${product.title}`}
       style={[styles.product, { backgroundColor: c.surface, borderColor: c.border }]}>
       <View style={[styles.productImageBox, { backgroundColor: '#FFFFFF' }]}>
-        <Image source={product.image_url} contentFit="contain" style={styles.productImage} transition={200}
-          accessibilityLabel={product.title} />
+        <ListingImage uri={product.image_url} style={styles.productImage} transition={200} label={product.title} />
         <View style={styles.productLogo}><PlatformLogo platform={product.platform} size={14} /></View>
         <Animated.View style={[styles.compareReveal, { backgroundColor: c.primary, opacity: reveal,
           transform: [{ translateY: reveal.interpolate({ inputRange: [0, 1], outputRange: [12, 0] }) }] }]}>
@@ -87,7 +87,7 @@ export function DealCard({ deal, onPress }: { deal: Deal; onPress: () => void })
       accessibilityLabel={`${deal.title}: save ${formatRM(toSen(deal.saving_myr))} on ${PLATFORMS[deal.best_platform].name}`}
       style={[styles.deal, { backgroundColor: c.surface, borderColor: c.border }]}>
       <View style={[styles.dealImageBox, { backgroundColor: '#FFFFFF' }]}>
-        {deal.image_url && <Image source={deal.image_url} contentFit="contain" style={styles.productImage} accessibilityLabel="" />}
+        <ListingImage uri={deal.image_url} style={styles.productImage} />
         <View style={styles.dealBadge}><Tag tone="sale" label={`-${Math.round(deal.saving_percent)}%`} /></View>
       </View>
       <View style={styles.productBody}>

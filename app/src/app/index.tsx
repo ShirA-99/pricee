@@ -7,6 +7,7 @@ import { Linking, Pressable, StyleSheet, Text, useWindowDimensions, View } from 
 import { compareProduct, getDeals, getFeatured } from '@/api/client';
 import type { Deal, FeaturedProduct } from '@/api/types';
 import { Grid } from '@/components/Grid';
+import { ListingImage } from '@/components/ListingImage';
 import { CategoryTile, DealCard, ProductCard, StepCard } from '@/components/home/Cards';
 import { HeroCarousel } from '@/components/home/HeroCarousel';
 import { Accordion, FadeInUp, Skeleton } from '@/components/motion';
@@ -224,7 +225,7 @@ function SavingsPanel({ deals, health }: { deals: Deal[]; health: ReturnType<typ
       {deals.slice(0, 3).map((d, i) => (
         <FadeInUp key={`${d.title}-${d.found_at}`} delay={i * 80}>
           <Pressable onPress={() => Linking.openURL(d.best_url)} style={styles.ticker} accessibilityRole="link">
-            {d.image_url ? <Image source={d.image_url} style={styles.tickerImage} contentFit="cover" accessibilityLabel="" />
+            {d.image_url ? <ListingImage uri={d.image_url} style={styles.tickerImage} contentFit="cover" iconSize={16} />
               : <View style={[styles.tickerImage, { backgroundColor: c.surfaceMuted }]} />}
             <View style={styles.flex}>
               <Text numberOfLines={1} style={[styles.tickerTitle, { color: c.text }]}>{d.title}</Text>

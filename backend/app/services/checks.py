@@ -22,10 +22,11 @@ log = logging.getLogger(__name__)
 class CheckWatcher:
     def __init__(self, governed: dict[Platform, GovernedAdapter], browser: BrowserPool | None,
                  interval_seconds: float = 10.0, probe_gap_seconds: float = 60.0,
-                 clock: Callable[[], float] = time.monotonic) -> None:
+                 clock: Callable[[], float] = time.monotonic, tab_idle_seconds: float = 0.0) -> None:
         self._governed = governed
         self._browser = browser
         self._interval = interval_seconds
+        self._tab_idle = tab_idle_seconds
         self._probe_gap = probe_gap_seconds
         self._clock = clock
         self._shown: set[Platform] = set()
@@ -40,6 +41,10 @@ class CheckWatcher:
                 log.exception("Check watcher failed")
 
     async def tick(self) -> None:
+        if self._tab_idle > 0 and self._browser is not None and self._browser.attached:
+            # tidy up: close tabs nobody used for a while, but never one showing a check to be solved
+            waiting = {p.value for p, a in self._governed.items() if a.governor.needs_check()}
+            await self._browser.close_idle(self._tab_idle, keep=waiting)
         for platform, adapter in self._governed.items():
             if not adapter.governor.needs_check():
                 self._shown.discard(platform)
