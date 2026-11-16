@@ -215,7 +215,7 @@ class ComparisonService:
         return found
 
     def _publish(self, job: ComparisonJob, candidates: list[_Candidate]) -> None:
-        """Dedupe, keep the best matches per platform, then rank by true total (low-confidence last)."""
+        """Dedupe, keep the best matches per platform, then rank by true total within each match tier."""
         seen: set[tuple[Platform, str] | str] = set()
         unique: list[_Candidate] = []
         for c in candidates:  # source listing comes first, so it wins over its own search hit
@@ -231,14 +231,18 @@ class ComparisonService:
             if len(kept) < self._settings.max_results_per_platform:
                 kept.append(c)
 
-        ranked = sorted(
-            (c for kept in per_platform.values() for c in kept),
-            key=lambda c: (c.match.low_confidence, c.cost.total_myr),
-        )
+        kept_all = [c for kept in per_platform.values() for c in kept]
+        for c in kept_all:
+            c.match.strong = c.is_source or c.match.confidence >= self._settings.strong_match_threshold
+
+        def tier(c: _Candidate) -> int:  # strong matches first, then possible, then low
+            return 0 if c.match.strong else 2 if c.match.low_confidence else 1
+
+        ranked = sorted(kept_all, key=lambda c: (tier(c), c.cost.total_myr))
         job.results = [
             RankedResult(
                 rank=i,
-                is_best_deal=(i == 1 and not c.match.low_confidence),
+                is_best_deal=(i == 1 and c.match.strong),  # only a strong match is ever headlined
                 is_source=c.is_source,
                 listing=c.listing,
                 match=c.match,

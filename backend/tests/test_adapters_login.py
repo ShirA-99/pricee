@@ -55,7 +55,7 @@ def test_shopee_product_page() -> None:
 
 
 def test_shopee_session_errors_explain_what_to_do() -> None:
-    with pytest.raises(AdapterError, match="log in again"):
+    with pytest.raises(AdapterError, match="login or a verification check"):
         shopee.parse_search({"error": 90309999}, limit=5)
 
 

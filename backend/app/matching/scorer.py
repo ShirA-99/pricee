@@ -147,9 +147,9 @@ def brand_model_similarity(source: SourceProduct, listing: ProductListing) -> tu
 
 
 def rule_settings(settings: Settings) -> dict:
-    """Rule bounds just either side of the threshold, so a rule always decides match / low match."""
+    """Conflicts end just below the threshold (low match); an agreeing model code is at least a strong match."""
     below = round(settings.match_threshold - settings.rule_margin, 4)
-    above = round(settings.match_threshold + settings.rule_margin, 4)
+    above = round(max(settings.match_threshold + settings.rule_margin, settings.strong_match_threshold), 4)
     return {
         "conflict_cap": below if settings.rule_model_conflict else None,
         "agree_floor": above if settings.rule_model_agree else None,

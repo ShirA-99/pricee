@@ -17,7 +17,7 @@ from app.schemas import Currency, Platform, ProductListing
 
 SEARCH_URL = "https://s.taobao.com/search?q={query}"
 SEARCH_API = "mtop.relationrecommend.wirelessrecommend.recommend"
-SESSION_MESSAGE = "Taobao needs you to log in again (or clear a check) in Pricee's Chrome window."
+SESSION_MESSAGE = "Taobao is asking for a login or a verification check in Pricee's Chrome window."
 _TAGS = re.compile(r"<[^>]+>")
 
 

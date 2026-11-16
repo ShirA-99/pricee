@@ -22,11 +22,13 @@ class Settings(BaseSettings):
     match_weights: MatchWeights = MatchWeights()
     # Chosen from the labelled evaluation (eval/results.md): best F1 with the rules on; 0.70 missed 52 % of matches.
     match_threshold: float = 0.50
+    # Only strong matches can be the Best Deal: a cheap 'possible' match is shown but never headlined.
+    strong_match_threshold: float = 0.70
     # Rules from the evaluation's error analysis (eval/results.md). They act relative to the threshold, so they
     # keep working when it's tuned: conflicts end just below it, agreement just above it.
     rule_margin: float = 0.05
     rule_model_conflict: bool = True  # different model codes (A1688 vs A1685) → low match
-    rule_model_agree: bool = True  # the same model code (M330 = M330) → match
+    rule_model_agree: bool = True  # the same model code (M330 = M330) → strong match
     rule_size_conflict: bool = True  # stated sizes with nothing in common (7.0L vs 5.0L) → low match
     text_model: str = "all-MiniLM-L6-v2"
     image_model: str = "clip-ViT-B-32"

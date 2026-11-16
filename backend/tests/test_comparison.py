@@ -65,6 +65,19 @@ async def test_low_confidence_results_rank_after_matches(settings, fx) -> None:
     assert job.results[0].is_best_deal
 
 
+async def test_only_a_strong_match_can_be_the_best_deal(settings, fx) -> None:
+    # Cheaper but only a possible match (shares some words), versus the source itself
+    possible = listing(Platform.LAZADA, "9", "Anker PowerCore charger cable", "20.00")
+    job = await run(settings.model_copy(update={"match_threshold": 0.3}), fx, [
+        FakeAdapter(Platform.SHOPEE, [], source=source_listing()),
+        FakeAdapter(Platform.LAZADA, [possible]),
+    ])
+    first, second = job.results
+    assert first.is_source and first.is_best_deal and first.match.strong
+    assert second.listing.product_id == "9" and not second.match.strong and not second.match.low_confidence
+    assert not second.is_best_deal
+
+
 async def test_caps_results_per_platform(settings, fx) -> None:
     many = [listing(Platform.LAZADA, str(i), TITLE, f"{90 + i}.00") for i in range(6)]
     job = await run(settings, fx, [

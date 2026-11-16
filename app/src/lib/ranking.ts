@@ -64,8 +64,17 @@ export function rankWithMyVouchers(results: RankedResult[], vouchers: MyVouchers
     };
   });
 
-  views.sort(
-    (a, b) => Number(a.match.low_confidence) - Number(b.match.low_confidence) || a.cost.totalSen - b.cost.totalSen,
-  );
-  return views.map((v, i) => ({ ...v, rank: i + 1, isBestDeal: i === 0 && !v.match.low_confidence }));
+  views.sort((a, b) => tier(a.match) - tier(b.match) || a.cost.totalSen - b.cost.totalSen);
+  // Only a strong match is ever headlined as the Best Deal, as on the server.
+  return views.map((v, i) => ({ ...v, rank: i + 1, isBestDeal: i === 0 && v.match.strong }));
+}
+
+export type MatchTier = 'strong' | 'possible' | 'low';
+
+export function matchTier(match: MatchScore): MatchTier {
+  return match.strong ? 'strong' : match.low_confidence ? 'low' : 'possible';
+}
+
+function tier(match: MatchScore): number {
+  return { strong: 0, possible: 1, low: 2 }[matchTier(match)];
 }

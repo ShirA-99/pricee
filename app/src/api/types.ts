@@ -59,6 +59,7 @@ export interface MatchScore {
   brand_model: number | null;
   confidence: number;
   low_confidence: boolean;
+  strong: boolean;
 }
 
 export interface LandedCost {

@@ -23,7 +23,7 @@ SEARCH_URL = "https://shopee.com.my/search?keyword={query}"
 IMAGE_URL = "https://down-my.img.susercontent.com/file/{hash}"
 SCALE = Decimal(100000)
 BLOCKED_ERRORS = {90309999}  # anti-bot / login required
-SESSION_MESSAGE = "Shopee needs you to log in again in Pricee's Chrome window."
+SESSION_MESSAGE = "Shopee is asking for a login or a verification check in Pricee's Chrome window."
 GENERIC_BRANDS = {"", "0", "no brand", "nobrand", "oem", "generic"}
 
 

@@ -6,23 +6,33 @@ import { PLATFORMS } from '@/lib/platforms';
 import type { ResultView } from '@/lib/ranking';
 import { space, useColors } from '@/theme';
 
+import { MatchBadge } from './MatchBadge';
 import { PlatformLogo } from './PlatformLogo';
 import { Button, Card, Tag } from './ui';
 
-export function BestDealCard({ best, source, searching }: {
+/** The cheapest *strong* match. Cheaper possible matches are pointed out, never headlined. */
+export function BestDealCard({ best, source, cheaperPossible, searching }: {
   best: ResultView | undefined;
   source: ResultView | undefined;
+  cheaperPossible: number;
   searching: boolean;
 }) {
   const c = useColors();
+  const checkBelow = cheaperPossible > 0 && (
+    <Text style={{ color: c.warning }}>
+      {cheaperPossible === 1 ? '1 cheaper possible match' : `${cheaperPossible} cheaper possible matches`} below:
+      check it&apos;s the same model before buying.
+    </Text>
+  );
 
   if (!best) {
     return (
       <Card style={{ borderColor: c.border }}>
         <Text style={[styles.heading, { color: c.text }]}>🏆 Best deal</Text>
         <Text style={{ color: c.textMuted }}>
-          {searching ? 'Looking for the lowest true total…' : 'No confident match was found on the other platforms.'}
+          {searching ? 'Looking for the lowest true total…' : 'No strong match was found, so nothing is recommended.'}
         </Text>
+        {checkBelow}
       </Card>
     );
   }
@@ -40,7 +50,13 @@ export function BestDealCard({ best, source, searching }: {
         <PlatformLogo platform={best.listing.platform} size={24} />
         {searching && <Tag label="Still searching" />}
       </View>
-      <Tag tone="success" label="Lowest true total cost" />
+      <Text style={[styles.title, { color: c.text }]} numberOfLines={2}>
+        {best.listing.title}
+      </Text>
+      <View style={styles.tags}>
+        <Tag tone="success" label="Lowest true total" />
+        <MatchBadge match={best.match} isSource={best.isSource} />
+      </View>
       <Text style={[styles.total, { color: c.success }]} accessibilityLabel={`True total ${formatRM(best.cost.totalSen)}`}>
         {formatRM(best.cost.totalSen)}
       </Text>
@@ -52,8 +68,9 @@ export function BestDealCard({ best, source, searching }: {
         </Text>
       )}
       {best.isSource && !searching && (
-        <Text style={{ color: c.text }}>Your link is already the cheapest option found.</Text>
+        <Text style={{ color: c.text }}>Your link is the cheapest strong match found.</Text>
       )}
+      {checkBelow}
       <Button
         variant="success"
         label={`Buy on ${name}`}
@@ -68,5 +85,7 @@ export function BestDealCard({ best, source, searching }: {
 const styles = StyleSheet.create({
   heading: { fontSize: 18, fontWeight: '800' },
   platformRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.sm },
+  title: { fontSize: 14 },
+  tags: { flexDirection: 'row', flexWrap: 'wrap', gap: space.xs },
   total: { fontSize: 32, fontWeight: '800', fontVariant: ['tabular-nums'] },
 });

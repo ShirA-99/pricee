@@ -14,7 +14,7 @@ import { Button, Card, Notice } from '@/components/ui';
 import { VoucherPanel } from '@/components/VoucherPanel';
 import { openListing } from '@/lib/openListing';
 import { PLATFORM_ORDER, PLATFORMS } from '@/lib/platforms';
-import { rankWithMyVouchers, type ListingKey } from '@/lib/ranking';
+import { matchTier, rankWithMyVouchers, type ListingKey } from '@/lib/ranking';
 import { formatDateTime } from '@/lib/time';
 import { useComparison } from '@/lib/useComparison';
 import { useMyVouchers } from '@/lib/useMyVouchers';
@@ -74,7 +74,11 @@ export default function ResultsScreen() {
     );
   }
 
-  const bestDeal = <BestDealCard best={best} source={source} searching={searching} />;
+  const bestTotal = best?.cost.totalSen ?? Number.POSITIVE_INFINITY;
+  const cheaperPossible = results.filter((r) => matchTier(r.match) === 'possible' && r.cost.totalSen < bestTotal).length;
+  const bestDeal = (
+    <BestDealCard best={best} source={source} cheaperPossible={cheaperPossible} searching={searching} />
+  );
   const vouchersPanel = voucherPlatforms.length > 0 && (
     <VoucherPanel platforms={voucherPlatforms} vouchers={vouchers} onChange={setVoucher} />
   );
@@ -95,8 +99,8 @@ export default function ResultsScreen() {
             </Card>
           )}
           <Notice>
-            Ranked by the lowest true total cost in MYR: item price, discounts, shop vouchers, shipping, currency
-            conversion and SST.
+            Ranked by the lowest true total cost in MYR (item price, discounts, shop vouchers, shipping, currency
+            conversion and SST): strong matches first, then possible matches to check, then low matches.
           </Notice>
           {job.warnings.map((w) => (
             <Notice key={w} tone="warning">

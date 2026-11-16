@@ -100,6 +100,7 @@ class MatchScore(BaseModel):
     brand_model: float | None = None
     confidence: float
     low_confidence: bool
+    strong: bool = False  # confident enough to be recommended as the Best Deal (set when ranking)
 
 
 class LandedCost(BaseModel):
