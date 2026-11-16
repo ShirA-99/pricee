@@ -1,11 +1,12 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Link, router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 
 import { compareLink, compareText } from '@/api/client';
 import type { ComparisonJob, CurrencyRate, PlatformId } from '@/api/types';
 import { BestDealCard } from '@/components/BestDealCard';
+import { CompareSheet, CompareTray } from '@/components/CompareSheet';
 import { CostBreakdown } from '@/components/CostBreakdown';
 import { Grid } from '@/components/Grid';
 import { FadeInUp, Skeleton } from '@/components/motion';
@@ -19,6 +20,7 @@ import { Button, Card, Notice, type IconName } from '@/components/ui';
 import { VoucherPanel } from '@/components/VoucherPanel';
 import { openListing } from '@/lib/openListing';
 import { photoFor } from '@/lib/photos';
+import { focusSearch } from '@/lib/searchFocus';
 import { PLATFORM_ORDER, PLATFORMS } from '@/lib/platforms';
 import { matchTier, rankWithMyVouchers, type ListingKey, type MatchTier, type ResultView } from '@/lib/ranking';
 import { formatDateTime } from '@/lib/time';
@@ -38,6 +40,11 @@ export default function ResultsScreen() {
   const wide = useWindowDimensions().width >= WIDE_BREAKPOINT;
   const [selected, setSelected] = useState<ListingKey | undefined>();
   const [filter, setFilter] = useState<Filter>('all');
+  const [compareKeys, setCompareKeys] = useState<string[]>([]);
+  const [comparing, setComparing] = useState(false);
+  const toggleCompare = (key: string) => setCompareKeys((keys) => (keys.includes(key)
+    ? keys.filter((k) => k !== key)
+    : [...keys, key].slice(-3))); // at most three: a fourth replaces the oldest
   const [refinements, setRefinements] = useState<Set<Refinement>>(() => new Set());
   const [sort, setSort] = useState<SortOrder>('total');
   const toggleRefinement = (id: Refinement) => setRefinements((current) => {
@@ -60,6 +67,7 @@ export default function ResultsScreen() {
   const byTier = filter === 'all' ? results : results.filter((r) => matchTier(r.match) === filter);
   const shown = refine(byTier, refinements, sort);
   const refined = refinements.size > 0 || sort !== 'total';
+  const compareItems = compareKeys.map((k) => results.find((r) => r.key === k)).filter((r) => r !== undefined);
   const counts = { all: results.length, strong: 0, possible: 0, low: 0 };
   results.forEach((r) => { counts[matchTier(r.match)] += 1; });
 
@@ -126,7 +134,8 @@ export default function ResultsScreen() {
   const progress = job && <PlatformProgress job={job} />;
 
   return (
-    <Page>
+    <View style={styles.screen}>
+    <Page contentStyle={compareItems.length ? styles.trayRoom : undefined}>
       <Breadcrumb title={job?.source?.title ?? 'Comparison'} />
       {isDemo && <Notice tone="warning">Demo data: these are sample listings, not live prices.</Notice>}
 
@@ -190,7 +199,8 @@ export default function ResultsScreen() {
                 ...shown.map((r, i) => (
                   <FadeInUp key={r.key} delay={Math.min(i, 6) * 50} style={styles.fill}>
                     <ResultCard view={r} selected={wide && r.key === selectedView?.key} expanded={!wide && r.key === selected}
-                      onSelect={() => setSelected(!wide && r.key === selected ? undefined : r.key)} />
+                      onSelect={() => setSelected(!wide && r.key === selected ? undefined : r.key)}
+                      compared={compareKeys.includes(r.key)} onCompare={() => toggleCompare(r.key)} />
                   </FadeInUp>
                 )),
                 ...(filter === 'all' ? Array.from({ length: Math.min(running, 3) }, (_, i) => <ResultSkeleton key={`s${i}`} />) : []),
@@ -202,7 +212,18 @@ export default function ResultsScreen() {
             </Grid>
           )}
           {!searching && results.length === 0 && (
-            <Notice>No comparable listings were found. Try a photo search or another link.</Notice>
+            <Card style={styles.empty}>
+              <Ionicons name="search-outline" size={34} color={c.textMuted} />
+              <Text style={[styles.emptyTitle, { color: c.text }]}>No comparable listings were found</Text>
+              <Text style={[styles.noteText, { color: c.textMuted }]}>
+                Try a shorter product name (brand and model, e.g. &quot;Anker A1638&quot;), another link, or a
+                photo of the product.
+              </Text>
+              <Button label="New search" icon="search" onPress={() => { router.navigate('/'); focusSearch(); }} />
+            </Card>
+          )}
+          {!searching && results.length > 0 && shown.length === 0 && (
+            <Notice>No results match these filters. Clear a filter to see more.</Notice>
           )}
 
           {job && <ExchangeRateNote job={job} />}
@@ -228,6 +249,10 @@ export default function ResultsScreen() {
         )}
       </View>
     </Page>
+    <CompareTray items={compareItems} onOpen={() => setComparing(true)} onClear={() => setCompareKeys([])} />
+    <CompareSheet items={compareItems} visible={comparing && compareItems.length > 1} onClose={() => setComparing(false)}
+      onRemove={(key) => setCompareKeys((keys) => keys.filter((k) => k !== key))} />
+    </View>
   );
 }
 
@@ -308,7 +333,13 @@ const styles = StyleSheet.create({
   layout: { gap: space.lg },
   layoutWide: { flexDirection: 'row', alignItems: 'flex-start' },
   main: { flex: 1, gap: space.md, minWidth: 0 },
-  side: { width: 350, gap: space.md },
+  // On the web the side column (best deal, breakdown) stays in view while the results scroll.
+  side: { width: 350, gap: space.md, ...(Platform.OS === 'web'
+    ? ({ position: 'sticky', top: space.lg, alignSelf: 'flex-start' } as object) : {}) },
+  screen: { flex: 1 },
+  trayRoom: { paddingBottom: 96 },
+  empty: { alignItems: 'center', gap: space.sm, paddingVertical: space.xl },
+  emptyTitle: { fontSize: 17, fontWeight: '800', textAlign: 'center' },
   breadcrumb: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: -space.sm },
   crumb: { fontSize: 13, fontWeight: '600' },
   failed: { alignItems: 'flex-start', gap: space.md, maxWidth: 640 },

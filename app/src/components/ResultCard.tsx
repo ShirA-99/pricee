@@ -20,11 +20,13 @@ import { Button, RankBadge, Tag } from './ui';
 import { WhyMatch } from './WhyMatch';
 
 /** A result as a storefront product card: photo, rank, platform, true total, match; breakdown on demand. */
-export function ResultCard({ view, selected, expanded, onSelect }: {
+export function ResultCard({ view, selected, expanded, onSelect, compared = false, onCompare }: {
   view: ResultView;
   selected: boolean;
   expanded: boolean; // show the breakdown inside the card (phones)
   onSelect: () => void;
+  compared?: boolean; // ticked for side-by-side comparison
+  onCompare?: () => void;
 }) {
   const c = useColors();
   const name = PLATFORMS[view.listing.platform].name;
@@ -81,6 +83,14 @@ export function ResultCard({ view, selected, expanded, onSelect }: {
           <Button size="sm" variant="ghost" label={expanded ? 'Hide' : 'Details'}
             icon={expanded ? 'chevron-up' : 'receipt-outline'} onPress={onSelect}
             accessibilityHint={`Shows how the ${formatRM(cost.totalSen)} true total is made up`} />
+          {onCompare && (
+            <Pressable onPress={onCompare} accessibilityRole="checkbox" accessibilityState={{ checked: compared }}
+              accessibilityLabel="Compare side by side" hitSlop={6} style={styles.compare}>
+              <Ionicons name={compared ? 'checkbox' : 'square-outline'} size={18}
+                color={compared ? c.primary : c.textMuted} />
+              <Text style={[styles.compareText, { color: compared ? c.primary : c.textMuted }]}>Compare</Text>
+            </Pressable>
+          )}
         </View>
       </View>
     </HoverCard>
@@ -165,6 +175,8 @@ const styles = StyleSheet.create({
   dimmed: { opacity: 0.85 },
   matchRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: space.sm },
   trust: { gap: 3 },
+  compare: { flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 36, paddingHorizontal: 4 },
+  compareText: { fontSize: 12, fontWeight: '700' },
   trustRow: { flexDirection: 'row', alignItems: 'center', gap: 6, flexWrap: 'wrap' },
   official: { flexDirection: 'row', alignItems: 'center', gap: 3, paddingHorizontal: 6, paddingVertical: 2,
     borderRadius: radius.sm },
