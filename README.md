@@ -95,9 +95,34 @@ AliExpress new-user "welcome deal" prices are skipped because they only apply to
 ```powershell
 cd app
 npm install
-copy .env.example .env      # set EXPO_PUBLIC_API_URL to your PC's LAN IP for Android
-npx expo start              # press w for web, or scan the QR code with Expo Go on Android
+copy .env.example .env      # EXPO_PUBLIC_API_URL=http://localhost:8000 for the web app
+npx expo start --web        # edits appear in the browser straight away; no build needed
 ```
+
+### Android phone
+
+The phone reaches the backend on this PC through a free Cloudflare quick tunnel, so it works on any network
+(Wi-Fi or mobile data):
+
+```powershell
+cd backend
+.venv\Scripts\python.exe scripts\start_tunnel.py   # prints an https://….trycloudflare.com address and the access key
+```
+
+In the app, open **Settings → Pricee server**, enter that address and the access key, and tap **Test connection**.
+The address changes each time the tunnel restarts; the key (`PRICEE_ACCESS_KEY` in `backend/.env`) does not.
+Requests made directly on this PC never need the key; everything through the tunnel does.
+
+The APK is built in the cloud with EAS (`npx eas-cli build -p android --profile preview`). After that, changes to
+screens and logic reach installed phones without a rebuild: publish them with EAS Update and the app picks them up
+the next time it is opened:
+
+```powershell
+cd app
+npx eas-cli update --channel preview --message "what changed"
+```
+
+A new build is only needed for native changes: new native libraries, permissions, the icon or splash screen.
 
 ## Scope (MVP)
 

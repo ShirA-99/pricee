@@ -1,6 +1,6 @@
 import { Platform } from 'react-native';
 
-import { getServerUrl, serverReady } from '@/lib/server';
+import { getAccessKey, getServerUrl, serverReady } from '@/lib/server';
 
 import type { ComparisonJob, Deal, FeaturedProduct, Health, PlatformId } from './types';
 
@@ -20,12 +20,16 @@ function unreachable(server: string): string {
         'same Wi-Fi as the PC, and the server address in Settings is right.';
 }
 
-async function request<T>(path: string, init?: RequestInit, server?: string): Promise<T> {
+/** `server` and `key` override the saved ones (Settings tests an address before saving it). */
+async function request<T>(path: string, init?: RequestInit, server?: string, key?: string): Promise<T> {
   await serverReady;
   const base = server ?? getServerUrl();
+  const accessKey = key ?? getAccessKey();
+  const headers = new Headers(init?.headers);
+  if (accessKey) headers.set('X-Pricee-Key', accessKey);
   let response: Response;
   try {
-    response = await fetch(`${base}${path}`, init);
+    response = await fetch(`${base}${path}`, { ...init, headers });
   } catch {
     throw new ApiError(unreachable(base));
   }
@@ -42,13 +46,13 @@ async function request<T>(path: string, init?: RequestInit, server?: string): Pr
   return response.json() as Promise<T>;
 }
 
-/** Server status; pass `server` to test an address before saving it (times out after 6 s). */
-export async function getHealth(server?: string): Promise<Health> {
+/** Server status; pass `server` (and `key`) to test them before saving (times out after 8 s). */
+export async function getHealth(server?: string, key?: string): Promise<Health> {
   if (!server) return request('/api/health');
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 6000);
+  const timer = setTimeout(() => controller.abort(), 8000);
   try {
-    return await request('/api/health', { signal: controller.signal }, server);
+    return await request('/api/health', { signal: controller.signal }, server, key);
   } finally {
     clearTimeout(timer);
   }

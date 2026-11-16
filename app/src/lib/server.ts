@@ -2,28 +2,39 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useSyncExternalStore } from 'react';
 
 /**
- * Where the Pricee backend lives. The build sets a default (EXPO_PUBLIC_API_URL, e.g. the PC's Wi-Fi
- * address for the Android APK); the shopper can change it in Settings, and the choice is kept on the
- * device so the same APK keeps working when the address changes.
+ * Where the Pricee backend lives, and the access key it may ask for. The build sets a default address
+ * (EXPO_PUBLIC_API_URL); the shopper can change both in Settings (e.g. to a tunnel address), and the
+ * choice is kept on the device so the same APK keeps working when the address changes.
  */
-const KEY = 'pricee.server.v1';
+const URL_KEY = 'pricee.server.v1';
+const ACCESS_KEY = 'pricee.accesskey.v1';
 export const DEFAULT_SERVER = normalizeServerUrl(process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:8000');
 
 let current = DEFAULT_SERVER;
-const listeners = new Set<(url: string) => void>();
+let accessKey = '';
+let version = 0; // bumps on every change, so screens can refetch
+const listeners = new Set<() => void>();
 
-/** Loaded once at start-up; API requests wait for it so the first call already uses the saved address. */
-export const serverReady: Promise<void> = AsyncStorage.getItem(KEY)
-  .then((saved) => {
-    if (saved && saved !== current) {
-      current = normalizeServerUrl(saved);
-      listeners.forEach((l) => l(current));
-    }
+function changed(): void {
+  version += 1;
+  listeners.forEach((l) => l());
+}
+
+/** Loaded once at start-up; API requests wait for it so the first call already uses the saved values. */
+export const serverReady: Promise<void> = Promise.all([AsyncStorage.getItem(URL_KEY), AsyncStorage.getItem(ACCESS_KEY)])
+  .then(([savedUrl, savedKey]) => {
+    if (savedUrl) current = normalizeServerUrl(savedUrl);
+    if (savedKey) accessKey = savedKey;
+    if (savedUrl || savedKey) changed();
   })
   .catch(() => undefined);
 
 export function getServerUrl(): string {
   return current;
+}
+
+export function getAccessKey(): string {
+  return accessKey;
 }
 
 /** Accepts '192.168.0.22:8000' or a full URL; adds http:// when no scheme is given, drops trailing slashes. */
@@ -41,20 +52,27 @@ export function isValidServerUrl(input: string): boolean {
   }
 }
 
-export async function setServerUrl(input: string | null): Promise<string> {
+/** Save the address (null = back to the build's default) and the access key ('' = none). */
+export async function setServer(input: string | null, key: string): Promise<string> {
   current = input ? normalizeServerUrl(input) : DEFAULT_SERVER;
-  if (input) await AsyncStorage.setItem(KEY, current);
-  else await AsyncStorage.removeItem(KEY);
-  listeners.forEach((l) => l(current));
+  accessKey = key.trim();
+  await (input ? AsyncStorage.setItem(URL_KEY, current) : AsyncStorage.removeItem(URL_KEY));
+  await (accessKey ? AsyncStorage.setItem(ACCESS_KEY, accessKey) : AsyncStorage.removeItem(ACCESS_KEY));
+  changed();
   return current;
 }
 
-export function onServerChange(listener: (url: string) => void): () => void {
+export function onServerChange(listener: () => void): () => void {
   listeners.add(listener);
   return () => listeners.delete(listener);
 }
 
-/** The current server address; components re-render (and refetch) when it changes. */
+/** The current server address; components re-render when it changes. */
 export function useServerUrl(): string {
   return useSyncExternalStore(onServerChange, getServerUrl, getServerUrl);
+}
+
+/** Changes whenever the address or key changes; use it as an effect dependency to refetch. */
+export function useServerVersion(): number {
+  return useSyncExternalStore(onServerChange, () => version, () => version);
 }

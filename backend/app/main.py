@@ -5,13 +5,15 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.api.access import access_key_middleware
 from app.api.routes import router
 from app.config import settings
 from app.services.container import Services, build_services
 
 
-def create_app(services: Services | None = None) -> FastAPI:
+def create_app(services: Services | None = None, access_key: str | None = None) -> FastAPI:
     services = services or build_services(settings)
+    access_key = settings.access_key if access_key is None else access_key
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
@@ -29,6 +31,8 @@ def create_app(services: Services | None = None) -> FastAPI:
         lifespan=lifespan,
     )
     app.state.services = services
+    # Added before CORS so CORS stays outermost and the browser still sees CORS headers on a 401.
+    app.middleware("http")(access_key_middleware(access_key))
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origins,

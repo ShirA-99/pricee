@@ -8,7 +8,9 @@ import { PlatformLogo } from '@/components/PlatformLogo';
 import { Page } from '@/components/shell/Page';
 import { Button, Card, Notice, SectionTitle, type IconName } from '@/components/ui';
 import { PLATFORM_ORDER, PLATFORMS } from '@/lib/platforms';
-import { DEFAULT_SERVER, isValidServerUrl, normalizeServerUrl, setServerUrl, useServerUrl } from '@/lib/server';
+import {
+  DEFAULT_SERVER, getAccessKey, isValidServerUrl, normalizeServerUrl, setServer, useServerUrl, useServerVersion,
+} from '@/lib/server';
 import { radius, space, useColors, useThemePreference, type ThemePreference } from '@/theme';
 
 type Check = { state: 'idle' } | { state: 'checking' } | { state: 'ok'; url: string; health: Health }
@@ -23,18 +25,22 @@ const THEMES: { id: ThemePreference; label: string; icon: IconName }[] = [
 export default function SettingsScreen() {
   const c = useColors();
   const server = useServerUrl();
+  useServerVersion(); // re-render when the saved key changes
+  const savedKey = getAccessKey();
   const { preference, setPreference } = useThemePreference();
   const [draft, setDraft] = useState(server);
+  const [keyDraft, setKeyDraft] = useState(savedKey);
+  const [showKey, setShowKey] = useState(false);
   const [check, setCheck] = useState<Check>({ state: 'idle' });
   const valid = isValidServerUrl(draft);
-  const changed = valid && normalizeServerUrl(draft) !== server;
+  const changed = valid && (normalizeServerUrl(draft) !== server || keyDraft.trim() !== savedKey);
 
   const test = async (): Promise<boolean> => {
     if (!valid) return false;
     const url = normalizeServerUrl(draft);
     setCheck({ state: 'checking' });
     try {
-      const health = await getHealth(url);
+      const health = await getHealth(url, keyDraft.trim());
       setCheck({ state: 'ok', url, health });
       return true;
     } catch (e) {
@@ -44,13 +50,19 @@ export default function SettingsScreen() {
   };
 
   const save = async () => {
-    const saved = await setServerUrl(normalizeServerUrl(draft) === DEFAULT_SERVER ? null : draft);
+    const saved = await setServer(normalizeServerUrl(draft) === DEFAULT_SERVER ? null : draft, keyDraft);
     setDraft(saved);
     if (check.state !== 'ok') await test();
   };
 
   const reset = async () => {
-    setDraft(await setServerUrl(null));
+    setDraft(await setServer(null, ''));
+    setKeyDraft('');
+    setCheck({ state: 'idle' });
+  };
+
+  const edit = (setter: (v: string) => void) => (value: string) => {
+    setter(value);
     setCheck({ state: 'idle' });
   };
 
@@ -68,7 +80,8 @@ export default function SettingsScreen() {
             <Text style={[styles.muted, { color: c.textMuted }]}>
               {Platform.OS === 'web'
                 ? 'The backend this site talks to.'
-                : 'The PC running the Pricee backend. Use its Wi-Fi address, for example 192.168.0.22:8000.'}
+                : 'The PC running the Pricee backend: its tunnel address (https://….trycloudflare.com) or its ' +
+                  'Wi-Fi address, for example 192.168.0.22:8000.'}
             </Text>
           </View>
         </View>
@@ -76,7 +89,7 @@ export default function SettingsScreen() {
         <Text style={[styles.label, { color: c.text }]}>Server address</Text>
         <TextInput
           value={draft}
-          onChangeText={(t) => { setDraft(t); setCheck({ state: 'idle' }); }}
+          onChangeText={edit(setDraft)}
           onSubmitEditing={test}
           autoCapitalize="none"
           autoCorrect={false}
@@ -91,11 +104,31 @@ export default function SettingsScreen() {
           In use: {server}{server === DEFAULT_SERVER ? ' (default)' : ''}
         </Text>
 
+        <Text style={[styles.label, { color: c.text }]}>Access key</Text>
+        <View style={[styles.keyRow, { borderColor: c.border, backgroundColor: c.background }]}>
+          <TextInput
+            value={keyDraft}
+            onChangeText={edit(setKeyDraft)}
+            onSubmitEditing={test}
+            secureTextEntry={!showKey}
+            autoCapitalize="none"
+            autoCorrect={false}
+            placeholder="Only needed for a tunnel address"
+            placeholderTextColor={c.textMuted}
+            accessibilityLabel="Access key"
+            style={[styles.keyInput, { color: c.text }]}
+          />
+          <Pressable onPress={() => setShowKey((s) => !s)} accessibilityRole="button"
+            accessibilityLabel={showKey ? 'Hide access key' : 'Show access key'} style={styles.eye}>
+            <Ionicons name={showKey ? 'eye-off-outline' : 'eye-outline'} size={20} color={c.textMuted} />
+          </Pressable>
+        </View>
+
         <View style={styles.row}>
           <Button label="Test connection" icon="pulse-outline" variant="outline" size="sm" onPress={test}
             disabled={!valid || check.state === 'checking'} />
           <Button label="Save" icon="checkmark" size="sm" onPress={save} disabled={!changed} />
-          {server !== DEFAULT_SERVER && (
+          {(server !== DEFAULT_SERVER || savedKey !== '') && (
             <Button label="Use default" icon="refresh-outline" variant="ghost" size="sm" onPress={reset} />
           )}
         </View>
@@ -160,6 +193,9 @@ const styles = StyleSheet.create({
   label: { fontSize: 14, fontWeight: '700' },
   muted: { fontSize: 13, lineHeight: 18 },
   input: { borderWidth: 1, borderRadius: radius.md, paddingHorizontal: space.md, paddingVertical: 12, fontSize: 16 },
+  keyRow: { flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderRadius: radius.md },
+  keyInput: { flex: 1, minWidth: 0, paddingHorizontal: space.md, paddingVertical: 12, fontSize: 16 },
+  eye: { paddingHorizontal: space.md, paddingVertical: 10 },
   row: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: space.sm },
   result: { borderWidth: 1, borderRadius: radius.md, padding: space.md, gap: space.sm },
   ok: { fontSize: 14, fontWeight: '700' },

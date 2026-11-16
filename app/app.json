@@ -69,6 +69,13 @@
         "projectId": "4b6ee2d9-bbe0-4f3e-bcfe-42cf56ac07ac"
       }
     },
-    "owner": "shirayuki99"
+    "owner": "shirayuki99",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/4b6ee2d9-bbe0-4f3e-bcfe-42cf56ac07ac"
+    },
+    "ios": {}
   }
 }

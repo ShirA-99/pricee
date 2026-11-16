@@ -81,6 +81,9 @@ class Settings(BaseSettings):
 
     cors_origins: list[str] = ["*"]
 
+    # When set, /api requests from outside this PC (e.g. through a tunnel) must send it as X-Pricee-Key.
+    access_key: str = ""
+
     # Fixture adapters for UI development and demos; never enable for evaluation.
     demo_mode: bool = False
 

@@ -19,7 +19,7 @@ import { formatRM, toSen } from '@/lib/money';
 import { pickPhoto, startPhotoComparison } from '@/lib/photos';
 import { PLATFORM_ORDER } from '@/lib/platforms';
 import { focusSearch } from '@/lib/searchFocus';
-import { useServerUrl } from '@/lib/server';
+import { useServerUrl, useServerVersion } from '@/lib/server';
 import { useHealth } from '@/lib/useHealth';
 import { radius, space, useColors, WIDE_BREAKPOINT } from '@/theme';
 
@@ -27,7 +27,7 @@ type CategoryId = Category['id'];
 
 /** Featured products for a category; null while that category is loading. */
 function useFeatured(category: CategoryId | undefined) {
-  const server = useServerUrl();
+  const server = useServerVersion();
   const key = `${server}|${category ?? ''}`;
   const [loaded, setLoaded] = useState<{ key: string; items: FeaturedProduct[] } | null>(null);
   useEffect(() => {
@@ -41,7 +41,7 @@ function useFeatured(category: CategoryId | undefined) {
 }
 
 function useDeals() {
-  const server = useServerUrl();
+  const server = useServerVersion();
   const [deals, setDeals] = useState<Deal[]>([]);
   useEffect(() => {
     const load = () => getDeals(12).then(setDeals).catch(() => {});
