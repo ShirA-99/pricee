@@ -28,6 +28,6 @@ async def test_unavailable_without_any_rates() -> None:
 async def test_serves_stale_rate_when_refresh_fails(fx: FxService) -> None:
     await fx.to_myr(Currency.CNY)
     fx._client = fx_client(fail=True)
-    fx._fetched_at = 0  # force the cache to expire
+    fx._expires_at = 0  # force the cache to expire
     rate = await fx.to_myr(Currency.CNY)
     assert rate.is_stale and rate.rate == Decimal("0.651890")

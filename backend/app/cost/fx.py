@@ -22,14 +22,14 @@ class FxService:
         self._ttl = ttl_seconds
         self._client = client
         self._rates: dict[Currency, CurrencyRate] = {}
-        self._fetched_at = 0.0
+        self._expires_at = 0.0
         self._lock = asyncio.Lock()
 
     async def to_myr(self, currency: Currency) -> CurrencyRate:
         if currency == Currency.MYR:
             return CurrencyRate(from_currency=Currency.MYR, rate=Decimal(1), retrieved_at=datetime.now(UTC))
         async with self._lock:
-            if time.monotonic() - self._fetched_at > self._ttl or currency not in self._rates:
+            if time.monotonic() >= self._expires_at or currency not in self._rates:
                 await self._refresh()
         if currency not in self._rates:
             raise FxUnavailable(f"No exchange rate available for {currency}.")
@@ -50,7 +50,7 @@ class FxService:
         except (httpx.HTTPError, ValueError, FxUnavailable):
             # Keep serving the previous rates, flagged as stale, rather than failing the comparison.
             self._rates = {c: r.model_copy(update={"is_stale": True}) for c, r in self._rates.items()}
-            self._fetched_at = time.monotonic()
+            self._expires_at = time.monotonic() + self._ttl
             return
 
         # The endpoint is based on MYR, so rates are "foreign units per 1 MYR"; invert for foreign → MYR.
@@ -65,4 +65,4 @@ class FxService:
             for currency in Currency
             if currency != Currency.MYR and currency.value in rates
         }
-        self._fetched_at = time.monotonic()
+        self._expires_at = time.monotonic() + self._ttl
