@@ -17,7 +17,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from app.config import MatchWeights, Settings
-from app.matching.ml_matcher import RawFeatures, score_features
+from app.matching.features import RawFeatures, score_features
 from app.matching.scorer import rule_flags
 
 HERE = Path(__file__).parent
