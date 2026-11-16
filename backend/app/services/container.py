@@ -105,7 +105,7 @@ def build_services(
     fx = fx or FxService(settings.fx_api_url, settings.fx_cache_ttl_seconds)
     cost_engine = LandedCostEngine(fx, ShippingRules.load(), settings.sst_rate)
 
-    matcher: Matcher = BasicMatcher(settings.match_weights, settings.match_threshold, settings.model_conflict_cap)
+    matcher: Matcher = BasicMatcher(settings)
     visual = index = warm_up = None
     if (ml := build_ml(settings)) is not None:
         matcher, visual, index, warm_up = ml

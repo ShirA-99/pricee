@@ -11,7 +11,14 @@ from app.extraction.normalizer import clean_title
 from app.extraction.translate import Translator
 from app.matching.embeddings import Encoders
 from app.matching.images import ImageVectors
-from app.matching.scorer import brand_model_similarity, calibrate, combine, spec_similarity
+from app.matching.scorer import (
+    brand_model_similarity,
+    calibrate,
+    combine,
+    rule_flags,
+    rule_settings,
+    spec_similarity,
+)
 from app.schemas import MatchScore, ProductListing, SourceProduct
 from app.visual.index import VisualIndex
 
@@ -26,6 +33,8 @@ class RawFeatures:
     brand_model: float | None
     model_conflict: bool
     title_english: str
+    model_agree: bool = False
+    attribute_conflict: bool = False
 
 
 def score_features(features: RawFeatures, settings: Settings) -> MatchScore:
@@ -40,7 +49,9 @@ def score_features(features: RawFeatures, settings: Settings) -> MatchScore:
         specification=features.specification,
         brand_model=features.brand_model,
         model_conflict=features.model_conflict,
-        conflict_cap=settings.model_conflict_cap,
+        model_agree=features.model_agree,
+        attribute_conflict=features.attribute_conflict,
+        **rule_settings(settings),
     )
 
 
@@ -75,14 +86,19 @@ class MlMatcher:
             image_cosine = None
             if source_vector is not None and vector is not None:
                 image_cosine = round(float(np.dot(source_vector, vector)), 4)
-            brand_model, conflict = brand_model_similarity(source, listing)
+            brand_model, _ = brand_model_similarity(source, listing)
+            # rules read the English title, so Taobao listings are judged on the same terms
+            flags = rule_flags(f"{source.brand_model or ''} {source.title}",
+                               f"{listing.brand_model or ''} {title_english}")
             features.append(RawFeatures(
                 title_cosine=round(float(title_cosine), 4),
                 image_cosine=image_cosine,
                 specification=spec_similarity(source.specifications, listing.specifications),
                 brand_model=brand_model,
-                model_conflict=conflict,
+                model_conflict=flags.model_conflict,
                 title_english=title_english,
+                model_agree=flags.model_agree,
+                attribute_conflict=flags.attribute_conflict,
             ))
         return features
 

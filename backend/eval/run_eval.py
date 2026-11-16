@@ -18,6 +18,7 @@ from pathlib import Path
 
 from app.config import MatchWeights, Settings
 from app.matching.ml_matcher import RawFeatures, score_features
+from app.matching.scorer import rule_flags
 
 HERE = Path(__file__).parent
 THRESHOLDS = [round(0.30 + 0.05 * k, 2) for k in range(14)]  # 0.30 … 0.95
@@ -59,7 +60,15 @@ HEADER = ("| Configuration | Precision | Recall | F1 | Accuracy | TP | FP | FN |
 
 def load_labelled() -> list[dict]:
     data = json.loads((HERE / "pairs.json").read_text(encoding="utf-8"))
-    return [p for p in data["pairs"] if p.get("label") in ("same", "different")]
+    pairs = [p for p in data["pairs"] if p.get("label") in ("same", "different")]
+    for pair in pairs:
+        # Rule flags come from the titles, so they're recomputed with the current rules (same as the matcher).
+        source, candidate, features = pair["source"], pair["candidate"], pair["features"]
+        flags = rule_flags(f"{source.get('brand_model') or ''} {source['title']}",
+                           f"{candidate.get('brand_model') or ''} {features['title_english'] or candidate['title']}")
+        features.update(model_conflict=flags.model_conflict, model_agree=flags.model_agree,
+                        attribute_conflict=flags.attribute_conflict)
+    return pairs
 
 
 def confidences(pairs: list[dict], settings: Settings) -> list[float]:
@@ -67,7 +76,10 @@ def confidences(pairs: list[dict], settings: Settings) -> list[float]:
 
 
 def evaluate(pairs: list[dict], settings: Settings, threshold: float | None = None) -> Metrics:
-    threshold = settings.match_threshold if threshold is None else threshold
+    if threshold is None:
+        threshold = settings.match_threshold
+    else:  # the rules sit relative to the threshold, so they move with it
+        settings = settings.model_copy(update={"match_threshold": threshold})
     m = Metrics(0, 0, 0, 0)
     for pair, confidence in zip(pairs, confidences(pairs, settings), strict=True):
         predicted, actual = confidence >= threshold, pair["label"] == "same"
@@ -137,12 +149,22 @@ def main() -> None:
         return base.model_copy(update={"match_weights": MatchWeights(image=image, title=title, specification=spec,
                                                                      brand_model=brand)})
 
+    no_rules = base.model_copy(update={"rule_model_conflict": False, "rule_model_agree": False,
+                                       "rule_size_conflict": False})
+    flags = [p["features"] for p in pairs]
+    out += [f"Rule coverage: model codes agree in {sum(f['model_agree'] for f in flags)} pairs, conflict in "
+            f"{sum(f['model_conflict'] for f in flags)}; stated sizes conflict in "
+            f"{sum(f['attribute_conflict'] for f in flags)}.", ""]
+
     ablations = {
         "Image only": weights(1, 0, 0, 0),
         "Title only": weights(0, 1, 0, 0),
         "Title + image (50/50)": weights(0.5, 0.5, 0, 0),
-        "Full, without model-code cap": base.model_copy(update={"model_conflict_cap": None}),
-        "Full (40/30/20/10 + model-code cap)": base,
+        "Doc formula 40/30/20/10, no rules": no_rules,
+        "+ model-code conflict rule": no_rules.model_copy(update={"rule_model_conflict": True}),
+        "+ model-code agreement rule": no_rules.model_copy(update={"rule_model_agree": True}),
+        "+ size conflict rule": no_rules.model_copy(update={"rule_size_conflict": True}),
+        "Doc formula + all three rules": base,
     }
     out += ["## Ablation (each at its best threshold)", "", HEADER]
     for name, settings in ablations.items():
@@ -151,11 +173,13 @@ def main() -> None:
     out.append("")
 
     tuned, threshold, metrics = tune(pairs, base)
-    cv = cross_validate(pairs, base)
     out += ["## Tuned calibration", "",
-            "Grid search over image/title similarity bounds and the threshold. The tuned row is fitted on all "
-            "pairs (optimistic); the cross-validated row tunes on 4/5 and tests on the held-out 1/5.", "", HEADER,
-            metrics.row(f"Tuned on all pairs @ {threshold:.2f}"), cv.row("5-fold cross-validated"), "",
+            "Grid search over image/title similarity bounds and the threshold. 'Fitted on all pairs' is optimistic; "
+            "cross-validated rows tune on 4/5 of the pairs and test on the held-out 1/5, so they are the figures to "
+            "report.", "", HEADER,
+            metrics.row(f"With rules, fitted on all pairs @ {threshold:.2f}"),
+            cross_validate(pairs, no_rules).row("No rules, 5-fold cross-validated"),
+            cross_validate(pairs, base).row("With rules, 5-fold cross-validated"), "",
             "Tuned values: " + ", ".join(f"`{k}={getattr(tuned, k)}`" for k in GRID)
             + f", `match_threshold={threshold}`", ""]
 

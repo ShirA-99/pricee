@@ -77,7 +77,7 @@ class ComparisonService:
         self._costs = cost_engine
         self._settings = settings
         self._visual = visual
-        self._fallback = BasicMatcher(settings.match_weights, settings.match_threshold, settings.model_conflict_cap)
+        self._fallback = BasicMatcher(settings)
 
     @property
     def image_search_available(self) -> bool:

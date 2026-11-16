@@ -1,11 +1,14 @@
-from app.config import MatchWeights
+from app.config import MatchWeights, Settings
 from app.extraction.normalizer import build_search_terms, clean_title
 from app.matching.scorer import (
     BasicMatcher,
+    RuleFlags,
     brand_model_similarity,
     calibrate,
     combine,
     model_codes,
+    quantities,
+    rule_flags,
     spec_similarity,
     title_overlap,
 )
@@ -63,6 +66,31 @@ def test_combine_applies_conflict_cap() -> None:
     assert capped.confidence == 0.6 and capped.low_confidence
 
 
+def test_quantities_and_size_conflicts() -> None:
+    assert quantities("Thermal Pot 7.0L") == {"volume": {7000.0}}
+    assert quantities("Tupperware Eco Bottle 500ml") == {"volume": {500.0}}
+    assert quantities("Anker Zolo 10,000mAh/20,000mAh 30W") == {"capacity": {10000.0, 20000.0}, "power": {30.0}}
+    assert rule_flags("JAPAN 7.0L Thermal Cooker Pot", "THL JAPAN 5.0L Thermal Cooker Pot").attribute_conflict
+    assert rule_flags("Tupperware Eco Bottle 1 Liter", "Tupperware Eco Bottle 500ml").attribute_conflict
+    # any value in common is not a conflict (listings often name several variants)
+    assert not rule_flags("Baseus 65W GaN Charger", "Baseus GaN3 100/ 65W Charger").attribute_conflict
+    assert not rule_flags("Anker power bank 10000mAh", "Anker power bank").attribute_conflict  # nothing to compare
+
+
+def test_model_code_agreement_and_conflict() -> None:
+    assert rule_flags("Logitech M330 Silent Mouse", "Logitech M330 Wireless Mouse") == RuleFlags(model_agree=True)
+    assert rule_flags("Anker A1688", "Anker A1685").model_conflict
+
+
+def test_combine_applies_floor_and_caps() -> None:
+    floor = combine(MatchWeights(), 0.7, title=0.4, image=0.3, specification=None, brand_model=1.0,
+                    model_agree=True, agree_floor=0.75)
+    assert floor.confidence == 0.75 and not floor.low_confidence
+    capped = combine(MatchWeights(), 0.7, title=1.0, image=1.0, specification=None, brand_model=1.0,
+                     model_agree=True, agree_floor=0.75, attribute_conflict=True, attribute_cap=0.6)
+    assert capped.confidence == 0.6  # caps win over the floor
+
+
 def test_calibrate() -> None:
     assert calibrate(0.95, 0.6, 0.95) == 1.0
     assert calibrate(0.5, 0.6, 0.95) == 0.0
@@ -85,6 +113,6 @@ async def test_basic_matcher_prefers_same_product() -> None:
                            brand_model="Anker PowerCore")
     same = listing(Platform.LAZADA, "1", "Anker PowerCore 10000 mAh Portable Power Bank", "79")
     other = listing(Platform.LAZADA, "2", "Baseus 20000mAh Magnetic Power Bank", "89")
-    same_score, other_score = await BasicMatcher(MatchWeights(), 0.7).score_many(source, [same, other])
+    same_score, other_score = await BasicMatcher(Settings(matcher="basic")).score_many(source, [same, other])
     assert same_score.confidence > other_score.confidence
     assert not same_score.low_confidence and other_score.low_confidence

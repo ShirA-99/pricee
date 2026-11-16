@@ -1,9 +1,10 @@
 """Combine component similarities into one match confidence (Doc I §2.2.1: 40/30/20/10)."""
 
 import re
+from dataclasses import dataclass
 from typing import Protocol
 
-from app.config import MatchWeights
+from app.config import MatchWeights, Settings
 from app.extraction.normalizer import clean_title, tokens
 from app.schemas import MatchScore, ProductListing, SourceProduct
 
@@ -24,11 +25,18 @@ def combine(
     brand_model: float | None,
     model_conflict: bool = False,
     conflict_cap: float | None = None,
+    model_agree: bool = False,
+    agree_floor: float | None = None,
+    attribute_conflict: bool = False,
+    attribute_cap: float | None = None,
 ) -> MatchScore:
     """Weighted mean over the components that could be computed; missing ones are re-weighted away.
 
-    When both products carry model codes and none agree (e.g. A1688 vs A1685), they are different products
-    however similar they look, so the confidence is capped at `conflict_cap`.
+    Rules applied afterwards (bounds set by rule_settings, relative to the threshold):
+    - same model code on both sides (M330 = M330): confidence raised to at least `agree_floor`;
+    - model codes on both sides but none agree (A1688 vs A1685): capped at `conflict_cap`;
+    - same kind of size/capacity on both sides but no value in common (7.0L vs 5.0L): capped at `attribute_cap`.
+    Caps win over the floor.
     """
     parts = [
         (image, weights.image),
@@ -39,8 +47,12 @@ def combine(
     available = [(score, weight) for score, weight in parts if score is not None]
     total_weight = sum(weight for _, weight in available)
     confidence = sum(score * weight for score, weight in available) / total_weight if total_weight else 0.0
+    if model_agree and agree_floor is not None:
+        confidence = max(confidence, agree_floor)
     if model_conflict and conflict_cap is not None:
         confidence = min(confidence, conflict_cap)
+    if attribute_conflict and attribute_cap is not None:
+        confidence = min(confidence, attribute_cap)
     confidence = round(confidence, 4)
     return MatchScore(
         title=title,
@@ -84,6 +96,40 @@ def model_codes(text: str) -> set[str]:
     return {code.replace("-", "") for code in _MODEL_CODE.findall(text.lower())}
 
 
+# Sizes and capacities a shopper treats as different products: 7.0L vs 5.0L, 10000mAh vs 20000mAh.
+_QUANTITY = re.compile(r"(\d+(?:\.\d+)?)\s?(mah|w|ml|l|g|kg|gb|tb)(?![a-z])")
+_UNITS = {"mah": ("capacity", 1), "w": ("power", 1), "ml": ("volume", 1), "l": ("volume", 1000),
+          "g": ("mass", 1), "kg": ("mass", 1000), "gb": ("storage", 1), "tb": ("storage", 1024)}
+
+
+def quantities(text: str) -> dict[str, set[float]]:
+    """Stated sizes by kind, normalised to one unit per kind (litres → ml, kg → g, TB → GB)."""
+    found: dict[str, set[float]] = {}
+    for value, unit in _QUANTITY.findall(clean_title(text)):
+        kind, factor = _UNITS[unit]
+        found.setdefault(kind, set()).add(round(float(value) * factor, 2))
+    return found
+
+
+@dataclass(frozen=True)
+class RuleFlags:
+    model_conflict: bool = False
+    model_agree: bool = False
+    attribute_conflict: bool = False
+
+
+def rule_flags(source_text: str, listing_text: str) -> RuleFlags:
+    """Model-code agreement/conflict and size conflict between two product descriptions (brand + title)."""
+    source_codes, listing_codes = model_codes(source_text), model_codes(listing_text)
+    both_coded = bool(source_codes and listing_codes)
+    shared = bool(source_codes & listing_codes)
+    source_sizes, listing_sizes = quantities(source_text), quantities(listing_text)
+    attribute_conflict = any(not (source_sizes[kind] & listing_sizes[kind])
+                             for kind in source_sizes.keys() & listing_sizes.keys())
+    return RuleFlags(model_conflict=both_coded and not shared, model_agree=shared,
+                     attribute_conflict=attribute_conflict)
+
+
 def brand_model_similarity(source: SourceProduct, listing: ProductListing) -> tuple[float | None, bool]:
     """(score, conflict): brand-word overlap and model-code agreement; conflict when model codes disagree."""
     scores: list[float] = []
@@ -100,28 +146,41 @@ def brand_model_similarity(source: SourceProduct, listing: ProductListing) -> tu
     return (round(sum(scores) / len(scores), 4) if scores else None), conflict
 
 
+def rule_settings(settings: Settings) -> dict:
+    """Rule bounds just either side of the threshold, so a rule always decides match / low match."""
+    below = round(settings.match_threshold - settings.rule_margin, 4)
+    above = round(settings.match_threshold + settings.rule_margin, 4)
+    return {
+        "conflict_cap": below if settings.rule_model_conflict else None,
+        "agree_floor": above if settings.rule_model_agree else None,
+        "attribute_cap": below if settings.rule_size_conflict else None,
+    }
+
+
 class BasicMatcher:
     """Lexical matcher: used when the ML models aren't installed, and in tests."""
 
-    def __init__(self, weights: MatchWeights, threshold: float, conflict_cap: float | None = None) -> None:
-        self._weights = weights
-        self._threshold = threshold
-        self._conflict_cap = conflict_cap
+    def __init__(self, settings: Settings) -> None:
+        self._s = settings
 
     async def score_many(
         self, source: SourceProduct, listings: list[ProductListing], source_image: bytes | None = None
     ) -> list[MatchScore]:
         scores = []
         for listing in listings:
-            brand_model, conflict = brand_model_similarity(source, listing)
+            brand_model, _ = brand_model_similarity(source, listing)
+            flags = rule_flags(f"{source.brand_model or ''} {source.title}",
+                               f"{listing.brand_model or ''} {listing.title}")
             scores.append(combine(
-                self._weights,
-                self._threshold,
+                self._s.match_weights,
+                self._s.match_threshold,
                 title=round(title_overlap(source.title, listing.title), 4),
                 image=None,
                 specification=spec_similarity(source.specifications, listing.specifications),
                 brand_model=brand_model,
-                model_conflict=conflict,
-                conflict_cap=self._conflict_cap,
+                model_conflict=flags.model_conflict,
+                model_agree=flags.model_agree,
+                attribute_conflict=flags.attribute_conflict,
+                **rule_settings(self._s),
             ))
         return scores
