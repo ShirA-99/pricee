@@ -1,35 +1,44 @@
-import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { useMemo, useState } from 'react';
-import { ActivityIndicator, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { Link, router, useLocalSearchParams } from 'expo-router';
+import { useEffect, useMemo, useState } from 'react';
+import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 
 import { compareLink } from '@/api/client';
-import type { ComparisonJob, CurrencyRate } from '@/api/types';
+import type { ComparisonJob, CurrencyRate, PlatformId } from '@/api/types';
 import { BestDealCard } from '@/components/BestDealCard';
 import { CostBreakdown } from '@/components/CostBreakdown';
+import { Grid } from '@/components/Grid';
+import { FadeInUp, Skeleton } from '@/components/motion';
 import { PlatformProgress } from '@/components/PlatformProgress';
-import { ResultCard } from '@/components/ResultCard';
+import { BlockedCard, ResultCard, ResultSkeleton } from '@/components/ResultCard';
 import { ResultsTable } from '@/components/ResultsTable';
+import { Page } from '@/components/shell/Page';
 import { SourceCard } from '@/components/SourceCard';
-import { Button, Card, Notice } from '@/components/ui';
+import { Button, Card, Notice, type IconName } from '@/components/ui';
 import { VoucherPanel } from '@/components/VoucherPanel';
 import { openListing } from '@/lib/openListing';
+import { photoFor } from '@/lib/photos';
 import { PLATFORM_ORDER, PLATFORMS } from '@/lib/platforms';
-import { matchTier, rankWithMyVouchers, type ListingKey } from '@/lib/ranking';
+import { matchTier, rankWithMyVouchers, type ListingKey, type MatchTier, type ResultView } from '@/lib/ranking';
 import { formatDateTime } from '@/lib/time';
 import { useComparison } from '@/lib/useComparison';
 import { useMyVouchers } from '@/lib/useMyVouchers';
-import { space, useColors, WIDE_BREAKPOINT } from '@/theme';
+import { rememberSearch } from '@/lib/useRecentSearches';
+import { radius, space, useColors, WIDE_BREAKPOINT } from '@/theme';
+
+type Filter = 'all' | MatchTier;
 
 export default function ResultsScreen() {
   const c = useColors();
   const { jobId, url } = useLocalSearchParams<{ jobId: string; url?: string }>();
   const { job, error } = useComparison(jobId);
   const { vouchers, setVoucher } = useMyVouchers();
-  const { width } = useWindowDimensions();
-  const wide = width >= WIDE_BREAKPOINT;
+  const wide = useWindowDimensions().width >= WIDE_BREAKPOINT;
   const [selected, setSelected] = useState<ListingKey | undefined>();
-  const [expanded, setExpanded] = useState<ListingKey | undefined>();
+  const [filter, setFilter] = useState<Filter>('all');
+  const [view, setView] = useState<'cards' | 'table'>('cards');
   const [refreshing, setRefreshing] = useState(false);
+  const photo = jobId ? photoFor(jobId) : undefined;
 
   const results = useMemo(() => rankWithMyVouchers(job?.results ?? [], vouchers), [job?.results, vouchers]);
   const best = results.find((r) => r.isBestDeal);
@@ -38,6 +47,30 @@ export default function ResultsScreen() {
   const searching = !job || job.state === 'pending' || job.state === 'running';
   const isDemo = results.some((r) => r.listing.title.startsWith('[DEMO]'));
   const voucherPlatforms = PLATFORM_ORDER.filter((p) => results.some((r) => r.listing.platform === p));
+  const shown = filter === 'all' ? results : results.filter((r) => matchTier(r.match) === filter);
+  const counts = { all: results.length, strong: 0, possible: 0, low: 0 };
+  results.forEach((r) => { counts[matchTier(r.match)] += 1; });
+
+  const platformStates = PLATFORM_ORDER.map((p) => [p, job?.platforms[p]] as const);
+  const running = platformStates.filter(([, s]) => s && ['pending', 'running'].includes(s.state)).length;
+  const blocked = platformStates.filter(([, s]) => s && ['failed', 'timeout'].includes(s.state)) as
+    [PlatformId, NonNullable<ComparisonJob['platforms'][PlatformId]>][];
+
+  // Remember finished comparisons on this device ("Recent searches").
+  useEffect(() => {
+    if (!job || job.state !== 'completed' || !job.source) return;
+    rememberSearch({
+      id: job.id,
+      inputType: job.input_type,
+      title: job.source.title,
+      url: url ?? undefined,
+      imageUrl: job.source.image_url ?? best?.listing.image_url ?? null,
+      best: best ? { platform: best.listing.platform, totalSen: best.cost.totalSen, title: best.listing.title } : undefined,
+      savingSen: best && source && !best.isSource ? source.cost.totalSen - best.cost.totalSen : undefined,
+      platformsCompared: Object.values(job.platforms).filter((s) => s && s.state !== 'unsupported').length,
+      at: job.completed_at ?? new Date().toISOString(),
+    });
+  }, [job, url, best, source]);
 
   const refresh = async () => {
     if (!url) return;
@@ -50,107 +83,118 @@ export default function ResultsScreen() {
     }
   };
 
-  const header = <Stack.Screen options={{ title: 'Comparison' }} />;
-
   if (error || job?.state === 'failed') {
     return (
-      <View style={[styles.center, { backgroundColor: c.background }]}>
-        {header}
-        <View style={styles.narrowColumn}>
+      <Page>
+        <Breadcrumb title="Comparison" />
+        <Card style={styles.failed}>
+          <Ionicons name="alert-circle-outline" size={40} color={c.danger} />
           <Notice tone="danger">{job?.error ?? error}</Notice>
-          <Button label="Try another link" onPress={() => router.back()} />
-        </View>
-      </View>
-    );
-  }
-
-  if (!job) {
-    return (
-      <View style={[styles.center, { backgroundColor: c.background }]}>
-        {header}
-        <ActivityIndicator size="large" color={c.primary} />
-        <Text style={{ color: c.textMuted }}>Reading the product…</Text>
-      </View>
+          <View style={styles.row}>
+            <Button label="Back to search" icon="arrow-back" onPress={() => router.navigate('/')} />
+            {url && <Button variant="outline" label="Try again" icon="refresh" onPress={refresh} loading={refreshing} />}
+          </View>
+        </Card>
+      </Page>
     );
   }
 
   const bestTotal = best?.cost.totalSen ?? Number.POSITIVE_INFINITY;
   const cheaperPossible = results.filter((r) => matchTier(r.match) === 'possible' && r.cost.totalSen < bestTotal).length;
-  const bestDeal = (
-    <BestDealCard best={best} source={source} cheaperPossible={cheaperPossible} searching={searching} />
-  );
+  const bestDeal = <BestDealCard best={best} source={source} cheaperPossible={cheaperPossible} searching={searching} />;
   const vouchersPanel = voucherPlatforms.length > 0 && (
     <VoucherPanel platforms={voucherPlatforms} vouchers={vouchers} onChange={setVoucher} />
   );
+  const progress = job && <PlatformProgress job={job} />;
 
   return (
-    <ScrollView style={{ backgroundColor: c.background }} contentContainerStyle={styles.page}>
-      {header}
+    <Page>
+      <Breadcrumb title={job?.source?.title ?? 'Comparison'} />
+      {isDemo && <Notice tone="warning">Demo data: these are sample listings, not live prices.</Notice>}
+
       <View style={[styles.layout, wide && styles.layoutWide]}>
         <View style={styles.main}>
-          {isDemo && <Notice tone="warning">Demo data: these are sample listings, not live prices.</Notice>}
-          <PlatformProgress job={job} />
-          {!wide && bestDeal}
-          {job.source ? (
-            <SourceCard source={job.source} onRefresh={url ? refresh : undefined} refreshing={refreshing} />
+          {job?.source ? (
+            <FadeInUp>
+              <SourceCard source={job.source} photo={photo} onRefresh={url ? refresh : undefined} refreshing={refreshing}>
+                {progress}
+              </SourceCard>
+            </FadeInUp>
           ) : (
             <Card>
-              <ActivityIndicator color={c.primary} />
+              <View style={styles.row}>
+                <Skeleton style={{ width: 132, height: 132, borderRadius: radius.lg }} />
+                <View style={[styles.flex, { gap: space.sm }]}>
+                  <Skeleton style={{ height: 14, width: '40%' }} />
+                  <Skeleton style={{ height: 22, width: '85%' }} />
+                  <Text style={{ color: c.textMuted }}>
+                    {photo ? 'Identifying your photo…' : 'Reading the product…'}
+                  </Text>
+                </View>
+              </View>
+              {progress}
             </Card>
           )}
-          <Notice>
-            Ranked by the lowest true total cost in MYR (item price, discounts, shop vouchers, shipping, currency
-            conversion and SST): strong matches first, then possible matches to check, then low matches.
-          </Notice>
-          {job.warnings.map((w) => (
-            <Notice key={w} tone="warning">
-              {w}
-            </Notice>
+
+          {!wide && bestDeal}
+
+          <View style={styles.toolbar}>
+            <View style={styles.tabs} role="tablist">
+              {(['all', 'strong', 'possible', 'low'] as Filter[]).map((f) => (counts[f] > 0 || f === 'all') && (
+                <FilterTab key={f} label={{ all: 'All results', strong: 'Strong', possible: 'Possible', low: 'Low' }[f]}
+                  count={counts[f]} active={filter === f} onPress={() => setFilter(f)} />
+              ))}
+            </View>
+            <View style={styles.row}>
+              <ViewToggle icon="grid-outline" label="Cards" active={view === 'cards'} onPress={() => setView('cards')} />
+              <ViewToggle icon="list-outline" label="Table" active={view === 'table'} onPress={() => setView('table')} />
+            </View>
+          </View>
+          <Text style={[styles.explain, { color: c.textMuted }]}>
+            Ranked by the lowest true total in MYR (item, discounts, shop vouchers, shipping, currency and SST): strong
+            matches first, then possible matches to check, then low matches.
+          </Text>
+
+          {job?.warnings.filter((w) => !blocked.some(([p]) => w.includes(PLATFORMS[p].name))).map((w) => (
+            <Notice key={w} tone="warning">{w}</Notice>
           ))}
 
-          {results.length === 0 && searching && (
-            <Card style={styles.waiting}>
-              <ActivityIndicator color={c.primary} />
-              <Text style={{ color: c.textMuted }}>Results appear here as each platform responds…</Text>
-            </Card>
-          )}
-
-          {wide ? (
-            results.length > 0 && <ResultsTable results={results} selected={selectedView?.key} onSelect={setSelected} />
+          {view === 'table' && shown.length > 0 ? (
+            <ResultsTable results={shown} selected={selectedView?.key} onSelect={setSelected} />
           ) : (
-            results.map((r) => (
-              <ResultCard
-                key={r.key}
-                view={r}
-                expanded={expanded === r.key}
-                onToggle={() => setExpanded(expanded === r.key ? undefined : r.key)}
-              />
-            ))
+            <Grid minItemWidth={210} maxColumns={wide ? 3 : 2}>
+              {[
+                ...shown.map((r, i) => (
+                  <FadeInUp key={r.key} delay={Math.min(i, 6) * 50} style={styles.fill}>
+                    <ResultCard view={r} selected={wide && r.key === selectedView?.key} expanded={!wide && r.key === selected}
+                      onSelect={() => setSelected(!wide && r.key === selected ? undefined : r.key)} />
+                  </FadeInUp>
+                )),
+                ...(filter === 'all' ? Array.from({ length: Math.min(running, 3) }, (_, i) => <ResultSkeleton key={`s${i}`} />) : []),
+                ...(filter === 'all' ? blocked.map(([p, s]) => (
+                  <BlockedCard key={`b${p}`} platform={p} message={s.message ?? `${PLATFORMS[p].name} is unavailable right now.`} />
+                )) : []),
+              ]}
+            </Grid>
+          )}
+          {!searching && results.length === 0 && (
+            <Notice>No comparable listings were found. Try a photo search or another link.</Notice>
           )}
 
-          <ExchangeRateNote job={job} />
+          {job && <ExchangeRateNote job={job} />}
           {!wide && vouchersPanel}
         </View>
 
         {wide && (
           <View style={styles.side}>
             {bestDeal}
-            {selectedView && (
-              <Card>
-                <CostBreakdown view={selectedView} />
-                {!selectedView.isBestDeal && (
-                  <Button
-                    variant="outline"
-                    label={`Buy on ${PLATFORMS[selectedView.listing.platform].name}`}
-                    icon="open-outline"
-                    onPress={() => openListing(selectedView.listing.platform, selectedView.listing.product_url)}
-                  />
-                )}
-              </Card>
-            )}
+            {selectedView && <BreakdownCard view={selectedView} />}
             {vouchersPanel}
             <Card>
-              <Text style={[styles.noteTitle, { color: c.text }]}>Note</Text>
+              <View style={styles.row}>
+                <Ionicons name="information-circle-outline" size={18} color={c.textMuted} aria-hidden />
+                <Text style={[styles.noteTitle, { color: c.text }]}>Note</Text>
+              </View>
               <Text style={[styles.noteText, { color: c.textMuted }]}>
                 Prices, discounts and delivery fees change often, and estimated shipping may differ from checkout.
                 Check the seller&apos;s page before you buy.
@@ -159,7 +203,54 @@ export default function ResultsScreen() {
           </View>
         )}
       </View>
-    </ScrollView>
+    </Page>
+  );
+}
+
+function Breadcrumb({ title }: { title: string }) {
+  const c = useColors();
+  return (
+    <View style={styles.breadcrumb}>
+      <Link href="/" style={[styles.crumb, { color: c.primary }]}>Compare</Link>
+      <Ionicons name="chevron-forward" size={14} color={c.textMuted} aria-hidden />
+      <Text style={[styles.crumb, styles.flex, { color: c.textMuted }]} numberOfLines={1}>{title}</Text>
+    </View>
+  );
+}
+
+function FilterTab({ label, count, active, onPress }: { label: string; count: number; active: boolean; onPress: () => void }) {
+  const c = useColors();
+  return (
+    <Pressable role="tab" accessibilityState={{ selected: active }} onPress={onPress}
+      style={[styles.tab, { backgroundColor: active ? c.primary : c.surface, borderColor: active ? c.primary : c.border }]}>
+      <Text style={[styles.tabText, { color: active ? c.onPrimary : c.text }]}>{label}</Text>
+      <View style={[styles.count, { backgroundColor: active ? 'rgba(255,255,255,0.25)' : c.surfaceMuted }]}>
+        <Text style={[styles.countText, { color: active ? c.onPrimary : c.textMuted }]}>{count}</Text>
+      </View>
+    </Pressable>
+  );
+}
+
+function ViewToggle({ icon, label, active, onPress }: { icon: IconName; label: string; active: boolean; onPress: () => void }) {
+  const c = useColors();
+  return (
+    <Pressable accessibilityRole="button" accessibilityLabel={`${label} view`} accessibilityState={{ selected: active }}
+      onPress={onPress}
+      style={[styles.toggle, { backgroundColor: active ? c.primarySoft : 'transparent', borderColor: c.border }]}>
+      <Ionicons name={icon} size={18} color={active ? c.primary : c.textMuted} />
+    </Pressable>
+  );
+}
+
+function BreakdownCard({ view }: { view: ResultView }) {
+  return (
+    <Card>
+      <CostBreakdown view={view} />
+      {!view.isBestDeal && (
+        <Button variant="outline" label={`Buy on ${PLATFORMS[view.listing.platform].name}`} icon="open-outline"
+          onPress={() => openListing(view.listing.platform, view.listing.product_url)} />
+      )}
+    </Card>
   );
 }
 
@@ -173,26 +264,41 @@ function ExchangeRateNote({ job }: { job: ComparisonJob }) {
   return (
     <View style={styles.fx}>
       {[...rates.values()].map((rate) => (
-        <Text key={rate.from_currency} style={[styles.fxText, { color: c.textMuted }]}>
-          Exchange rate used: 1 {rate.from_currency} = {Number(rate.rate).toFixed(4)} MYR · updated{' '}
-          {formatDateTime(rate.retrieved_at)}
-          {rate.is_stale ? ' (couldn’t refresh, using last known rate)' : ''}
-        </Text>
+        <View key={rate.from_currency} style={styles.row}>
+          <Ionicons name="swap-horizontal" size={14} color={c.textMuted} aria-hidden />
+          <Text style={[styles.fxText, { color: c.textMuted }]}>
+            Exchange rate used: 1 {rate.from_currency} = {Number(rate.rate).toFixed(4)} MYR · updated{' '}
+            {formatDateTime(rate.retrieved_at)}
+            {rate.is_stale ? ' (couldn’t refresh, using last known rate)' : ''}
+          </Text>
+        </View>
       ))}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  page: { paddingHorizontal: space.lg, paddingVertical: space.lg, alignItems: 'center' },
-  layout: { width: '100%', maxWidth: 1320, gap: space.lg },
+  flex: { flex: 1, minWidth: 0 },
+  fill: { height: '100%' },
+  row: { flexDirection: 'row', alignItems: 'center', gap: space.sm, flexWrap: 'wrap' },
+  layout: { gap: space.lg },
   layoutWide: { flexDirection: 'row', alignItems: 'flex-start' },
   main: { flex: 1, gap: space.md, minWidth: 0 },
-  side: { width: 340, gap: space.md },
-  center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: space.md, padding: space.lg },
-  narrowColumn: { width: '100%', maxWidth: 480, gap: space.md },
-  waiting: { alignItems: 'center' },
-  fx: { gap: 2 },
+  side: { width: 350, gap: space.md },
+  breadcrumb: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: -space.sm },
+  crumb: { fontSize: 13, fontWeight: '600' },
+  failed: { alignItems: 'flex-start', gap: space.md, maxWidth: 640 },
+  toolbar: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: space.sm,
+    marginTop: space.sm },
+  tabs: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, flexShrink: 1, minWidth: 0 },
+  tab: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingLeft: space.md, paddingRight: 6, paddingVertical: 6,
+    borderRadius: radius.pill, borderWidth: 1 },
+  tabText: { fontSize: 13, fontWeight: '700' },
+  count: { minWidth: 22, paddingHorizontal: 6, borderRadius: radius.pill, alignItems: 'center' },
+  countText: { fontSize: 12, fontWeight: '800' },
+  toggle: { width: 36, height: 36, borderRadius: radius.md, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  explain: { fontSize: 13, lineHeight: 19 },
+  fx: { gap: 4 },
   fxText: { fontSize: 12 },
   noteTitle: { fontSize: 15, fontWeight: '700' },
   noteText: { fontSize: 13, lineHeight: 18 },

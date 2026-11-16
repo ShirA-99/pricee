@@ -1,0 +1,146 @@
+import { Ionicons } from '@expo/vector-icons';
+import { Image } from 'expo-image';
+import { router } from 'expo-router';
+import { useEffect, useRef, useState, type ComponentRef } from 'react';
+import {
+  ActivityIndicator,
+  Platform,
+  Pressable,
+  StyleSheet,
+  Text,
+  TextInput,
+  useWindowDimensions,
+  View,
+} from 'react-native';
+
+import { compareLink, type PickedImage } from '@/api/client';
+import { pickPhoto, startPhotoComparison } from '@/lib/photos';
+import { onFocusSearch } from '@/lib/searchFocus';
+import { radius, space, useColors } from '@/theme';
+
+import { Notice } from '../ui';
+
+/**
+ * The storefront's big search bar, used everywhere: paste a Shopee/Lazada link, or tap the camera to search by
+ * photo (Lens-style). Pressing Compare starts the right kind of comparison.
+ */
+export function SearchBar({ size = 'md', autoFocus = false }: { size?: 'md' | 'lg'; autoFocus?: boolean }) {
+  const c = useColors();
+  const [url, setUrl] = useState('');
+  const [photo, setPhoto] = useState<PickedImage | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const height = size === 'lg' ? 60 : 50;
+  const iconOnly = useWindowDimensions().width < 520; // keep the input usable on 360 px phones
+  const input = useRef<ComponentRef<typeof TextInput>>(null);
+  useEffect(() => onFocusSearch(() => {
+    setPhoto(null);
+    setTimeout(() => input.current?.focus(), 50);
+  }), []);
+
+  const choosePhoto = async () => {
+    setError(null);
+    const picked = await pickPhoto(false);
+    if (picked.error) setError(picked.error);
+    if (picked.image) setPhoto(picked.image);
+  };
+
+  const submit = async () => {
+    setError(null);
+    if (!photo && !url.trim()) {
+      setError('Paste a Shopee or Lazada product link, or tap the camera to search by photo.');
+      return;
+    }
+    setBusy(true);
+    try {
+      if (photo) {
+        await startPhotoComparison(photo);
+        setPhoto(null);
+      } else {
+        const jobId = await compareLink(url.trim());
+        router.push({ pathname: '/results/[jobId]', params: { jobId, url: url.trim() } });
+        setUrl('');
+      }
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <View style={styles.wrap}>
+      <View
+        style={[styles.bar, { height, borderColor: focused ? c.primary : c.border, backgroundColor: c.surface }]}>
+        <Ionicons name={photo ? 'image' : 'link'} size={20} color={c.textMuted} style={styles.leading} aria-hidden />
+        {photo ? (
+          <View style={styles.photoChip}>
+            <Image source={photo.uri} style={styles.thumb} contentFit="cover" accessibilityLabel="Chosen photo" />
+            <Text style={[styles.photoText, { color: c.text }]} numberOfLines={1}>Photo ready to search</Text>
+            <Pressable accessibilityRole="button" accessibilityLabel="Remove photo" onPress={() => setPhoto(null)}
+              hitSlop={8}>
+              <Ionicons name="close-circle" size={20} color={c.textMuted} />
+            </Pressable>
+          </View>
+        ) : (
+          <TextInput
+            ref={input}
+            value={url}
+            onChangeText={(v) => { setUrl(v); setError(null); }}
+            onSubmitEditing={submit}
+            onFocus={() => setFocused(true)}
+            onBlur={() => setFocused(false)}
+            autoFocus={autoFocus}
+            placeholder="Paste a Shopee or Lazada product link…"
+            placeholderTextColor={c.textMuted}
+            autoCapitalize="none"
+            autoCorrect={false}
+            inputMode="url"
+            keyboardType="url"
+            returnKeyType="search"
+            accessibilityLabel="Product link"
+            style={[styles.input, { color: c.text }, Platform.OS === 'web' && ({ outlineStyle: 'none' } as object)]}
+          />
+        )}
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Search by photo"
+          accessibilityHint="Choose a product photo; Pricee identifies it and compares prices"
+          onPress={choosePhoto}
+          style={({ pressed }) => [styles.camera, { backgroundColor: pressed ? c.primarySoft : 'transparent' }]}>
+          <Ionicons name="camera-outline" size={22} color={c.primary} />
+        </Pressable>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={photo ? 'Search photo' : 'Compare'}
+          disabled={busy}
+          onPress={submit}
+          style={({ pressed }) => [styles.go, { backgroundColor: pressed ? c.primaryHover : c.primary,
+            height: height - 10 }]}>
+          {busy ? <ActivityIndicator color={c.onPrimary} /> : (
+            <>
+              <Ionicons name="search" size={18} color={c.onPrimary} aria-hidden />
+              {!iconOnly && <Text style={[styles.goText, { color: c.onPrimary }]}>{photo ? 'Search photo' : 'Compare'}</Text>}
+            </>
+          )}
+        </Pressable>
+      </View>
+      {error && <Notice tone="danger">{error}</Notice>}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  wrap: { gap: space.sm, flex: 1 },
+  bar: { flexDirection: 'row', alignItems: 'center', borderWidth: 2, borderRadius: radius.pill, paddingLeft: space.md,
+    paddingRight: 5, gap: space.xs },
+  leading: { marginRight: 2 },
+  input: { flex: 1, minWidth: 0, fontSize: 15, height: '100%' },
+  photoChip: { flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  thumb: { width: 32, height: 32, borderRadius: 8 },
+  photoText: { flex: 1, fontSize: 14, fontWeight: '600' },
+  camera: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
+  go: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: space.lg, borderRadius: radius.pill },
+  goText: { fontSize: 15, fontWeight: '800' },
+});

@@ -1,6 +1,6 @@
 import { Platform } from 'react-native';
 
-import type { ComparisonJob, Health } from './types';
+import type { ComparisonJob, Deal, FeaturedProduct, Health, PlatformId } from './types';
 
 export const API_URL = (process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:8000').replace(/\/$/, '');
 
@@ -56,7 +56,8 @@ export interface PickedImage {
   file?: File; // web only
 }
 
-export async function compareImage(image: PickedImage): Promise<string> {
+/** Photo search; `name` (a 'Not right? Try:' choice) skips identification and searches for that name. */
+export async function compareImage(image: PickedImage, name?: string): Promise<string> {
   const form = new FormData();
   if (Platform.OS === 'web' && image.file) {
     form.append('file', image.file, image.name);
@@ -64,10 +65,29 @@ export async function compareImage(image: PickedImage): Promise<string> {
     // React Native's FormData accepts a { uri, name, type } descriptor for local files.
     form.append('file', { uri: image.uri, name: image.name, type: image.mimeType } as unknown as Blob);
   }
+  if (name) form.append('name', name);
   const body = await request<{ job_id: string }>('/api/compare/image', { method: 'POST', body: form });
+  return body.job_id;
+}
+
+export async function compareProduct(platform: PlatformId, productId: string): Promise<string> {
+  const body = await request<{ job_id: string }>('/api/compare/product', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ platform, product_id: productId }),
+  });
   return body.job_id;
 }
 
 export function getComparison(jobId: string): Promise<ComparisonJob> {
   return request(`/api/compare/${encodeURIComponent(jobId)}`);
+}
+
+export function getFeatured(category?: string, limit = 12): Promise<FeaturedProduct[]> {
+  const query = new URLSearchParams({ limit: String(limit), ...(category ? { category } : {}) });
+  return request(`/api/featured?${query}`);
+}
+
+export function getDeals(limit = 12): Promise<Deal[]> {
+  return request(`/api/deals?limit=${limit}`);
 }

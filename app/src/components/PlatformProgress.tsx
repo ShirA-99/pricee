@@ -1,31 +1,58 @@
-import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { useEffect, useState } from 'react';
+import { Animated, Easing, StyleSheet, Text, View } from 'react-native';
 
 import type { ComparisonJob, PlatformStatus } from '@/api/types';
 import { PLATFORM_ORDER } from '@/lib/platforms';
 import { radius, space, useColors } from '@/theme';
 
+import { useReducedMotion } from './motion';
 import { PlatformLogo } from './PlatformLogo';
+import type { IconName } from './ui';
 
-function describe(status: PlatformStatus): { icon: string; text: string } {
+function describe(status: PlatformStatus): { icon: IconName; text: string; tone: 'ok' | 'bad' | 'idle' } {
   switch (status.state) {
     case 'pending':
-      return { icon: '…', text: 'Waiting' };
+      return { icon: 'ellipsis-horizontal', text: 'Waiting', tone: 'idle' };
     case 'running':
-      return { icon: '', text: 'Searching' };
+      return { icon: 'sync', text: 'Searching…', tone: 'idle' };
     case 'done':
       return status.result_count
-        ? { icon: '✓', text: `${status.result_count} found` }
-        : { icon: '–', text: 'No listings' };
+        ? { icon: 'checkmark-circle', text: `${status.result_count} found`, tone: 'ok' }
+        : { icon: 'remove-circle-outline', text: 'No listings', tone: 'idle' };
     case 'timeout':
-      return { icon: '⏱', text: 'Timed out' };
+      return { icon: 'time-outline', text: 'Timed out', tone: 'bad' };
     case 'failed':
-      return { icon: '✕', text: 'Unavailable' };
+      return { icon: 'alert-circle', text: 'Needs a check', tone: 'bad' };
     case 'unsupported':
-      return { icon: '–', text: status.message ?? 'Not connected' };
+      return { icon: 'remove-circle-outline', text: status.message ?? 'Not connected', tone: 'idle' };
   }
 }
 
-/** Per-platform search status, with text and icons as well as colour (WCAG non-colour indicators). */
+/** One animated bar per platform: fills while searching, solid when done; text and icon as well as colour. */
+function Bar({ status }: { status: PlatformStatus }) {
+  const c = useColors();
+  const reduced = useReducedMotion();
+  const [fill] = useState(() => new Animated.Value(0));
+  const finished = !['pending', 'running'].includes(status.state);
+  useEffect(() => {
+    Animated.timing(fill, {
+      toValue: finished ? 1 : status.state === 'running' ? 0.75 : 0.08,
+      duration: reduced ? 0 : finished ? 350 : 6000,
+      easing: finished ? Easing.out(Easing.cubic) : Easing.out(Easing.quad),
+      useNativeDriver: false,
+    }).start();
+  }, [finished, status.state, fill, reduced]);
+  const { tone } = describe(status);
+  const color = tone === 'bad' ? c.warning : status.state === 'unsupported' ? c.border : c.primary;
+  return (
+    <View style={[styles.track, { backgroundColor: c.surfaceMuted }]}>
+      <Animated.View style={[styles.fill, { backgroundColor: color,
+        width: fill.interpolate({ inputRange: [0, 1], outputRange: ['0%', '100%'] }) }]} />
+    </View>
+  );
+}
+
 export function PlatformProgress({ job }: { job: ComparisonJob }) {
   const c = useColors();
   const entries = PLATFORM_ORDER.filter((p) => job.platforms[p]).map((p) => [p, job.platforms[p]!] as const);
@@ -36,52 +63,34 @@ export function PlatformProgress({ job }: { job: ComparisonJob }) {
   return (
     <View style={styles.wrap} accessibilityLiveRegion="polite">
       <Text style={[styles.summary, { color: c.textMuted }]}>
-        {searching
-          ? `Searching ${active.length} platforms… ${finished} of ${active.length} done`
+        {searching ? `Searching ${active.length} platforms… ${finished} of ${active.length} done`
           : `Compared ${active.length} platforms`}
       </Text>
-      <View style={styles.chips}>
-        {entries.map(([platform, status]) => {
-          const { icon, text } = describe(status);
-          const bad = status.state === 'failed' || status.state === 'timeout';
-          const ok = status.state === 'done' && status.result_count > 0;
-          return (
-            <View
-              key={platform}
-              style={[
-                styles.chip,
-                {
-                  backgroundColor: bad ? c.warningSoft : ok ? c.successSoft : c.surface,
-                  borderColor: c.border,
-                },
-              ]}>
-              <PlatformLogo platform={platform} size={16} />
-              {status.state === 'running' ? (
-                <ActivityIndicator size="small" color={c.primary} />
-              ) : (
-                <Text style={{ color: bad ? c.warning : ok ? c.success : c.textMuted }}>{icon}</Text>
-              )}
-              <Text style={[styles.chipText, { color: bad ? c.warning : ok ? c.success : c.textMuted }]}>{text}</Text>
+      {entries.map(([platform, status]) => {
+        const { icon, text, tone } = describe(status);
+        const color = tone === 'ok' ? c.success : tone === 'bad' ? c.warning : c.textMuted;
+        return (
+          <View key={platform} style={styles.row}>
+            <View style={styles.logo}><PlatformLogo platform={platform} size={16} /></View>
+            <Bar status={status} />
+            <View style={styles.state}>
+              <Ionicons name={icon} size={14} color={color} aria-hidden />
+              <Text style={[styles.stateText, { color }]} numberOfLines={1}>{text}</Text>
             </View>
-          );
-        })}
-      </View>
+          </View>
+        );
+      })}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   wrap: { gap: space.sm },
-  summary: { fontSize: 13 },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
-  chip: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    paddingHorizontal: space.md,
-    paddingVertical: 6,
-    borderRadius: radius.pill,
-    borderWidth: 1,
-  },
-  chipText: { fontSize: 13, fontWeight: '600' },
+  summary: { fontSize: 13, fontWeight: '600' },
+  row: { flexDirection: 'row', alignItems: 'center', gap: space.md },
+  logo: { width: 76 },
+  track: { flex: 1, height: 8, borderRadius: radius.pill, overflow: 'hidden' },
+  fill: { height: '100%', borderRadius: radius.pill },
+  state: { width: 120, flexDirection: 'row', alignItems: 'center', gap: 4 },
+  stateText: { fontSize: 12, fontWeight: '700' },
 });

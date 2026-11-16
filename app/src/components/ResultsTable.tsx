@@ -8,6 +8,7 @@ import { space, useColors } from '@/theme';
 
 import { MatchBadge } from './MatchBadge';
 import { PlatformLogo } from './PlatformLogo';
+import { RankBadge } from './ui';
 
 const COLUMNS = [
   { key: 'rank', label: 'Rank', flex: 0.6 },
@@ -22,12 +23,6 @@ const COLUMNS = [
 ] as const;
 
 const MIN_WIDTH = 860;
-
-export const MEDALS = ['🥇', '🥈', '🥉'];
-
-export function rankLabel(rank: number): string {
-  return MEDALS[rank - 1] ?? String(rank);
-}
 
 /** Wide-screen ranked table; selecting a row shows its breakdown beside the table. */
 export function ResultsTable({ results, selected, onSelect }: {
@@ -70,7 +65,7 @@ export function ResultsTable({ results, selected, onSelect }: {
                 (isSelected || pressed) && { backgroundColor: c.primarySoft },
                 r.match.low_confidence && styles.dimmed,
               ]}>
-              <Text style={[styles.cell, styles.rank, { flex: 0.6, color: c.text }]}>{rankLabel(r.rank)}</Text>
+              <View style={[styles.cell, styles.rankCell, { flex: 0.6 }]}><RankBadge rank={r.rank} size={26} /></View>
               <View style={[styles.cell, styles.product, { flex: 2.4 }]}>
                 <PlatformLogo platform={r.listing.platform} size={18} />
                 <Text style={[styles.small, { color: c.textMuted }]} numberOfLines={2}>
@@ -116,7 +111,7 @@ const styles = StyleSheet.create({
   header: { paddingVertical: space.sm },
   headerText: { fontSize: 13, fontWeight: '700' },
   cell: { paddingHorizontal: space.sm, flexBasis: 0 },
-  rank: { fontSize: 18, textAlign: 'center' },
+  rankCell: { alignItems: 'center' },
   money: { fontSize: 14, fontVariant: ['tabular-nums'] },
   total: { fontWeight: '800', fontSize: 15 },
   small: { fontSize: 11 },

@@ -42,6 +42,7 @@ export interface SourceProduct {
   category: string | null;
   search_terms: string;
   note: string | null;
+  alternatives: string[];
 }
 
 export interface CurrencyRate {
@@ -104,7 +105,43 @@ export interface ComparisonJob {
   completed_at: string | null;
 }
 
+export interface PlatformHealth {
+  connected: boolean;
+  last_state: PlatformState | null;
+  message: string | null;
+  checked_at: string | null;
+}
+
 export interface Health {
   status: string;
   demo_mode: boolean;
+  image_search: boolean;
+  photo_identifier: 'google' | 'local';
+  platforms: Record<PlatformId, PlatformHealth>;
+}
+
+export interface FeaturedProduct {
+  platform: PlatformId;
+  product_id: string;
+  title: string;
+  image_url: string;
+  product_url: string;
+  category: string | null;
+  brand_model: string | null;
+  price: string | null;
+  currency: CurrencyCode | null;
+}
+
+export interface Deal {
+  title: string;
+  image_url: string | null;
+  source_platform: PlatformId;
+  source_total_myr: string;
+  best_platform: PlatformId;
+  best_title: string;
+  best_url: string;
+  best_total_myr: string;
+  saving_myr: string;
+  saving_percent: number;
+  found_at: string;
 }

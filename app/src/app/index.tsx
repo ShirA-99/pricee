@@ -1,125 +1,314 @@
+import { Ionicons } from '@expo/vector-icons';
+import { Image } from 'expo-image';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Linking, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 
-import { API_URL, getHealth } from '@/api/client';
-import { ImageSearch } from '@/components/ImageSearch';
-import { LinkSearch } from '@/components/LinkSearch';
+import { API_URL, compareProduct, getDeals, getFeatured } from '@/api/client';
+import type { Deal, FeaturedProduct } from '@/api/types';
+import { Grid } from '@/components/Grid';
+import { CategoryTile, DealCard, ProductCard, StepCard } from '@/components/home/Cards';
+import { HeroCarousel } from '@/components/home/HeroCarousel';
+import { Accordion, FadeInUp, Skeleton } from '@/components/motion';
 import { PlatformLogo } from '@/components/PlatformLogo';
-import { Card, Notice } from '@/components/ui';
+import { Page } from '@/components/shell/Page';
+import { Button, Notice, SectionTitle } from '@/components/ui';
+import { CATEGORIES, type Category } from '@/lib/categories';
+import { FAQ } from '@/lib/faq';
+import { formatRM, toSen } from '@/lib/money';
+import { pickPhoto, startPhotoComparison } from '@/lib/photos';
 import { PLATFORM_ORDER } from '@/lib/platforms';
-import { radius, space, useColors } from '@/theme';
+import { focusSearch } from '@/lib/searchFocus';
+import { useHealth } from '@/lib/useHealth';
+import { radius, space, useColors, WIDE_BREAKPOINT } from '@/theme';
 
-type Tab = 'link' | 'image';
+type CategoryId = Category['id'];
 
-const FEATURES = [
-  { icon: '💰', title: 'True total cost', text: 'Item price, discounts, vouchers, shipping, SST and currency conversion.' },
-  { icon: '🤖', title: 'AI product matching', text: 'Finds the same product even when each platform names it differently.' },
-  { icon: '🏆', title: 'Best deal first', text: 'Ranked by what you actually pay in MYR, not the headline price.' },
-  { icon: '🌏', title: 'Cross-border support', text: 'Compare Malaysian platforms with Taobao and AliExpress.' },
-];
-
-function useServerStatus() {
-  const [status, setStatus] = useState<'checking' | 'ok' | 'demo' | 'down'>('checking');
+/** Featured products for a category; null while that category is loading. */
+function useFeatured(category: CategoryId | undefined) {
+  const key = category ?? '';
+  const [loaded, setLoaded] = useState<{ key: string; items: FeaturedProduct[] } | null>(null);
   useEffect(() => {
-    getHealth()
-      .then((h) => setStatus(h.demo_mode ? 'demo' : 'ok'))
-      .catch(() => setStatus('down'));
+    let cancelled = false;
+    getFeatured(category, 12)
+      .then((items) => !cancelled && setLoaded({ key, items }))
+      .catch(() => !cancelled && setLoaded({ key, items: [] }));
+    return () => { cancelled = true; };
+  }, [category, key]);
+  return loaded?.key === key ? loaded.items : null;
+}
+
+function useDeals() {
+  const [deals, setDeals] = useState<Deal[]>([]);
+  useEffect(() => {
+    const load = () => getDeals(12).then(setDeals).catch(() => {});
+    load();
+    const timer = setInterval(load, 60_000);
+    return () => clearInterval(timer);
   }, []);
-  return status;
+  return deals;
 }
 
 export default function HomeScreen() {
   const c = useColors();
-  const [tab, setTab] = useState<Tab>('link');
-  const server = useServerStatus();
+  const wide = useWindowDimensions().width >= WIDE_BREAKPOINT;
+  const params = useLocalSearchParams<{ category?: string }>();
+  const category = CATEGORIES.some((k) => k.id === params.category) ? (params.category as CategoryId) : undefined;
+  const featured = useFeatured(category);
+  const deals = useDeals();
+  const { health, reachable } = useHealth();
+  const [error, setError] = useState<string | null>(null);
+  const [comparing, setComparing] = useState<string | null>(null);
+
+  const setCategory = (id: CategoryId | undefined) => router.setParams({ category: id ?? '' });
+
+  const searchByPhoto = async () => {
+    setError(null);
+    const picked = await pickPhoto(false);
+    if (picked.error) setError(picked.error);
+    if (!picked.image) return;
+    try {
+      await startPhotoComparison(picked.image);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    }
+  };
+
+  const compare = async (p: FeaturedProduct) => {
+    setComparing(`${p.platform}:${p.product_id}`);
+    setError(null);
+    try {
+      const jobId = await compareProduct(p.platform, p.product_id);
+      router.push({ pathname: '/results/[jobId]', params: { jobId } });
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setComparing(null);
+    }
+  };
 
   return (
-    <ScrollView style={{ backgroundColor: c.background }} contentContainerStyle={styles.page}>
-      <View style={styles.column}>
-        <View style={styles.hero}>
-          <Text role="heading" style={[styles.title, { color: c.text }]}>
-            Find the same product. Pay the lowest true total.
-          </Text>
-          <Text style={[styles.subtitle, { color: c.textMuted }]}>
-            Compare Shopee, Lazada, Taobao and AliExpress by the real cost in MYR.
-          </Text>
-        </View>
+    <Page>
+      {reachable === false && (
+        <Notice tone="danger">Can&apos;t reach the Pricee server at {API_URL}. Start the backend and try again.</Notice>
+      )}
+      {health?.demo_mode && <Notice tone="warning">Demo mode: results use sample data, not live marketplace prices.</Notice>}
+      {error && <Notice tone="danger">{error}</Notice>}
 
-        {server === 'down' && (
-          <Notice tone="danger">Can&apos;t reach the Pricee server at {API_URL}. Start the backend and try again.</Notice>
+      <View style={[styles.heroRow, wide && styles.heroRowWide]}>
+        <FadeInUp style={styles.heroMain}>
+          <HeroCarousel onLink={focusSearch} onPhoto={searchByPhoto} onAbout={() => router.push('/about')} />
+        </FadeInUp>
+        {wide && (
+          <FadeInUp delay={120} style={styles.heroSide}>
+            <SavingsPanel deals={deals} health={health} />
+          </FadeInUp>
         )}
-        {server === 'demo' && (
-          <Notice tone="warning">Demo mode: results use sample data, not live marketplace prices.</Notice>
-        )}
+      </View>
 
-        <Card>
-          <View style={[styles.tabs, { borderColor: c.border }]} role="tablist">
-            <TabButton label="Product link" icon="🔗" active={tab === 'link'} onPress={() => setTab('link')} />
-            <TabButton label="Image search" icon="images-outline" active={tab === 'image'} onPress={() => setTab('image')} />
-          </View>
-          {tab === 'link' ? <LinkSearch /> : <ImageSearch />}
-        </Card>
+      <View style={styles.section}>
+        <SectionTitle>Shop by category</SectionTitle>
+        <Grid minItemWidth={150} maxColumns={4}>
+          {CATEGORIES.map((cat, i) => (
+            <FadeInUp key={cat.id} delay={i * 60}>
+              <CategoryTile category={cat} selected={cat.id === category}
+                onPress={() => setCategory(cat.id === category ? undefined : cat.id)} />
+            </FadeInUp>
+          ))}
+        </Grid>
+      </View>
 
-        <View style={styles.platforms}>
-          <Text style={[styles.platformsLabel, { color: c.textMuted }]}>Compares across</Text>
-          <View style={styles.logoRow}>
-            {PLATFORM_ORDER.map((p) => (
-              <PlatformLogo key={p} platform={p} size={20} />
-            ))}
-          </View>
-        </View>
-
-        <View style={styles.features}>
-          {FEATURES.map((f) => (
-            <Card key={f.title} style={styles.feature}>
-              <Text style={styles.featureIcon} aria-hidden>
-                {f.icon}
-              </Text>
-              <Text style={[styles.featureTitle, { color: c.primary }]}>{f.title}</Text>
-              <Text style={[styles.featureText, { color: c.textMuted }]}>{f.text}</Text>
-            </Card>
+      <View style={styles.section}>
+        <SectionTitle>Popular to compare</SectionTitle>
+        <View style={styles.tabs} role="tablist">
+          <CategoryTab label="All" active={!category} onPress={() => setCategory(undefined)} />
+          {CATEGORIES.map((cat) => (
+            <CategoryTab key={cat.id} label={cat.label} active={cat.id === category} onPress={() => setCategory(cat.id)} />
           ))}
         </View>
-
-        <Text style={[styles.footnote, { color: c.textMuted }]}>
-          Prices, discounts and delivery fees change often. Always check the seller&apos;s page before you buy.
-        </Text>
+        {featured === null ? (
+          <Grid minItemWidth={160} maxColumns={6}>
+            {Array.from({ length: 6 }, (_, i) => <Skeleton key={i} style={styles.productSkeleton} />)}
+          </Grid>
+        ) : featured.length === 0 ? (
+          <Notice>
+            Products appear here once Pricee has compared or indexed some listings
+            {category ? ' in this category' : ''}. Paste a link or search by photo to get started.
+          </Notice>
+        ) : (
+          <Grid minItemWidth={160} maxColumns={6}>
+            {featured.map((p, i) => (
+              <FadeInUp key={`${p.platform}:${p.product_id}`} delay={Math.min(i, 8) * 40} style={styles.fill}>
+                <ProductCard product={p} loading={comparing === `${p.platform}:${p.product_id}`} onCompare={() => compare(p)} />
+              </FadeInUp>
+            ))}
+          </Grid>
+        )}
       </View>
-    </ScrollView>
+
+      <PromoStrip onPhoto={searchByPhoto} identifier={health?.photo_identifier} />
+
+      {deals.length > 0 && (
+        <View style={styles.section}>
+          <SectionTitle>Biggest savings found</SectionTitle>
+          <Grid minItemWidth={190} maxColumns={5}>
+            {[...deals].sort((a, b) => Number(b.saving_myr) - Number(a.saving_myr)).slice(0, 10).map((d, i) => (
+              <FadeInUp key={`${d.title}-${d.found_at}`} delay={i * 40} style={styles.fill}>
+                <DealCard deal={d} onPress={() => Linking.openURL(d.best_url)} />
+              </FadeInUp>
+            ))}
+          </Grid>
+        </View>
+      )}
+
+      <View style={styles.section}>
+        <SectionTitle>How it works</SectionTitle>
+        <Grid minItemWidth={250} maxColumns={3}>
+          <StepCard step={1} icon="link" title="Paste a link or a photo"
+            text="Use a Shopee or Lazada product link, or a photo of the item. Photos are identified for you." />
+          <StepCard step={2} icon="sparkles" title="AI finds the same product"
+            text="Pricee searches four marketplaces and matches photos, titles, specs and model codes." />
+          <StepCard step={3} icon="wallet" title="Pay the lowest true total"
+            text="Results are ranked by item price, vouchers, shipping, SST and currency, all in ringgit." />
+        </Grid>
+      </View>
+
+      <View style={[styles.section, styles.faq]}>
+        <SectionTitle>Frequently asked questions</SectionTitle>
+        {FAQ.map((item) => (
+          <Accordion key={item.q} title={item.q}>
+            <Text style={[styles.answer, { color: c.textMuted }]}>{item.a}</Text>
+          </Accordion>
+        ))}
+      </View>
+    </Page>
   );
 }
 
-function TabButton({ label, icon, active, onPress }: { label: string; icon: string; active: boolean; onPress: () => void }) {
+function CategoryTab({ label, active, onPress }: { label: string; active: boolean; onPress: () => void }) {
   const c = useColors();
   return (
-    <Pressable
-      role="tab"
-      accessibilityState={{ selected: active }}
-      onPress={onPress}
-      style={[styles.tab, active && { borderBottomColor: c.primary }]}>
-      <Text style={[styles.tabLabel, { color: active ? c.primary : c.textMuted }]}>
-        {icon} {label}
-      </Text>
+    <Pressable role="tab" accessibilityState={{ selected: active }} onPress={onPress}
+      style={[styles.tab, { backgroundColor: active ? c.primary : c.surface, borderColor: active ? c.primary : c.border }]}>
+      <Text style={[styles.tabText, { color: active ? c.onPrimary : c.text }]}>{label}</Text>
     </Pressable>
   );
 }
 
+/** Beside the hero: savings found by recent comparisons, or the platforms Pricee is searching right now. */
+function SavingsPanel({ deals, health }: { deals: Deal[]; health: ReturnType<typeof useHealth>['health'] }) {
+  const c = useColors();
+  return (
+    <View style={[styles.panel, { backgroundColor: c.surface, borderColor: c.border }]}>
+      <View style={styles.panelHeader}>
+        <View style={[styles.liveDot, { backgroundColor: c.sale }]} />
+        <Text style={[styles.panelTitle, { color: c.text }]}>{deals.length ? 'Live savings' : 'Searching now'}</Text>
+      </View>
+      {deals.slice(0, 3).map((d, i) => (
+        <FadeInUp key={`${d.title}-${d.found_at}`} delay={i * 80}>
+          <Pressable onPress={() => Linking.openURL(d.best_url)} style={styles.ticker} accessibilityRole="link">
+            {d.image_url ? <Image source={d.image_url} style={styles.tickerImage} contentFit="cover" accessibilityLabel="" />
+              : <View style={[styles.tickerImage, { backgroundColor: c.surfaceMuted }]} />}
+            <View style={styles.flex}>
+              <Text numberOfLines={1} style={[styles.tickerTitle, { color: c.text }]}>{d.title}</Text>
+              <View style={styles.tickerRow}>
+                <Text style={[styles.tickerSave, { color: c.sale }]}>-{formatRM(toSen(d.saving_myr))}</Text>
+                <PlatformLogo platform={d.best_platform} size={12} />
+              </View>
+            </View>
+          </Pressable>
+        </FadeInUp>
+      ))}
+      {deals.length < 3 && (
+        <>
+          {deals.length > 0 && (
+            <Text style={[styles.panelSub, { color: c.textMuted }]}>SEARCHING NOW</Text>
+          )}
+          {PLATFORM_ORDER.map((p) => {
+            const s = health?.platforms?.[p];
+            const ok = s?.connected && s.last_state !== 'failed' && s.last_state !== 'timeout';
+            return (
+              <View key={p} style={styles.statusRow}>
+                <PlatformLogo platform={p} size={16} />
+                <Text style={[styles.statusText, { color: ok ? c.success : c.textMuted }]}>
+                  {!s ? '…' : !s.connected ? 'Not connected' : ok ? 'Live prices' : 'Needs a check'}
+                </Text>
+              </View>
+            );
+          })}
+          <Text style={[styles.panelNote, { color: c.textMuted }]}>
+            Savings found by comparisons appear here.
+          </Text>
+        </>
+      )}
+    </View>
+  );
+}
+
+function PromoStrip({ onPhoto, identifier }: { onPhoto: () => void; identifier?: 'google' | 'local' }) {
+  const c = useColors();
+  const wide = useWindowDimensions().width >= 760;
+  return (
+    <View style={[styles.promo, { backgroundColor: c.forest }, wide && styles.promoWide]}>
+      <View style={[styles.promoText, wide && styles.flex]}>
+        <View style={[styles.promoBadge, { backgroundColor: c.primary }]}>
+          <Ionicons name="camera" size={14} color="#FFFFFF" aria-hidden />
+          <Text style={styles.promoBadgeText}>PHOTO SEARCH</Text>
+        </View>
+        <Text style={styles.promoTitle}>Seen it somewhere? Snap it and compare.</Text>
+        <Text style={styles.promoBody}>
+          {identifier === 'google'
+            ? 'Your photo is identified with Google Cloud Vision, then matched across four marketplaces.'
+            : 'Your photo is identified with Pricee\'s image index and AI, then matched across four marketplaces.'}
+          {' '}The photo is used for that search only.
+        </Text>
+        <View style={styles.promoCta}>
+          <Button label="Search by photo" icon="camera-outline" variant="light" size="lg" onPress={onPhoto} />
+        </View>
+      </View>
+      <Image source={require('@/assets/hero/watch.jpg')} contentFit="cover" accessibilityLabel=""
+        style={[styles.promoImage, wide ? styles.promoImageWide : styles.promoImageNarrow]} />
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
-  page: { paddingHorizontal: space.lg, paddingVertical: space.xl, alignItems: 'center' },
-  column: { width: '100%', maxWidth: 880, gap: space.lg },
-  hero: { gap: space.sm },
-  title: { fontSize: 28, fontWeight: '800', lineHeight: 34 },
-  subtitle: { fontSize: 16, lineHeight: 22 },
-  tabs: { flexDirection: 'row', borderBottomWidth: 1, marginBottom: space.xs },
-  tab: { paddingVertical: space.md, paddingHorizontal: space.lg, borderBottomWidth: 3, borderBottomColor: 'transparent' },
-  tabLabel: { fontSize: 15, fontWeight: '700' },
-  platforms: { gap: space.sm },
-  platformsLabel: { fontSize: 13 },
-  logoRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: space.lg },
-  features: { flexDirection: 'row', flexWrap: 'wrap', gap: space.md },
-  feature: { flexGrow: 1, flexBasis: 190, gap: space.xs, borderRadius: radius.md },
-  featureIcon: { fontSize: 22 },
-  featureTitle: { fontSize: 15, fontWeight: '700' },
-  featureText: { fontSize: 13, lineHeight: 18 },
-  footnote: { fontSize: 12, textAlign: 'center' },
+  flex: { flex: 1, minWidth: 0 },
+  fill: { height: '100%' },
+  heroRow: { gap: space.lg },
+  heroRowWide: { flexDirection: 'row' },
+  heroMain: { flex: 1, minWidth: 0 },
+  heroSide: { width: 300 },
+  section: { gap: space.md },
+  tabs: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
+  tab: { paddingHorizontal: space.lg, paddingVertical: 8, borderRadius: radius.pill, borderWidth: 1 },
+  tabText: { fontSize: 14, fontWeight: '700' },
+  productSkeleton: { height: 260, borderRadius: radius.lg },
+  faq: { maxWidth: 860, width: '100%', alignSelf: 'center' },
+  answer: { fontSize: 14, lineHeight: 21 },
+  panel: { flex: 1, borderWidth: 1, borderRadius: radius.xl, padding: space.lg, gap: space.md },
+  panelHeader: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  liveDot: { width: 8, height: 8, borderRadius: 4 },
+  panelTitle: { fontSize: 17, fontWeight: '800' },
+  panelNote: { fontSize: 13, lineHeight: 19, marginTop: 'auto' },
+  panelSub: { fontSize: 11, fontWeight: '800', letterSpacing: 1, marginTop: space.sm },
+  ticker: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  tickerImage: { width: 48, height: 48, borderRadius: radius.md },
+  tickerTitle: { fontSize: 13, fontWeight: '600' },
+  tickerRow: { flexDirection: 'row', alignItems: 'center', gap: space.sm, marginTop: 2 },
+  tickerSave: { fontSize: 14, fontWeight: '900' },
+  statusRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 4 },
+  statusText: { fontSize: 13, fontWeight: '700' },
+  promo: { borderRadius: radius.xl, overflow: 'hidden' },
+  promoWide: { flexDirection: 'row', alignItems: 'stretch' },
+  promoText: { padding: space.xxl, gap: space.md },
+  promoBadge: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', paddingHorizontal: space.md,
+    paddingVertical: 5, borderRadius: radius.pill },
+  promoBadgeText: { color: '#FFFFFF', fontSize: 12, fontWeight: '800', letterSpacing: 1 },
+  promoTitle: { color: '#FFFFFF', fontSize: 28, lineHeight: 34, fontWeight: '900', letterSpacing: -0.5 },
+  promoBody: { color: 'rgba(255,255,255,0.85)', fontSize: 15, lineHeight: 22, maxWidth: 520 },
+  promoCta: { flexDirection: 'row', marginTop: space.sm },
+  promoImage: { backgroundColor: '#E5E7EB' },
+  promoImageWide: { width: '40%', minHeight: 280 },
+  promoImageNarrow: { width: '100%', height: 200 },
 });

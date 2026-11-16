@@ -1,3 +1,4 @@
+import { Ionicons } from '@expo/vector-icons';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
@@ -27,10 +28,16 @@ export function VoucherPanel({ platforms, vouchers, onChange }: {
         accessibilityState={{ expanded: open }}
         onPress={() => setOpen(!open)}
         style={styles.header}>
-        <Text role="heading" style={[styles.title, { color: c.text }]}>
-          🎟 My vouchers{active ? ` (${active})` : ''}
-        </Text>
-        <Text style={{ color: c.primary }}>{open ? 'Hide ▲' : 'Add ▼'}</Text>
+        <View style={styles.titleRow}>
+          <Ionicons name="ticket-outline" size={18} color={c.primary} aria-hidden />
+          <Text role="heading" style={[styles.title, { color: c.text }]}>
+            My vouchers{active ? ` (${active})` : ''}
+          </Text>
+        </View>
+        <View style={styles.titleRow}>
+          <Text style={{ color: c.primary, fontWeight: '700' }}>{open ? 'Hide' : 'Add'}</Text>
+          <Ionicons name={open ? 'chevron-up' : 'chevron-down'} size={16} color={c.primary} aria-hidden />
+        </View>
       </Pressable>
       {open && (
         <View style={styles.body}>
@@ -81,6 +88,7 @@ function VoucherInput({ platform, sen, onChange }: { platform: PlatformId; sen: 
 
 const styles = StyleSheet.create({
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  titleRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   title: { fontSize: 16, fontWeight: '700' },
   body: { gap: space.md },
   help: { fontSize: 13, lineHeight: 18 },

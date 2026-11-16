@@ -1,73 +1,135 @@
+import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
-import { StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 
+import type { PickedImage } from '@/api/client';
 import type { SourceProduct } from '@/api/types';
 import { openListing } from '@/lib/openListing';
+import { startPhotoComparison } from '@/lib/photos';
 import { PLATFORMS } from '@/lib/platforms';
 import { radius, space, useColors } from '@/theme';
 
-import { Button, Card } from './ui';
+import { FadeInUp } from './motion';
+import { Button, Card, Notice } from './ui';
 
-export function SourceCard({ source, onRefresh, refreshing }: {
+/** What is being compared: the linked product, or the shopper's photo and how it was identified. */
+export function SourceCard({ source, photo, onRefresh, refreshing, children }: {
   source: SourceProduct;
+  photo?: PickedImage;
   onRefresh?: () => void;
   refreshing?: boolean;
+  children?: React.ReactNode; // e.g. the platform progress
 }) {
   const c = useColors();
   const platform = source.platform;
+  const isPhoto = source.input_type === 'image';
+  const image = isPhoto && photo ? photo.uri : source.image_url;
+  const [retrying, setRetrying] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  const tryName = async (name: string) => {
+    if (!photo) return;
+    setRetrying(name);
+    setError(null);
+    try {
+      await startPhotoComparison(photo, name, true);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setRetrying(null);
+    }
+  };
+
   return (
     <Card style={styles.card}>
-      <View style={[styles.imageBox, { backgroundColor: c.surfaceMuted }]}>
-        {source.image_url ? (
-          <Image source={source.image_url} contentFit="contain" style={styles.image} accessibilityLabel={source.title} />
-        ) : (
-          <Text style={{ color: c.textMuted, fontSize: 28 }} aria-hidden>
-            🛍
+      <View style={styles.top}>
+        <View style={[styles.imageBox, { backgroundColor: '#FFFFFF', borderColor: c.border }]}>
+          {image ? (
+            <Image source={image} contentFit="contain" style={styles.image} accessibilityLabel={isPhoto ? 'Your photo' : source.title} />
+          ) : (
+            <Ionicons name={isPhoto ? 'image-outline' : 'cube-outline'} size={40} color={c.textMuted} />
+          )}
+          {isPhoto && (
+            <View style={[styles.photoBadge, { backgroundColor: c.primary }]}>
+              <Ionicons name="camera" size={12} color="#FFFFFF" aria-hidden />
+              <Text style={styles.photoBadgeText}>YOUR PHOTO</Text>
+            </View>
+          )}
+        </View>
+        <View style={styles.body}>
+          <Text style={[styles.caption, { color: c.textMuted }]}>
+            {isPhoto ? 'Comparing what is in your photo' : `Comparing your ${platform ? PLATFORMS[platform].name : ''} link`}
           </Text>
-        )}
-      </View>
-      <View style={styles.body}>
-        <Text style={[styles.caption, { color: c.textMuted }]}>
-          {source.input_type === 'image' ? 'From your photo' : 'Comparing'}
-        </Text>
-        <Text style={[styles.title, { color: c.text }]} numberOfLines={3}>
-          {source.title}
-        </Text>
-        {source.brand_model ? (
-          <Text style={[styles.caption, { color: c.textMuted }]}>{source.brand_model}</Text>
-        ) : null}
-        {source.note ? <Text style={[styles.caption, { color: c.primary }]}>📷 {source.note}</Text> : null}
-        <View style={styles.actions}>
-          {platform && source.product_url ? (
-            <Button
-              variant="outline"
-              label={`View on ${PLATFORMS[platform].name}`}
-              icon="open-outline"
-              onPress={() => openListing(platform, source.product_url!)}
-            />
+          <Text role="heading" style={[styles.title, { color: c.text }]} numberOfLines={3}>{source.title}</Text>
+          {source.brand_model ? (
+            <Text style={[styles.brand, { color: c.textMuted }]}>Brand: {source.brand_model}</Text>
           ) : null}
-          {onRefresh ? (
-            <Button
-              variant="outline"
-              label="Refresh prices"
-              icon="refresh"
-              loading={refreshing}
-              onPress={onRefresh}
-              accessibilityHint="Fetches live prices again instead of using prices from the last hour"
-            />
+          {source.note ? (
+            <View style={styles.noteRow}>
+              <Ionicons name={isPhoto ? 'scan-outline' : 'information-circle-outline'} size={15} color={c.primary} aria-hidden />
+              <Text style={[styles.note, { color: c.primary }]}>{source.note}</Text>
+            </View>
           ) : null}
+          <View style={styles.actions}>
+            {platform && source.product_url ? (
+              <Button variant="outline" size="sm" label={`View on ${PLATFORMS[platform].name}`} icon="open-outline"
+                onPress={() => openListing(platform, source.product_url!)} />
+            ) : null}
+            {onRefresh ? (
+              <Button variant="outline" size="sm" label="Refresh prices" icon="refresh" loading={refreshing}
+                onPress={onRefresh}
+                accessibilityHint="Fetches live prices again instead of using prices from the last hour" />
+            ) : null}
+          </View>
         </View>
       </View>
+
+      {isPhoto && source.alternatives.length > 0 && photo && (
+        <View style={styles.alternatives}>
+          <Text style={[styles.altLabel, { color: c.text }]}>Not right? Try:</Text>
+          <View style={styles.chips}>
+            {source.alternatives.map((name, i) => (
+              <FadeInUp key={name} delay={i * 70}>
+                <Pressable accessibilityRole="button" accessibilityLabel={`Search for ${name} instead`}
+                  disabled={retrying !== null} onPress={() => tryName(name)}
+                  style={({ pressed }) => [styles.chip, { borderColor: c.primary,
+                    backgroundColor: pressed ? c.primarySoft : c.surface }]}>
+                  {retrying === name ? <ActivityIndicator size="small" color={c.primary} />
+                    : <Ionicons name="search" size={13} color={c.primary} aria-hidden />}
+                  <Text style={[styles.chipText, { color: c.primary }]} numberOfLines={1}>{name}</Text>
+                </Pressable>
+              </FadeInUp>
+            ))}
+          </View>
+        </View>
+      )}
+      {error && <Notice tone="danger">{error}</Notice>}
+      {children}
     </Card>
   );
 }
 
 const styles = StyleSheet.create({
-  card: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' },
-  imageBox: { width: 96, height: 96, borderRadius: radius.md, alignItems: 'center', justifyContent: 'center' },
-  image: { width: 88, height: 88 },
-  body: { flex: 1, minWidth: 200, gap: space.xs },
-  caption: { fontSize: 13 },
-  title: { fontSize: 17, fontWeight: '700' },
-  actions: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, marginTop: space.sm },
+  card: { gap: space.lg },
+  top: { flexDirection: 'row', flexWrap: 'wrap', gap: space.lg },
+  imageBox: { width: 132, height: 132, borderRadius: radius.lg, borderWidth: 1, alignItems: 'center',
+    justifyContent: 'center', overflow: 'hidden' },
+  image: { width: '100%', height: '100%' },
+  photoBadge: { position: 'absolute', bottom: 6, left: 6, flexDirection: 'row', alignItems: 'center', gap: 4,
+    paddingHorizontal: 6, paddingVertical: 2, borderRadius: radius.pill },
+  photoBadgeText: { color: '#FFFFFF', fontSize: 10, fontWeight: '800', letterSpacing: 0.5 },
+  body: { flex: 1, minWidth: 220, gap: 6 },
+  caption: { fontSize: 13, fontWeight: '600' },
+  title: { fontSize: 19, lineHeight: 25, fontWeight: '800' },
+  brand: { fontSize: 13 },
+  noteRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 6 },
+  note: { flex: 1, fontSize: 13, fontWeight: '600' },
+  actions: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, marginTop: space.xs },
+  alternatives: { gap: space.sm },
+  altLabel: { fontSize: 14, fontWeight: '700' },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
+  chip: { flexDirection: 'row', alignItems: 'center', gap: 6, borderWidth: 1, borderRadius: radius.pill,
+    paddingHorizontal: space.md, paddingVertical: 7, maxWidth: 320 },
+  chipText: { fontSize: 13, fontWeight: '700' },
 });

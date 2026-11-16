@@ -1,71 +1,116 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { Image } from 'expo-image';
+import { StyleSheet, Text, View } from 'react-native';
 
+import type { PlatformId } from '@/api/types';
 import { formatRM } from '@/lib/money';
 import { openListing } from '@/lib/openListing';
 import { PLATFORMS } from '@/lib/platforms';
 import type { ResultView } from '@/lib/ranking';
-import { space, useColors } from '@/theme';
+import { radius, space, useColors } from '@/theme';
 
 import { CostBreakdown } from './CostBreakdown';
 import { MatchBadge } from './MatchBadge';
+import { HoverCard, Skeleton } from './motion';
 import { PlatformLogo } from './PlatformLogo';
-import { rankLabel } from './ResultsTable';
-import { Button, Card } from './ui';
+import { Button, RankBadge, Tag } from './ui';
 
-/** Narrow-screen result: summary card that expands into its cost breakdown. */
-export function ResultCard({ view, expanded, onToggle }: {
+/** A result as a storefront product card: photo, rank, platform, true total, match; breakdown on demand. */
+export function ResultCard({ view, selected, expanded, onSelect }: {
   view: ResultView;
-  expanded: boolean;
-  onToggle: () => void;
+  selected: boolean;
+  expanded: boolean; // show the breakdown inside the card (phones)
+  onSelect: () => void;
 }) {
   const c = useColors();
   const name = PLATFORMS[view.listing.platform].name;
+  const { cost } = view;
+  const borderColor = view.isBestDeal ? c.success : selected ? c.primary : c.border;
   return (
-    <Card style={[view.isBestDeal && { borderColor: c.success }, view.match.low_confidence && styles.dimmed]}>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityState={{ expanded }}
-        accessibilityLabel={`Rank ${view.rank}, ${name}, true total ${formatRM(view.cost.totalSen)}`}
-        accessibilityHint={expanded ? 'Hides the cost breakdown' : 'Shows the cost breakdown'}
-        onPress={onToggle}
-        style={styles.summary}>
-        <Text style={[styles.rank, { color: c.text }]}>{rankLabel(view.rank)}</Text>
-        <View style={styles.middle}>
-          <PlatformLogo platform={view.listing.platform} size={18} />
-          <Text style={[styles.title, { color: c.textMuted }]} numberOfLines={2}>
-            {view.listing.title}
-          </Text>
-          <MatchBadge match={view.match} isSource={view.isSource} />
+    // Not a button itself (it contains buttons); clicking anywhere selects it, and "Details" does the same by keyboard.
+    <HoverCard onPress={onSelect} accessible={false}
+      style={[styles.card, { backgroundColor: c.surface, borderColor, borderWidth: view.isBestDeal || selected ? 2 : 1 },
+        view.match.low_confidence && styles.dimmed]}>
+      <View style={[styles.imageBox, { backgroundColor: '#FFFFFF' }]}>
+        {view.listing.image_url ? (
+          <Image source={view.listing.image_url} contentFit="contain" style={styles.image} transition={200}
+            accessibilityLabel={view.listing.title} />
+        ) : (
+          <Ionicons name="cube-outline" size={40} color={c.textMuted} />
+        )}
+        <View style={styles.rank}><RankBadge rank={view.rank} /></View>
+        {view.isBestDeal && <View style={styles.best}><Tag tone="success" icon="trophy" label="Best deal" /></View>}
+        {view.isSource && !view.isBestDeal && <View style={styles.best}><Tag label="Your link" /></View>}
+      </View>
+      <View style={styles.body}>
+        <PlatformLogo platform={view.listing.platform} size={15} />
+        <Text style={[styles.title, { color: c.text }]} numberOfLines={2}>{view.listing.title}</Text>
+        <Text style={[styles.total, { color: view.isBestDeal ? c.success : c.text }]}>{formatRM(cost.totalSen)}</Text>
+        <Text style={[styles.small, { color: c.textMuted }]} numberOfLines={2}>
+          Item {formatRM(cost.afterDiscountSen)} · Ship {formatRM(cost.shippingSen)}
+          {cost.shippingEstimated ? ' (est.)' : ''} · SST {formatRM(cost.sstSen)}
+        </Text>
+        <MatchBadge match={view.match} isSource={view.isSource} />
+        {expanded && (
+          <View style={[styles.details, { borderColor: c.border }]}>
+            <CostBreakdown view={view} showTitle={false} />
+          </View>
+        )}
+        <View style={styles.actions}>
+          <Button size="sm" variant={view.isBestDeal ? 'success' : 'outline'} label={`Buy on ${name}`} icon="open-outline"
+            onPress={() => openListing(view.listing.platform, view.listing.product_url)} />
+          <Button size="sm" variant="ghost" label={expanded ? 'Hide' : 'Details'}
+            icon={expanded ? 'chevron-up' : 'receipt-outline'} onPress={onSelect}
+            accessibilityHint={`Shows how the ${formatRM(cost.totalSen)} true total is made up`} />
         </View>
-        <View style={styles.right}>
-          <Text style={[styles.total, { color: view.isBestDeal ? c.success : c.text }]}>{formatRM(view.cost.totalSen)}</Text>
-          <Text style={[styles.small, { color: c.textMuted }]}>true total</Text>
-          <Text style={[styles.small, { color: c.primary }]}>{expanded ? 'Hide ▲' : 'Details ▼'}</Text>
-        </View>
-      </Pressable>
-      {expanded && (
-        <View style={styles.details}>
-          <CostBreakdown view={view} showTitle={false} />
-          <Button
-            variant={view.isBestDeal ? 'success' : 'outline'}
-            label={`Buy on ${name}`}
-            icon="open-outline"
-            onPress={() => openListing(view.listing.platform, view.listing.product_url)}
-          />
-        </View>
-      )}
-    </Card>
+      </View>
+    </HoverCard>
+  );
+}
+
+/** Placeholder card while a platform is still searching. */
+export function ResultSkeleton() {
+  const c = useColors();
+  return (
+    <View style={[styles.card, { backgroundColor: c.surface, borderColor: c.border }]}>
+      <Skeleton style={styles.skeletonImage} />
+      <View style={styles.body}>
+        <Skeleton style={{ height: 14, width: '40%' }} />
+        <Skeleton style={{ height: 14, width: '90%' }} />
+        <Skeleton style={{ height: 22, width: '50%' }} />
+        <Skeleton style={{ height: 12, width: '70%' }} />
+      </View>
+    </View>
+  );
+}
+
+/** A platform that couldn't be searched, explained instead of silently missing. */
+export function BlockedCard({ platform, message }: { platform: PlatformId; message: string }) {
+  const c = useColors();
+  return (
+    <View style={[styles.card, styles.blocked, { backgroundColor: c.warningSoft, borderColor: c.warningSoft }]}>
+      <Ionicons name="shield-checkmark-outline" size={30} color={c.warning} />
+      <PlatformLogo platform={platform} size={18} />
+      <Text style={[styles.blockedText, { color: c.warning }]}>{message}</Text>
+      <Text style={[styles.small, { color: c.textMuted }]}>The other platforms are still compared.</Text>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  summary: { flexDirection: 'row', gap: space.md, alignItems: 'flex-start' },
-  rank: { fontSize: 22, width: 32, textAlign: 'center' },
-  middle: { flex: 1, gap: space.xs },
-  title: { fontSize: 13 },
-  right: { alignItems: 'flex-end', gap: 2 },
-  total: { fontSize: 18, fontWeight: '800', fontVariant: ['tabular-nums'] },
-  small: { fontSize: 12 },
-  details: { gap: space.md, paddingTop: space.sm },
-  dimmed: { opacity: 0.8 },
+  card: { borderRadius: radius.lg, overflow: 'hidden', height: '100%' },
+  dimmed: { opacity: 0.85 },
+  imageBox: { width: '100%', aspectRatio: 1.15, padding: space.md, alignItems: 'center', justifyContent: 'center' },
+  image: { width: '100%', height: '100%' },
+  rank: { position: 'absolute', top: 8, left: 8 },
+  best: { position: 'absolute', top: 10, right: 8 },
+  body: { padding: space.md, gap: 6, flex: 1 },
+  title: { fontSize: 13, lineHeight: 18, minHeight: 36 },
+  total: { fontSize: 22, fontWeight: '900', fontVariant: ['tabular-nums'] },
+  small: { fontSize: 12, lineHeight: 17 },
+  details: { borderTopWidth: 1, paddingTop: space.sm, marginTop: space.xs },
+  actions: { marginTop: 'auto', paddingTop: space.sm, flexDirection: 'row', flexWrap: 'wrap', gap: space.xs },
+  skeletonImage: { width: '100%', aspectRatio: 1.15, borderRadius: 0 },
+  blocked: { borderWidth: 1, padding: space.lg, gap: space.sm, alignItems: 'flex-start', justifyContent: 'center' },
+  blockedText: { fontSize: 14, fontWeight: '700', lineHeight: 20 },
 });

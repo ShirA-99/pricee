@@ -1,29 +1,41 @@
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
+import { Platform, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
-import { ThemePreferenceProvider, useColors, useScheme } from '@/theme';
+import { BottomNav } from '@/components/shell/BottomNav';
+import { Header } from '@/components/shell/Header';
+import { ThemePreferenceProvider, useColors, useScheme, WIDE_BREAKPOINT } from '@/theme';
 
-function ThemedStack() {
+/** Storefront shell: header and category nav on top, pages in a stack, bottom nav on phones. */
+function Shell() {
   const scheme = useScheme();
   const c = useColors();
+  const narrow = useWindowDimensions().width < WIDE_BREAKPOINT;
   return (
     <ThemeProvider value={scheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack
-        screenOptions={{
-          headerStyle: { backgroundColor: c.surface },
-          headerTintColor: c.primary,
-          headerTitleStyle: { color: c.text, fontWeight: '700' },
-          contentStyle: { backgroundColor: c.background },
-        }}>
-        <Stack.Screen name="index" options={{ title: 'Pricee' }} />
-      </Stack>
+      <SafeAreaView edges={['top']} style={[styles.root, { backgroundColor: c.surface }]}>
+        <Header />
+        <View style={[styles.body, { backgroundColor: c.background }]}>
+          <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: c.background },
+            animation: Platform.OS === 'web' ? 'none' : 'slide_from_right' }} />
+        </View>
+        {narrow && <BottomNav />}
+      </SafeAreaView>
     </ThemeProvider>
   );
 }
 
 export default function RootLayout() {
   return (
-    <ThemePreferenceProvider>
-      <ThemedStack />
-    </ThemePreferenceProvider>
+    <SafeAreaProvider>
+      <ThemePreferenceProvider>
+        <Shell />
+      </ThemePreferenceProvider>
+    </SafeAreaProvider>
   );
 }
+
+const styles = StyleSheet.create({
+  root: { flex: 1 },
+  body: { flex: 1 },
+});

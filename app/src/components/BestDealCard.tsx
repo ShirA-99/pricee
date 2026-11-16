@@ -1,16 +1,20 @@
+import { Ionicons } from '@expo/vector-icons';
+import { Image } from 'expo-image';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { formatRM } from '@/lib/money';
 import { openListing } from '@/lib/openListing';
 import { PLATFORMS } from '@/lib/platforms';
 import type { ResultView } from '@/lib/ranking';
-import { space, useColors } from '@/theme';
+import { radius, shadow, space, useColors } from '@/theme';
 
 import { MatchBadge } from './MatchBadge';
+import { CountUp, Pulse } from './motion';
 import { PlatformLogo } from './PlatformLogo';
-import { Button, Card, Tag } from './ui';
+import { Button, Tag } from './ui';
 
-/** The cheapest *strong* match. Cheaper possible matches are pointed out, never headlined. */
+/** The cheapest *strong* match, with the saving against the shopper's link. Cheaper possible matches are pointed
+ * out, never headlined. The total counts up and the card pulses when a better deal arrives. */
 export function BestDealCard({ best, source, cheaperPossible, searching }: {
   best: ResultView | undefined;
   source: ResultView | undefined;
@@ -19,21 +23,27 @@ export function BestDealCard({ best, source, cheaperPossible, searching }: {
 }) {
   const c = useColors();
   const checkBelow = cheaperPossible > 0 && (
-    <Text style={{ color: c.warning }}>
-      {cheaperPossible === 1 ? '1 cheaper possible match' : `${cheaperPossible} cheaper possible matches`} below:
-      check it&apos;s the same model before buying.
-    </Text>
+    <View style={styles.checkRow}>
+      <Ionicons name="alert-circle-outline" size={16} color={c.warning} aria-hidden />
+      <Text style={[styles.check, { color: c.warning }]}>
+        {cheaperPossible === 1 ? '1 cheaper possible match' : `${cheaperPossible} cheaper possible matches`} below:
+        check it&apos;s the same model before buying.
+      </Text>
+    </View>
   );
 
   if (!best) {
     return (
-      <Card style={{ borderColor: c.border }}>
-        <Text style={[styles.heading, { color: c.text }]}>🏆 Best deal</Text>
+      <View style={[styles.card, { backgroundColor: c.surface, borderColor: c.border }, shadow(c)]}>
+        <View style={styles.heading}>
+          <Ionicons name="trophy-outline" size={20} color={c.textMuted} />
+          <Text style={[styles.headingText, { color: c.text }]}>Best deal</Text>
+        </View>
         <Text style={{ color: c.textMuted }}>
           {searching ? 'Looking for the lowest true total…' : 'No strong match was found, so nothing is recommended.'}
         </Text>
         {checkBelow}
-      </Card>
+      </View>
     );
   }
 
@@ -42,50 +52,65 @@ export function BestDealCard({ best, source, cheaperPossible, searching }: {
   const name = PLATFORMS[best.listing.platform].name;
 
   return (
-    <Card style={{ borderColor: c.success, backgroundColor: c.successSoft }}>
-      <Text role="heading" style={[styles.heading, { color: c.success }]}>
-        🏆 {searching ? 'Cheapest so far' : 'Best deal'}
-      </Text>
-      <View style={styles.platformRow}>
-        <PlatformLogo platform={best.listing.platform} size={24} />
-        {searching && <Tag label="Still searching" />}
+    <Pulse trigger={best.key + best.cost.totalSen}>
+      <View style={[styles.card, { backgroundColor: c.surface, borderColor: c.success, borderWidth: 2 }, shadow(c, true)]}>
+        <View style={[styles.banner, { backgroundColor: c.success }]}>
+          <Ionicons name="trophy" size={18} color="#FFFFFF" aria-hidden />
+          <Text role="heading" style={styles.bannerText}>{searching ? 'Cheapest so far' : 'Best deal'}</Text>
+          {searching && <Tag label="Still searching" />}
+        </View>
+        <View style={styles.product}>
+          {best.listing.image_url && (
+            <Image source={best.listing.image_url} contentFit="contain" style={styles.thumb} accessibilityLabel="" />
+          )}
+          <View style={styles.flex}>
+            <PlatformLogo platform={best.listing.platform} size={18} />
+            <Text style={[styles.title, { color: c.text }]} numberOfLines={2}>{best.listing.title}</Text>
+          </View>
+        </View>
+        <View style={styles.tags}>
+          <Tag tone="success" icon="pricetag" label="Lowest true total" />
+          <MatchBadge match={best.match} isSource={best.isSource} />
+        </View>
+        <CountUp value={best.cost.totalSen} format={formatRM} style={[styles.total, { color: c.success }]} />
+        {best.cost.myVoucherSen > 0 && <Text style={{ color: c.textMuted }}>Includes your voucher</Text>}
+        {saving > 0 && source?.listing.platform && (
+          <View style={[styles.save, { backgroundColor: c.successSoft }]}>
+            <Text style={[styles.saveText, { color: c.text }]}>
+              You save{' '}
+              <CountUp value={saving} format={formatRM} style={[styles.saveAmount, { color: c.sale }]} /> ({savingPercent}%)
+              {' '}vs your {PLATFORMS[source.listing.platform].name} link
+            </Text>
+          </View>
+        )}
+        {best.isSource && !searching && (
+          <Text style={{ color: c.text }}>Your link is the cheapest strong match found.</Text>
+        )}
+        {checkBelow}
+        <Button variant="success" size="lg" label={`Buy on ${name}`} icon="open-outline"
+          onPress={() => openListing(best.listing.platform, best.listing.product_url)}
+          accessibilityHint={`Opens this product in the ${name} app or website`} />
       </View>
-      <Text style={[styles.title, { color: c.text }]} numberOfLines={2}>
-        {best.listing.title}
-      </Text>
-      <View style={styles.tags}>
-        <Tag tone="success" label="Lowest true total" />
-        <MatchBadge match={best.match} isSource={best.isSource} />
-      </View>
-      <Text style={[styles.total, { color: c.success }]} accessibilityLabel={`True total ${formatRM(best.cost.totalSen)}`}>
-        {formatRM(best.cost.totalSen)}
-      </Text>
-      {best.cost.myVoucherSen > 0 && <Text style={{ color: c.textMuted }}>Includes your voucher</Text>}
-      {saving > 0 && source?.listing.platform && (
-        <Text style={{ color: c.text }}>
-          You save <Text style={{ color: c.success, fontWeight: '700' }}>{formatRM(saving)}</Text> ({savingPercent}%)
-          vs your {PLATFORMS[source.listing.platform].name} link
-        </Text>
-      )}
-      {best.isSource && !searching && (
-        <Text style={{ color: c.text }}>Your link is the cheapest strong match found.</Text>
-      )}
-      {checkBelow}
-      <Button
-        variant="success"
-        label={`Buy on ${name}`}
-        icon="open-outline"
-        onPress={() => openListing(best.listing.platform, best.listing.product_url)}
-        accessibilityHint={`Opens this product in the ${name} app or website`}
-      />
-    </Card>
+    </Pulse>
   );
 }
 
 const styles = StyleSheet.create({
-  heading: { fontSize: 18, fontWeight: '800' },
-  platformRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.sm },
-  title: { fontSize: 14 },
+  card: { borderWidth: 1, borderRadius: radius.lg, padding: space.lg, gap: space.md, overflow: 'hidden' },
+  heading: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  headingText: { fontSize: 18, fontWeight: '800' },
+  banner: { flexDirection: 'row', alignItems: 'center', gap: space.sm, marginHorizontal: -space.lg,
+    marginTop: -space.lg, paddingHorizontal: space.lg, paddingVertical: space.sm + 2 },
+  bannerText: { color: '#FFFFFF', fontSize: 16, fontWeight: '900', flex: 1 },
+  product: { flexDirection: 'row', gap: space.md, alignItems: 'center' },
+  thumb: { width: 64, height: 64, borderRadius: radius.md, backgroundColor: '#FFFFFF' },
+  flex: { flex: 1, minWidth: 0, gap: 4 },
+  title: { fontSize: 14, lineHeight: 19 },
   tags: { flexDirection: 'row', flexWrap: 'wrap', gap: space.xs },
-  total: { fontSize: 32, fontWeight: '800', fontVariant: ['tabular-nums'] },
+  total: { fontSize: 36, fontWeight: '900', fontVariant: ['tabular-nums'], letterSpacing: -0.5 },
+  save: { borderRadius: radius.md, padding: space.sm + 2 },
+  saveText: { fontSize: 14, lineHeight: 20 },
+  saveAmount: { fontWeight: '900' },
+  checkRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 6 },
+  check: { flex: 1, fontSize: 13, lineHeight: 18 },
 });
