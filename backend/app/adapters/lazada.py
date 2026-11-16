@@ -5,10 +5,14 @@ Product: page data from `window.__moduleData__` plus the rendered sale/original 
 shop-voucher text.
 """
 
+import asyncio
 import re
 from decimal import Decimal
 from typing import Any
 from urllib.parse import quote_plus
+
+from playwright.async_api import Page
+from playwright.async_api import TimeoutError as PlaywrightTimeout
 
 from app.adapters.base import AdapterError, PlatformAdapter, SearchQuery
 from app.adapters.browser import BrowserPool
@@ -140,6 +144,17 @@ def parse_product(raw: dict[str, Any]) -> ProductListing:
     )
 
 
+async def _explain(page: Page, fallback: str) -> AdapterError:
+    """A verification (punish/captcha) page is reported as such, so callers know it's a block, not a glitch."""
+    try:
+        content = await page.content()
+    except Exception:
+        content = ""
+    if any(marker in page.url or marker in content for marker in ("punish", "_____tmd_____", "x5secdata")):
+        return AdapterError(CHECK_MESSAGE)
+    return AdapterError(fallback)
+
+
 class LazadaAdapter(PlatformAdapter):
     platform = Platform.LAZADA
 
@@ -147,18 +162,34 @@ class LazadaAdapter(PlatformAdapter):
         self._browser = browser
 
     async def search(self, query: SearchQuery) -> list[ProductListing]:
+        found: asyncio.Future[dict[str, Any]] = asyncio.get_running_loop().create_future()
+
+        async def on_response(response) -> None:
+            if "ajax=true" not in response.url or found.done():
+                return
+            try:
+                data = await response.json()  # read now: Chrome may discard the body once the page moves on
+            except Exception:
+                return
+            if not found.done():
+                found.set_result(data)
+
         async with self._browser.page() as page:
-            async with page.expect_response(
-                lambda r: "ajax=true" in r.url and "json" in r.headers.get("content-type", ""), timeout=15000
-            ) as response_info:
-                await page.goto(SEARCH_URL.format(query=quote_plus(query.text)), wait_until="domcontentloaded")
-            data = await (await response_info.value).json()
+            page.on("response", on_response)
+            await page.goto(SEARCH_URL.format(query=quote_plus(query.text)), wait_until="domcontentloaded")
+            try:
+                data = await asyncio.wait_for(found, timeout=15)
+            except TimeoutError as exc:
+                raise await _explain(page, "Lazada search didn't load in time.") from exc
         return parse_search(data, query.limit)
 
     async def get_product(self, source: ParsedSourceUrl, refresh: bool = False) -> ProductListing:
         async with self._browser.page() as page:
             await page.goto(source.url or source.canonical_url, wait_until="domcontentloaded")
-            await page.wait_for_selector(".pdp-v2-product-price-content-salePrice-amount", timeout=8000)
+            try:
+                await page.wait_for_selector(".pdp-v2-product-price-content-salePrice-amount", timeout=8000)
+            except PlaywrightTimeout as exc:
+                raise await _explain(page, "Lazada product page didn't load in time.") from exc
             try:
                 await page.wait_for_selector(".delivery-v2", timeout=2000)
             except Exception:  # delivery block is optional; shipping is estimated without it

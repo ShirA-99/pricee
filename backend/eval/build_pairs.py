@@ -46,6 +46,14 @@ QUERIES = {
     "beauty": ["cosrx snail 96 mucin essence", "hada labo gokujyun lotion", "biore uv aqua rich",
                "laneige lip sleeping mask", "the ordinary niacinamide"],
 }
+# Second pass, to reach ~200 pairs when some platforms are blocked.
+QUERIES_EXTRA = {
+    "electronics": ["anker magnetic power bank", "baseus usb c hub", "soundcore earbuds", "xiaomi power bank 20000",
+                    "logitech pebble mouse"],
+    "fashion": ["nike everyday socks", "adidas adilette slides", "fila disruptor", "vans old skool"],
+    "household": ["ikea storage box", "lock and lock tumbler", "philips air fryer", "tefal frying pan"],
+    "beauty": ["senka perfect whip", "nivea men face wash", "cetaphil gentle cleanser", "garnier micellar water"],
+}
 PAUSE_SECONDS = 3
 
 
@@ -88,7 +96,7 @@ async def pick_source(query: str, adapters: list[PlatformAdapter], blocked: set[
     return None
 
 
-async def build(per_platform: int) -> None:
+async def build(per_platform: int, extra: bool) -> None:
     data = load()
     done = {p["query"] for p in data["pairs"]}
     attached = bool(settings.browser_cdp_url)
@@ -103,51 +111,51 @@ async def build(per_platform: int) -> None:
     encoders = Encoders(settings.text_model, settings.image_model)
     matcher = MlMatcher(settings, encoders, ImageVectors(encoders), Translator(settings.translation_model))
     try:
-        for category, queries in QUERIES.items():
-            for query in queries:
-                if query in done:
+        query_sets = [QUERIES, QUERIES_EXTRA] if extra else [QUERIES]
+        for category, query in ((c, q) for qs in query_sets for c, items in qs.items() for q in items):
+            if query in done:
+                continue
+            started = time.perf_counter()
+            listing = await pick_source(query, targets, blocked)
+            if listing is None:
+                print(f"{query!r}: no source available")
+                continue
+            source = SourceProduct(
+                input_type=InputType.LINK, title=listing.title, platform=listing.platform,
+                product_id=listing.product_id, product_url=listing.product_url, image_url=listing.image_url,
+                brand_model=listing.brand_model, specifications=listing.specifications,
+                category=listing.category, search_terms=build_search_terms(listing.title, listing.brand_model),
+            )
+            candidates: list[ProductListing] = []
+            for adapter in targets:
+                if adapter.platform in blocked:
                     continue
-                started = time.perf_counter()
-                listing = await pick_source(query, targets, blocked)
-                if listing is None:
-                    print(f"{query!r}: no source available")
+                await asyncio.sleep(PAUSE_SECONDS)
+                try:
+                    found = await adapter.search(SearchQuery(source.search_terms, limit=per_platform + 1))
+                except AdapterError as exc:
+                    blocked.add(adapter.platform)
+                    print(f"   {adapter.platform}: blocked, skipping it from now on ({exc})")
                     continue
-                source = SourceProduct(
-                    input_type=InputType.LINK, title=listing.title, platform=listing.platform,
-                    product_id=listing.product_id, product_url=listing.product_url, image_url=listing.image_url,
-                    brand_model=listing.brand_model, specifications=listing.specifications,
-                    category=listing.category, search_terms=build_search_terms(listing.title, listing.brand_model),
-                )
-                candidates: list[ProductListing] = []
-                for adapter in targets:
-                    if adapter.platform in blocked:
-                        continue
-                    await asyncio.sleep(PAUSE_SECONDS)
-                    try:
-                        found = await adapter.search(SearchQuery(source.search_terms, limit=per_platform + 1))
-                    except AdapterError as exc:
-                        blocked.add(adapter.platform)
-                        print(f"   {adapter.platform}: blocked, skipping it from now on ({exc})")
-                        continue
-                    except Exception as exc:
-                        print(f"   {adapter.platform}: failed ({exc.__class__.__name__})")
-                        continue
-                    found = [f for f in found if f.product_id != listing.product_id][:per_platform]
-                    candidates += found
-                features = await matcher.features(source, candidates)
-                for candidate, feature in zip(candidates, features, strict=True):
-                    data["pairs"].append({
-                        "id": f"{listing.platform}-{listing.product_id}--{candidate.platform}-{candidate.product_id}",
-                        "query": query,
-                        "category": category,
-                        "source": compact(listing),
-                        "candidate": compact(candidate),
-                        "features": asdict(feature),
-                        "label": None,
-                    })
-                save(data)
-                print(f"{query!r}: source on {listing.platform}, {len(candidates)} pairs "
-                      f"({time.perf_counter() - started:.0f}s) — total {len(data['pairs'])}")
+                except Exception as exc:
+                    print(f"   {adapter.platform}: failed ({exc.__class__.__name__})")
+                    continue
+                found = [f for f in found if f.product_id != listing.product_id][:per_platform]
+                candidates += found
+            features = await matcher.features(source, candidates)
+            for candidate, feature in zip(candidates, features, strict=True):
+                data["pairs"].append({
+                    "id": f"{listing.platform}-{listing.product_id}--{candidate.platform}-{candidate.product_id}",
+                    "query": query,
+                    "category": category,
+                    "source": compact(listing),
+                    "candidate": compact(candidate),
+                    "features": asdict(feature),
+                    "label": None,
+                })
+            save(data)
+            print(f"{query!r}: source on {listing.platform}, {len(candidates)} pairs "
+                  f"({time.perf_counter() - started:.0f}s) — total {len(data['pairs'])}")
     finally:
         await browser.close()
 
@@ -155,4 +163,6 @@ async def build(per_platform: int) -> None:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--per-platform", type=int, default=3)
-    asyncio.run(build(parser.parse_args().per_platform))
+    parser.add_argument("--extra", action="store_true", help="also run the second query set (QUERIES_EXTRA)")
+    args = parser.parse_args()
+    asyncio.run(build(args.per_platform, args.extra))
