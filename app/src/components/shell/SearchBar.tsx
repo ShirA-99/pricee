@@ -41,7 +41,7 @@ export function SearchBar({ size = 'md', autoFocus = false }: { size?: 'md' | 'l
 
   const choosePhoto = async () => {
     setError(null);
-    const picked = await pickPhoto(false);
+    const picked = await pickPhoto();
     if (picked.error) setError(picked.error);
     if (picked.image) setPhoto(picked.image);
   };

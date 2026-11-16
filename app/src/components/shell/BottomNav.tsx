@@ -11,6 +11,7 @@ const TABS: { label: string; href: string; icon: IconName; activeIcon: IconName 
   { label: 'Compare', href: '/', icon: 'search-outline', activeIcon: 'search' },
   { label: 'Recent', href: '/recent', icon: 'time-outline', activeIcon: 'time' },
   { label: 'How it works', href: '/about', icon: 'information-circle-outline', activeIcon: 'information-circle' },
+  { label: 'Settings', href: '/settings', icon: 'settings-outline', activeIcon: 'settings' },
 ];
 
 /** Phone navigation (narrow web and Android). */

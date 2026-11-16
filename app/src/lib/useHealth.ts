@@ -2,13 +2,14 @@ import { useEffect, useState } from 'react';
 
 import { getHealth } from '@/api/client';
 import type { Health } from '@/api/types';
+import { onServerChange } from '@/lib/server';
 
 let cached: Health | null = null;
 let lastFetch = 0;
 const listeners = new Set<(h: Health | null) => void>();
 const REFRESH_MS = 60_000;
 
-async function refresh(): Promise<void> {
+export async function refreshHealth(): Promise<void> {
   lastFetch = Date.now();
   try {
     cached = await getHealth();
@@ -17,6 +18,13 @@ async function refresh(): Promise<void> {
   }
   listeners.forEach((l) => l(cached));
 }
+const refresh = refreshHealth;
+
+// A new server address (Settings, or the saved one loading at start-up) means a new status.
+onServerChange(() => {
+  if (listeners.size) refresh();
+  else lastFetch = 0;
+});
 
 /** Server status shared by the header, footer and home page (one request a minute at most). */
 export function useHealth(): { health: Health | null; reachable: boolean | undefined } {

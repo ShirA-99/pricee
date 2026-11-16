@@ -1,8 +1,8 @@
 import { Platform } from 'react-native';
 
-import type { ComparisonJob, Deal, FeaturedProduct, Health, PlatformId } from './types';
+import { getServerUrl, serverReady } from '@/lib/server';
 
-export const API_URL = (process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:8000').replace(/\/$/, '');
+import type { ComparisonJob, Deal, FeaturedProduct, Health, PlatformId } from './types';
 
 export class ApiError extends Error {
   constructor(
@@ -13,15 +13,21 @@ export class ApiError extends Error {
   }
 }
 
-const UNREACHABLE =
-  "Can't reach the Pricee server. Check that the backend is running and EXPO_PUBLIC_API_URL points to it.";
+function unreachable(server: string): string {
+  return Platform.OS === 'web'
+    ? `Can't reach the Pricee server at ${server}. Check that the backend is running.`
+    : `Can't reach the Pricee server at ${server}. Check that the backend is running, this phone is on the ` +
+        'same Wi-Fi as the PC, and the server address in Settings is right.';
+}
 
-async function request<T>(path: string, init?: RequestInit): Promise<T> {
+async function request<T>(path: string, init?: RequestInit, server?: string): Promise<T> {
+  await serverReady;
+  const base = server ?? getServerUrl();
   let response: Response;
   try {
-    response = await fetch(`${API_URL}${path}`, init);
+    response = await fetch(`${base}${path}`, init);
   } catch {
-    throw new ApiError(UNREACHABLE);
+    throw new ApiError(unreachable(base));
   }
   if (!response.ok) {
     let detail = `Request failed (${response.status}).`;
@@ -36,8 +42,16 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return response.json() as Promise<T>;
 }
 
-export function getHealth(): Promise<Health> {
-  return request('/api/health');
+/** Server status; pass `server` to test an address before saving it (times out after 6 s). */
+export async function getHealth(server?: string): Promise<Health> {
+  if (!server) return request('/api/health');
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 6000);
+  try {
+    return await request('/api/health', { signal: controller.signal }, server);
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 export async function compareLink(url: string, refresh = false): Promise<string> {

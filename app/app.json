@@ -9,8 +9,9 @@
     "userInterfaceStyle": "automatic",
     "android": {
       "package": "com.pricee.app",
+      "versionCode": 1,
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#16A34A",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
@@ -26,9 +27,16 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
+          "backgroundColor": "#0B3B2E",
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "imageWidth": 140
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Pricee uses your photos to find the same product on other marketplaces.",
+          "cameraPermission": "Pricee uses the camera to photograph a product and find it on other marketplaces."
         }
       ],
       [
@@ -37,6 +45,12 @@
           "android": {
             "usesCleartextTraffic": true
           }
+        }
+      ],
+      [
+        "./plugins/withMarketplaceQueries",
+        {
+          "packages": ["com.shopee.my", "com.lazada.android", "com.taobao.taobao", "com.alibaba.aliexpresshd"]
         }
       ]
     ],

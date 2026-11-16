@@ -1,5 +1,6 @@
 import * as ImagePicker from 'expo-image-picker';
 import { router } from 'expo-router';
+import { Alert, Platform } from 'react-native';
 
 import { compareImage, type PickedImage } from '@/api/client';
 
@@ -15,16 +16,38 @@ export function validatePhoto(asset: ImagePicker.ImagePickerAsset): { image?: Pi
   return { image: { uri: asset.uri, mimeType, name: asset.fileName ?? `photo.${extension}`, file: asset.file } };
 }
 
-/** Opens the gallery (or the camera) and validates the chosen photo. Resolves to nothing if cancelled. */
-export async function pickPhoto(useCamera = false): Promise<{ image?: PickedImage; error?: string }> {
-  if (useCamera) {
+type Source = 'camera' | 'gallery';
+
+/** On a phone, ask whether to take a photo or pick one; the web always opens the file picker. */
+function askSource(): Promise<Source | null> {
+  if (Platform.OS === 'web') return Promise.resolve('gallery');
+  return new Promise((resolve) => {
+    Alert.alert('Search by photo', 'Take a photo of the product, or choose one you already have.', [
+      { text: 'Cancel', style: 'cancel', onPress: () => resolve(null) },
+      { text: 'Gallery', onPress: () => resolve('gallery') },
+      { text: 'Take photo', onPress: () => resolve('camera') },
+    ], { cancelable: true, onDismiss: () => resolve(null) });
+  });
+}
+
+/**
+ * Opens the camera or gallery (asking which on a phone, unless `source` is given) and validates the chosen
+ * photo. Resolves to nothing if cancelled.
+ */
+export async function pickPhoto(source?: Source): Promise<{ image?: PickedImage; error?: string }> {
+  const from = source ?? (await askSource());
+  if (!from) return {};
+  if (from === 'camera') {
     const permission = await ImagePicker.requestCameraPermissionsAsync();
     if (!permission.granted) {
       return { error: 'Camera permission is needed to take a photo. You can choose one from your gallery instead.' };
     }
   }
-  const options: ImagePicker.ImagePickerOptions = { mediaTypes: ['images'], quality: 0.9 };
-  const result = useCamera ? await ImagePicker.launchCameraAsync(options) : await ImagePicker.launchImageLibraryAsync(options);
+  // Phone cameras make large files; 0.7 keeps a 12 MP photo well under the 5 MB limit.
+  const options: ImagePicker.ImagePickerOptions = { mediaTypes: ['images'], quality: from === 'camera' ? 0.7 : 0.9 };
+  const result = from === 'camera'
+    ? await ImagePicker.launchCameraAsync(options)
+    : await ImagePicker.launchImageLibraryAsync(options);
   if (result.canceled) return {};
   return validatePhoto(result.assets[0]);
 }

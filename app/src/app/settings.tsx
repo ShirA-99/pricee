@@ -1,0 +1,172 @@
+import { Ionicons } from '@expo/vector-icons';
+import { useState } from 'react';
+import { Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+
+import { getHealth } from '@/api/client';
+import type { Health } from '@/api/types';
+import { PlatformLogo } from '@/components/PlatformLogo';
+import { Page } from '@/components/shell/Page';
+import { Button, Card, Notice, SectionTitle, type IconName } from '@/components/ui';
+import { PLATFORM_ORDER, PLATFORMS } from '@/lib/platforms';
+import { DEFAULT_SERVER, isValidServerUrl, normalizeServerUrl, setServerUrl, useServerUrl } from '@/lib/server';
+import { radius, space, useColors, useThemePreference, type ThemePreference } from '@/theme';
+
+type Check = { state: 'idle' } | { state: 'checking' } | { state: 'ok'; url: string; health: Health }
+  | { state: 'error'; message: string };
+
+const THEMES: { id: ThemePreference; label: string; icon: IconName }[] = [
+  { id: 'system', label: 'System', icon: 'phone-portrait-outline' },
+  { id: 'light', label: 'Light', icon: 'sunny-outline' },
+  { id: 'dark', label: 'Dark', icon: 'moon-outline' },
+];
+
+export default function SettingsScreen() {
+  const c = useColors();
+  const server = useServerUrl();
+  const { preference, setPreference } = useThemePreference();
+  const [draft, setDraft] = useState(server);
+  const [check, setCheck] = useState<Check>({ state: 'idle' });
+  const valid = isValidServerUrl(draft);
+  const changed = valid && normalizeServerUrl(draft) !== server;
+
+  const test = async (): Promise<boolean> => {
+    if (!valid) return false;
+    const url = normalizeServerUrl(draft);
+    setCheck({ state: 'checking' });
+    try {
+      const health = await getHealth(url);
+      setCheck({ state: 'ok', url, health });
+      return true;
+    } catch (e) {
+      setCheck({ state: 'error', message: e instanceof Error ? e.message : String(e) });
+      return false;
+    }
+  };
+
+  const save = async () => {
+    const saved = await setServerUrl(normalizeServerUrl(draft) === DEFAULT_SERVER ? null : draft);
+    setDraft(saved);
+    if (check.state !== 'ok') await test();
+  };
+
+  const reset = async () => {
+    setDraft(await setServerUrl(null));
+    setCheck({ state: 'idle' });
+  };
+
+  return (
+    <Page>
+      <SectionTitle>Settings</SectionTitle>
+
+      <Card style={styles.card}>
+        <View style={styles.cardHead}>
+          <View style={[styles.headIcon, { backgroundColor: c.primarySoft }]}>
+            <Ionicons name="server-outline" size={20} color={c.primary} />
+          </View>
+          <View style={styles.flex}>
+            <Text style={[styles.cardTitle, { color: c.text }]}>Pricee server</Text>
+            <Text style={[styles.muted, { color: c.textMuted }]}>
+              {Platform.OS === 'web'
+                ? 'The backend this site talks to.'
+                : 'The PC running the Pricee backend. Use its Wi-Fi address, for example 192.168.0.22:8000.'}
+            </Text>
+          </View>
+        </View>
+
+        <Text style={[styles.label, { color: c.text }]}>Server address</Text>
+        <TextInput
+          value={draft}
+          onChangeText={(t) => { setDraft(t); setCheck({ state: 'idle' }); }}
+          onSubmitEditing={test}
+          autoCapitalize="none"
+          autoCorrect={false}
+          keyboardType={Platform.OS === 'web' ? 'default' : 'url'}
+          placeholder="http://192.168.0.22:8000"
+          placeholderTextColor={c.textMuted}
+          accessibilityLabel="Server address"
+          style={[styles.input, { color: c.text, borderColor: valid ? c.border : c.danger, backgroundColor: c.background }]}
+        />
+        {!valid && <Text style={[styles.muted, { color: c.danger }]}>Enter an address like 192.168.0.22:8000.</Text>}
+        <Text style={[styles.muted, { color: c.textMuted }]}>
+          In use: {server}{server === DEFAULT_SERVER ? ' (default)' : ''}
+        </Text>
+
+        <View style={styles.row}>
+          <Button label="Test connection" icon="pulse-outline" variant="outline" size="sm" onPress={test}
+            disabled={!valid || check.state === 'checking'} />
+          <Button label="Save" icon="checkmark" size="sm" onPress={save} disabled={!changed} />
+          {server !== DEFAULT_SERVER && (
+            <Button label="Use default" icon="refresh-outline" variant="ghost" size="sm" onPress={reset} />
+          )}
+        </View>
+
+        {check.state === 'checking' && <Notice tone="info">Checking {normalizeServerUrl(draft)}…</Notice>}
+        {check.state === 'error' && <Notice tone="danger">{check.message}</Notice>}
+        {check.state === 'ok' && (
+          <View style={[styles.result, { borderColor: c.border }]}>
+            <View style={styles.row}>
+              <Ionicons name="checkmark-circle" size={20} color={c.success} />
+              <Text style={[styles.ok, { color: c.text }]}>Connected to {check.url}</Text>
+            </View>
+            {check.health.demo_mode && <Notice tone="warning">This server is in demo mode (sample data).</Notice>}
+            {PLATFORM_ORDER.map((p) => {
+              const status = check.health.platforms?.[p];
+              const connected = status?.connected !== false;
+              return (
+                <View key={p} style={styles.platformRow}>
+                  <View style={styles.logo}><PlatformLogo platform={p} size={18} /></View>
+                  <Text style={[styles.muted, styles.flex, { color: connected ? c.success : c.warning }]}>
+                    {connected ? 'Ready' : status?.message ?? `${PLATFORMS[p].name} needs attention`}
+                  </Text>
+                </View>
+              );
+            })}
+          </View>
+        )}
+      </Card>
+
+      <Card style={styles.card}>
+        <View style={styles.cardHead}>
+          <View style={[styles.headIcon, { backgroundColor: c.primarySoft }]}>
+            <Ionicons name="contrast-outline" size={20} color={c.primary} />
+          </View>
+          <Text style={[styles.cardTitle, styles.flex, { color: c.text }]}>Appearance</Text>
+        </View>
+        <View style={styles.segment} accessibilityRole="radiogroup">
+          {THEMES.map((t) => {
+            const active = preference === t.id;
+            return (
+              <Pressable key={t.id} accessibilityRole="radio" accessibilityState={{ checked: active }}
+                onPress={() => setPreference(t.id)}
+                style={[styles.segmentItem, { borderColor: active ? c.primary : c.border,
+                  backgroundColor: active ? c.primarySoft : c.surface }]}>
+                <Ionicons name={t.icon} size={18} color={active ? c.primary : c.textMuted} />
+                <Text style={[styles.segmentText, { color: active ? c.primary : c.text }]}>{t.label}</Text>
+              </Pressable>
+            );
+          })}
+        </View>
+      </Card>
+    </Page>
+  );
+}
+
+const styles = StyleSheet.create({
+  flex: { flex: 1, minWidth: 0 },
+  card: { gap: space.md, maxWidth: 640, width: '100%' },
+  cardHead: { flexDirection: 'row', alignItems: 'center', gap: space.md },
+  headIcon: { width: 40, height: 40, borderRadius: radius.md, alignItems: 'center', justifyContent: 'center' },
+  cardTitle: { fontSize: 17, fontWeight: '800' },
+  label: { fontSize: 14, fontWeight: '700' },
+  muted: { fontSize: 13, lineHeight: 18 },
+  input: { borderWidth: 1, borderRadius: radius.md, paddingHorizontal: space.md, paddingVertical: 12, fontSize: 16 },
+  row: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: space.sm },
+  result: { borderWidth: 1, borderRadius: radius.md, padding: space.md, gap: space.sm },
+  ok: { fontSize: 14, fontWeight: '700' },
+  platformRow: { flexDirection: 'row', alignItems: 'center', gap: space.md },
+  logo: { width: 96 },
+  segment: { flexDirection: 'row', gap: space.sm },
+  segmentItem: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6,
+    borderWidth: 1, borderRadius: radius.md, paddingVertical: 10 },
+  segmentText: { fontSize: 14, fontWeight: '700' },
+});

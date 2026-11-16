@@ -59,6 +59,7 @@ export function Header() {
     <View style={styles.actions}>
       <IconButton icon="help-circle-outline" label="How it works" onPress={() => router.push('/about')} />
       <IconButton icon={theme.icon} label={theme.label} onPress={() => setPreference(theme.next)} />
+      {wide && <IconButton icon="settings-outline" label="Settings" onPress={() => router.push('/settings')} />}
     </View>
   );
 

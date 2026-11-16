@@ -4,7 +4,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Linking, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 
-import { API_URL, compareProduct, getDeals, getFeatured } from '@/api/client';
+import { compareProduct, getDeals, getFeatured } from '@/api/client';
 import type { Deal, FeaturedProduct } from '@/api/types';
 import { Grid } from '@/components/Grid';
 import { CategoryTile, DealCard, ProductCard, StepCard } from '@/components/home/Cards';
@@ -19,6 +19,7 @@ import { formatRM, toSen } from '@/lib/money';
 import { pickPhoto, startPhotoComparison } from '@/lib/photos';
 import { PLATFORM_ORDER } from '@/lib/platforms';
 import { focusSearch } from '@/lib/searchFocus';
+import { useServerUrl } from '@/lib/server';
 import { useHealth } from '@/lib/useHealth';
 import { radius, space, useColors, WIDE_BREAKPOINT } from '@/theme';
 
@@ -26,7 +27,8 @@ type CategoryId = Category['id'];
 
 /** Featured products for a category; null while that category is loading. */
 function useFeatured(category: CategoryId | undefined) {
-  const key = category ?? '';
+  const server = useServerUrl();
+  const key = `${server}|${category ?? ''}`;
   const [loaded, setLoaded] = useState<{ key: string; items: FeaturedProduct[] } | null>(null);
   useEffect(() => {
     let cancelled = false;
@@ -39,13 +41,14 @@ function useFeatured(category: CategoryId | undefined) {
 }
 
 function useDeals() {
+  const server = useServerUrl();
   const [deals, setDeals] = useState<Deal[]>([]);
   useEffect(() => {
     const load = () => getDeals(12).then(setDeals).catch(() => {});
     load();
     const timer = setInterval(load, 60_000);
     return () => clearInterval(timer);
-  }, []);
+  }, [server]);
   return deals;
 }
 
@@ -57,6 +60,7 @@ export default function HomeScreen() {
   const featured = useFeatured(category);
   const deals = useDeals();
   const { health, reachable } = useHealth();
+  const server = useServerUrl();
   const [error, setError] = useState<string | null>(null);
   const [comparing, setComparing] = useState<string | null>(null);
 
@@ -64,7 +68,7 @@ export default function HomeScreen() {
 
   const searchByPhoto = async () => {
     setError(null);
-    const picked = await pickPhoto(false);
+    const picked = await pickPhoto();
     if (picked.error) setError(picked.error);
     if (!picked.image) return;
     try {
@@ -90,7 +94,13 @@ export default function HomeScreen() {
   return (
     <Page>
       {reachable === false && (
-        <Notice tone="danger">Can&apos;t reach the Pricee server at {API_URL}. Start the backend and try again.</Notice>
+        <View style={styles.offline}>
+          <Notice tone="danger">
+            Can&apos;t reach the Pricee server at {server}. Start the backend, or check the server address.
+          </Notice>
+          <Button label="Server settings" icon="settings-outline" variant="outline" size="sm"
+            onPress={() => router.push('/settings')} />
+        </View>
       )}
       {health?.demo_mode && <Notice tone="warning">Demo mode: results use sample data, not live marketplace prices.</Notice>}
       {error && <Notice tone="danger">{error}</Notice>}
@@ -273,6 +283,7 @@ function PromoStrip({ onPhoto, identifier }: { onPhoto: () => void; identifier?:
 }
 
 const styles = StyleSheet.create({
+  offline: { gap: space.sm, alignItems: 'flex-start' },
   flex: { flex: 1, minWidth: 0 },
   fill: { height: '100%' },
   heroRow: { gap: space.lg },
