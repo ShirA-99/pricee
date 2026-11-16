@@ -1,0 +1,674 @@
+[
+ {
+  "productId": "1005013590552482",
+  "itemType": "productV3",
+  "image": {
+   "imgUrl": "//ae-pic-a1.aliexpress-media.com/kf/S5a53751b73764dc8a9030c9a0449efd06.png",
+   "imgWidth": 350,
+   "imgHeight": 350,
+   "imgType": "0"
+  },
+  "title": {
+   "displayTitle": "Anker MagGo 3-in-1 Power Bank, 10000mAh 35W, Built-in Plug & USB-C Cable, for Apple Watch, 3C Certified"
+  },
+  "prices": {
+   "skuId": "12000061577096992",
+   "pricesStyle": "default",
+   "builderType": "skuCoupon",
+   "currencySymbol": "RM",
+   "prefix": "Sale price:",
+   "salePrice": {
+    "discount": 10,
+    "priceType": "sale_price",
+    "currencyCode": "MYR",
+    "minPrice": 473.15,
+    "formattedPrice": "MYR 473.15",
+    "cent": 47315
+   },
+   "taxRate": "0"
+  },
+  "trace": {
+   "pdpParams": {
+    "pdp_npi": "6%40dis%21MYR%21525.72%21473.15%21%21%21830.00%21747.00%21%400be71e1e17948210728127016e0f15%2112000061577096992%21sea%21MY%210%21ABX%211%210%21n_tag%3A-29910%3Bd%3A5fb8321%3Bm03_new_user%3A-29895"
+   }
+  }
+ },
+ {
+  "productId": "1005012232932744",
+  "itemType": "productV3",
+  "image": {
+   "imgUrl": "//ae-pic-a1.aliexpress-media.com/kf/S78a0b2e585e14eba96eda12f614b4900j.png",
+   "imgWidth": 350,
+   "imgHeight": 350,
+   "imgType": "0"
+  },
+  "title": {
+   "displayTitle": "Anker MagGo A1664 Power Bank Ultra Slim 10000mAh Magnetic Battery Pack 7.5W Mini Portable Charger Power Bank for iPhone Samsung"
+  },
+  "prices": {
+   "skuId": "12000057832560027",
+   "pricesStyle": "default",
+   "builderType": "skuCoupon",
+   "currencySymbol": "RM",
+   "prefix": "Sale price:",
+   "salePrice": {
+    "discount": 16,
+    "priceType": "sale_price",
+    "currencyCode": "MYR",
+    "minPrice": 253.2,
+    "formattedPrice": "MYR 253.20",
+    "cent": 25320
+   },
+   "taxRate": "0"
+  },
+  "sellingPoints": [
+   {
+    "sellingPointTagId": "m0000657",
+    "position": 3,
+    "tagStyleType": "default",
+    "source": "FAB",
+    "materials": [
+     {
+      "materialCode": "atm_icon",
+      "type": "IMAGE",
+      "value": "https://ae-pic-a1.aliexpress-media.com/kf/S6a291e9bdfbb4831825954a80aa3bc5dD.png",
+      "height": 48,
+      "width": 48
+     },
+     {
+      "type": "TEXT",
+      "value": "Stays on metal"
+     }
+    ]
+   },
+   {
+    "sellingPointTagId": "welcomedeal_save_atm",
+    "position": 8,
+    "tagStyleType": "default",
+    "source": "welcomedeal_save_atm",
+    "resourceCode": "Search_PriceRightDescription",
+    "materials": [
+     {
+      "materialCode": "atm_text",
+      "type": "TEXT",
+      "value": "<span style=\"color:#F00633;\"><strong>RM49.57</strong> saved</span>",
+      "features": {}
+     },
+     {
+      "materialCode": "background_color",
+      "type": "TEXT",
+      "value": "#FEEBEF",
+      "features": {}
+     }
+    ]
+   },
+   {
+    "sellingPointTagId": "card_new_user_welcomedeal_atm",
+    "position": 10,
+    "tagStyleType": "default",
+    "source": "card_new_user_welcomedeal_atm",
+    "resourceCode": "searchItemCard_main_banner",
+    "materials": [
+     {
+      "materialCode": "background_image",
+      "type": "IMAGE",
+      "value": "https://ae-pic-a1.aliexpress-media.com/kf/Scd7f7a07781e4818bcbede1eb6b720d6K/702x72.png",
+      "height": 72,
+      "width": 702,
+      "features": {}
+     }
+    ]
+   },
+   {
+    "sellingPointTagId": "welcomedeal_test",
+    "position": 9,
+    "tagStyleType": "default",
+    "source": "welcomedeal_test",
+    "resourceCode": "searchItemCard_price_sellingpoint",
+    "materials": [
+     {
+      "materialCode": "atm_text",
+      "type": "TEXT",
+      "value": "<span style=\"color:#F00633;\">New shoppers - RM49.57</span>",
+      "features": {}
+     },
+     {
+      "materialCode": "border_color",
+      "type": "TEXT",
+      "value": "#FCCDD6",
+      "features": {}
+     }
+    ]
+   }
+  ],
+  "trace": {
+   "pdpParams": {
+    "pdp_npi": "6%40dis%21MYR%21302.77%21253.20%21%21%21478.00%21399.74%21%400be71e1e17948210728127016e0f15%2112000057832560027%21sea%21MY%210%21ABX%211%210%21n_tag%3A-29910%3Bd%3A5fb8321%3Bm03_new_user%3A-29895%3BpisId%3A5000000220736561"
+   }
+  }
+ },
+ {
+  "productId": "1005013607627396",
+  "itemType": "productV3",
+  "image": {
+   "imgUrl": "//ae-pic-a1.aliexpress-media.com/kf/Se28eb738dc9643cd98d2499157e4f588x.jpg",
+   "imgWidth": 350,
+   "imgHeight": 350,
+   "imgType": "0"
+  },
+  "title": {
+   "displayTitle": "Anker Ultra Slim 1.47cm Magnetic Power Bank 10000mAh 15W Wireless Charger 30W Wired Fast Charge 3C Certified Portable Charger"
+  },
+  "prices": {
+   "skuId": "12000061608829152",
+   "pricesStyle": "default",
+   "builderType": "skuCoupon",
+   "currencySymbol": "RM",
+   "prefix": "Sale price:",
+   "salePrice": {
+    "discount": 12,
+    "priceType": "sale_price",
+    "currencyCode": "MYR",
+    "minPrice": 389.62,
+    "formattedPrice": "MYR 389.62",
+    "cent": 38962
+   },
+   "taxRate": "0"
+  },
+  "sellingPoints": [
+   {
+    "sellingPointTagId": "m0000571",
+    "position": 3,
+    "tagStyleType": "default",
+    "source": "attribute",
+    "materials": [
+     {
+      "type": "TEXT",
+      "value": "Plastic | 10000 mAh | Wireless Charging | Wireless Charger | Li-Polymer Battery"
+     }
+    ]
+   }
+  ],
+  "trace": {
+   "pdpParams": {
+    "pdp_npi": "6%40dis%21MYR%21442.75%21389.62%21%21%21699.00%21615.12%21%400be71e1e17948210728127016e0f15%2112000061608829152%21sea%21MY%210%21ABX%211%210%21n_tag%3A-29910%3Bd%3A5fb8321%3Bm03_new_user%3A-29895"
+   }
+  }
+ },
+ {
+  "productId": "1005009793913709",
+  "itemType": "productV3",
+  "image": {
+   "imgUrl": "//ae-pic-a1.aliexpress-media.com/kf/S414fb3026408497cb1022694d3aa6926l.jpg",
+   "imgWidth": 350,
+   "imgHeight": 350,
+   "imgType": "0"
+  },
+  "title": {
+   "displayTitle": "Anker MagGo Qi2 15W Magnetic Wireless Charger Stand 3-in-1 Charging Stand MAGSAFE Fast Charger For iphone 16 15 Pro Max/AirPods"
+  },
+  "prices": {
+   "skuId": "12000051649206212",
+   "pricesStyle": "default",
+   "builderType": "skuCoupon",
+   "currencySymbol": "RM",
+   "prefix": "Sale price:",
+   "salePrice": {
+    "discount": 50,
+    "priceType": "sale_price",
+    "currencyCode": "MYR",
+    "minPrice": 311.44,
+    "formattedPrice": "MYR 311.44",
+    "cent": 31144
+   },
+   "taxRate": "0"
+  },
+  "sellingPoints": [
+   {
+    "sellingPointTagId": "m0000376",
+    "position": 7,
+    "tagStyleType": "default",
+    "source": "Free_Shipping_atm",
+    "resourceCode": "searchItemCard_sellingpoint",
+    "materials": [
+     {
+      "materialCode": "atm_text",
+      "type": "TEXT",
+      "value": "<img src=\"https://ae-pic-a1.aliexpress-media.com/kf/S0606de8236b647b4ba3b83974ebe5cf2a/64x64.png\"width=\"12\"height=\"12\"><span style=\"color:#018941;\">Free shipping</span>",
+      "features": {}
+     }
+    ]
+   },
+   {
+    "sellingPointTagId": "m0000657",
+    "position": 3,
+    "tagStyleType": "default",
+    "source": "FAB",
+    "materials": [
+     {
+      "materialCode": "atm_icon",
+      "type": "IMAGE",
+      "value": "https://ae-pic-a1.aliexpress-media.com/kf/S6a291e9bdfbb4831825954a80aa3bc5dD.png",
+      "height": 48,
+      "width": 48
+     },
+     {
+      "type": "TEXT",
+      "value": "Power Users Charge Fast"
+     }
+    ]
+   }
+  ],
+  "trace": {
+   "pdpParams": {
+    "pdp_npi": "6%40dis%21MYR%21622.90%21311.44%21%21%21983.43%21491.71%21%400be71e1e17948210728127016e0f15%2112000051649206212%21sea%21MY%210%21ABX%211%210%21n_tag%3A-29910%3Bd%3A5fb8321%3Bm03_new_user%3A-29895"
+   }
+  }
+ },
+ {
+  "productId": "1005013578605851",
+  "itemType": "productV3",
+  "image": {
+   "imgUrl": "//ae-pic-a1.aliexpress-media.com/kf/S3dfaf7904b2c49bb84885fcee08fd1cfV.png",
+   "imgWidth": 350,
+   "imgHeight": 350,
+   "imgType": "0"
+  },
+  "title": {
+   "displayTitle": "Anker MagGo 3-in-1 Power Bank, 10000mAh 65W Fast Charging, Built-in Plug & USB-C Cable, Laptop Compatible, Air Travel Ready"
+  },
+  "prices": {
+   "skuId": "12000061578024055",
+   "pricesStyle": "default",
+   "builderType": "skuCoupon",
+   "currencySymbol": "RM",
+   "prefix": "Sale price:",
+   "salePrice": {
+    "discount": 15,
+    "priceType": "sale_price",
+    "currencyCode": "MYR",
+    "minPrice": 362.29,
+    "formattedPrice": "MYR 362.29",
+    "cent": 36229
+   },
+   "taxRate": "0"
+  },
+  "sellingPoints": [
+   {
+    "sellingPointTagId": "welcomedeal_save_atm",
+    "position": 8,
+    "tagStyleType": "default",
+    "source": "welcomedeal_save_atm",
+    "resourceCode": "Search_PriceRightDescription",
+    "materials": [
+     {
+      "materialCode": "atm_text",
+      "type": "TEXT",
+      "value": "<span style=\"color:#F00633;\"><strong>RM68.42</strong> saved</span>",
+      "features": {}
+     },
+     {
+      "materialCode": "background_color",
+      "type": "TEXT",
+      "value": "#FEEBEF",
+      "features": {}
+     }
+    ]
+   },
+   {
+    "sellingPointTagId": "card_new_user_welcomedeal_atm",
+    "position": 10,
+    "tagStyleType": "default",
+    "source": "card_new_user_welcomedeal_atm",
+    "resourceCode": "searchItemCard_main_banner",
+    "materials": [
+     {
+      "materialCode": "background_image",
+      "type": "IMAGE",
+      "value": "https://ae-pic-a1.aliexpress-media.com/kf/Scd7f7a07781e4818bcbede1eb6b720d6K/702x72.png",
+      "height": 72,
+      "width": 702,
+      "features": {}
+     }
+    ]
+   },
+   {
+    "sellingPointTagId": "welcomedeal_test",
+    "position": 9,
+    "tagStyleType": "default",
+    "source": "welcomedeal_test",
+    "resourceCode": "searchItemCard_price_sellingpoint",
+    "materials": [
+     {
+      "materialCode": "atm_text",
+      "type": "TEXT",
+      "value": "<span style=\"color:#F00633;\">New shoppers - RM68.42</span>",
+      "features": {}
+     },
+     {
+      "materialCode": "border_color",
+      "type": "TEXT",
+      "value": "#FCCDD6",
+      "features": {}
+     }
+    ]
+   }
+  ],
+  "trace": {
+   "pdpParams": {
+    "pdp_npi": "6%40dis%21MYR%21430.71%21362.29%21%21%21680.00%21571.98%21%400be71e1e17948210728127016e0f15%2112000061578024055%21sea%21MY%210%21ABX%211%210%21n_tag%3A-29910%3Bd%3A5fb8321%3Bm03_new_user%3A-29895%3BpisId%3A5000000220736561"
+   }
+  }
+ },
+ {
+  "productId": "1005012586775375",
+  "itemType": "productV3",
+  "image": {
+   "imgUrl": "//ae-pic-a1.aliexpress-media.com/kf/S208ddd185f8041ff8c6678ebeb58f76cX.jpg",
+   "imgWidth": 350,
+   "imgHeight": 350,
+   "imgType": "2"
+  },
+  "title": {
+   "displayTitle": "Anker A110Z Magnetic Power Bank 10000mAh 27W PD Fast Charger Foldable Stand Battery For iPhone MagSafe Travel"
+  },
+  "prices": {
+   "skuId": "12000058795026210",
+   "pricesStyle": "default",
+   "builderType": "skuCoupon",
+   "currencySymbol": "RM",
+   "prefix": "Sale price:",
+   "salePrice": {
+    "discount": 53,
+    "priceType": "sale_price",
+    "currencyCode": "MYR",
+    "minPrice": 224.53,
+    "formattedPrice": "MYR 224.53",
+    "cent": 22453
+   },
+   "taxRate": "0"
+  },
+  "sellingPoints": [
+   {
+    "sellingPointTagId": "m0000657",
+    "position": 3,
+    "tagStyleType": "default",
+    "source": "FAB",
+    "materials": [
+     {
+      "materialCode": "atm_icon",
+      "type": "IMAGE",
+      "value": "https://ae-pic-a1.aliexpress-media.com/kf/S6a291e9bdfbb4831825954a80aa3bc5dD.png",
+      "height": 48,
+      "width": 48
+     },
+     {
+      "type": "TEXT",
+      "value": "Mini power bank"
+     }
+    ]
+   },
+   {
+    "sellingPointTagId": "bigSale_atm",
+    "position": 2,
+    "tagStyleType": "default",
+    "source": "bigSale_atm",
+    "resourceCode": "searchItemCard_title_icon",
+    "materials": [
+     {
+      "materialCode": "atm_icon",
+      "type": "IMAGE",
+      "value": "https://ae-pic-a1.aliexpress-media.com/kf/S67ce5d6eeddf444f82ac96a827764dd6d.png",
+      "height": 64,
+      "width": 177,
+      "features": {}
+     }
+    ]
+   },
+   {
+    "sellingPointTagId": "common_brand_plus_atm",
+    "position": 2,
+    "tagStyleType": "default",
+    "source": "common_brand_plus_atm",
+    "resourceCode": "searchItemCard_title_icon",
+    "materials": [
+     {
+      "materialCode": "atm_icon",
+      "type": "IMAGE",
+      "value": "https://ae-pic-a1.aliexpress-media.com/kf/Sca1bcdd1057c4a388af0eed405d9a464x.png",
+      "height": 42,
+      "width": 119,
+      "features": {}
+     }
+    ]
+   },
+   {
+    "sellingPointTagId": "bigSale_discount",
+    "position": 9,
+    "tagStyleType": "default",
+    "source": "bigSale_discount",
+    "resourceCode": "searchItemCard_price_sellingpoint",
+    "materials": [
+     {
+      "materialCode": "atm_text",
+      "type": "TEXT",
+      "value": "<img src=\"https://ae-pic-a1.aliexpress-media.com/kf/S0f1bc1aeb2ab4de98568b86f99bcd0991/42x60.png\" width=\"10\" height=\"14\"><span style=\"color:#F00633;\">Save RM263.41</span>",
+      "features": {}
+     },
+     {
+      "materialCode": "border_color",
+      "type": "TEXT",
+      "value": "#FCCDD6",
+      "features": {}
+     }
+    ]
+   }
+  ],
+  "trace": {
+   "pdpParams": {
+    "pdp_npi": "6%40dis%21MYR%21487.94%21224.53%21%21%21770.35%21354.48%21%400be71e1e17948210728127016e0f15%2112000058795026210%21sea%21MY%210%21ABX%211%210%21n_tag%3A-29910%3Bd%3A5fb8321%3Bm03_new_user%3A-29895%3BpisId%3A5000000220711715"
+   }
+  }
+ },
+ {
+  "productId": "1005013590824055",
+  "itemType": "productV3",
+  "image": {
+   "imgUrl": "//ae-pic-a1.aliexpress-media.com/kf/S7fc122f3ebdf4927b9fd984f3a906a67x.jpg",
+   "imgWidth": 350,
+   "imgHeight": 350,
+   "imgType": "0"
+  },
+  "title": {
+   "displayTitle": "Anker A1259 Nano 10000mAh Portable Power Bank Built in Cable 30W PD Fast Charging Powerbank LCD Digital Display"
+  },
+  "prices": {
+   "skuId": "12000061577694017",
+   "pricesStyle": "default",
+   "builderType": "skuCoupon",
+   "currencySymbol": "RM",
+   "prefix": "Sale price:",
+   "salePrice": {
+    "discount": 12,
+    "priceType": "sale_price",
+    "currencyCode": "MYR",
+    "minPrice": 232.99,
+    "formattedPrice": "MYR 232.99",
+    "cent": 23299
+   },
+   "taxRate": "0"
+  },
+  "trace": {
+   "pdpParams": {
+    "pdp_npi": "6%40dis%21MYR%21264.76%21232.99%21%21%21418.00%21367.84%21%400be71e1e17948210728127016e0f15%2112000061577694017%21sea%21MY%210%21ABX%211%210%21n_tag%3A-29910%3Bd%3A5fb8321%3Bm03_new_user%3A-29895"
+   }
+  }
+ },
+ {
+  "productId": "1005010407790403",
+  "itemType": "productV3",
+  "image": {
+   "imgUrl": "//ae-pic-a1.aliexpress-media.com/kf/S888dbb1cb3d64e649670f32040d56ace9.jpg",
+   "imgWidth": 350,
+   "imgHeight": 350,
+   "imgType": "0"
+  },
+  "title": {
+   "displayTitle": "Power Bank 10000mAh UGREEN 10000mAh Energy Pro Mini Power Bank 55W Fast Charging Mobile Power Bank Portable External Battery For IPhone17 Pro Xiaomi"
+  },
+  "prices": {
+   "skuId": "12000061270156830",
+   "pricesStyle": "default",
+   "builderType": "skuCoupon",
+   "currencySymbol": "RM",
+   "prefix": "Sale price:",
+   "salePrice": {
+    "discount": 59,
+    "priceType": "sale_price",
+    "currencyCode": "MYR",
+    "minPrice": 125.15,
+    "formattedPrice": "MYR 125.15",
+    "cent": 12515
+   },
+   "taxRate": "0"
+  },
+  "sellingPoints": [
+   {
+    "sellingPointTagId": "m0000376",
+    "position": 7,
+    "tagStyleType": "default",
+    "source": "Free_Shipping_atm",
+    "resourceCode": "searchItemCard_sellingpoint",
+    "materials": [
+     {
+      "materialCode": "atm_text",
+      "type": "TEXT",
+      "value": "<img src=\"https://ae-pic-a1.aliexpress-media.com/kf/S0606de8236b647b4ba3b83974ebe5cf2a/64x64.png\"width=\"12\"height=\"12\"><span style=\"color:#018941;\">Free shipping</span>",
+      "features": {}
+     }
+    ]
+   },
+   {
+    "sellingPointTagId": "m0000657",
+    "position": 3,
+    "tagStyleType": "default",
+    "source": "FAB",
+    "materials": [
+     {
+      "materialCode": "atm_icon",
+      "type": "IMAGE",
+      "value": "https://ae-pic-a1.aliexpress-media.com/kf/S6a291e9bdfbb4831825954a80aa3bc5dD.png",
+      "height": 48,
+      "width": 48
+     },
+     {
+      "type": "TEXT",
+      "value": "Track battery precisely"
+     }
+    ]
+   },
+   {
+    "sellingPointTagId": "bigSale_atm",
+    "position": 2,
+    "tagStyleType": "default",
+    "source": "bigSale_atm",
+    "resourceCode": "searchItemCard_title_icon",
+    "materials": [
+     {
+      "materialCode": "atm_icon",
+      "type": "IMAGE",
+      "value": "https://ae-pic-a1.aliexpress-media.com/kf/S67ce5d6eeddf444f82ac96a827764dd6d.png",
+      "height": 64,
+      "width": 177,
+      "features": {}
+     }
+    ]
+   },
+   {
+    "sellingPointTagId": "welcomedeal_save_atm",
+    "position": 8,
+    "tagStyleType": "default",
+    "source": "welcomedeal_save_atm",
+    "resourceCode": "Search_PriceRightDescription",
+    "materials": [
+     {
+      "materialCode": "atm_text",
+      "type": "TEXT",
+      "value": "<span style=\"color:#F00633;\"><strong>RM182.00</strong> saved</span>",
+      "features": {}
+     },
+     {
+      "materialCode": "background_color",
+      "type": "TEXT",
+      "value": "#FEEBEF",
+      "features": {}
+     }
+    ]
+   },
+   {
+    "sellingPointTagId": "card_new_user_welcomedeal_atm",
+    "position": 10,
+    "tagStyleType": "default",
+    "source": "card_new_user_welcomedeal_atm",
+    "resourceCode": "searchItemCard_main_banner",
+    "materials": [
+     {
+      "materialCode": "background_image",
+      "type": "IMAGE",
+      "value": "https://ae-pic-a1.aliexpress-media.com/kf/Scd7f7a07781e4818bcbede1eb6b720d6K/702x72.png",
+      "height": 72,
+      "width": 702,
+      "features": {}
+     }
+    ]
+   },
+   {
+    "sellingPointTagId": "welcomedeal_test",
+    "position": 9,
+    "tagStyleType": "default",
+    "source": "welcomedeal_test",
+    "resourceCode": "searchItemCard_price_sellingpoint",
+    "materials": [
+     {
+      "materialCode": "atm_text",
+      "type": "TEXT",
+      "value": "<span style=\"color:#F00633;\">New shoppers - RM182</span>",
+      "features": {}
+     },
+     {
+      "materialCode": "border_color",
+      "type": "TEXT",
+      "value": "#FCCDD6",
+      "features": {}
+     }
+    ]
+   },
+   {
+    "sellingPointTagId": "bigSale_discount",
+    "position": 9,
+    "tagStyleType": "default",
+    "source": "bigSale_discount",
+    "resourceCode": "searchItemCard_price_sellingpoint",
+    "materials": [
+     {
+      "materialCode": "atm_text",
+      "type": "TEXT",
+      "value": "<img src=\"https://ae-pic-a1.aliexpress-media.com/kf/S0f1bc1aeb2ab4de98568b86f99bcd0991/42x60.png\" width=\"10\" height=\"14\"><span style=\"color:#F00633;\">Save RM182</span>",
+      "features": {}
+     },
+     {
+      "materialCode": "border_color",
+      "type": "TEXT",
+      "value": "#FCCDD6",
+      "features": {}
+     }
+    ]
+   }
+  ],
+  "trace": {
+   "pdpParams": {
+    "pdp_npi": "6%40dis%21MYR%21307.15%21125.15%21%21%21484.92%21197.59%21%400be71e1e17948210728127016e0f15%2112000061270156830%21sea%21MY%210%21ABX%211%210%21n_tag%3A-29910%3Bd%3A5fb8321%3Bm03_new_user%3A-29895%3BpisId%3A5000000220736561"
+   }
+  }
+ }
+]

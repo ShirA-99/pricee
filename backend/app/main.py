@@ -1,3 +1,6 @@
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -7,12 +10,20 @@ from app.services.container import Services, build_services
 
 
 def create_app(services: Services | None = None) -> FastAPI:
+    services = services or build_services(settings)
+
+    @asynccontextmanager
+    async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+        yield
+        await services.close()
+
     app = FastAPI(
         title="Pricee API",
         version="0.1.0",
         description="Cross-platform product matching and landed-cost comparison for Malaysian e-commerce.",
+        lifespan=lifespan,
     )
-    app.state.services = services or build_services(settings)
+    app.state.services = services
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origins,

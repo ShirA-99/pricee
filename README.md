@@ -29,6 +29,7 @@ cd backend
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -e ".[dev]"
+python -m playwright install chromium   # once: browser used by the marketplace connectors
 uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
@@ -38,7 +39,20 @@ Check http://localhost:8000/api/health and the API docs at http://localhost:8000
 UI mock-up) from all five platforms. Use it for UI work or as a fallback in presentations. Demo listings are
 prefixed `[DEMO]` and the app shows a banner. Never use demo mode for evaluation.
 
-Run the tests with `pytest`.
+Run the tests with `pytest`. Connector smoke tests against the real websites are opt-in: `pytest -m live`.
+
+### Marketplace connectors
+
+| Platform | Status | Route |
+|---|---|---|
+| Lazada MY | ✅ source links + search | Playwright; reads the catalogue's own `ajax=true` JSON and the product page data |
+| AliExpress | ✅ search | Playwright; reads the search page's embedded data with Malaysia region and MYR prices |
+| Shopee MY | ⏳ week 4 | |
+| Taobao | ⏳ week 4 | |
+| TikTok Shop MY | ⏳ week 4 | |
+
+Results are cached for 1 hour (`PRICEE_LISTING_CACHE_TTL_SECONDS`). "Refresh prices" in the app bypasses the cache.
+AliExpress new-user "welcome deal" prices are skipped because they only apply to new accounts.
 
 ### App (web + Android)
 

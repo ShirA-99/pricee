@@ -32,6 +32,8 @@ class Settings(BaseSettings):
     search_limit: int = 10
     max_results_per_platform: int = 3
     listing_cache_ttl_seconds: int = 3600
+    browser_headless: bool = True
+    browser_max_pages: int = 6
     allowed_source_domains: list[str] = [
         "shopee.com.my",
         "shp.ee",

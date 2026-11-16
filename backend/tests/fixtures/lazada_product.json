@@ -1,0 +1,102 @@
+{
+ "product": {
+  "brand": {
+   "name": "Anker",
+   "suggestion": "More Mobile & Tablet Accessories from Anker",
+   "suggestionUrl": "https://www.lazada.com.my/shop-mobile-&-tablet-accessories/anker/",
+   "url": "https://www.lazada.com.my/anker/"
+  },
+  "imageUrl": "https://gw.alicdn.com/imgextra/i4/O1CN01YxEyp41Pm0TSbDFdc_!!6000000001882-2-tps-130-40.png",
+  "imageUrls": [
+   "https://gw.alicdn.com/imgextra/i4/O1CN01YxEyp41Pm0TSbDFdc_!!6000000001882-2-tps-130-40.png"
+  ],
+  "link": "https://www.lazada.com.my/products/3c-certified-anker-nano-power-bank-smart-display-10000mah-portable-charger-with-23-ft-instacord-retractable-cable-45w-max-compact-battery-pack-for-iphone-1716-ipad-galaxy-pixel-pocket-sized-mini-powerbank-a1638-i14931178485-s128364819276.html",
+  "rating": {
+   "score": 5,
+   "total": 64
+  },
+  "rightImgRatio": 1.9,
+  "title": "【3C Certified】 Anker Nano Power Bank, Smart Display, 10,000mAh Portable Charger with 2.3 ft InstaCord Retractable Cable, 45W Max Compact Battery Pack, for iPhone 17/16, iPad, Galaxy, Pixel, Pocket-Sized, Mini Powerbank - A1638",
+  "titleTag": "lazmallTitle"
+ },
+ "tracking": {
+  "pdt_category": [
+   "Electronics Parts & Accessories",
+   "Mobile & Tablet Accessories",
+   "Power Banks"
+  ],
+  "pagetype": "pdp",
+  "pdt_discount": "-19%",
+  "pdt_photo": "//laz-img-sg.alicdn.com/p/f11238280f86cdee1ec28745a8f96dd4.jpg",
+  "v_voya": 1,
+  "brand_name": "Anker",
+  "brand_id": "8591",
+  "pdt_sku": 14931178485,
+  "core": {
+   "country": "MY",
+   "layoutType": "desktop",
+   "language": "en",
+   "currencyCode": "MYR"
+  },
+  "seller_name": "Anker Official Store",
+  "pdt_simplesku": 128336167626,
+  "pdt_name": "【3C Certified】 Anker Nano Power Bank, Smart Display, 10,000mAh Portable Charger with 2.3 ft InstaCord Retractable Cable, 45W Max Compact Battery Pack, for iPhone 17/16, iPad, Galaxy, Pixel, Pocket-Sized, Mini Powerbank - A1638",
+  "page": {
+   "regCategoryId": "011110000000",
+   "xParams": "_p_typ=pdp&_p_ispdp=1&_p_item=14931178485_MY-128336167626&_p_prod=14931178485&_p_sku=128336167626&_p_slr=300928736130"
+  },
+  "supplier_id": 300928736130,
+  "pdt_price": "RM269.00"
+ },
+ "primaryKey": {
+  "defaultSkuId": "128336167626",
+  "fromShare": false,
+  "itemId": "14931178485",
+  "loadedSkuIds": [
+   "128364819276",
+   "128520149339",
+   "128520149340",
+   "128336167626",
+   "128336167630"
+  ],
+  "pageId": "14931178485",
+  "purchaseQuantity": 1,
+  "sellerId": "300928736130",
+  "skuId": "128336167626",
+  "skuNames": [
+   "Black"
+  ],
+  "skuPath": {
+   "120132602": "-2"
+  },
+  "skuTabPath": {}
+ },
+ "skuGalleries": {
+  "0": [
+   {
+    "itemLevel": true,
+    "poster": "//my-test-11.slatic.net/p/05572d00bd59584a58e44899c174d503.jpg",
+    "src": "//my-test-11.slatic.net/p/05572d00bd59584a58e44899c174d503.jpg",
+    "type": "img"
+   },
+   {
+    "itemLevel": true,
+    "poster": "//my-test-11.slatic.net/p/965862efc55121fcafbcbb63d01fd0ba.jpg",
+    "src": "//my-test-11.slatic.net/p/965862efc55121fcafbcbb63d01fd0ba.jpg",
+    "type": "img"
+   },
+   {
+    "itemLevel": true,
+    "poster": "//my-test-11.slatic.net/p/d72db9999b70f19373982c4c9224d42d.jpg",
+    "src": "//my-test-11.slatic.net/p/d72db9999b70f19373982c4c9224d42d.jpg",
+    "type": "img"
+   }
+  ]
+ },
+ "skuBase": null,
+ "salePrice": "219.00",
+ "originalPrice": "RM269.00",
+ "delivery": "Delivery Options (excl.SST):\nWp Kuala Lumpur, Kuala Lumpur, 50450\nCHANGE\nGuaranteed by 18-21 Nov\nStandard,with shipping fee RM4.90",
+ "shopPromotion": "",
+ "url": "https://www.lazada.com.my/products/pdp-i14931178485.html"
+}

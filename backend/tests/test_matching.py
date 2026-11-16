@@ -10,6 +10,10 @@ def test_clean_title_strips_promo_noise_and_normalises_units() -> None:
     assert clean_title(title) == "anker powercore 10000mah power bank"
 
 
+def test_thousands_separator_is_kept_in_numbers() -> None:
+    assert clean_title("Anker Nano 10,000mAh Power Bank") == "anker nano 10000mah power bank"
+
+
 def test_search_terms_put_brand_first_without_duplicates() -> None:
     assert build_search_terms("Apple AirPods Pro 2nd Gen USB-C Ready Stock", "Apple AirPods Pro") == \
         "apple airpods pro 2nd gen usb-c"

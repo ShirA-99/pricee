@@ -62,6 +62,8 @@ class ProductListing(BaseModel):
     specifications: dict[str, str] = {}
     category: str | None = None
     seller: str | None = None
+    # True when the listing has variants and the price shown is the lowest ("from") price.
+    has_variants: bool = False
     retrieved_at: datetime = Field(default_factory=utcnow)
 
 

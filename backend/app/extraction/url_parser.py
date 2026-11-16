@@ -28,6 +28,7 @@ class ParsedSourceUrl:
     canonical_url: str
     shop_id: str | None = None
     sku_id: str | None = None
+    url: str = ""  # the link as given (resolved), which keeps the shopper's chosen variant
 
 
 def _host_matches(host: str, domain: str) -> bool:
@@ -49,6 +50,7 @@ def _split(url: str) -> tuple[str, str]:
 def parse_source_url(url: str, allowed_domains: list[str]) -> ParsedSourceUrl:
     """Parse a full (already resolved) product URL."""
     host, path = _split(url)
+    full_url = url.strip() if "://" in url else "https://" + url.strip()
     if not any(_host_matches(host, d) for d in allowed_domains):
         raise InvalidSourceUrl(
             "Only Shopee Malaysia (shopee.com.my) and Lazada Malaysia (lazada.com.my) links are supported."
@@ -64,6 +66,7 @@ def parse_source_url(url: str, allowed_domains: list[str]) -> ParsedSourceUrl:
             product_id=item_id,
             shop_id=shop_id,
             canonical_url=f"https://shopee.com.my/product/{shop_id}/{item_id}",
+            url=full_url,
         )
 
     if _host_matches(host, "lazada.com.my"):
@@ -76,6 +79,7 @@ def parse_source_url(url: str, allowed_domains: list[str]) -> ParsedSourceUrl:
             product_id=item_id,
             sku_id=sku_id,
             canonical_url=f"https://www.lazada.com.my/products/pdp-i{item_id}.html",
+            url=full_url,
         )
 
     raise InvalidSourceUrl("This link is from a supported domain but isn't a product page.")
