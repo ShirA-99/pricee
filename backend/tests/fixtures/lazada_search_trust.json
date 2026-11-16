@@ -1,0 +1,207 @@
+{
+ "mods": {
+  "listItems": [
+   {
+    "name": "【3C Certified】Anker Zolo Powerbank 20000mAh/10000mAh 22.5W Fast Charging Portable Power Bank Digital Display with Built-in USB-C Cable A110E A110D",
+    "nid": "14930611673",
+    "itemId": "14930611673",
+    "icons": [
+     {
+      "domClass": "120015",
+      "text": "Voucher save 29%",
+      "type": "text",
+      "group": "2",
+      "showType": "0",
+      "bizType": "voucherApplied"
+     },
+     {
+      "domClass": "121418",
+      "text": "Extra Savings RM40.00",
+      "type": "text",
+      "group": "2",
+      "showType": "0",
+      "bizType": "subsidy"
+     },
+     {
+      "domClass": "212345",
+      "type": "img",
+      "group": "3",
+      "showType": "0",
+      "bizType": "campaign"
+     },
+     {
+      "domClass": "68884",
+      "type": "img",
+      "group": "3",
+      "showType": "0",
+      "bizType": "lazMall"
+     }
+    ],
+    "image": "https://my-live-01.slatic.net/p/f4a5b86441a4438643db3edebe165fe0.jpg",
+    "isSmartImage": false,
+    "originalPriceShow": "",
+    "priceShow": "RM99.00",
+    "discount": "29% Off",
+    "ratingScore": "4.96875",
+    "review": "163",
+    "location": "Selangor",
+    "thumbs": [
+     {
+      "image": "https://ph-live-01.slatic.net/p/31c346f3e1aea4d66825c4d88e56f09f.jpg",
+      "sku": "14930611673_MY",
+      "skuId": "128336379209",
+      "itemUrl": "/products/pdp-i14930611673.html",
+      "querystring": ""
+     },
+     {
+      "image": "https://ph-live-01.slatic.net/p/724f5b4c7eb3a219710e2b82bd853493.jpg",
+      "sku": "14930611673_MY",
+      "skuId": "128336379210",
+      "itemUrl": "/products/pdp-i14930611673.html",
+      "querystring": ""
+     },
+     {
+      "image": "https://ph-live-01.slatic.net/p/724f5b4c7eb3a219710e2b82bd853493.jpg",
+      "sku": "14930611673_MY",
+      "skuId": "128336379212",
+      "itemUrl": "/products/pdp-i14930611673.html",
+      "querystring": ""
+     },
+     {
+      "image": "https://ph-live-01.slatic.net/p/31c346f3e1aea4d66825c4d88e56f09f.jpg",
+      "sku": "14930611673_MY",
+      "skuId": "128336379211",
+      "itemUrl": "/products/pdp-i14930611673.html",
+      "querystring": ""
+     }
+    ],
+    "sellerName": "Anker Official Store",
+    "sellerId": "300928736130",
+    "brandName": "Anker",
+    "brandId": "8591",
+    "cheapest_sku": "14930611673_MY-128336379210",
+    "skuId": "128336379210",
+    "sku": "14930611673_MY",
+    "categories": [
+     42062201,
+     11161,
+     11190
+    ],
+    "price": "99",
+    "restrictedAge": 0,
+    "inStock": true,
+    "originalPrice": "139",
+    "clickTrace": "query:anker+power+bank;nid:14930611673;src:LazadaMainSrp;rn:870cc37ebf4ca04d8970925fa38f24f8;region:my;sku:14930611673_MY;price:99;client:desktop;supplier_id:300928736130;session_id:;biz_source:h5_internal;slot:0;utlog_bucket_id:470687;asc_category_id:11190;item_id:14930611673;sku_id:128336379210;shop_id:3329075;templateInfo:107880_E#-1_A3_C#",
+    "itemSoldCntShow": "643 sold",
+    "longImageDisplayable": false,
+    "skus": [
+     {
+      "id": "14930611673_MY-128336379210"
+     }
+    ],
+    "promotionId": "",
+    "isSponsored": false,
+    "tItemType": "nt_product",
+    "skuType": "2",
+    "adFlag": "0",
+    "directSimilarUrl": "https://native.m.lazada.com/dynamicxresult?item_img=https%3A%2F%2Fmy-live-01.slatic.net%2Fp%2Ff4a5b86441a4438643db3edebe165fe0.jpg&src=srp_findsimilar&item_id=14930611673&sku_id=128336379210&params=%7B%22sub_src%22%3A%22long_press%22%2C%22src%22%3A%22srp_findsimilar%22%7D&m=tpp_findSimilar&q=anker%2Bpower%2Bbank&similarType=findSimilarV1&price=99.00&spuTriggerItem=0",
+    "gridTitleLine": "2",
+    "isFission": "0",
+    "isBadgeAutoScroll": false,
+    "showCart": false,
+    "showBackIcon": false,
+    "showUnitPrice": false,
+    "itemUrl": "//www.lazada.com.my/products/pdp-i14930611673.html",
+    "querystring": "fs_ab=2&priceCompare=skuId%3A128336379210%3Bsource%3Alazada-search-voucher%3Bsn%3A870cc37ebf4ca04d8970925fa38f24f8%3BoriginPrice%3A9900%3BdisplayPrice%3A9900%3BisGray%3Afalse%3BsinglePromotionId%3A900001730287077%3BsingleToolCode%3AmillionSubsidy%3BvoucherPricePlugin%3A0%3Btimestamp%3A1794854679380&c=&ratingscore=4.96875&freeshipping=1&source=search&channelLpJumpArgs=&fuse_fs=&search=1&sale=643&price=99&review=163&location=Selangor&stock=1&lang=en&request_id=870cc37ebf4ca04d8970925fa38f24f8&clickTrackInfo=query%253Aanker%252Bpower%252Bbank%253Bnid%253A14930611673%253Bsrc%253ALazadaMainSrp%253Brn%253A870cc37ebf4ca04d8970925fa38f24f8%253Bregion%253Amy%253Bsku%253A14930611673_MY%253Bprice%253A99%253Bclient%253Adesktop%253Bsupplier_id%253A300928736130%253Bsession_id%253A%253Bbiz_source%253Ah5_internal%253Bslot%253A0%253Butlog_bucket_id%253A470687%253Basc_category_id%253A11190%253Bitem_id%253A14930611673%253Bsku_id%253A128336379210%253Bshop_id%253A3329075%253BtemplateInfo%253A107880_E%2523-1_A3_C%2523"
+   },
+   {
+    "name": "Anker | 45W Fast Charging Portable Power Bank with Built-in Retractable Cable for iPhone 17 and Android Devices",
+    "nid": "14960167518",
+    "itemId": "14960167518",
+    "icons": [
+     {
+      "domClass": "238039",
+      "type": "img",
+      "group": "3",
+      "showType": "0",
+      "bizType": "campaign"
+     },
+     {
+      "domClass": "68884",
+      "type": "img",
+      "group": "3",
+      "showType": "0",
+      "bizType": "lazMall"
+     }
+    ],
+    "image": "https://filebroker-cdn.lazada.com.my/kf/S8d9488a1aa1a40839bd4d7f89ab26118V.png",
+    "isSmartImage": false,
+    "originalPriceShow": "",
+    "priceShow": "RM207.10",
+    "ratingScore": "5.0",
+    "review": "5",
+    "location": "Hong Kong",
+    "thumbs": [
+     {
+      "image": "https://filebroker-cdn.lazada.com.my/kf/S63e2d52ccec54b51bdc98d76ab2f8cd5z.jpg",
+      "sku": "14960167518_MY",
+      "skuId": "128475242416",
+      "itemUrl": "/products/pdp-i14960167518.html",
+      "querystring": ""
+     },
+     {
+      "image": "https://filebroker-cdn.lazada.com.my/kf/S3ccc5d57f39b43d19ee8c8d2c445ebeeB.jpg",
+      "sku": "14960167518_MY",
+      "skuId": "128475242414",
+      "itemUrl": "/products/pdp-i14960167518.html",
+      "querystring": ""
+     },
+     {
+      "image": "https://filebroker-cdn.lazada.com.my/kf/Se15a7ab39a7d4e548888cfe4ac32aa3fL.jpg",
+      "sku": "14960167518_MY",
+      "skuId": "128475242415",
+      "itemUrl": "/products/pdp-i14960167518.html",
+      "querystring": ""
+     }
+    ],
+    "sellerName": "ElecHome Concept Store",
+    "sellerId": "300166314018",
+    "brandName": "Anker",
+    "brandId": "8591",
+    "cheapest_sku": "14960167518_MY-128475242414",
+    "skuId": "128475242414",
+    "sku": "14960167518_MY",
+    "categories": [
+     42062201,
+     11161,
+     11190
+    ],
+    "price": "207.1",
+    "restrictedAge": 0,
+    "inStock": true,
+    "clickTrace": "query:anker+power+bank;nid:14960167518;src:LazadaMainSrp;rn:870cc37ebf4ca04d8970925fa38f24f8;region:my;sku:14960167518_MY;price:207.1;client:desktop;supplier_id:300166314018;session_id:;biz_source:h5_internal;slot:2;utlog_bucket_id:470687;asc_category_id:11190;item_id:14960167518;sku_id:128475242414;shop_id:2273516;templateInfo:107880_E#-1_A3_C#",
+    "itemSoldCntShow": "916 sold",
+    "longImageDisplayable": false,
+    "skus": [
+     {
+      "id": "14960167518_MY-128475242414"
+     }
+    ],
+    "promotionId": "",
+    "isSponsored": false,
+    "tItemType": "nt_product",
+    "skuType": "2",
+    "adFlag": "0",
+    "directSimilarUrl": "https://native.m.lazada.com/dynamicxresult?item_img=https%3A%2F%2Ffilebroker-cdn.lazada.com.my%2Fkf%2FS8d9488a1aa1a40839bd4d7f89ab26118V.png&src=srp_findsimilar&item_id=14960167518&sku_id=128475242414&params=%7B%22sub_src%22%3A%22long_press%22%2C%22src%22%3A%22srp_findsimilar%22%7D&m=tpp_findSimilar&q=anker%2Bpower%2Bbank&similarType=findSimilarV1&price=207.10&spuTriggerItem=0",
+    "gridTitleLine": "2",
+    "isFission": "0",
+    "isBadgeAutoScroll": false,
+    "showCart": false,
+    "showBackIcon": false,
+    "showUnitPrice": false,
+    "itemUrl": "//www.lazada.com.my/products/pdp-i14960167518.html",
+    "querystring": "fs_ab=2&priceCompare=skuId%3A128475242414%3Bsource%3Alazada-search-voucher%3Bsn%3A870cc37ebf4ca04d8970925fa38f24f8%3BoriginPrice%3A20710%3BdisplayPrice%3A20710%3BisGray%3Afalse%3BsinglePromotionId%3A-1%3BsingleToolCode%3A-1%3BvoucherPricePlugin%3A0%3Btimestamp%3A1794854679380&c=&ratingscore=5.0&freeshipping=1&source=search&channelLpJumpArgs=&fuse_fs=&search=1&sale=916&price=207.1&review=5&location=Hong%20Kong&stock=1&lang=en&request_id=870cc37ebf4ca04d8970925fa38f24f8&clickTrackInfo=query%253Aanker%252Bpower%252Bbank%253Bnid%253A14960167518%253Bsrc%253ALazadaMainSrp%253Brn%253A870cc37ebf4ca04d8970925fa38f24f8%253Bregion%253Amy%253Bsku%253A14960167518_MY%253Bprice%253A207.1%253Bclient%253Adesktop%253Bsupplier_id%253A300166314018%253Bsession_id%253A%253Bbiz_source%253Ah5_internal%253Bslot%253A2%253Butlog_bucket_id%253A470687%253Basc_category_id%253A11190%253Bitem_id%253A14960167518%253Bsku_id%253A128475242414%253Bshop_id%253A2273516%253BtemplateInfo%253A107880_E%2523-1_A3_C%2523"
+   }
+  ]
+ }
+}

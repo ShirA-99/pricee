@@ -65,6 +65,15 @@ class ProductListing(BaseModel):
     seller: str | None = None
     # True when the listing has variants and the price shown is the lowest ("from") price.
     has_variants: bool = False
+    # Trust and delivery, as shown on the marketplace's search card (None when it doesn't show them).
+    rating: float | None = None  # stars out of 5
+    rating_count: int | None = None
+    sold_count: int | None = None
+    official_store: str | None = None  # "Shopee Mall", "Preferred", "LazMall", "Tmall", "Choice"
+    ships_from: str | None = None  # e.g. "Selangor", "China"
+    ships_locally: bool | None = None  # ships from within Malaysia
+    delivery_min_days: int | None = None
+    delivery_max_days: int | None = None
     retrieved_at: datetime = Field(default_factory=utcnow)
 
 

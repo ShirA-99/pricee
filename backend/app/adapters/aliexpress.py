@@ -13,6 +13,7 @@ from urllib.parse import unquote
 from app.adapters.base import AdapterError, PlatformAdapter, SearchQuery, looks_like_check
 from app.adapters.browser import BrowserPool
 from app.extraction.normalizer import infer_category, parse_money
+from app.extraction.trust import delivery_days, parse_count
 from app.schemas import Currency, Platform, ProductListing
 
 SEARCH_URL = "https://www.aliexpress.com/w/wholesale-{query}.html?shipCountry=my"
@@ -64,6 +65,9 @@ def parse_search(items: list[dict[str, Any]], limit: int) -> list[ProductListing
         title = (item.get("title") or {}).get("displayTitle", "")
         image = ((item.get("image") or {}).get("imgUrl")) or None
         free_shipping = any("free shipping" in text.lower() for _, text in texts)
+        choice = ((item.get("trace") or {}).get("utLogMap") or {}).get("isChoice") == "true"
+        fastest, slowest = delivery_days(Platform.ALIEXPRESS, local=False, choice=choice)
+        stars = (item.get("evaluation") or {}).get("starRating")
         listings.append(ProductListing(
             platform=Platform.ALIEXPRESS,
             product_id=str(product_id),
@@ -75,6 +79,13 @@ def parse_search(items: list[dict[str, Any]], limit: int) -> list[ProductListing
             shipping_fee=Decimal(0) if free_shipping else None,
             image_url="https:" + image if image and image.startswith("//") else image,
             category=infer_category(title),
+            rating=round(float(stars), 2) if stars else None,
+            sold_count=parse_count((item.get("trade") or {}).get("tradeDesc")),
+            official_store="Choice" if choice else None,
+            ships_from="Overseas",
+            ships_locally=False,
+            delivery_min_days=fastest,
+            delivery_max_days=slowest,
         ))
         if len(listings) >= limit:
             break

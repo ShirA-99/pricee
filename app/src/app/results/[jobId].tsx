@@ -11,6 +11,7 @@ import { Grid } from '@/components/Grid';
 import { FadeInUp, Skeleton } from '@/components/motion';
 import { PlatformProgress } from '@/components/PlatformProgress';
 import { BlockedCard, ResultCard, ResultSkeleton } from '@/components/ResultCard';
+import { RefineBar } from '@/components/RefineBar';
 import { ResultsTable } from '@/components/ResultsTable';
 import { Page } from '@/components/shell/Page';
 import { SourceCard } from '@/components/SourceCard';
@@ -22,6 +23,7 @@ import { PLATFORM_ORDER, PLATFORMS } from '@/lib/platforms';
 import { matchTier, rankWithMyVouchers, type ListingKey, type MatchTier, type ResultView } from '@/lib/ranking';
 import { formatDateTime } from '@/lib/time';
 import { useComparison } from '@/lib/useComparison';
+import { refine, type Refinement, type SortOrder } from '@/lib/refine';
 import { useMyVouchers } from '@/lib/useMyVouchers';
 import { rememberSearch } from '@/lib/useRecentSearches';
 import { radius, space, useColors, WIDE_BREAKPOINT } from '@/theme';
@@ -36,6 +38,14 @@ export default function ResultsScreen() {
   const wide = useWindowDimensions().width >= WIDE_BREAKPOINT;
   const [selected, setSelected] = useState<ListingKey | undefined>();
   const [filter, setFilter] = useState<Filter>('all');
+  const [refinements, setRefinements] = useState<Set<Refinement>>(() => new Set());
+  const [sort, setSort] = useState<SortOrder>('total');
+  const toggleRefinement = (id: Refinement) => setRefinements((current) => {
+    const next = new Set(current);
+    if (next.has(id)) next.delete(id);
+    else next.add(id);
+    return next;
+  });
   const [view, setView] = useState<'cards' | 'table'>('cards');
   const [refreshing, setRefreshing] = useState(false);
   const photo = jobId ? photoFor(jobId) : undefined;
@@ -47,7 +57,9 @@ export default function ResultsScreen() {
   const searching = !job || job.state === 'pending' || job.state === 'running';
   const isDemo = results.some((r) => r.listing.title.startsWith('[DEMO]'));
   const voucherPlatforms = PLATFORM_ORDER.filter((p) => results.some((r) => r.listing.platform === p));
-  const shown = filter === 'all' ? results : results.filter((r) => matchTier(r.match) === filter);
+  const byTier = filter === 'all' ? results : results.filter((r) => matchTier(r.match) === filter);
+  const shown = refine(byTier, refinements, sort);
+  const refined = refinements.size > 0 || sort !== 'total';
   const counts = { all: results.length, strong: 0, possible: 0, low: 0 };
   results.forEach((r) => { counts[matchTier(r.match)] += 1; });
 
@@ -156,9 +168,14 @@ export default function ResultsScreen() {
               <ViewToggle icon="list-outline" label="Table" active={view === 'table'} onPress={() => setView('table')} />
             </View>
           </View>
+          {results.length > 0 && (
+            <RefineBar results={byTier} active={refinements} onToggle={toggleRefinement} sort={sort} onSort={setSort} />
+          )}
           <Text style={[styles.explain, { color: c.textMuted }]}>
-            Ranked by the lowest true total in MYR (item, discounts, shop vouchers, shipping, currency and SST): strong
-            matches first, then possible matches to check, then low matches.
+            {refined
+              ? `Showing ${shown.length} of ${byTier.length}. Rank numbers still show each result's place by true total.`
+              : 'Ranked by the lowest true total in MYR (item, discounts, shop vouchers, shipping, currency and SST): '
+                + 'strong matches first, then possible matches to check, then low matches.'}
           </Text>
 
           {job?.warnings.filter((w) => !blocked.some(([p]) => w.includes(PLATFORMS[p].name))).map((w) => (

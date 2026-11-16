@@ -27,6 +27,15 @@ export interface ProductListing {
   specifications: Record<string, string>;
   category: string | null;
   seller: string | null;
+  // Trust and delivery, when the marketplace shows them
+  rating?: number | null;
+  rating_count?: number | null;
+  sold_count?: number | null;
+  official_store?: string | null;
+  ships_from?: string | null;
+  ships_locally?: boolean | null;
+  delivery_min_days?: number | null;
+  delivery_max_days?: number | null;
   retrieved_at: string;
 }
 

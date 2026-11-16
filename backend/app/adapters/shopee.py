@@ -16,6 +16,7 @@ from urllib.parse import quote
 from app.adapters.base import AdapterError, PlatformAdapter, SearchQuery
 from app.adapters.browser import BrowserPool, listening
 from app.extraction.normalizer import CENT, infer_category
+from app.extraction.trust import days_until, delivery_days, in_malaysia
 from app.extraction.url_parser import ParsedSourceUrl
 from app.schemas import Currency, Platform, ProductListing, ShopVoucher
 
@@ -61,6 +62,16 @@ def parse_search(data: dict[str, Any], limit: int) -> list[ProductListing]:
         sale = _money(price_info["price"]) + voucher  # undo the voucher already deducted on the card
         strike = _money(price_info.get("strikethrough_price"))
         title = asset["name"]
+        rating = item.get("item_rating") or {}
+        counts = rating.get("rating_count") or []
+        flags = {flag.get("name") for flag in asset.get("in_title_image_flags") or []}
+        location = asset.get("shop_location")
+        local = in_malaysia(location)
+        eta = item.get("estimated_delivery_time_info") or {}
+        fastest, slowest = (days_until(eta.get("min_estimated_delivery_timestamp")),
+                            days_until(eta.get("max_estimated_delivery_timestamp")))
+        if fastest is None or slowest is None:
+            fastest, slowest = delivery_days(Platform.SHOPEE, local)
         listings.append(ProductListing(
             platform=Platform.SHOPEE,
             product_id=str(item["itemid"]),
@@ -75,6 +86,15 @@ def parse_search(data: dict[str, Any], limit: int) -> list[ProductListing]:
             brand_model=_brand((item.get("global_brand") or {}).get("display_name")),
             category=infer_category(title),
             seller=(item.get("shop_data") or {}).get("shop_name"),
+            rating=round(float(rating["rating_star"]), 2) if rating.get("rating_star") else None,
+            rating_count=counts[0] if counts and counts[0] else None,
+            sold_count=(item.get("item_card_display_sold_count") or {}).get("historical_sold_count"),
+            official_store="Shopee Mall" if "OFFICIAL_SHOP" in flags else "Preferred" if "PREFERRED" in flags
+            else None,
+            ships_from=location,
+            ships_locally=local,
+            delivery_min_days=fastest,
+            delivery_max_days=slowest,
         ))
         if len(listings) >= limit:
             break

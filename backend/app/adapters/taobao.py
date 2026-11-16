@@ -13,12 +13,14 @@ from urllib.parse import quote
 from app.adapters.base import AdapterError, PlatformAdapter, SearchQuery, looks_like_check
 from app.adapters.browser import BrowserPool, listening
 from app.extraction.normalizer import infer_category, parse_money
+from app.extraction.trust import delivery_days, parse_count
 from app.schemas import Currency, Platform, ProductListing
 
 SEARCH_URL = "https://s.taobao.com/search?q={query}"
 SEARCH_API = "mtop.relationrecommend.wirelessrecommend.recommend"
 SESSION_MESSAGE = "Taobao is asking for a login or a verification check in Pricee's Chrome window."
 _TAGS = re.compile(r"<[^>]+>")
+TAOBAO_DAYS = delivery_days(Platform.TAOBAO, local=False)  # via a forwarder in China
 
 
 def parse_jsonp(body: str) -> dict[str, Any]:
@@ -57,6 +59,13 @@ def parse_search(payload: dict[str, Any], limit: int) -> list[ProductListing]:
             image_url="https:" + image if image and image.startswith("//") else image,
             category=infer_category(title),
             seller=item.get("nick"),
+            sold_count=parse_count(item.get("realSales")),
+            official_store="Tmall" if any(icon.get("alias") in ("tmall", "tmallPC")
+                                          for icon in item.get("icons") or []) else None,
+            ships_from="China",
+            ships_locally=False,
+            delivery_min_days=TAOBAO_DAYS[0],
+            delivery_max_days=TAOBAO_DAYS[1],
         ))
         if len(listings) >= limit:
             break

@@ -8,6 +8,7 @@ import { formatRM } from '@/lib/money';
 import { openListing } from '@/lib/openListing';
 import { PLATFORMS } from '@/lib/platforms';
 import type { ResultView } from '@/lib/ranking';
+import { compactCount, deliveryText } from '@/lib/refine';
 import { radius, space, useColors } from '@/theme';
 
 import { ResumeButton } from './CheckBanner';
@@ -49,6 +50,7 @@ export function ResultCard({ view, selected, expanded, onSelect }: {
       <View style={styles.body}>
         <PlatformLogo platform={view.listing.platform} size={15} />
         <Text style={[styles.title, { color: c.text }]} numberOfLines={2}>{view.listing.title}</Text>
+        <TrustLines view={view} />
         <Text style={[styles.total, { color: view.isBestDeal ? c.success : c.text }]}>{formatRM(cost.totalSen)}</Text>
         <Text style={[styles.small, { color: c.textMuted }]} numberOfLines={2}>
           Item {formatRM(cost.afterDiscountSen)} · Ship {formatRM(cost.shippingSen)}
@@ -82,6 +84,44 @@ export function ResultCard({ view, selected, expanded, onSelect }: {
         </View>
       </View>
     </HoverCard>
+  );
+}
+
+/** Official store, stars, units sold, where it ships from and how long delivery takes. */
+function TrustLines({ view }: { view: ResultView }) {
+  const c = useColors();
+  const l = view.listing;
+  const delivery = deliveryText(l.delivery_min_days, l.delivery_max_days);
+  const facts = [
+    l.rating ? `★ ${l.rating.toFixed(1)}${l.rating_count ? ` (${compactCount(l.rating_count)})` : ''}` : null,
+    l.sold_count ? `${compactCount(l.sold_count)} sold` : null,
+  ].filter(Boolean);
+  if (!l.official_store && !facts.length && !delivery) return null;
+  return (
+    <View style={styles.trust}>
+      {(l.official_store || facts.length > 0) && (
+        <View style={styles.trustRow}>
+          {l.official_store && (
+            <View style={[styles.official, { backgroundColor: c.primarySoft }]}>
+              <Ionicons name="shield-checkmark" size={11} color={c.primary} aria-hidden />
+              <Text style={[styles.officialText, { color: c.primary }]}>{l.official_store}</Text>
+            </View>
+          )}
+          {facts.length > 0 && (
+            <Text style={[styles.small, { color: c.textMuted }]} numberOfLines={1}>{facts.join(' · ')}</Text>
+          )}
+        </View>
+      )}
+      {delivery && (
+        <View style={styles.trustRow}>
+          <Ionicons name={l.ships_locally ? 'car-outline' : 'airplane-outline'} size={13} color={c.textMuted}
+            aria-hidden />
+          <Text style={[styles.small, { color: c.textMuted }]} numberOfLines={1}>
+            {l.ships_from ? `${l.ships_from} · ` : ''}{delivery}
+          </Text>
+        </View>
+      )}
+    </View>
   );
 }
 
@@ -124,6 +164,11 @@ const styles = StyleSheet.create({
   card: { borderRadius: radius.lg, overflow: 'hidden', height: '100%' },
   dimmed: { opacity: 0.85 },
   matchRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: space.sm },
+  trust: { gap: 3 },
+  trustRow: { flexDirection: 'row', alignItems: 'center', gap: 6, flexWrap: 'wrap' },
+  official: { flexDirection: 'row', alignItems: 'center', gap: 3, paddingHorizontal: 6, paddingVertical: 2,
+    borderRadius: radius.sm },
+  officialText: { fontSize: 11, fontWeight: '800' },
   whyLink: { fontSize: 12, fontWeight: '700', textDecorationLine: 'underline' },
   imageBox: { width: '100%', aspectRatio: 1.15, padding: space.md, alignItems: 'center', justifyContent: 'center' },
   image: { width: '100%', height: '100%' },

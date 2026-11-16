@@ -18,6 +18,7 @@ from app.adapters.base import AdapterError, PlatformAdapter, SearchQuery, looks_
 from app.adapters.browser import BrowserPool, listening
 from app.adapters.taobao import is_blocked  # Lazada runs on the same Alibaba gateway
 from app.extraction.normalizer import infer_category, parse_money
+from app.extraction.trust import delivery_days, in_malaysia, parse_count
 from app.extraction.url_parser import ParsedSourceUrl
 from app.extraction.vouchers import parse_vouchers
 from app.schemas import Currency, Platform, ProductListing
@@ -67,6 +68,11 @@ def parse_search(data: dict[str, Any], limit: int) -> list[ProductListing]:
         item_id = str(item["itemId"])
         # Search shows the cheapest variant's price, so link straight to that variant (sku).
         sku = item.get("skuId")
+        location = item.get("location")
+        local = in_malaysia(location)
+        fastest, slowest = delivery_days(Platform.LAZADA, local)
+        rating = parse_money(item.get("ratingScore"))
+        lazmall = any(icon.get("bizType") == "lazMall" for icon in item.get("icons") or [])
         listings.append(ProductListing(
             platform=Platform.LAZADA,
             product_id=item_id,
@@ -80,6 +86,14 @@ def parse_search(data: dict[str, Any], limit: int) -> list[ProductListing]:
             brand_model=_brand(item.get("brandName")),
             category=infer_category(item["name"]),
             seller=item.get("sellerName"),
+            rating=round(float(rating), 2) if rating else None,
+            rating_count=parse_count(item.get("review")) or None,
+            sold_count=parse_count(item.get("itemSoldCntShow")),
+            official_store="LazMall" if lazmall else None,
+            ships_from=location,
+            ships_locally=local,
+            delivery_min_days=fastest,
+            delivery_max_days=slowest,
         ))
         if len(listings) >= limit:
             break
