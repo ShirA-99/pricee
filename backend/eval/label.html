@@ -29,7 +29,8 @@
   button.different { background:var(--diff); color:#fff; border-color:var(--diff); }
   button.unsure { background:#fff4df; color:var(--unsure); border-color:#f2d59b; }
   .current { outline: 3px solid var(--primary); outline-offset: 2px; }
-  kbd { background:#fff; border:1px solid var(--border); border-bottom-width:2px; border-radius:4px; padding:0 5px; font-size:12px; }
+  kbd { background:#fff; color:var(--text); border:1px solid var(--border); border-bottom-width:2px; border-radius:4px;
+        padding:0 5px; font-size:12px; }
   .status { margin-left:auto; color:var(--muted); font-size:13px; }
   .features { color:var(--muted); font-size:12px; }
   a { color: var(--primary); }
@@ -55,7 +56,6 @@
     <button id="skip">Next unlabelled <kbd>N</kbd></button>
     <span class="status" id="status"></span>
   </div>
-  <p class="features" id="features"></p>
 </main>
 <script>
 let pairs = [], i = 0;
@@ -79,9 +79,7 @@ function render() {
   $('pair').innerHTML = card('Source', p.source) + card('Candidate', p.candidate, p.features.title_english);
   document.querySelectorAll('button[data-label]').forEach((b) => b.classList.toggle('current', b.dataset.label === p.label));
   $('status').textContent = `Pair ${i + 1} · ${p.category} · “${p.query}”` + (p.label ? ` · labelled ${p.label}` : '');
-  const f = p.features;
-  $('features').textContent = `title cos ${f.title_cosine} · image cos ${f.image_cosine ?? '—'} · brand/model ${f.brand_model ?? '—'}` +
-    (f.model_conflict ? ' · model codes differ' : '');
+  // The model's scores are deliberately not shown, so they can't bias the ground-truth labels.
 }
 
 async function setLabel(label) {
