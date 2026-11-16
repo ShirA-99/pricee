@@ -27,9 +27,10 @@ _BLOCKED_RESOURCES = {"image", "media", "font"}
 
 
 class BrowserPool:
-    def __init__(self, profile_dir: Path, headless: bool = True, max_pages: int = 6) -> None:
+    def __init__(self, profile_dir: Path, headless: bool = True, max_pages: int = 6, channel: str = "") -> None:
         self._profile_dir = profile_dir
         self._headless = headless
+        self._channel = channel or None
         self._pages = asyncio.Semaphore(max_pages)
         self._lock = asyncio.Lock()
         self._playwright: Playwright | None = None
@@ -38,16 +39,9 @@ class BrowserPool:
     async def _ensure_started(self) -> BrowserContext:
         async with self._lock:
             if self._context is None:
-                self._profile_dir.mkdir(parents=True, exist_ok=True)
                 self._playwright = await async_playwright().start()
-                self._context = await self._playwright.chromium.launch_persistent_context(
-                    str(self._profile_dir),
-                    headless=self._headless,
-                    user_agent=USER_AGENT,
-                    locale="en-MY",
-                    timezone_id="Asia/Kuala_Lumpur",
-                    viewport={"width": 1366, "height": 900},
-                )
+                self._context = await launch_profile(self._playwright, self._profile_dir, self._headless,
+                                                     self._channel)
                 await self._context.add_cookies(REGION_COOKIES)
             return self._context
 
@@ -71,6 +65,22 @@ class BrowserPool:
             if self._playwright is not None:
                 await self._playwright.stop()
                 self._playwright = None
+
+
+async def launch_profile(playwright: Playwright, profile_dir: Path, headless: bool,
+                         channel: str | None) -> BrowserContext:
+    """Persistent profile shared by the backend and scripts/browser_login.py."""
+    profile_dir.mkdir(parents=True, exist_ok=True)
+    return await playwright.chromium.launch_persistent_context(
+        str(profile_dir),
+        channel=channel,
+        headless=headless,
+        # Installed Chrome reports its own, current user agent; only the bundled build needs one set.
+        user_agent=None if channel else USER_AGENT,
+        locale="en-MY",
+        timezone_id="Asia/Kuala_Lumpur",
+        viewport={"width": 1366, "height": 900} if headless else None,
+    )
 
 
 async def _block_heavy(route: Route) -> None:

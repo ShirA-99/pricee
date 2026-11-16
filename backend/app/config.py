@@ -32,6 +32,9 @@ class Settings(BaseSettings):
     search_limit: int = 10
     max_results_per_platform: int = 3
     listing_cache_ttl_seconds: int = 3600
+    # Installed Google Chrome ("chrome") rather than Playwright's bundled Chromium (""); marketplaces
+    # such as Shopee reject the bundled headless build.
+    browser_channel: str = "chrome"
     browser_headless: bool = True
     browser_max_pages: int = 6
     allowed_source_domains: list[str] = [
@@ -52,6 +55,11 @@ class Settings(BaseSettings):
 
     # Fixture adapters for UI development and demos; never enable for evaluation.
     demo_mode: bool = False
+
+    @property
+    def browser_profile_dir(self) -> Path:
+        """Dedicated Pricee profile (never the user's everyday browser profile)."""
+        return self.data_dir / (f"{self.browser_channel}-profile" if self.browser_channel else "browser-profile")
 
 
 settings = Settings()

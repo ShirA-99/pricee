@@ -51,8 +51,8 @@ def build_services(
         if settings.demo_mode:
             adapters = demo_adapters()
         else:
-            browser = BrowserPool(settings.data_dir / "browser-profile", settings.browser_headless,
-                                  settings.browser_max_pages)
+            browser = BrowserPool(settings.browser_profile_dir, settings.browser_headless,
+                                  settings.browser_max_pages, settings.browser_channel)
             cache = open_cache(settings.data_dir)
             adapters = live_adapters(settings, browser, cache)
     fx = fx or FxService(settings.fx_api_url, settings.fx_cache_ttl_seconds)
