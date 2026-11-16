@@ -51,11 +51,23 @@ class Settings(BaseSettings):
     fx_cache_ttl_seconds: int = 3600
 
     # Retrieval (source + search timeouts together stay within the 30 s NFR)
-    source_timeout_seconds: float = 10.0
+    source_timeout_seconds: float = 15.0
     adapter_timeout_seconds: float = 20.0
     search_limit: int = 10
     max_results_per_platform: int = 3
     listing_cache_ttl_seconds: int = 3600
+    # Older results are kept this long as a fallback when a marketplace is cooling down, busy or slow.
+    stale_cache_seconds: int = 86400
+
+    # Politeness (app/adapters/governor.py): one request at a time per marketplace, this many seconds apart.
+    politeness_gap_seconds: dict[str, float] = {"shopee": 4.0, "taobao": 4.0, "lazada": 2.0, "aliexpress": 2.0}
+    hourly_request_budget: int = 90  # live requests per marketplace per hour
+    politeness_max_wait_seconds: float = 15.0  # longer than this in the queue = use saved results
+    # After a verification check: pause the marketplace this long, doubling on repeated checks.
+    check_cooldown_seconds: float = 600.0
+    check_cooldown_max_seconds: float = 7200.0
+    check_watch_interval_seconds: float = 10.0  # how often to look whether a check has been solved
+
     # Installed Google Chrome ("chrome") rather than Playwright's bundled Chromium (""); marketplaces
     # such as Shopee reject the bundled headless build.
     browser_channel: str = "chrome"

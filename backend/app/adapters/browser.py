@@ -7,15 +7,22 @@ Two modes:
 - launch (default): start Chrome/Chromium through Playwright with a persistent profile. Enough for
   Lazada and AliExpress, which don't need a login.
 
-Pages are opened per request under a concurrency limit, and images, fonts and media are not downloaded.
+In attach mode each marketplace keeps one warm tab that is navigated for every request (the governor makes
+sure there is only one request per marketplace at a time), and pages load normally, as they would for a
+shopper. In launch mode pages are opened per request under a concurrency limit, without images, fonts
+and media.
 """
 
 import asyncio
-from collections.abc import AsyncIterator
+import logging
+from collections.abc import AsyncIterator, Callable
 from contextlib import asynccontextmanager
 from pathlib import Path
+from typing import Any
 
 from playwright.async_api import Browser, BrowserContext, Page, Playwright, Route, async_playwright
+
+log = logging.getLogger(__name__)
 
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
@@ -47,6 +54,11 @@ class BrowserPool:
         self._playwright: Playwright | None = None
         self._browser: Browser | None = None
         self._context: BrowserContext | None = None
+        self._warm: dict[str, Page] = {}
+
+    @property
+    def attached(self) -> bool:
+        return bool(self._cdp_url)
 
     async def _ensure_started(self) -> BrowserContext:
         async with self._lock:
@@ -68,8 +80,12 @@ class BrowserPool:
             return self._context
 
     @asynccontextmanager
-    async def page(self, block_resources: bool = True) -> AsyncIterator[Page]:
+    async def page(self, key: str | None = None, block_resources: bool = True) -> AsyncIterator[Page]:
+        """A tab for one request: the marketplace's warm tab in attach mode, otherwise a fresh one."""
         context = await self._ensure_started()
+        if key and self.attached:
+            yield await self._warm_page(key, context)
+            return
         async with self._pages:
             page = await context.new_page()
             if block_resources:
@@ -79,8 +95,35 @@ class BrowserPool:
             finally:
                 await page.close()
 
+    async def _warm_page(self, key: str, context: BrowserContext) -> Page:
+        page = self._warm.get(key)
+        if page is None or page.is_closed():
+            page = await context.new_page()
+            self._warm[key] = page
+        return page
+
+    def warm_page(self, key: str) -> Page | None:
+        """The marketplace's open tab, if any (used to watch a verification check being solved)."""
+        page = self._warm.get(key)
+        return page if page is not None and not page.is_closed() else None
+
+    async def show(self, key: str) -> None:
+        """Bring the marketplace's tab to the front so a person can complete a check there."""
+        if (page := self.warm_page(key)) is not None:
+            try:
+                await page.bring_to_front()
+            except Exception:
+                log.debug("Couldn't bring the %s tab to the front", key, exc_info=True)
+
     async def close(self) -> None:
         async with self._lock:
+            for page in self._warm.values():
+                if not page.is_closed():
+                    try:
+                        await page.close()
+                    except Exception:
+                        pass
+            self._warm.clear()
             if self._browser is not None:
                 # Attached mode: disconnect only; the user's Chrome window stays open.
                 await self._browser.close()
@@ -107,6 +150,16 @@ async def launch_profile(playwright: Playwright, profile_dir: Path, headless: bo
         timezone_id="Asia/Kuala_Lumpur",
         viewport={"width": 1366, "height": 900} if headless else None,
     )
+
+
+@asynccontextmanager
+async def listening(page: Page, event: str, handler: Callable[..., Any]) -> AsyncIterator[None]:
+    """Attach an event handler for one request only (warm tabs are reused, so handlers must not pile up)."""
+    page.on(event, handler)
+    try:
+        yield
+    finally:
+        page.remove_listener(event, handler)
 
 
 async def _block_heavy(route: Route) -> None:

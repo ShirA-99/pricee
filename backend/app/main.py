@@ -22,9 +22,12 @@ def create_app(services: Services | None = None, access_key: str | None = None,
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         # Load the ML models in the background so the first comparison doesn't pay for it.
         warm_up = asyncio.create_task(asyncio.to_thread(services.warm_up)) if services.warm_up else None
+        # Resumes a marketplace once a person has solved its verification check in Pricee's Chrome.
+        watcher = asyncio.create_task(services.checks.run()) if services.checks else None
         yield
-        if warm_up:
-            warm_up.cancel()
+        for task in (warm_up, watcher):
+            if task:
+                task.cancel()
         await services.close()
 
     app = FastAPI(

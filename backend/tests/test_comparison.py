@@ -96,3 +96,26 @@ async def test_source_failure_fails_job_with_message(settings, fx) -> None:
 async def test_unconnected_source_platform(settings, fx) -> None:
     job = await run(settings, fx, [])
     assert job.state == JobState.FAILED and "isn't available yet" in (job.error or "")
+
+
+async def test_saved_results_are_used_and_labelled_when_a_marketplace_needs_a_check(settings, fx) -> None:
+    from datetime import UTC, datetime, timedelta
+
+    from app.adapters.base import AdapterError, StaleResults
+
+    saved_at = datetime.now(UTC) - timedelta(hours=2)
+    stale = StaleResults([listing(Platform.LAZADA, "7", TITLE, "80.00")], "Lazada needs a quick check", saved_at)
+    adapters = [
+        FakeAdapter(Platform.SHOPEE, [], source=source_listing()),
+        FakeAdapter(Platform.LAZADA, error=stale),
+        FakeAdapter(Platform.ALIEXPRESS, error=AdapterError("AliExpress needs a quick check", kind="check")),
+    ]
+    job = await run(settings, fx, adapters)
+
+    lazada = job.platforms[Platform.LAZADA]
+    assert lazada.state == PlatformState.DONE and lazada.saved_at == saved_at
+    assert lazada.message == "Saved results from 2 h ago (Lazada asked for a check)"
+    assert any(r.listing.platform == Platform.LAZADA for r in job.results)
+    aliexpress = job.platforms[Platform.ALIEXPRESS]
+    assert aliexpress.state == PlatformState.FAILED and aliexpress.needs_check
+    assert "needs a quick check" in (aliexpress.message or "")

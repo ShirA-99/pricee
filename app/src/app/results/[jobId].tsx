@@ -172,7 +172,8 @@ export default function ResultsScreen() {
                 )),
                 ...(filter === 'all' ? Array.from({ length: Math.min(running, 3) }, (_, i) => <ResultSkeleton key={`s${i}`} />) : []),
                 ...(filter === 'all' ? blocked.map(([p, s]) => (
-                  <BlockedCard key={`b${p}`} platform={p} message={s.message ?? `${PLATFORMS[p].name} is unavailable right now.`} />
+                  <BlockedCard key={`b${p}`} platform={p} needsCheck={s.needs_check}
+                    message={s.message ?? `${PLATFORMS[p].name} is unavailable right now.`} />
                 )) : []),
               ]}
             </Grid>

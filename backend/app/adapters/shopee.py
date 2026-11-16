@@ -14,7 +14,7 @@ from typing import Any
 from urllib.parse import quote
 
 from app.adapters.base import AdapterError, PlatformAdapter, SearchQuery
-from app.adapters.browser import BrowserPool
+from app.adapters.browser import BrowserPool, listening
 from app.extraction.normalizer import CENT, infer_category
 from app.extraction.url_parser import ParsedSourceUrl
 from app.schemas import Currency, Platform, ProductListing, ShopVoucher
@@ -38,9 +38,9 @@ def _brand(name: str | None) -> str | None:
 def _check(data: dict[str, Any]) -> None:
     error = data.get("error")
     if error in BLOCKED_ERRORS:
-        raise AdapterError(SESSION_MESSAGE)
+        raise AdapterError(SESSION_MESSAGE, kind="check")
     if error:
-        raise AdapterError(f"Shopee returned error {error}.")
+        raise AdapterError(f"Shopee couldn't show this right now; the item may have been removed (code {error}).")
 
 
 def product_url(shop_id: Any, item_id: Any) -> str:
@@ -154,14 +154,13 @@ class ShopeeAdapter(PlatformAdapter):
             if not found.done():
                 found.set_result(data)
 
-        async with self._browser.page() as page:
-            page.on("response", on_response)
+        async with self._browser.page("shopee") as page, listening(page, "response", on_response):
             await page.goto(url, wait_until="domcontentloaded")
             try:
                 return await asyncio.wait_for(found, timeout=15)
             except TimeoutError as exc:
                 if "/verify/" in page.url or "login" in page.url:
-                    raise AdapterError(SESSION_MESSAGE) from exc
+                    raise AdapterError(SESSION_MESSAGE, kind="check") from exc
                 raise AdapterError("Shopee didn't return results in time.") from exc
 
     async def search(self, query: SearchQuery) -> list[ProductListing]:

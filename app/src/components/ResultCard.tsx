@@ -9,6 +9,7 @@ import { PLATFORMS } from '@/lib/platforms';
 import type { ResultView } from '@/lib/ranking';
 import { radius, space, useColors } from '@/theme';
 
+import { ResumeButton } from './CheckBanner';
 import { CostBreakdown } from './CostBreakdown';
 import { MatchBadge } from './MatchBadge';
 import { HoverCard, Skeleton } from './motion';
@@ -85,14 +86,20 @@ export function ResultSkeleton() {
 }
 
 /** A platform that couldn't be searched, explained instead of silently missing. */
-export function BlockedCard({ platform, message }: { platform: PlatformId; message: string }) {
+export function BlockedCard({ platform, message, needsCheck = false, onResumed }: {
+  platform: PlatformId;
+  message: string;
+  needsCheck?: boolean;
+  onResumed?: () => void;
+}) {
   const c = useColors();
   return (
     <View style={[styles.card, styles.blocked, { backgroundColor: c.warningSoft, borderColor: c.warningSoft }]}>
-      <Ionicons name="shield-checkmark-outline" size={30} color={c.warning} />
+      <Ionicons name={needsCheck ? 'shield-checkmark-outline' : 'cloud-offline-outline'} size={30} color={c.warning} />
       <PlatformLogo platform={platform} size={18} />
       <Text style={[styles.blockedText, { color: c.warning }]}>{message}</Text>
       <Text style={[styles.small, { color: c.textMuted }]}>The other platforms are still compared.</Text>
+      {needsCheck && <ResumeButton platform={platform} onResumed={onResumed} />}
     </View>
   );
 }

@@ -14,8 +14,8 @@ from urllib.parse import quote_plus
 from playwright.async_api import Page
 from playwright.async_api import TimeoutError as PlaywrightTimeout
 
-from app.adapters.base import AdapterError, PlatformAdapter, SearchQuery
-from app.adapters.browser import BrowserPool
+from app.adapters.base import AdapterError, PlatformAdapter, SearchQuery, looks_like_check
+from app.adapters.browser import BrowserPool, listening
 from app.adapters.taobao import is_blocked  # Lazada runs on the same Alibaba gateway
 from app.extraction.normalizer import infer_category, parse_money
 from app.extraction.url_parser import ParsedSourceUrl
@@ -57,7 +57,7 @@ def _brand(name: str | None) -> str | None:
 
 def parse_search(data: dict[str, Any], limit: int) -> list[ProductListing]:
     if is_blocked(data):
-        raise AdapterError(CHECK_MESSAGE)
+        raise AdapterError(CHECK_MESSAGE, kind="check")
     listings: list[ProductListing] = []
     for item in data.get("mods", {}).get("listItems", []):
         price = parse_money(item.get("price"))
@@ -150,8 +150,8 @@ async def _explain(page: Page, fallback: str) -> AdapterError:
         content = await page.content()
     except Exception:
         content = ""
-    if any(marker in page.url or marker in content for marker in ("punish", "_____tmd_____", "x5secdata")):
-        return AdapterError(CHECK_MESSAGE)
+    if looks_like_check(page.url, content):
+        return AdapterError(CHECK_MESSAGE, kind="check")
     return AdapterError(fallback)
 
 
@@ -174,8 +174,7 @@ class LazadaAdapter(PlatformAdapter):
             if not found.done():
                 found.set_result(data)
 
-        async with self._browser.page() as page:
-            page.on("response", on_response)
+        async with self._browser.page("lazada") as page, listening(page, "response", on_response):
             await page.goto(SEARCH_URL.format(query=quote_plus(query.text)), wait_until="domcontentloaded")
             try:
                 data = await asyncio.wait_for(found, timeout=15)
@@ -184,7 +183,7 @@ class LazadaAdapter(PlatformAdapter):
         return parse_search(data, query.limit)
 
     async def get_product(self, source: ParsedSourceUrl, refresh: bool = False) -> ProductListing:
-        async with self._browser.page() as page:
+        async with self._browser.page("lazada") as page:
             await page.goto(source.url or source.canonical_url, wait_until="domcontentloaded")
             try:
                 await page.wait_for_selector(".pdp-v2-product-price-content-salePrice-amount", timeout=8000)

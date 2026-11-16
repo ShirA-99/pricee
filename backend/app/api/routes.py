@@ -58,6 +58,16 @@ async def health(request: Request) -> dict[str, Any]:
     }
 
 
+@router.post("/platforms/{platform}/resume")
+async def resume_platform(platform: Platform, request: Request) -> dict[str, Any]:
+    """'I've done it, check now': after solving a verification check in Pricee's Chrome, probe the
+    marketplace straight away and lift its cool-down if it answers normally."""
+    services = _services(request)
+    resumed = await services.checks.resume(platform) if services.checks else True
+    return {"platform": platform.value, "resumed": resumed,
+            "status": services.comparison.platform_health()[platform.value]}
+
+
 @router.get("/featured")
 async def featured(request: Request, category: str | None = None, limit: int = Query(12, ge=1, le=24)
                    ) -> list[FeaturedProduct]:

@@ -4,6 +4,7 @@ import { Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-na
 
 import { getHealth } from '@/api/client';
 import type { Health } from '@/api/types';
+import { ResumeButton } from '@/components/CheckBanner';
 import { PlatformLogo } from '@/components/PlatformLogo';
 import { Page } from '@/components/shell/Page';
 import { Button, Card, Notice, SectionTitle, type IconName } from '@/components/ui';
@@ -145,12 +146,17 @@ export default function SettingsScreen() {
             {PLATFORM_ORDER.map((p) => {
               const status = check.health.platforms?.[p];
               const connected = status?.connected !== false;
+              const ready = connected && !status?.needs_check;
               return (
                 <View key={p} style={styles.platformRow}>
                   <View style={styles.logo}><PlatformLogo platform={p} size={18} /></View>
-                  <Text style={[styles.muted, styles.flex, { color: connected ? c.success : c.warning }]}>
-                    {connected ? 'Ready' : status?.message ?? `${PLATFORMS[p].name} needs attention`}
-                  </Text>
+                  <View style={[styles.flex, styles.statusCol]}>
+                    <Text style={[styles.muted, { color: ready ? c.success : c.warning }]}>
+                      {ready ? 'Ready' : status?.needs_check ? 'Needs a quick check in the Pricee Chrome'
+                        : status?.message ?? `${PLATFORMS[p].name} needs attention`}
+                    </Text>
+                    {status?.needs_check && <ResumeButton platform={p} onResumed={test} />}
+                  </View>
                 </View>
               );
             })}
@@ -201,6 +207,7 @@ const styles = StyleSheet.create({
   ok: { fontSize: 14, fontWeight: '700' },
   platformRow: { flexDirection: 'row', alignItems: 'center', gap: space.md },
   logo: { width: 96 },
+  statusCol: { gap: 4 },
   segment: { flexDirection: 'row', gap: space.sm },
   segmentItem: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6,
     borderWidth: 1, borderRadius: radius.md, paddingVertical: 10 },

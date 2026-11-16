@@ -17,13 +17,16 @@ function describe(status: PlatformStatus): { icon: IconName; text: string; tone:
     case 'running':
       return { icon: 'sync', text: 'Searching…', tone: 'idle' };
     case 'done':
+      if (status.saved_at) return { icon: 'archive-outline', text: `${status.result_count} saved`, tone: 'idle' };
       return status.result_count
         ? { icon: 'checkmark-circle', text: `${status.result_count} found`, tone: 'ok' }
         : { icon: 'remove-circle-outline', text: 'No listings', tone: 'idle' };
     case 'timeout':
       return { icon: 'time-outline', text: 'Timed out', tone: 'bad' };
     case 'failed':
-      return { icon: 'alert-circle', text: 'Needs a check', tone: 'bad' };
+      return status.needs_check
+        ? { icon: 'shield-checkmark-outline', text: 'Needs a check', tone: 'bad' }
+        : { icon: 'alert-circle', text: 'Unavailable', tone: 'bad' };
     case 'unsupported':
       return { icon: 'remove-circle-outline', text: status.message ?? 'Not connected', tone: 'idle' };
   }
@@ -80,6 +83,12 @@ export function PlatformProgress({ job }: { job: ComparisonJob }) {
           </View>
         );
       })}
+      {entries.filter(([, s]) => s.saved_at && s.message).map(([platform, s]) => (
+        <View key={`saved-${platform}`} style={styles.savedNote}>
+          <Ionicons name="archive-outline" size={13} color={c.textMuted} aria-hidden />
+          <Text style={[styles.savedText, { color: c.textMuted }]}>{s.message}</Text>
+        </View>
+      ))}
     </View>
   );
 }
@@ -93,4 +102,6 @@ const styles = StyleSheet.create({
   fill: { height: '100%', borderRadius: radius.pill },
   state: { width: 120, flexDirection: 'row', alignItems: 'center', gap: 4 },
   stateText: { fontSize: 12, fontWeight: '700' },
+  savedNote: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  savedText: { fontSize: 12, lineHeight: 16, flex: 1 },
 });

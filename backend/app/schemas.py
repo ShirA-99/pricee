@@ -140,6 +140,10 @@ class PlatformStatus(BaseModel):
     state: PlatformState = PlatformState.PENDING
     result_count: int = 0
     message: str | None = None
+    # Set when live retrieval wasn't possible and saved results from this time were used instead.
+    saved_at: datetime | None = None
+    # True when the marketplace is waiting for a person to complete a verification check.
+    needs_check: bool = False
 
 
 class JobState(StrEnum):

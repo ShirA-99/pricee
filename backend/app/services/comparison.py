@@ -10,7 +10,8 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import TYPE_CHECKING
 
-from app.adapters.base import AdapterError, PlatformAdapter, SearchQuery
+from app.adapters.base import AdapterError, PlatformAdapter, SearchQuery, StaleResults
+from app.adapters.governor import PlatformGovernor
 from app.config import Settings
 from app.cost.fx import FxUnavailable
 from app.cost.landed import LandedCostEngine
@@ -54,6 +55,23 @@ EXACT_MATCH =MatchScore(title=1.0, image=1.0, specification=1.0, brand_model=1.0
                          low_confidence=False)
 
 
+def _age(saved_at: datetime) -> str:
+    minutes = max(1, int((datetime.now(UTC) - saved_at).total_seconds() // 60))
+    if minutes < 60:
+        return f"{minutes} min ago"
+    hours = minutes // 60
+    return f"{hours} h ago"
+
+
+def _reason(reason: str, name: str) -> str:
+    """Short why-not-live text: the governor's check message is long, so it is summarised here."""
+    if "needs a quick check" in reason or "verification" in reason or "login" in reason:
+        return f"{name} asked for a check"
+    if "busy" in reason or "hourly limit" in reason:
+        return f"{name} was busy"
+    return f"{name} {reason}" if reason.startswith(("it ", "was ")) else reason.rstrip(".")
+
+
 @dataclass
 class _Candidate:
     listing: ProductListing
@@ -71,6 +89,7 @@ class ComparisonService:
         settings: Settings,
         visual: "VisualSearch | None" = None,
         deals: DealLog | None = None,
+        governors: dict[Platform, PlatformGovernor] | None = None,
     ) -> None:
         self._adapters = adapters
         self._matcher = matcher
@@ -78,6 +97,7 @@ class ComparisonService:
         self._settings = settings
         self._visual = visual
         self._deals = deals
+        self._governors = governors or {}
         self._fallback = BasicMatcher(settings)
         # Last outcome per platform, for the header status dots (GET /api/health).
         self._last_status: dict[Platform, tuple[PlatformState, str | None, datetime]] = {}
@@ -93,13 +113,22 @@ class ComparisonService:
         health = {}
         for p in Platform:
             state, message, at = self._last_status.get(p, (None, None, None))
+            governor = self._governors.get(p)
+            needs_check = governor is not None and governor.needs_check()
             health[p.value] = {
                 "connected": p in self._adapters,
                 "last_state": state.value if state else None,
-                "message": message if p in self._adapters else UNAVAILABLE_REASONS.get(p, "Not connected"),
+                "message": (governor.check_message() if needs_check else message) if p in self._adapters
+                else UNAVAILABLE_REASONS.get(p, "Not connected"),
                 "checked_at": at.isoformat() if at else None,
+                "needs_check": needs_check,
+                "check_until": governor.status()["until"] if needs_check else None,
             }
         return health
+
+    def _needs_check(self, platform: Platform) -> bool:
+        governor = self._governors.get(platform)
+        return governor is not None and governor.needs_check()
 
     async def compare_image(self, job: ComparisonJob, image: bytes, refresh: bool = False,
                             name: str | None = None) -> None:
@@ -133,6 +162,10 @@ class ComparisonService:
         try:
             async with asyncio.timeout(self._settings.source_timeout_seconds):
                 source_listing = await adapter.get_product(parsed, refresh=refresh)
+        except StaleResults as stale:
+            source_listing = stale.listings[0]
+            job.warnings.append(f"Using this product's details saved {_age(stale.saved_at)}, because "
+                                f"{_reason(stale.reason, name)}.")
         except TimeoutError:
             return self._fail(job, f"{name} took too long to load this product. Please try again.")
         except AdapterError as exc:
@@ -185,9 +218,12 @@ class ComparisonService:
             status = job.platforms[platform]
             status.state = PlatformState.RUNNING
             name = PLATFORM_NAMES[platform]
+            saved: StaleResults | None = None
             try:
                 async with asyncio.timeout(self._settings.adapter_timeout_seconds):
                     listings = await adapter.search(query)
+            except StaleResults as stale:  # live search not possible: use the saved results, and say so
+                saved, listings = stale, stale.listings
             except TimeoutError:
                 status.state = PlatformState.TIMEOUT
                 status.message = f"No response within {self._settings.adapter_timeout_seconds:g} s"
@@ -195,6 +231,11 @@ class ComparisonService:
                 return
             except AdapterError as exc:
                 status.state = PlatformState.FAILED
+                status.needs_check = exc.kind == "check" or self._needs_check(platform)
+                if exc.kind == "check":
+                    status.message = str(exc)
+                    job.warnings.append(str(exc))
+                    return
                 status.message = str(exc)  # e.g. "Shopee is asking for a login or a verification check…"
                 job.warnings.append(f"{exc} {name} is missing from the results.")
                 return
@@ -204,6 +245,11 @@ class ComparisonService:
                 status.message = "Search failed"
                 job.warnings.append(f"{name} is unavailable right now, so it's missing from the results.")
                 return
+
+            if saved is not None:
+                status.saved_at = saved.saved_at
+                status.needs_check = self._needs_check(platform)
+                status.message = f"Saved results from {_age(saved.saved_at)} ({_reason(saved.reason, name)})"
 
             found = await self._evaluate(job, source, listings[: query.limit], source_image)
             candidates.extend(found)

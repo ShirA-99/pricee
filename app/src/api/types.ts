@@ -90,6 +90,10 @@ export interface PlatformStatus {
   state: PlatformState;
   result_count: number;
   message: string | null;
+  /** Set when live results weren't possible and saved ones from this time were used. */
+  saved_at?: string | null;
+  /** The marketplace is waiting for a person to complete a verification check. */
+  needs_check?: boolean;
 }
 
 export interface ComparisonJob {
@@ -110,6 +114,8 @@ export interface PlatformHealth {
   last_state: PlatformState | null;
   message: string | null;
   checked_at: string | null;
+  needs_check?: boolean;
+  check_until?: string | null;
 }
 
 export interface Health {

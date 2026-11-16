@@ -10,12 +10,13 @@ from decimal import Decimal
 from typing import Any
 from urllib.parse import unquote
 
-from app.adapters.base import PlatformAdapter, SearchQuery
+from app.adapters.base import AdapterError, PlatformAdapter, SearchQuery, looks_like_check
 from app.adapters.browser import BrowserPool
 from app.extraction.normalizer import infer_category, parse_money
 from app.schemas import Currency, Platform, ProductListing
 
 SEARCH_URL = "https://www.aliexpress.com/w/wholesale-{query}.html?shipCountry=my"
+CHECK_MESSAGE = "AliExpress is asking for a verification check in Pricee's Chrome window."
 
 READ_ITEMS_JS = """() => {
   const init = window._dida_config_ && window._dida_config_._init_data_;
@@ -87,17 +88,26 @@ class AliExpressAdapter(PlatformAdapter):
         self._browser = browser
 
     async def search(self, query: SearchQuery) -> list[ProductListing]:
-        async with self._browser.page() as page:
+        async with self._browser.page("aliexpress") as page:
             await page.goto(SEARCH_URL.format(query=search_slug(query.text)), wait_until="domcontentloaded")
             # Polled from Python: in-page waits stall when Chrome throttles a background tab.
             items = None
             for _ in range(30):
-                items = await page.evaluate(READ_ITEMS_JS)
+                try:
+                    items = await page.evaluate(READ_ITEMS_JS)
+                except Exception:  # the page navigated (e.g. to a check) while being read
+                    items = None
                 if items is not None:
                     break
                 await asyncio.sleep(0.5)
             if items is None:
-                raise RuntimeError(f"AliExpress search page didn't load ({page.url})")
+                try:
+                    content = await page.content()
+                except Exception:
+                    content = ""
+                if looks_like_check(page.url, content):
+                    raise AdapterError(CHECK_MESSAGE, kind="check")
+                raise AdapterError("AliExpress search page didn't load in time.")
         return parse_search(items, query.limit)
 
 

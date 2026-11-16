@@ -99,6 +99,31 @@ copy .env.example .env      # EXPO_PUBLIC_API_URL=http://localhost:8000 for the 
 npx expo start --web        # edits appear in the browser straight away; no build needed
 ```
 
+### Marketplace verification checks
+
+Pricee behaves like one considerate shopper per marketplace (`backend/app/adapters/governor.py`):
+- one request at a time per marketplace, a few seconds apart, within an hourly budget;
+- each marketplace reuses one tab in the Pricee Chrome;
+- results are fresh for an hour and kept for a day, so a busy or paused marketplace still contributes its
+  saved results, labelled with their age.
+
+If a marketplace still asks for a verification check or a login, Pricee:
+1. pauses that marketplace (10 minutes, longer if it happens again);
+2. brings its tab to the front of the Pricee Chrome;
+3. shows a banner in the app and on the website.
+
+Solve the check in that tab, and Pricee notices within seconds and resumes by itself. If you're away from the
+PC, solve it remotely with Chrome Remote Desktop, or press **I've done it, check now** in the app.
+Pricee never solves checks automatically.
+
+Before a demo, run the connector canary. It makes one paced search per marketplace and reports the results,
+the fields read and any check that is waiting:
+
+```powershell
+cd backend
+.venv\Scripts\python.exe scripts\check_connectors.py --attach
+```
+
 ### Using Pricee from other devices (any network)
 
 The backend also serves the exported web app, so one address gives both the app and its API:

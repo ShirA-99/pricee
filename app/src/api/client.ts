@@ -97,6 +97,12 @@ export async function compareProduct(platform: PlatformId, productId: string): P
   return body.job_id;
 }
 
+/** After solving a verification check in the Pricee Chrome: probe the marketplace now and resume it. */
+export async function resumePlatform(platform: PlatformId): Promise<boolean> {
+  const body = await request<{ resumed: boolean }>(`/api/platforms/${platform}/resume`, { method: 'POST' });
+  return body.resumed;
+}
+
 export function getComparison(jobId: string): Promise<ComparisonJob> {
   return request(`/api/compare/${encodeURIComponent(jobId)}`);
 }

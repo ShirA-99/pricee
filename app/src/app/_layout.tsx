@@ -2,6 +2,7 @@ import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import { Platform, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
+import { CheckBanner } from '@/components/CheckBanner';
 import { BottomNav } from '@/components/shell/BottomNav';
 import { Header } from '@/components/shell/Header';
 import { ThemePreferenceProvider, useColors, useScheme, WIDE_BREAKPOINT } from '@/theme';
@@ -15,6 +16,7 @@ function Shell() {
     <ThemeProvider value={scheme === 'dark' ? DarkTheme : DefaultTheme}>
       <SafeAreaView edges={['top']} style={[styles.root, { backgroundColor: c.surface }]}>
         <Header />
+        <CheckBanner />
         <View style={[styles.body, { backgroundColor: c.background }]}>
           <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: c.background },
             animation: Platform.OS === 'web' ? 'none' : 'slide_from_right' }} />
