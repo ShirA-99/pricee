@@ -74,7 +74,7 @@ export function BestDealCard({ best, source, cheaperPossible, searching }: {
       <Button
         variant="success"
         label={`Buy on ${name}`}
-        icon="↗"
+        icon="open-outline"
         onPress={() => openListing(best.listing.platform, best.listing.product_url)}
         accessibilityHint={`Opens this product in the ${name} app or website`}
       />

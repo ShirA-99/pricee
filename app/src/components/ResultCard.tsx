@@ -49,7 +49,7 @@ export function ResultCard({ view, expanded, onToggle }: {
           <Button
             variant={view.isBestDeal ? 'success' : 'outline'}
             label={`Buy on ${name}`}
-            icon="↗"
+            icon="open-outline"
             onPress={() => openListing(view.listing.platform, view.listing.product_url)}
           />
         </View>

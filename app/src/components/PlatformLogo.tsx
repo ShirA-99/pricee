@@ -1,15 +1,15 @@
 import { Image } from 'expo-image';
-import { StyleSheet, Text, useColorScheme, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
 import type { PlatformId } from '@/api/types';
 import { PLATFORMS } from '@/lib/platforms';
-import { useColors } from '@/theme';
+import { useColors, useScheme } from '@/theme';
 
 /** Marketplace logo with an accessible name; square icons also show the name as text. */
 export function PlatformLogo({ platform, size = 22 }: { platform: PlatformId; size?: number }) {
   const c = useColors();
   // Some wordmarks are dark text, so they sit on a light plate in dark mode.
-  const plate = useColorScheme() === 'dark' && PLATFORMS[platform].wordmark;
+  const plate = useScheme() === 'dark' && PLATFORMS[platform].wordmark;
   const info = PLATFORMS[platform];
   return (
     <View style={styles.row} accessible accessibilityLabel={info.name} role="img">

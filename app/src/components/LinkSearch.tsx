@@ -52,7 +52,7 @@ export function LinkSearch() {
           accessibilityHint="Paste a Shopee Malaysia or Lazada Malaysia product link"
           style={[styles.input, { color: c.text, borderColor: error ? c.danger : c.border, backgroundColor: c.surfaceMuted }]}
         />
-        <Button label="Compare" icon="🔍" onPress={submit} loading={busy} />
+        <Button label="Compare" icon="search" onPress={submit} loading={busy} />
       </View>
       <Text style={[styles.hint, { color: c.textMuted }]}>
         Paste a product link from Shopee Malaysia or Lazada Malaysia. Share links (shp.ee, s.lazada.com.my) work too.

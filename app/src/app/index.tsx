@@ -55,7 +55,7 @@ export default function HomeScreen() {
         <Card>
           <View style={[styles.tabs, { borderColor: c.border }]} role="tablist">
             <TabButton label="Product link" icon="🔗" active={tab === 'link'} onPress={() => setTab('link')} />
-            <TabButton label="Image search" icon="🖼" active={tab === 'image'} onPress={() => setTab('image')} />
+            <TabButton label="Image search" icon="images-outline" active={tab === 'image'} onPress={() => setTab('image')} />
           </View>
           {tab === 'link' ? <LinkSearch /> : <ImageSearch />}
         </Card>

@@ -1,13 +1,12 @@
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
-import { useColorScheme } from 'react-native';
 
-import { useColors } from '@/theme';
+import { ThemePreferenceProvider, useColors, useScheme } from '@/theme';
 
-export default function RootLayout() {
-  const colorScheme = useColorScheme();
+function ThemedStack() {
+  const scheme = useScheme();
   const c = useColors();
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
+    <ThemeProvider value={scheme === 'dark' ? DarkTheme : DefaultTheme}>
       <Stack
         screenOptions={{
           headerStyle: { backgroundColor: c.surface },
@@ -18,5 +17,13 @@ export default function RootLayout() {
         <Stack.Screen name="index" options={{ title: 'Pricee' }} />
       </Stack>
     </ThemeProvider>
+  );
+}
+
+export default function RootLayout() {
+  return (
+    <ThemePreferenceProvider>
+      <ThemedStack />
+    </ThemePreferenceProvider>
   );
 }

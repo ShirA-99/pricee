@@ -42,7 +42,7 @@ export function SourceCard({ source, onRefresh, refreshing }: {
             <Button
               variant="outline"
               label={`View on ${PLATFORMS[platform].name}`}
-              icon="↗"
+              icon="open-outline"
               onPress={() => openListing(platform, source.product_url!)}
             />
           ) : null}
@@ -50,7 +50,7 @@ export function SourceCard({ source, onRefresh, refreshing }: {
             <Button
               variant="outline"
               label="Refresh prices"
-              icon="↻"
+              icon="refresh"
               loading={refreshing}
               onPress={onRefresh}
               accessibilityHint="Fetches live prices again instead of using prices from the last hour"

@@ -142,7 +142,7 @@ export default function ResultsScreen() {
                   <Button
                     variant="outline"
                     label={`Buy on ${PLATFORMS[selectedView.listing.platform].name}`}
-                    icon="↗"
+                    icon="open-outline"
                     onPress={() => openListing(selectedView.listing.platform, selectedView.listing.product_url)}
                   />
                 )}

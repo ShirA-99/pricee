@@ -73,9 +73,9 @@ export function ImageSearch() {
           )}
         </View>
         <View style={styles.actions}>
-          <Button variant="outline" label={image ? 'Choose another photo' : 'Choose photo'} icon="🖼" onPress={() => pick(false)} />
-          {Platform.OS !== 'web' && <Button variant="outline" label="Take photo" icon="📷" onPress={() => pick(true)} />}
-          <Button label="Compare" icon="🔍" onPress={submit} loading={busy} disabled={!image} />
+          <Button variant="outline" label={image ? 'Choose another photo' : 'Choose photo'} icon="images-outline" onPress={() => pick(false)} />
+          {Platform.OS !== 'web' && <Button variant="outline" label="Take photo" icon="camera-outline" onPress={() => pick(true)} />}
+          <Button label="Compare" icon="search" onPress={submit} loading={busy} disabled={!image} />
         </View>
       </View>
       <Text style={[styles.hint, { color: c.textMuted }]}>
