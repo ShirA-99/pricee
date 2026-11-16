@@ -13,21 +13,21 @@ from fastapi.responses import FileResponse
 INDEX = "index.html"
 
 
-def mount_web_app(app: FastAPI, dist: Path) -> bool:
-    """Add the web app routes if an export exists; returns whether it was mounted."""
+def mount_web_app(app: FastAPI, dist: Path) -> None:
+    """Serve the web app export at /. The export is looked up per request, so (re)building it with
+    `npm run export:web` takes effect without restarting the backend; while it is missing, / answers 404."""
     root = dist.resolve()
-    if not (root / INDEX).is_file():
-        return False
 
     @app.get("/{path:path}", include_in_schema=False)
     async def web_app(path: str) -> FileResponse:
         if path.startswith("api/") or path == "api":
             raise HTTPException(status_code=404)
+        index = root / INDEX
+        if not index.is_file():
+            raise HTTPException(status_code=404, detail="The web app isn't built yet (npm run export:web).")
         target = (root / path).resolve()
         if path and target.is_file() and target.is_relative_to(root):
             # file names under _expo/static carry a content hash, so they can be cached for long
             cache = "public, max-age=31536000, immutable" if path.startswith("_expo/") else "no-cache"
             return FileResponse(target, headers={"Cache-Control": cache})
-        return FileResponse(root / INDEX, headers={"Cache-Control": "no-cache"})
-
-    return True
+        return FileResponse(index, headers={"Cache-Control": "no-cache"})

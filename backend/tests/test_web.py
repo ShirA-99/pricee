@@ -58,3 +58,12 @@ async def test_files_outside_the_export_are_never_served(settings, fx, dist) -> 
 async def test_no_export_means_no_web_routes(settings, fx, tmp_path) -> None:
     async with make_client(settings, fx, tmp_path / "missing") as client:
         assert (await client.get("/")).status_code == 404
+
+
+async def test_an_export_built_after_startup_is_served(settings, fx, tmp_path) -> None:
+    late = tmp_path / "late"
+    async with make_client(settings, fx, late) as client:
+        assert (await client.get("/")).status_code == 404  # not built yet
+        late.mkdir()
+        (late / "index.html").write_text("<html>built later</html>", encoding="utf-8")
+        assert "built later" in (await client.get("/settings")).text

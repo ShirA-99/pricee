@@ -106,7 +106,7 @@ class Settings(BaseSettings):
     access_key: str = ""
 
     # The exported web app (npx expo export -p web), served at / when it exists.
-    web_dir: Path = Path(__file__).resolve().parents[2] / "app" / "dist"
+    web_dir: Path = Path(__file__).resolve().parents[2] / "app" / "dist-web"
 
     # Fixture adapters for UI development and demos; never enable for evaluation.
     demo_mode: bool = False

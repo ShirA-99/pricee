@@ -160,7 +160,7 @@ After changing the app, rebuild the export and restart the backend:
 
 ```powershell
 cd app
-npm run export:web          # writes app/dist, served by the backend at /
+npm run export:web          # writes app/dist-web, served by the backend at /
 ```
 
 The phone and other devices reach the backend on this PC through a free Cloudflare quick tunnel, so it works on
