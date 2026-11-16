@@ -28,6 +28,7 @@ import { useComparison } from '@/lib/useComparison';
 import { refine, type Refinement, type SortOrder } from '@/lib/refine';
 import { useMyVouchers } from '@/lib/useMyVouchers';
 import { rememberSearch } from '@/lib/useRecentSearches';
+import { recordPrice, unwatch, useWatchlist, watch, watchId } from '@/lib/useWatchlist';
 import { radius, space, useColors, WIDE_BREAKPOINT } from '@/theme';
 
 type Filter = 'all' | MatchTier;
@@ -56,6 +57,8 @@ export default function ResultsScreen() {
   const [view, setView] = useState<'cards' | 'table'>('cards');
   const [refreshing, setRefreshing] = useState(false);
   const photo = jobId ? photoFor(jobId) : undefined;
+  const { isWatched } = useWatchlist();
+  const watchKey = url ? watchId('link', url) : q ? watchId('text', q) : null;
 
   const results = useMemo(() => rankWithMyVouchers(job?.results ?? [], vouchers), [job?.results, vouchers]);
   const best = results.find((r) => r.isBestDeal);
@@ -91,7 +94,23 @@ export default function ResultsScreen() {
       platformsCompared: Object.values(job.platforms).filter((s) => s && s.state !== 'unsupported').length,
       at: job.completed_at ?? new Date().toISOString(),
     });
-  }, [job, url, q, best, source]);
+    if (watchKey && best) {
+      recordPrice(watchKey, { at: job.completed_at ?? new Date().toISOString(), totalSen: best.cost.totalSen,
+        platform: best.listing.platform }, best.listing.image_url);
+    }
+  }, [job, url, q, best, source, watchKey]);
+
+  const toggleWatch = () => {
+    if (!watchKey || !job?.source) return;
+    if (isWatched(watchKey)) {
+      unwatch(watchKey);
+      return;
+    }
+    watch({ id: watchKey, kind: url ? 'link' : 'text', url: url ?? undefined, query: q ?? undefined,
+      title: job.source.title, imageUrl: job.source.image_url ?? best?.listing.image_url ?? null },
+    best && job.state === 'completed' ? { at: job.completed_at ?? new Date().toISOString(),
+      totalSen: best.cost.totalSen, platform: best.listing.platform } : undefined);
+  };
 
   const refresh = async () => {
     if (!url && !q) return;
@@ -143,7 +162,8 @@ export default function ResultsScreen() {
         <View style={styles.main}>
           {job?.source ? (
             <FadeInUp>
-              <SourceCard source={job.source} photo={photo} onRefresh={url || q ? refresh : undefined} refreshing={refreshing}>
+              <SourceCard source={job.source} photo={photo} onRefresh={url || q ? refresh : undefined} refreshing={refreshing}
+                watched={watchKey ? isWatched(watchKey) : false} onToggleWatch={watchKey ? toggleWatch : undefined}>
                 {progress}
               </SourceCard>
             </FadeInUp>

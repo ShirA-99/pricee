@@ -14,11 +14,13 @@ import { FadeInUp } from './motion';
 import { Button, Card, Notice } from './ui';
 
 /** What is being compared: the linked product, or the shopper's photo and how it was identified. */
-export function SourceCard({ source, photo, onRefresh, refreshing, children }: {
+export function SourceCard({ source, photo, onRefresh, refreshing, watched, onToggleWatch, children }: {
   source: SourceProduct;
   photo?: PickedImage;
   onRefresh?: () => void;
   refreshing?: boolean;
+  watched?: boolean;
+  onToggleWatch?: () => void; // links and names can be watched; photos can't be re-checked later
   children?: React.ReactNode; // e.g. the platform progress
 }) {
   const c = useColors();
@@ -84,6 +86,11 @@ export function SourceCard({ source, photo, onRefresh, refreshing, children }: {
               <Button variant="outline" size="sm" label="Refresh prices" icon="refresh" loading={refreshing}
                 onPress={onRefresh}
                 accessibilityHint="Fetches live prices again instead of using prices from the last hour" />
+            ) : null}
+            {onToggleWatch ? (
+              <Button variant={watched ? 'success' : 'outline'} size="sm" label={watched ? 'Watching' : 'Watch price'}
+                icon={watched ? 'bookmark' : 'bookmark-outline'} onPress={onToggleWatch}
+                accessibilityHint="Keeps this product on this device with its price history" />
             ) : null}
           </View>
         </View>

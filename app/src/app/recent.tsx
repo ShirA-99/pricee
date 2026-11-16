@@ -1,19 +1,21 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { Animated, Platform, StyleSheet, Text, View } from 'react-native';
+import { Animated, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { compareLink, compareText } from '@/api/client';
 import { Grid } from '@/components/Grid';
 import { FadeInUp, useReducedMotion } from '@/components/motion';
 import { PlatformLogo } from '@/components/PlatformLogo';
+import { PriceHistory } from '@/components/PriceHistory';
 import { Page } from '@/components/shell/Page';
 import { Button, Card, Notice, SectionTitle, Tag, type IconName } from '@/components/ui';
 import { formatRM } from '@/lib/money';
 import { focusSearch } from '@/lib/searchFocus';
 import { ago } from '@/lib/time';
 import { useRecentSearches, type RecentSearch } from '@/lib/useRecentSearches';
+import { priceSummary, useWatchlist, type WatchItem } from '@/lib/useWatchlist';
 import { radius, space, useColors } from '@/theme';
 
 const KIND: Record<RecentSearch['inputType'], { label: string; icon: IconName; thumb: IconName }> = {
@@ -25,19 +27,34 @@ const KIND: Record<RecentSearch['inputType'], { label: string; icon: IconName; t
 export default function RecentScreen() {
   const c = useColors();
   const { items, remove, clear } = useRecentSearches();
+  const watchlist = useWatchlist();
+  const params = useLocalSearchParams<{ tab?: string }>();
+  const [tab, setTab] = useState<'recent' | 'watching'>(params.tab === 'watching' ? 'watching' : 'recent');
   const [confirming, setConfirming] = useState(false);
 
   return (
     <Page>
       <View style={styles.header}>
         <View style={styles.flex}>
-          <SectionTitle>Recent searches</SectionTitle>
+          <SectionTitle>{tab === 'recent' ? 'Recent searches' : 'Watching'}</SectionTitle>
           <View style={styles.privacy}>
             <Ionicons name="phone-portrait-outline" size={14} color={c.textMuted} aria-hidden />
             <Text style={[styles.privacyText, { color: c.textMuted }]}>Saved on this device only. No account needed.</Text>
           </View>
         </View>
-        {items.length > 0 && (confirming ? (
+        <View style={[styles.tabs, { borderColor: c.border }]} role="tablist">
+          {(['recent', 'watching'] as const).map((t) => (
+            <Pressable key={t} role="tab" aria-selected={tab === t} onPress={() => setTab(t)}
+              style={[styles.tab, tab === t && { backgroundColor: c.primary }]}>
+              <Ionicons name={t === 'recent' ? 'time-outline' : 'bookmark-outline'} size={15}
+                color={tab === t ? c.onPrimary : c.textMuted} aria-hidden />
+              <Text style={[styles.tabText, { color: tab === t ? c.onPrimary : c.text }]}>
+                {t === 'recent' ? `Recent ${items.length}` : `Watching ${watchlist.items.length}`}
+              </Text>
+            </Pressable>
+          ))}
+        </View>
+        {tab === 'recent' && items.length > 0 && (confirming ? (
           <View style={styles.row}>
             <Text style={{ color: c.text }}>Clear all {items.length}?</Text>
             <Button size="sm" label="Clear" icon="trash-outline" onPress={() => { clear(); setConfirming(false); }} />
@@ -48,7 +65,28 @@ export default function RecentScreen() {
         ))}
       </View>
 
-      {items.length === 0 ? (
+      {tab === 'watching' ? (
+        watchlist.items.length === 0 ? (
+          <Card style={styles.empty}>
+            <View style={[styles.emptyIcon, { backgroundColor: c.primarySoft }]}>
+              <Ionicons name="bookmark-outline" size={34} color={c.primary} />
+            </View>
+            <Text style={[styles.emptyTitle, { color: c.text }]}>Nothing watched yet</Text>
+            <Text style={[styles.emptyText, { color: c.textMuted }]}>
+              On a comparison, tap Watch price. Each time you check it again, Pricee adds the best total to its price
+              history, so you can see when it&apos;s cheapest.
+            </Text>
+          </Card>
+        ) : (
+          <Grid minItemWidth={280} maxColumns={3}>
+            {watchlist.items.map((item, i) => (
+              <FadeInUp key={item.id} delay={Math.min(i, 8) * 50} style={styles.fill}>
+                <WatchCard item={item} onRemove={() => watchlist.unwatch(item.id)} />
+              </FadeInUp>
+            ))}
+          </Grid>
+        )
+      ) : items.length === 0 ? (
         <Card style={styles.empty}>
           <View style={[styles.emptyIcon, { backgroundColor: c.primarySoft }]}>
             <Ionicons name="time-outline" size={34} color={c.primary} />
@@ -140,7 +178,80 @@ function RecentCard({ item, onRemove }: { item: RecentSearch; onRemove: () => vo
   );
 }
 
+/** A watched product: price history, latest and lowest best total, and a fresh re-check. */
+function WatchCard({ item, onRemove }: { item: WatchItem; onRemove: () => void }) {
+  const c = useColors();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const { latest, lowest, isLowest, change } = priceSummary(item);
+
+  const check = async () => {
+    setBusy(true);
+    setError(null);
+    try {
+      if (item.url) {
+        const jobId = await compareLink(item.url, true);
+        router.push({ pathname: '/results/[jobId]', params: { jobId, url: item.url } });
+      } else if (item.query) {
+        const jobId = await compareText(item.query, true);
+        router.push({ pathname: '/results/[jobId]', params: { jobId, q: item.query } });
+      }
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <Card style={styles.card}>
+      <View style={styles.cardTop}>
+        <View style={[styles.thumb, { backgroundColor: '#FFFFFF', borderColor: c.border }]}>
+          {item.imageUrl ? <Image source={item.imageUrl} contentFit="contain" style={styles.thumbImage} accessibilityLabel="" />
+            : <Ionicons name={item.kind === 'text' ? 'search' : 'link'} size={26} color={c.textMuted} />}
+        </View>
+        <View style={styles.flex}>
+          <Tag icon="bookmark" label={item.kind === 'text' ? 'Name' : 'Link'} />
+          <Text style={[styles.title, { color: c.text }]} numberOfLines={2}>{item.title}</Text>
+          <Text style={[styles.meta, { color: c.textMuted }]}>
+            {item.history.length} {item.history.length === 1 ? 'check' : 'checks'}
+            {latest ? ` · last ${ago(latest.at)}` : ''}
+          </Text>
+        </View>
+      </View>
+      {latest ? (
+        <View style={[styles.best, { backgroundColor: c.primarySoft }]}>
+          <Text style={[styles.bestLabel, { color: c.textMuted }]}>Best now</Text>
+          <PlatformLogo platform={latest.platform} size={14} />
+          <Text style={[styles.bestTotal, { color: c.success }]}>{formatRM(latest.totalSen)}</Text>
+          {change !== undefined && change !== 0 && (
+            <Text style={[styles.change, { color: change < 0 ? c.success : c.danger }]}>
+              {change < 0 ? '▼' : '▲'} {formatRM(Math.abs(change))}
+            </Text>
+          )}
+        </View>
+      ) : null}
+      <PriceHistory points={item.history} />
+      {lowest !== undefined && item.history.length > 1 && (
+        <Tag tone={isLowest ? 'sale' : 'neutral'} icon={isLowest ? 'trending-down' : 'analytics-outline'}
+          label={isLowest ? 'Lowest in 30 days' : `Lowest in 30 days: ${formatRM(lowest)}`} />
+      )}
+      {error && <Notice tone="danger">{error}</Notice>}
+      <View style={styles.actions}>
+        <Button size="sm" label="Check again" icon="refresh" loading={busy} onPress={check}
+          accessibilityHint="Runs a fresh comparison and adds it to the price history" />
+        <Button size="sm" variant="ghost" label="Stop watching" icon="close" onPress={onRemove} />
+      </View>
+    </Card>
+  );
+}
+
 const styles = StyleSheet.create({
+  tabs: { flexDirection: 'row', borderWidth: 1, borderRadius: radius.pill, padding: 3, gap: 2 },
+  tab: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: space.md, paddingVertical: 7,
+    borderRadius: radius.pill, minHeight: 36 },
+  tabText: { fontSize: 13, fontWeight: '700' },
+  change: { fontSize: 12, fontWeight: '800', marginLeft: 'auto' },
   flex: { flex: 1, minWidth: 0 },
   fill: { height: '100%' },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.sm, flexWrap: 'wrap' },

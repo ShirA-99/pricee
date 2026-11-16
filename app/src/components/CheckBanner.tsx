@@ -13,7 +13,11 @@ import { Button } from './ui';
 type Outcome = 'idle' | 'checking' | 'resumed' | 'still';
 
 /** "I've done it, check now": probes the marketplace after the check was solved in the Pricee Chrome. */
-export function ResumeButton({ platform, onResumed }: { platform: PlatformId; onResumed?: () => void }) {
+export function ResumeButton({ platform, onResumed, named = false }: {
+  platform: PlatformId;
+  onResumed?: () => void;
+  named?: boolean; // say which marketplace, when several buttons are shown together
+}) {
   const c = useColors();
   const [outcome, setOutcome] = useState<Outcome>('idle');
   const name = PLATFORMS[platform].name;
@@ -40,7 +44,8 @@ export function ResumeButton({ platform, onResumed }: { platform: PlatformId; on
   }
   return (
     <View style={styles.stack}>
-      <Button label={outcome === 'checking' ? 'Checking…' : "I've done it, check now"} icon="refresh-outline"
+      <Button label={outcome === 'checking' ? 'Checking…' : named ? `Done on ${name}, check now` : "I've done it, check now"}
+        icon="refresh-outline"
         size="sm" variant="outline" onPress={resume} disabled={outcome === 'checking'} />
       {outcome === 'still' && (
         <Text style={[styles.note, { color: c.warning }]}>
@@ -69,7 +74,7 @@ export function CheckBanner() {
           are shown meanwhile.
         </Text>
         <View style={styles.actions}>
-          {waiting.map((p) => <ResumeButton key={p} platform={p} />)}
+          {waiting.map((p) => <ResumeButton key={p} platform={p} named={waiting.length > 1} />)}
         </View>
       </View>
     </View>
