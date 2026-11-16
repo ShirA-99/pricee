@@ -8,11 +8,10 @@ price"), so the pre-voucher price is rebuilt and the voucher kept separately; th
 applies it once, and only when the minimum spend is met.
 """
 
+import asyncio
 from decimal import Decimal
 from typing import Any
 from urllib.parse import quote
-
-from playwright.async_api import TimeoutError as PlaywrightTimeout
 
 from app.adapters.base import AdapterError, PlatformAdapter, SearchQuery
 from app.adapters.browser import BrowserPool
@@ -141,15 +140,29 @@ class ShopeeAdapter(PlatformAdapter):
         self._browser = browser
 
     async def _capture(self, url: str, needle: str) -> dict[str, Any]:
-        async with self._browser.page() as page:
+        """JSON of the first `needle` response, read the moment it arrives: Chrome discards a body once the page
+        moves on, so reading it later can fail ("No resource with given identifier")."""
+        found: asyncio.Future[dict[str, Any]] = asyncio.get_running_loop().create_future()
+
+        async def on_response(response) -> None:
+            if needle not in response.url or found.done():
+                return
             try:
-                async with page.expect_response(lambda r: needle in r.url, timeout=15000) as info:
-                    await page.goto(url, wait_until="domcontentloaded")
-                return await (await info.value).json()
-            except PlaywrightTimeout as exc:
+                data = await response.json()
+            except Exception:  # discarded or non-JSON body: wait for the next one
+                return
+            if not found.done():
+                found.set_result(data)
+
+        async with self._browser.page() as page:
+            page.on("response", on_response)
+            await page.goto(url, wait_until="domcontentloaded")
+            try:
+                return await asyncio.wait_for(found, timeout=15)
+            except TimeoutError as exc:
                 if "/verify/" in page.url or "login" in page.url:
                     raise AdapterError(SESSION_MESSAGE) from exc
-                raise
+                raise AdapterError("Shopee didn't return results in time.") from exc
 
     async def search(self, query: SearchQuery) -> list[ProductListing]:
         data = await self._capture(SEARCH_URL.format(query=quote(query.text)), "/api/v4/search/search_items")

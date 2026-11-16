@@ -54,7 +54,7 @@ async def compare_link(body: LinkCompareRequest, request: Request) -> JobCreated
 
 
 @router.post("/compare/image", status_code=status.HTTP_202_ACCEPTED)
-async def compare_image(file: UploadFile, request: Request) -> JobCreated:
+async def compare_image(file: UploadFile, request: Request, refresh: bool = False) -> JobCreated:
     services = _services(request)
     limit = services.settings.max_image_bytes
     data = await file.read(limit + 1)
@@ -63,7 +63,12 @@ async def compare_image(file: UploadFile, request: Request) -> JobCreated:
                             f"Images must be {limit // (1024 * 1024)} MB or smaller.")
     if sniff_image_type(data[:16]) is None:
         raise HTTPException(status.HTTP_415_UNSUPPORTED_MEDIA_TYPE, "Upload a JPEG, PNG or WebP image.")
-    raise HTTPException(status.HTTP_501_NOT_IMPLEMENTED, "Image search isn't available yet.")
+    if not services.comparison.image_search_available:
+        raise HTTPException(status.HTTP_501_NOT_IMPLEMENTED,
+                            "Image search needs the AI models, which aren't installed on this server.")
+    job = services.jobs.create(InputType.IMAGE)
+    services.jobs.start(job, services.comparison.compare_image(job, data, refresh))
+    return JobCreated(job_id=job.id)
 
 
 @router.get("/compare/{job_id}")

@@ -1,6 +1,9 @@
 """Wires the services together; tests build their own container with fake adapters."""
 
+import logging
+from collections.abc import Callable
 from dataclasses import dataclass, field
+from typing import Any
 
 import diskcache
 
@@ -16,10 +19,12 @@ from app.config import Settings
 from app.cost.fx import FxService
 from app.cost.landed import LandedCostEngine
 from app.cost.shipping import ShippingRules
-from app.matching.scorer import BasicMatcher
+from app.matching.scorer import BasicMatcher, Matcher
 from app.schemas import Platform
 from app.services.comparison import ComparisonService
 from app.services.jobs import JobStore
+
+log = logging.getLogger(__name__)
 
 
 @dataclass
@@ -29,12 +34,16 @@ class Services:
     comparison: ComparisonService
     browser: BrowserPool | None = None
     cache: diskcache.Cache | None = field(default=None, repr=False)
+    visual_index: Any = None
+    warm_up: Callable[[], None] | None = None  # loads the ML models; run in a thread at startup
 
     async def close(self) -> None:
         if self.browser:
             await self.browser.close()
         if self.cache:
             self.cache.close()
+        if self.visual_index is not None:
+            self.visual_index.save()
 
 
 def live_adapters(settings: Settings, browser: BrowserPool, cache: diskcache.Cache) -> dict[Platform, PlatformAdapter]:
@@ -47,6 +56,36 @@ def live_adapters(settings: Settings, browser: BrowserPool, cache: diskcache.Cac
     if settings.browser_cdp_url:
         connectors += [ShopeeAdapter(browser), TaobaoAdapter(browser)]
     return {a.platform: CachedAdapter(a, cache, settings.listing_cache_ttl_seconds) for a in connectors}
+
+
+def build_ml(settings: Settings) -> tuple[Matcher, Any, Any, Callable[[], None]] | None:
+    """CLIP + MiniLM matcher, visual search and FAISS index, or None when the ML packages aren't installed."""
+    if settings.matcher == "basic":
+        return None
+    try:
+        from app.extraction.translate import Translator
+        from app.matching.embeddings import Encoders
+        from app.matching.images import ImageVectors
+        from app.matching.ml_matcher import MlMatcher
+        from app.visual.index import VisualIndex
+        from app.visual.search import VisualSearch
+    except ImportError:
+        if settings.matcher == "ml":
+            raise
+        log.warning("ML packages not installed (pip install -e .[ml]); using lexical matching, no image search")
+        return None
+    encoders = Encoders(settings.text_model, settings.image_model)
+    translator = Translator(settings.translation_model)
+    images = ImageVectors(encoders)
+    index = VisualIndex(settings.data_dir / "visual-index")
+    matcher = MlMatcher(settings, encoders, images, translator, index)
+    visual = VisualSearch(settings, encoders, images, index, translator)
+
+    def warm_up() -> None:
+        encoders.warm_up()
+        translator.warm_up()
+
+    return matcher, visual, index, warm_up
 
 
 def build_services(
@@ -65,6 +104,12 @@ def build_services(
             adapters = live_adapters(settings, browser, cache)
     fx = fx or FxService(settings.fx_api_url, settings.fx_cache_ttl_seconds)
     cost_engine = LandedCostEngine(fx, ShippingRules.load(), settings.sst_rate)
-    matcher = BasicMatcher(settings.match_weights, settings.match_threshold)
-    comparison = ComparisonService(adapters, matcher, cost_engine, settings)
-    return Services(settings=settings, jobs=JobStore(), comparison=comparison, browser=browser, cache=cache)
+
+    matcher: Matcher = BasicMatcher(settings.match_weights, settings.match_threshold, settings.model_conflict_cap)
+    visual = index = warm_up = None
+    if (ml := build_ml(settings)) is not None:
+        matcher, visual, index, warm_up = ml
+
+    comparison = ComparisonService(adapters, matcher, cost_engine, settings, visual)
+    return Services(settings=settings, jobs=JobStore(), comparison=comparison, browser=browser, cache=cache,
+                    visual_index=index, warm_up=warm_up)

@@ -1,0 +1,18 @@
+# Zero-shot vocabulary for naming a product photo with CLIP when no indexed product is close enough.
+# Product types cover the four in-scope categories (Doc I §1.3.3); extend freely.
+types:
+  electronics: [power bank, wireless earbuds, over-ear headphones, phone charger, usb cable, bluetooth speaker,
+                smartwatch, phone case, mechanical keyboard, computer mouse, laptop, tablet, smartphone, camera,
+                game controller, ring light, portable fan, electric toothbrush, hair dryer, webcam, router]
+  fashion: [t-shirt, shirt, dress, jeans, trousers, jacket, hoodie, sneakers, sandals, high heels, handbag,
+            backpack, wallet, baseball cap, sunglasses, wristwatch, socks, tote bag]
+  household: [dish drying rack, storage box, water bottle, frying pan, cooking pot, kitchen knife, cutting board,
+              mop, laundry basket, pillow, bed sheet, desk lamp, drawer organizer, food container, vacuum cleaner,
+              shoe rack, coat hanger, thermos flask]
+  beauty: [face serum, moisturizing cream, sunscreen, lipstick, foundation makeup, facial cleanser, shampoo bottle,
+           perfume, toner bottle, sheet mask, nail polish, makeup brush, body lotion, eyeshadow palette]
+
+brands: [Anker, Baseus, Ugreen, Xiaomi, Samsung, Apple, Huawei, Sony, JBL, Logitech, Philips, Panasonic, Dyson,
+         Nike, Adidas, Uniqlo, Puma, New Balance, Converse, Vans, Casio, Crocs, Tupperware, IKEA, Lock&Lock,
+         Thermos, COSRX, Laneige, Innisfree, Hada Labo, The Ordinary, Maybelline, L'Oreal, Cetaphil, Nivea,
+         Garnier, Senka, La Roche-Posay, Bioré]

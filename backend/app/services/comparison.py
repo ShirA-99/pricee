@@ -8,6 +8,7 @@ import asyncio
 import logging
 from dataclasses import dataclass
 from datetime import UTC, datetime
+from typing import TYPE_CHECKING
 
 from app.adapters.base import AdapterError, PlatformAdapter, SearchQuery
 from app.config import Settings
@@ -15,7 +16,7 @@ from app.cost.fx import FxUnavailable
 from app.cost.landed import LandedCostEngine
 from app.extraction.normalizer import build_search_terms
 from app.extraction.url_parser import ParsedSourceUrl
-from app.matching.scorer import Matcher
+from app.matching.scorer import BasicMatcher, Matcher
 from app.schemas import (
     ComparisonJob,
     InputType,
@@ -29,6 +30,9 @@ from app.schemas import (
     RankedResult,
     SourceProduct,
 )
+
+if TYPE_CHECKING:  # the ML stack is optional
+    from app.visual.search import VisualSearch
 
 log = logging.getLogger(__name__)
 
@@ -66,11 +70,34 @@ class ComparisonService:
         matcher: Matcher,
         cost_engine: LandedCostEngine,
         settings: Settings,
+        visual: "VisualSearch | None" = None,
     ) -> None:
         self._adapters = adapters
         self._matcher = matcher
         self._costs = cost_engine
         self._settings = settings
+        self._visual = visual
+        self._fallback = BasicMatcher(settings.match_weights, settings.match_threshold, settings.model_conflict_cap)
+
+    @property
+    def image_search_available(self) -> bool:
+        return self._visual is not None
+
+    async def compare_image(self, job: ComparisonJob, image: bytes, refresh: bool = False) -> None:
+        """Name the photo (visual index or zero-shot), search with that name, and match on the photo itself.
+
+        The uploaded bytes stay in memory for this job only and are never written to disk (NFR Privacy).
+        """
+        job.state = JobState.RUNNING
+        if self._visual is None:
+            return self._fail(job, "Image search isn't available on this server.")
+        try:
+            source = await self._visual.describe(image)
+        except ValueError as exc:
+            return self._fail(job, str(exc))
+        job.source = source
+        await self._search_all(job, source, SearchQuery(source.search_terms, self._settings.search_limit, refresh),
+                               seed=[], source_image=image)
 
     async def compare_link(self, job: ComparisonJob, parsed: ParsedSourceUrl, refresh: bool = False) -> None:
         job.state = JobState.RUNNING
@@ -113,7 +140,8 @@ class ComparisonService:
                                seed)
 
     async def _search_all(
-        self, job: ComparisonJob, source: SourceProduct, query: SearchQuery, seed: list[_Candidate]
+        self, job: ComparisonJob, source: SourceProduct, query: SearchQuery, seed: list[_Candidate],
+        source_image: bytes | None = None,
     ) -> None:
         job.state = JobState.RUNNING
         job.platforms = {
@@ -148,7 +176,7 @@ class ComparisonService:
                 job.warnings.append(f"{name} is unavailable right now, so it's missing from the results.")
                 return
 
-            found = await self._evaluate(job, source, listings[: query.limit])
+            found = await self._evaluate(job, source, listings[: query.limit], source_image)
             candidates.extend(found)
             status.state = PlatformState.DONE
             status.result_count = len(found)
@@ -162,11 +190,17 @@ class ComparisonService:
         job.completed_at = datetime.now(UTC)
 
     async def _evaluate(
-        self, job: ComparisonJob, source: SourceProduct, listings: list[ProductListing]
+        self, job: ComparisonJob, source: SourceProduct, listings: list[ProductListing],
+        source_image: bytes | None = None,
     ) -> list[_Candidate]:
         if not listings:
             return []
-        matches = await self._matcher.score_many(source, listings)
+        try:
+            matches = await self._matcher.score_many(source, listings, source_image)
+        except Exception:
+            # e.g. a model failed to load: fall back to lexical matching rather than losing the platform
+            log.exception("Matcher failed; using lexical matching")
+            matches = await self._fallback.score_many(source, listings)
         found: list[_Candidate] = []
         for listing, match in zip(listings, matches, strict=True):
             try:

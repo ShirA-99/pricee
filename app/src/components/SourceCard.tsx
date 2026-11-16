@@ -27,13 +27,16 @@ export function SourceCard({ source, onRefresh, refreshing }: {
         )}
       </View>
       <View style={styles.body}>
-        <Text style={[styles.caption, { color: c.textMuted }]}>Comparing</Text>
+        <Text style={[styles.caption, { color: c.textMuted }]}>
+          {source.input_type === 'image' ? 'From your photo' : 'Comparing'}
+        </Text>
         <Text style={[styles.title, { color: c.text }]} numberOfLines={3}>
           {source.title}
         </Text>
         {source.brand_model ? (
           <Text style={[styles.caption, { color: c.textMuted }]}>{source.brand_model}</Text>
         ) : null}
+        {source.note ? <Text style={[styles.caption, { color: c.primary }]}>📷 {source.note}</Text> : null}
         <View style={styles.actions}>
           {platform && source.product_url ? (
             <Button

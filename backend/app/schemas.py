@@ -80,6 +80,7 @@ class SourceProduct(BaseModel):
     specifications: dict[str, str] = {}
     category: str | None = None
     search_terms: str = ""
+    note: str | None = None  # how a photo was identified, shown to the shopper
 
 
 class CurrencyRate(BaseModel):

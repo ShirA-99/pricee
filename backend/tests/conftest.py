@@ -34,7 +34,7 @@ def fx() -> FxService:
 
 @pytest.fixture
 def settings() -> Settings:
-    return Settings(adapter_timeout_seconds=0.5, source_timeout_seconds=0.5)
+    return Settings(adapter_timeout_seconds=0.5, source_timeout_seconds=0.5, matcher="basic")
 
 
 def listing(platform: Platform, product_id: str, title: str, price: str, **kwargs) -> ProductListing:

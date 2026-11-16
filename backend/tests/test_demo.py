@@ -5,7 +5,7 @@ from app.services.container import build_services
 
 
 async def test_demo_mode_runs_full_pipeline(fx) -> None:
-    settings = Settings(demo_mode=True)
+    settings = Settings(demo_mode=True, matcher="basic")
     services = build_services(settings, fx=fx)
     job = services.jobs.create(InputType.LINK)
     parsed = parse_source_url("https://shopee.com.my/product/1/2", settings.allowed_source_domains)

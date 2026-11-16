@@ -35,6 +35,25 @@ uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 
 Check http://localhost:8000/api/health and the API docs at http://localhost:8000/docs.
 
+**AI matching and image search** need the ML extra (CPU-only PyTorch keeps it to ~1 GB):
+
+```powershell
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+pip install -e ".[ml,dev]"
+python scripts/seed_index.py        # optional: pre-fill the visual index (stop the backend first)
+```
+
+Models download on first start (~700 MB): all-MiniLM-L6-v2 (titles), CLIP ViT-B/32 (images) and
+opus-mt-zh-en (Taobao titles → English). Without the extra, the backend falls back to lexical matching and image
+search is disabled.
+
+Matching combines image 40 %, title 30 %, specifications 20 % and brand/model 10 % (Doc I §2.2.1). When both
+products carry model codes that disagree (e.g. A1688 vs A1685), the match is capped below the threshold: on live
+data, CLIP rated sibling models as more alike than two photos of the same listing, so model codes do the fine work.
+Photo search names the photo from the closest product in the FAISS index, or by CLIP zero-shot labels
+(`app/visual/labels.yaml`), then searches with that name and scores every result against the photo. Uploaded
+photos stay in memory for that comparison only.
+
 **Demo mode.** Run `$env:PRICEE_DEMO_MODE="true"` before `uvicorn` to serve sample listings (AirPods, based on the
 UI mock-up) from all five platforms. Use it for UI work or as a fallback in presentations. Demo listings are
 prefixed `[DEMO]` and the app shows a banner. Never use demo mode for evaluation.

@@ -1,6 +1,14 @@
 from app.config import MatchWeights
 from app.extraction.normalizer import build_search_terms, clean_title
-from app.matching.scorer import BasicMatcher, combine, spec_similarity, title_overlap
+from app.matching.scorer import (
+    BasicMatcher,
+    brand_model_similarity,
+    calibrate,
+    combine,
+    model_codes,
+    spec_similarity,
+    title_overlap,
+)
 from app.schemas import InputType, Platform, SourceProduct
 from tests.conftest import listing
 
@@ -30,6 +38,35 @@ def test_combine_reweights_missing_components() -> None:
     assert full.confidence == 0.8  # 0.4×0.5 + 0.3 + 0.2 + 0.1
     no_image = combine(weights, 0.7, title=0.9, image=None, specification=None, brand_model=None)
     assert no_image.confidence == 0.9 and not no_image.low_confidence
+
+
+def test_model_codes() -> None:
+    assert model_codes("Anker Zolo 10,000mAh 30W Power Bank - A1688") == {"a1688"}
+    assert model_codes("Sony WH-1000XM5 headphones, 30W, USB-C, 2024") == {"wh1000xm5"}
+    assert model_codes("Power bank 10000mAh 22.5W") == set()
+
+
+def test_conflicting_model_codes_cap_confidence() -> None:
+    source = SourceProduct(input_type=InputType.LINK, title="Anker Zolo Power Bank 10000mAh A1688",
+                           brand_model="Anker")
+    same = listing(Platform.LAZADA, "1", "Anker A1688 Zolo Portable Charger 10000mAh", "99")
+    other = listing(Platform.LAZADA, "2", "Anker Zolo A1685 Magnetic Power Bank 10000mAh", "99")
+    unknown = listing(Platform.LAZADA, "3", "Anker Zolo Power Bank 10000mAh", "99")
+    assert brand_model_similarity(source, same) == (1.0, False)
+    assert brand_model_similarity(source, other) == (0.5, True)
+    assert brand_model_similarity(source, unknown) == (1.0, False)  # no code to compare
+
+
+def test_combine_applies_conflict_cap() -> None:
+    capped = combine(MatchWeights(), 0.7, title=1.0, image=1.0, specification=None, brand_model=0.5,
+                     model_conflict=True, conflict_cap=0.6)
+    assert capped.confidence == 0.6 and capped.low_confidence
+
+
+def test_calibrate() -> None:
+    assert calibrate(0.95, 0.6, 0.95) == 1.0
+    assert calibrate(0.5, 0.6, 0.95) == 0.0
+    assert calibrate(0.775, 0.6, 0.95) == 0.5
 
 
 def test_low_confidence_below_threshold() -> None:

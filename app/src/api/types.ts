@@ -41,6 +41,7 @@ export interface SourceProduct {
   specifications: Record<string, string>;
   category: string | null;
   search_terms: string;
+  note: string | null;
 }
 
 export interface CurrencyRate {

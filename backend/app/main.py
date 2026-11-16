@@ -1,3 +1,4 @@
+import asyncio
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
@@ -14,7 +15,11 @@ def create_app(services: Services | None = None) -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+        # Load the ML models in the background so the first comparison doesn't pay for it.
+        warm_up = asyncio.create_task(asyncio.to_thread(services.warm_up)) if services.warm_up else None
         yield
+        if warm_up:
+            warm_up.cancel()
         await services.close()
 
     app = FastAPI(

@@ -18,8 +18,21 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_prefix="PRICEE_", env_file=".env", env_nested_delimiter="__")
 
     # Matching
+    matcher: str = "auto"  # "ml" (CLIP + MiniLM), "basic" (lexical), or "auto": ml when its packages are installed
     match_weights: MatchWeights = MatchWeights()
     match_threshold: float = 0.70
+    model_conflict_cap: float | None = 0.6  # different model codes (A1688 vs A1685) can't be a confident match
+    text_model: str = "all-MiniLM-L6-v2"
+    image_model: str = "clip-ViT-B-32"
+    translation_model: str = "Helsinki-NLP/opus-mt-zh-en"
+    # Raw cosine similarities are mapped onto 0–1 between these bounds (tuned in the evaluation).
+    title_similarity_floor: float = 0.30
+    title_similarity_ceiling: float = 0.90
+    # Sellers photograph the same product differently (the same listing scored 0.63 against its own product
+    # page) while sibling models can score 0.93, so the image bounds are wide; model codes do the fine work.
+    image_similarity_floor: float = 0.50
+    image_similarity_ceiling: float = 0.90
+    visual_match_min_similarity: float = 0.88  # indexed product close enough to name a photo
 
     # Landed cost
     sst_rate: Decimal = Decimal("0.08")
