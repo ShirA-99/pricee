@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricee · Label pairs</title>
+<style>
+  :root { --bg:#f6f7fb; --card:#fff; --text:#14152a; --muted:#5d6178; --border:#e4e6ef; --primary:#5b4be8;
+          --same:#157a3c; --diff:#b42318; --unsure:#8a5300; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--text); }
+  main { max-width: 1100px; margin: 0 auto; padding: 16px; }
+  header { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; }
+  h1 { font-size: 20px; margin: 0; }
+  .progress { flex:1; min-width:200px; height:10px; background:var(--border); border-radius:99px; overflow:hidden; }
+  .progress > div { height:100%; background:var(--primary); transition: width .2s; }
+  .rule { background:#ecebfd; border-radius:12px; padding:10px 14px; margin:12px 0; font-size:14px; }
+  .pair { display:grid; grid-template-columns: 1fr 1fr; gap:12px; }
+  @media (max-width: 720px) { .pair { grid-template-columns: 1fr; } }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:12px; }
+  .card img { width:100%; height:300px; object-fit:contain; background:#f1f2f8; border-radius:10px; }
+  .meta { color:var(--muted); font-size:13px; margin:6px 0; }
+  .title { font-weight:600; }
+  .en { color:var(--muted); font-size:13px; margin-top:4px; }
+  .actions { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0; align-items:center; }
+  button { font:inherit; font-weight:600; padding:10px 16px; border-radius:10px; border:1px solid var(--border);
+           background:#fff; cursor:pointer; }
+  button.same { background:var(--same); color:#fff; border-color:var(--same); }
+  button.different { background:var(--diff); color:#fff; border-color:var(--diff); }
+  button.unsure { background:#fff4df; color:var(--unsure); border-color:#f2d59b; }
+  .current { outline: 3px solid var(--primary); outline-offset: 2px; }
+  kbd { background:#fff; border:1px solid var(--border); border-bottom-width:2px; border-radius:4px; padding:0 5px; font-size:12px; }
+  .status { margin-left:auto; color:var(--muted); font-size:13px; }
+  .features { color:var(--muted); font-size:12px; }
+  a { color: var(--primary); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Label pairs</h1>
+    <div class="progress" aria-hidden="true"><div id="bar"></div></div>
+    <span id="count"></span>
+  </header>
+  <p class="rule"><strong>Rule:</strong> <em>Same</em> = the same brand and model a shopper would accept as the same
+    purchase (colour may differ). A different capacity, size, wattage or generation is <em>Different</em>.
+    Use <em>Unsure</em> when the listing doesn't show enough to tell; unsure pairs are left out of the scores.</p>
+  <div id="pair" class="pair"></div>
+  <div class="actions">
+    <button class="same" data-label="same">Same <kbd>S</kbd></button>
+    <button class="different" data-label="different">Different <kbd>D</kbd></button>
+    <button class="unsure" data-label="unsure">Unsure <kbd>U</kbd></button>
+    <button id="prev">← Prev</button>
+    <button id="next">Next →</button>
+    <button id="skip">Next unlabelled <kbd>N</kbd></button>
+    <span class="status" id="status"></span>
+  </div>
+  <p class="features" id="features"></p>
+</main>
+<script>
+let pairs = [], i = 0;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function card(side, item, english) {
+  return `<div class="card"><div class="meta">${side} · <strong>${esc(item.platform)}</strong> · ${esc(item.currency)} ${esc(item.price)}</div>
+    ${item.image_url ? `<img src="${esc(item.image_url)}" alt="" referrerpolicy="no-referrer" loading="lazy">` : '<div class="meta">No image</div>'}
+    <div class="title">${esc(item.title)}</div>
+    ${english && english !== item.title ? `<div class="en">EN: ${esc(english)}</div>` : ''}
+    <div class="meta"><a href="${esc(item.product_url)}" target="_blank" rel="noopener">Open listing ↗</a></div></div>`;
+}
+
+function render() {
+  const done = pairs.filter((p) => p.label).length;
+  $('bar').style.width = `${pairs.length ? (100 * done) / pairs.length : 0}%`;
+  $('count').textContent = `${done} / ${pairs.length} labelled`;
+  if (!pairs.length) { $('pair').innerHTML = '<p>No pairs yet.</p>'; return; }
+  const p = pairs[i];
+  $('pair').innerHTML = card('Source', p.source) + card('Candidate', p.candidate, p.features.title_english);
+  document.querySelectorAll('button[data-label]').forEach((b) => b.classList.toggle('current', b.dataset.label === p.label));
+  $('status').textContent = `Pair ${i + 1} · ${p.category} · “${p.query}”` + (p.label ? ` · labelled ${p.label}` : '');
+  const f = p.features;
+  $('features').textContent = `title cos ${f.title_cosine} · image cos ${f.image_cosine ?? '—'} · brand/model ${f.brand_model ?? '—'}` +
+    (f.model_conflict ? ' · model codes differ' : '');
+}
+
+async function setLabel(label) {
+  const p = pairs[i];
+  const value = p.label === label ? null : label;  // pressing the same key again clears it
+  const res = await fetch(`/api/pairs/${encodeURIComponent(p.id)}`, {
+    method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({label: value}) });
+  if (!res.ok) { $('status').textContent = 'Save failed: ' + (await res.text()); return; }
+  p.label = value;
+  if (value) nextUnlabelled(); else render();
+}
+
+function nextUnlabelled() {
+  for (let k = 1; k <= pairs.length; k++) {
+    const j = (i + k) % pairs.length;
+    if (!pairs[j].label) { i = j; return render(); }
+  }
+  render();
+}
+
+document.querySelectorAll('button[data-label]').forEach((b) => b.addEventListener('click', () => setLabel(b.dataset.label)));
+$('prev').onclick = () => { i = Math.max(0, i - 1); render(); };
+$('next').onclick = () => { i = Math.min(pairs.length - 1, i + 1); render(); };
+$('skip').onclick = nextUnlabelled;
+document.addEventListener('keydown', (e) => {
+  const k = e.key.toLowerCase();
+  if (k === 's') setLabel('same'); else if (k === 'd') setLabel('different'); else if (k === 'u') setLabel('unsure');
+  else if (k === 'n') nextUnlabelled();
+  else if (e.key === 'ArrowLeft') $('prev').click(); else if (e.key === 'ArrowRight') $('next').click();
+});
+
+fetch('/api/pairs').then((r) => r.json()).then((data) => {
+  pairs = data; const first = pairs.findIndex((p) => !p.label); i = first < 0 ? 0 : first; render();
+});
+</script>
+</body>
+</html>

@@ -2,6 +2,7 @@
 brand/model agreement, combined with the 40/30/20/10 weights."""
 
 import asyncio
+from dataclasses import dataclass
 
 import numpy as np
 
@@ -13,6 +14,34 @@ from app.matching.images import ImageVectors
 from app.matching.scorer import brand_model_similarity, calibrate, combine, spec_similarity
 from app.schemas import MatchScore, ProductListing, SourceProduct
 from app.visual.index import VisualIndex
+
+
+@dataclass
+class RawFeatures:
+    """Uncalibrated components for one candidate; kept so the evaluation can re-score without the models."""
+
+    title_cosine: float
+    image_cosine: float | None
+    specification: float | None
+    brand_model: float | None
+    model_conflict: bool
+    title_english: str
+
+
+def score_features(features: RawFeatures, settings: Settings) -> MatchScore:
+    image = None
+    if features.image_cosine is not None:
+        image = calibrate(features.image_cosine, settings.image_similarity_floor, settings.image_similarity_ceiling)
+    return combine(
+        settings.match_weights,
+        settings.match_threshold,
+        title=calibrate(features.title_cosine, settings.title_similarity_floor, settings.title_similarity_ceiling),
+        image=image,
+        specification=features.specification,
+        brand_model=features.brand_model,
+        model_conflict=features.model_conflict,
+        conflict_cap=settings.model_conflict_cap,
+    )
 
 
 class MlMatcher:
@@ -27,41 +56,44 @@ class MlMatcher:
     async def score_many(
         self, source: SourceProduct, listings: list[ProductListing], source_image: bytes | None = None
     ) -> list[MatchScore]:
+        return [score_features(f, self._s) for f in await self.features(source, listings, source_image)]
+
+    async def features(
+        self, source: SourceProduct, listings: list[ProductListing], source_image: bytes | None = None
+    ) -> list[RawFeatures]:
         if not listings:
             return []
-        titles, (source_vector, listing_vectors) = await asyncio.gather(
-            self._title_scores(source, listings), self._image_vectors(source, listings, source_image)
+        (english, title_cosines), (source_vector, listing_vectors) = await asyncio.gather(
+            self._title_cosines(source, listings), self._image_vectors(source, listings, source_image)
         )
         if self._index is not None:
             self._index.add(listings, listing_vectors)
 
-        scores = []
-        for listing, title, vector in zip(listings, titles, listing_vectors, strict=True):
-            image = None
+        features = []
+        for listing, title_cosine, title_english, vector in zip(listings, title_cosines, english, listing_vectors,
+                                                                 strict=True):
+            image_cosine = None
             if source_vector is not None and vector is not None:
-                image = calibrate(float(np.dot(source_vector, vector)), self._s.image_similarity_floor,
-                                  self._s.image_similarity_ceiling)
+                image_cosine = round(float(np.dot(source_vector, vector)), 4)
             brand_model, conflict = brand_model_similarity(source, listing)
-            scores.append(combine(
-                self._s.match_weights,
-                self._s.match_threshold,
-                title=title,
-                image=image,
+            features.append(RawFeatures(
+                title_cosine=round(float(title_cosine), 4),
+                image_cosine=image_cosine,
                 specification=spec_similarity(source.specifications, listing.specifications),
                 brand_model=brand_model,
                 model_conflict=conflict,
-                conflict_cap=self._s.model_conflict_cap,
+                title_english=title_english,
             ))
-        return scores
+        return features
 
-    async def _title_scores(self, source: SourceProduct, listings: list[ProductListing]) -> list[float]:
+    async def _title_cosines(
+        self, source: SourceProduct, listings: list[ProductListing]
+    ) -> tuple[list[str], np.ndarray]:
         raw = [source.title, *(listing.title for listing in listings)]
         if self._translator is not None:
             raw = await asyncio.to_thread(self._translator.to_english, raw)
         vectors = await asyncio.to_thread(self._encoders.text, [clean_title(t) or t for t in raw])
-        similarities = vectors[1:] @ vectors[0]
-        return [calibrate(float(s), self._s.title_similarity_floor, self._s.title_similarity_ceiling)
-                for s in similarities]
+        return raw[1:], vectors[1:] @ vectors[0]
 
     async def _image_vectors(
         self, source: SourceProduct, listings: list[ProductListing], source_image: bytes | None
