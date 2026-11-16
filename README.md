@@ -99,17 +99,28 @@ copy .env.example .env      # EXPO_PUBLIC_API_URL=http://localhost:8000 for the 
 npx expo start --web        # edits appear in the browser straight away; no build needed
 ```
 
-### Android phone
+### Using Pricee from other devices (any network)
 
-The phone reaches the backend on this PC through a free Cloudflare quick tunnel, so it works on any network
-(Wi-Fi or mobile data):
+The backend also serves the exported web app, so one address gives both the app and its API:
+`http://127.0.0.1:8000` on this PC, or the tunnel address from any other PC, tablet or phone browser.
+After changing the app, rebuild the export and restart the backend:
+
+```powershell
+cd app
+npm run export:web          # writes app/dist, served by the backend at /
+```
+
+The phone and other devices reach the backend on this PC through a free Cloudflare quick tunnel, so it works on
+any network (Wi-Fi or mobile data). This PC must stay on with the backend, the Pricee Chrome and the tunnel running.
 
 ```powershell
 cd backend
 .venv\Scripts\python.exe scripts\start_tunnel.py   # prints an https://….trycloudflare.com address and the access key
 ```
 
-In the app, open **Settings → Pricee server**, enter that address and the access key, and tap **Test connection**.
+In a browser elsewhere, open the tunnel address and enter the access key when asked (it is kept in that browser).
+In the Android app, open **Settings → Pricee server**, enter the address and the access key, and tap
+**Test connection**.
 The address changes each time the tunnel restarts; the key (`PRICEE_ACCESS_KEY` in `backend/.env`) does not.
 Requests made directly on this PC never need the key; everything through the tunnel does.
 

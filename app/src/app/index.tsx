@@ -59,7 +59,7 @@ export default function HomeScreen() {
   const category = CATEGORIES.some((k) => k.id === params.category) ? (params.category as CategoryId) : undefined;
   const featured = useFeatured(category);
   const deals = useDeals();
-  const { health, reachable } = useHealth();
+  const { health, reachable, problem } = useHealth();
   const server = useServerUrl();
   const [error, setError] = useState<string | null>(null);
   const [comparing, setComparing] = useState<string | null>(null);
@@ -95,10 +95,17 @@ export default function HomeScreen() {
     <Page>
       {reachable === false && (
         <View style={styles.offline}>
-          <Notice tone="danger">
-            Can&apos;t reach the Pricee server at {server}. Start the backend, or check the server address.
-          </Notice>
-          <Button label="Server settings" icon="settings-outline" variant="outline" size="sm"
+          {problem === 'needs-key' ? (
+            <Notice tone="warning">
+              This Pricee server needs an access key. Enter it in Settings to start comparing.
+            </Notice>
+          ) : (
+            <Notice tone="danger">
+              Can&apos;t reach the Pricee server at {server}. Start the backend, or check the server address.
+            </Notice>
+          )}
+          <Button label={problem === 'needs-key' ? 'Enter access key' : 'Server settings'}
+            icon={problem === 'needs-key' ? 'key-outline' : 'settings-outline'} variant="outline" size="sm"
             onPress={() => router.push('/settings')} />
         </View>
       )}

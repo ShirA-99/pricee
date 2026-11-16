@@ -1,17 +1,20 @@
 import asyncio
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.access import access_key_middleware
 from app.api.routes import router
+from app.api.web import mount_web_app
 from app.config import settings
 from app.services.container import Services, build_services
 
 
-def create_app(services: Services | None = None, access_key: str | None = None) -> FastAPI:
+def create_app(services: Services | None = None, access_key: str | None = None,
+               web_dir: Path | None = None) -> FastAPI:
     services = services or build_services(settings)
     access_key = settings.access_key if access_key is None else access_key
 
@@ -40,6 +43,7 @@ def create_app(services: Services | None = None, access_key: str | None = None) 
         allow_headers=["*"],
     )
     app.include_router(router)
+    mount_web_app(app, web_dir if web_dir is not None else settings.web_dir)  # after the API routes
     return app
 
 

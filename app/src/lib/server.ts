@@ -1,5 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useSyncExternalStore } from 'react';
+import { Platform } from 'react-native';
 
 /**
  * Where the Pricee backend lives, and the access key it may ask for. The build sets a default address
@@ -8,7 +9,20 @@ import { useSyncExternalStore } from 'react';
  */
 const URL_KEY = 'pricee.server.v1';
 const ACCESS_KEY = 'pricee.accesskey.v1';
-export const DEFAULT_SERVER = normalizeServerUrl(process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:8000');
+
+/**
+ * The exported web app is served by the backend itself (locally or through the tunnel), so it talks to
+ * whatever address it was opened from (EXPO_PUBLIC_WEB_SAME_ORIGIN=1 in .env.production). The dev
+ * server and the Android app use EXPO_PUBLIC_API_URL.
+ */
+function defaultServer(): string {
+  if (Platform.OS === 'web' && process.env.EXPO_PUBLIC_WEB_SAME_ORIGIN === '1' && typeof window !== 'undefined') {
+    return window.location.origin;
+  }
+  return normalizeServerUrl(process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:8000');
+}
+
+export const DEFAULT_SERVER = defaultServer();
 
 let current = DEFAULT_SERVER;
 let accessKey = '';
