@@ -1,0 +1,14 @@
+{
+  "theme": "base",
+  "securityLevel": "loose",
+  "htmlLabels": true,
+  "maxTextSize": 90000,
+  "fontFamily": "Arial",
+  "flowchart": {
+    "useMaxWidth": true
+  },
+  "sequence": {
+    "useMaxWidth": true
+  }
+}
+

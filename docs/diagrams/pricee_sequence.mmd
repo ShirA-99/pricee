@@ -1,0 +1,37 @@
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial", "fontSize": "16px", "primaryTextColor": "#000000", "lineColor": "#000000", "actorBkg": "#ffffff", "actorBorder": "#000000", "actorTextColor": "#000000", "signalColor": "#000000", "signalTextColor": "#000000", "activationBkgColor": "#ffffff", "activationBorderColor": "#000000", "noteBkgColor": "#ffffff", "noteBorderColor": "#000000", "noteTextColor": "#000000", "labelBoxBkgColor": "#ffffff", "labelBoxBorderColor": "#000000", "labelTextColor": "#000000", "loopTextColor": "#000000"}, "sequence": {"useMaxWidth": true, "wrap": true, "diagramMarginX": 24, "diagramMarginY": 14, "actorMargin": 54, "messageMargin": 18, "noteMargin": 8}}}%%
+sequenceDiagram
+    actor U as Shopper
+    participant UI as React Interface
+    participant API as FastAPI Backend
+    participant ES as Extraction / Visual Search
+    participant PA as Platform Adapters
+    participant AI as AI Matcher
+    participant LC as Landed-Cost Engine
+
+    U->>UI: Submit Shopee/Lazada link or product image
+    UI->>API: Request product comparison
+    activate API
+
+    API->>ES: Extract and normalise source product
+    alt Link search
+        ES-->>API: Title, image, brand/model and specifications
+    else Image search
+        ES-->>API: Visual embedding and candidate terms
+    end
+
+    API->>PA: Search Shopee, Lazada, Taobao, AliExpress and TikTok Shop in parallel
+    alt All adapters respond
+        PA-->>API: Normalised listings from five platforms
+    else Adapter timeout or failure
+        PA-->>API: Available listings and unavailable-platform status
+    end
+
+    API->>AI: Score title, image, specifications and brand/model
+    AI-->>API: Qualified matches with confidence scores
+    API->>LC: Apply exchange rate, discount, shipping and configurable SST rule
+    LC-->>API: MYR cost breakdowns and timestamps
+    API->>API: Rank matches by estimated true total cost
+    API-->>UI: Ranked response and partial-result notices
+    deactivate API
+    UI-->>U: Display confidence, breakdown and listing links
+

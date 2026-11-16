@@ -1,0 +1,147 @@
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial", "fontSize": "15px", "primaryTextColor": "#000000", "lineColor": "#000000"}}}%%
+classDiagram
+    direction TB
+
+    class SearchRequest {
+        <<boundary>>
+        +UUID requestId
+        +InputType inputType
+        +String sourceUrl
+        +Binary image
+        +DateTime submittedAt
+        +validate() Boolean
+    }
+
+    class SourceProduct {
+        <<entity>>
+        +String sourcePlatform
+        +String productId
+        +String title
+        +String brandModel
+        +String imageUrl
+        +Map specifications
+        +String currency
+        +normalise()
+    }
+
+    class PlatformAdapter {
+        <<interface>>
+        +String platformId
+        +search(SearchInput) ProductListing[]
+        +getProduct(String) ProductListing
+        +isAvailable() Boolean
+    }
+
+    class ShopeeAdapter {
+        <<adapter>>
+    }
+    class LazadaAdapter {
+        <<adapter>>
+    }
+    class TaobaoAdapter {
+        <<adapter>>
+    }
+    class AliExpressAdapter {
+        <<adapter>>
+    }
+    class TikTokShopAdapter {
+        <<adapter>>
+    }
+
+    class ProductListing {
+        <<entity>>
+        +String platformId
+        +String productId
+        +String title
+        +String imageUrl
+        +Map specifications
+        +Decimal price
+        +Decimal discount
+        +String currency
+        +Decimal shippingEstimate
+        +String seller
+        +String productUrl
+        +DateTime retrievedAt
+    }
+
+    class MatchScore {
+        <<entity>>
+        +Decimal titleScore
+        +Decimal imageScore
+        +Decimal specificationScore
+        +Decimal brandModelScore
+        +Decimal confidence
+        +combine() Decimal
+    }
+
+    class LandedCost {
+        <<entity>>
+        +Decimal itemPriceMYR
+        +Decimal discountMYR
+        +Decimal shippingMYR
+        +Decimal estimatedSSTMYR
+        +Decimal totalMYR
+        +Boolean isEstimated
+        +calculate() Decimal
+    }
+
+    class CurrencyRate {
+        <<entity>>
+        +String fromCurrency
+        +String toCurrency
+        +Decimal rate
+        +DateTime retrievedAt
+        +convert(Decimal) Decimal
+    }
+
+    class ShippingRule {
+        <<entity>>
+        +String platformId
+        +String destination
+        +Decimal estimate
+        +Decimal prototypeSSTRate = 0.08
+        +estimateShipping() Decimal
+    }
+
+    class ComparisonResult {
+        <<entity>>
+        +UUID requestId
+        +ProductListing listing
+        +MatchScore match
+        +LandedCost landedCost
+        +Integer rank
+        +Boolean platformAvailable
+        +rankByTotalCost()
+    }
+
+    SearchRequest "1" --> "0..1" SourceProduct : produces
+    SearchRequest ..> PlatformAdapter : invokes
+    PlatformAdapter <|.. ShopeeAdapter
+    PlatformAdapter <|.. LazadaAdapter
+    PlatformAdapter <|.. TaobaoAdapter
+    PlatformAdapter <|.. AliExpressAdapter
+    PlatformAdapter <|.. TikTokShopAdapter
+    PlatformAdapter "1" o-- "0..*" ProductListing : returns
+    SourceProduct "1" --> "0..*" MatchScore : compared with
+    ProductListing "1" --> "1" MatchScore : evaluated by
+    ProductListing "1" --> "1" LandedCost : priced by
+    CurrencyRate "1" --> "0..*" LandedCost : converts values
+    ShippingRule "1" --> "0..*" LandedCost : supplies estimates
+    ComparisonResult "1" *-- "1" ProductListing
+    ComparisonResult "1" *-- "1" MatchScore
+    ComparisonResult "1" *-- "1" LandedCost
+
+    style SearchRequest fill:#78c6e8,stroke:#000000,stroke-width:1.5px,color:#000000
+    style PlatformAdapter fill:#62b9df,stroke:#000000,stroke-width:1.8px,color:#000000
+    style ShopeeAdapter fill:#bfe8f9,stroke:#000000,stroke-width:1.2px,color:#000000
+    style LazadaAdapter fill:#bfe8f9,stroke:#000000,stroke-width:1.2px,color:#000000
+    style TaobaoAdapter fill:#bfe8f9,stroke:#000000,stroke-width:1.2px,color:#000000
+    style AliExpressAdapter fill:#bfe8f9,stroke:#000000,stroke-width:1.2px,color:#000000
+    style TikTokShopAdapter fill:#bfe8f9,stroke:#000000,stroke-width:1.2px,color:#000000
+    style SourceProduct fill:#78c6e8,stroke:#000000,stroke-width:1.5px,color:#000000
+    style ProductListing fill:#78c6e8,stroke:#000000,stroke-width:1.5px,color:#000000
+    style MatchScore fill:#78c6e8,stroke:#000000,stroke-width:1.5px,color:#000000
+    style LandedCost fill:#78c6e8,stroke:#000000,stroke-width:1.5px,color:#000000
+    style CurrencyRate fill:#78c6e8,stroke:#000000,stroke-width:1.5px,color:#000000
+    style ShippingRule fill:#78c6e8,stroke:#000000,stroke-width:1.5px,color:#000000
+    style ComparisonResult fill:#78c6e8,stroke:#000000,stroke-width:1.5px,color:#000000

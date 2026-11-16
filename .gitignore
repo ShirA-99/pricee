@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+
+# Backend runtime data (browser profiles, caches, indexes, uploads, model downloads)
+backend/.data/
+backend/.env
+
+# Node / Expo
+node_modules/
+.expo/
+dist/
+web-build/
+app/.env
+app/.env.local
+*.apk
+*.aab
+
+# FYP documents and survey data must never be committed
+*.docx
+*.xlsx
+*.pdf
+~$*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

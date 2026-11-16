@@ -1,0 +1,112 @@
+image[href$="uml-actor.png"] {
+    filter: grayscale(1) brightness(0);
+}
+
+.actorBlock .nodeLabel::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -41px;
+    width: 42px;
+    height: 82px;
+    transform: translateX(-50%);
+    background: url("./assets/uml-actor.png") center / contain no-repeat;
+    filter: grayscale(1) brightness(0);
+}
+
+.actorBlock .nodeLabel {
+    position: relative;
+    overflow: visible;
+}
+
+.actorBlock .nodeLabel p {
+    position: absolute;
+    top: 48px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+}
+
+[id$="-SHOPPER_INPUT"] .nodeLabel,
+[id$="-SHOPPER_RESULT"] .nodeLabel {
+    transform: translateX(145px);
+}
+
+[id$="-MARKET"] .nodeLabel {
+    transform: translateX(-275px);
+}
+
+[id$="-FX"] .nodeLabel {
+    transform: translateX(-275px);
+}
+
+[id$="-RULES"] .nodeLabel {
+    transform: translateX(-275px);
+}
+
+[id$="-MARKET"] .nodeLabel p,
+[id$="-FX"] .nodeLabel p,
+[id$="-RULES"] .nodeLabel p {
+    left: calc(50% + 105px);
+}
+
+[id$="-SHOPPER_INPUT"] .nodeLabel::after,
+[id$="-SHOPPER_RESULT"] .nodeLabel::after,
+[id$="-MARKET"] .nodeLabel::after,
+[id$="-FX"] .nodeLabel::after {
+    content: "";
+    position: absolute;
+    border-top: 1.5px solid #000000;
+    transform-origin: left center;
+}
+
+[id$="-SHOPPER_INPUT"] .nodeLabel::after {
+    left: calc(50% + 20px);
+    top: -7px;
+    width: 118px;
+}
+
+[id$="-SHOPPER_INPUT"] .nodeLabel p::before {
+    content: "";
+    position: absolute;
+    left: calc(50% + 20px);
+    top: -33px;
+    width: 118px;
+    border-top: 1.5px solid #000000;
+    transform: rotate(14deg);
+    transform-origin: left center;
+}
+
+[id$="-SHOPPER_RESULT"] .nodeLabel::after {
+    left: calc(50% + 20px);
+    top: 15px;
+    width: 118px;
+}
+
+[id$="-MARKET"] .nodeLabel::after {
+    right: calc(50% + 20px);
+    top: 23px;
+    width: 72px;
+}
+
+[id$="-FX"] .nodeLabel::after {
+    right: calc(50% + 20px);
+    top: 26px;
+    width: 72px;
+}
+
+.actorBlock foreignObject {
+    overflow: visible;
+}
+
+.block .edgeLabel {
+    font-size: 13px;
+}
+
+.statediagram .edgeLabel p {
+    background-color: #ffffff !important;
+}
+
+.statediagram .edgeLabel rect {
+    fill: #ffffff !important;
+}

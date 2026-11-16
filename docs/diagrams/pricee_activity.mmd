@@ -1,0 +1,79 @@
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial", "fontSize": "16px", "primaryTextColor": "#000000", "lineColor": "#000000", "primaryColor": "#78c6e8", "primaryBorderColor": "#000000", "primaryTextColor": "#000000", "labelBackground": "#ffffff"}, "state": {"useMaxWidth": true}}}%%
+stateDiagram-v2
+    direction TB
+
+    state ChooseInput <<choice>>
+    state ValidateLink <<choice>>
+    state ValidateImage <<choice>>
+    state SearchFork <<fork>>
+    state SearchJoin <<join>>
+    state CheckAvailability <<choice>>
+
+    [*] --> ChooseInput
+    ChooseInput --> EnterLink: Product link
+    ChooseInput --> UploadImage: Product image
+
+    EnterLink --> ValidateLink
+    ValidateLink --> LinkError: [invalid or unsupported]
+    LinkError --> EnterLink
+    ValidateLink --> ExtractLink: [valid]
+
+    UploadImage --> ValidateImage
+    ValidateImage --> ImageError: [invalid or unsafe]
+    ImageError --> UploadImage
+    ValidateImage --> ExtractImage: [valid]
+
+    ExtractLink --> Normalise
+    ExtractImage --> Normalise
+    Normalise --> BuildQuery
+
+    BuildQuery --> SearchFork
+    SearchFork --> SearchShopee
+    SearchFork --> SearchLazada
+    SearchFork --> SearchTaobao
+    SearchFork --> SearchAliExpress
+    SearchFork --> SearchTikTokShop
+
+    SearchShopee --> SearchJoin
+    SearchLazada --> SearchJoin
+    SearchTaobao --> SearchJoin
+    SearchAliExpress --> SearchJoin
+    SearchTikTokShop --> SearchJoin
+
+    SearchJoin --> CheckAvailability
+    CheckAvailability --> PartialResults: [platform failed or timed out]
+    CheckAvailability --> CalculateSimilarity: [all available]
+    PartialResults --> CalculateSimilarity
+
+    CalculateSimilarity --> CalculateConfidence
+    CalculateConfidence --> RetrieveCostData
+    RetrieveCostData --> CalculateLandedCost
+    CalculateLandedCost --> RankResults
+    RankResults --> DisplayResults
+    DisplayResults --> [*]
+
+    state "Enter Shopee or Lazada URL" as EnterLink
+    state "Display link-validation message" as LinkError
+    state "Extract source-product data" as ExtractLink
+    state "Upload product image" as UploadImage
+    state "Display image-validation message" as ImageError
+    state "Extract visual features" as ExtractImage
+    state "Normalise title, image, brand/model, specifications and currency" as Normalise
+    state "Generate multilingual terms and embeddings" as BuildQuery
+    state "Search Shopee adapter" as SearchShopee
+    state "Search Lazada adapter" as SearchLazada
+    state "Search Taobao adapter" as SearchTaobao
+    state "Search AliExpress adapter" as SearchAliExpress
+    state "Search TikTok Shop adapter" as SearchTikTokShop
+    state "Record unavailable platform and continue with partial results" as PartialResults
+    state "Calculate title, image, specification and brand/model similarity" as CalculateSimilarity
+    state "Calculate combined match-confidence score" as CalculateConfidence
+    state "Retrieve price, visible discount, shipping and currency" as RetrieveCostData
+    state "Convert to MYR and calculate estimated landed cost" as CalculateLandedCost
+    state "Rank qualified matches by estimated true total cost" as RankResults
+    state "Display ranked results, cost breakdown, confidence, timestamps and listing links" as DisplayResults
+
+    classDef action fill:#78c6e8,stroke:#000000,stroke-width:1.2px,color:#000000;
+    classDef notice fill:#bfe8f9,stroke:#000000,stroke-width:1.2px,color:#000000;
+    class EnterLink,ExtractLink,UploadImage,ExtractImage,Normalise,BuildQuery,SearchShopee,SearchLazada,SearchTaobao,SearchAliExpress,SearchTikTokShop,CalculateSimilarity,CalculateConfidence,RetrieveCostData,CalculateLandedCost,RankResults,DisplayResults action;
+    class LinkError,ImageError,PartialResults notice;

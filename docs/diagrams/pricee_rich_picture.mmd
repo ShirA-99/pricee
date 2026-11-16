@@ -1,0 +1,119 @@
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial", "fontSize": "16px", "primaryTextColor": "#111111", "lineColor": "#263238", "edgeLabelBackground": "#ffffff"}, "flowchart": {"htmlLabels": true, "curve": "linear", "nodeSpacing": 34, "rankSpacing": 48}}}%%
+flowchart TB
+    subgraph MARKETS["SUPPORTED MARKETPLACES"]
+        direction LR
+        SHOPEE@{ img: "./assets/shopee.png", label: "Shopee", pos: "b", w: 126, h: 42, constraint: "on" }
+        LAZADA@{ img: "./assets/lazada.png", label: "Lazada", pos: "b", w: 126, h: 42, constraint: "on" }
+        TAOBAO@{ img: "./assets/taobao.png", label: "Taobao", pos: "b", w: 116, h: 48, constraint: "on" }
+        ALIEXPRESS@{ img: "./assets/aliexpress.png", label: "AliExpress", pos: "b", w: 136, h: 42, constraint: "on" }
+        TIKTOK@{ img: "./assets/tiktok.png", label: "TikTok Shop", pos: "b", w: 66, h: 66, constraint: "on" }
+        SHOPEE ~~~ LAZADA ~~~ TAOBAO ~~~ ALIEXPRESS ~~~ TIKTOK
+    end
+
+    subgraph MAIN[" "]
+        direction LR
+
+        subgraph CONTEXT["SHOPPER AND IDENTIFIED PROBLEMS"]
+            direction TB
+            SHOPPER@{ img: "./assets/shopper.png", label: "Online shopper", pos: "b", w: 88, h: 88, constraint: "on" }
+
+            subgraph PROBLEM_ROW_1[" "]
+                direction LR
+                P1@{ img: "./assets/compare.png", label: "Manual comparison<br/>across marketplaces", pos: "b", w: 62, h: 62, constraint: "on" }
+                P2@{ img: "./assets/currency-exchange.png", label: "Different languages<br/>and currencies", pos: "b", w: 62, h: 62, constraint: "on" }
+            end
+
+            subgraph PROBLEM_ROW_2[" "]
+                direction LR
+                P3@{ img: "./assets/shipping-tracking.png", label: "Unclear shipping, discounts<br/>and estimated SST", pos: "b", w: 62, h: 62, constraint: "on" }
+                P4@{ img: "./assets/compare.png", label: "Difficult to identify<br/>the same product", pos: "b", w: 62, h: 62, constraint: "on" }
+            end
+
+            SHOPPER -->|"experiences"| P1
+            SHOPPER --> P2
+            P1 ~~~ P2
+            P1 ~~~ P3
+            P2 ~~~ P4
+        end
+
+        subgraph PRICEE["PRICEE SYSTEM"]
+            direction TB
+
+            subgraph INPUT_ROW["INPUT"]
+                direction LR
+                LINK@{ img: "./assets/document-link.png", label: "Shopee or Lazada<br/>product link", pos: "b", w: 70, h: 70, constraint: "on" }
+                IMAGE@{ img: "./assets/image-upload.png", label: "Product image<br/>upload", pos: "b", w: 70, h: 70, constraint: "on" }
+            end
+
+            subgraph SEARCH_ROW["EXTRACTION AND RETRIEVAL"]
+                direction LR
+                EXTRACT["Extract and normalise<br/>source-product information"]
+                QUERY["Generate multilingual<br/>terms and embeddings"]
+                ADAPTERS["Search through<br/>platform adapters"]
+            end
+
+            subgraph DECISION_ROW["MATCHING AND COST"]
+                direction LR
+                MATCH@{ img: "./assets/compare.png", label: "Calculate product<br/>match confidence", pos: "b", w: 64, h: 64, constraint: "on" }
+                COST@{ img: "./assets/currency-exchange.png", label: "Convert currency and calculate<br/>estimated landed cost", pos: "b", w: 64, h: 64, constraint: "on" }
+                RANK["Rank qualified matches by<br/>estimated true total cost in MYR"]
+            end
+
+            LINK --> EXTRACT
+            IMAGE --> EXTRACT
+            EXTRACT --> QUERY --> ADAPTERS --> MATCH --> COST --> RANK
+        end
+
+        subgraph OUTCOME["COMPARISON OUTCOME"]
+            direction TB
+            RESULT@{ img: "./assets/compare.png", label: "Ranked matching<br/>products", pos: "b", w: 82, h: 82, constraint: "on" }
+            BREAKDOWN["Item price - visible discount<br/>+ shipping + estimated SST"]
+            EVIDENCE["Match confidence<br/>retrieval timestamp<br/>original listing link"]
+            DECISION@{ img: "./assets/shopper.png", label: "More informed<br/>purchasing decision", pos: "b", w: 76, h: 76, constraint: "on" }
+            RESULT --> BREAKDOWN --> EVIDENCE --> DECISION
+        end
+    end
+
+    subgraph SUPPORT["SUPPORTING DATA"]
+        direction LR
+        FX@{ img: "./assets/currency-exchange.png", label: "Exchange-rate source", pos: "b", w: 66, h: 66, constraint: "on" }
+        SHIPPING@{ img: "./assets/shipping-tracking.png", label: "Shipping rules and estimates", pos: "b", w: 66, h: 66, constraint: "on" }
+        SST["Configurable 8% SST<br/>prototype assumption"]
+    end
+
+    SHOPPER -->|"submits link or image"| LINK
+    SHOPPER --> IMAGE
+    P1 -. "fact-finding shapes requirements" .-> EXTRACT
+    P2 -.-> QUERY
+    P3 -.-> COST
+    P4 -.-> MATCH
+
+    SHOPEE -->|"listing data"| ADAPTERS
+    LAZADA --> ADAPTERS
+    TAOBAO --> ADAPTERS
+    ALIEXPRESS --> ADAPTERS
+    TIKTOK --> ADAPTERS
+    FX --> COST
+    SHIPPING --> COST
+    SST --> COST
+    RANK -->|"ranked response"| RESULT
+
+    classDef process fill:#dff3fc,stroke:#1f6f9f,stroke-width:1.6px,color:#102a3a;
+    classDef result fill:#e6f7ed,stroke:#2a7f4f,stroke-width:1.6px,color:#173c28;
+    classDef assumption fill:#fff4d6,stroke:#a66d00,stroke-width:1.5px,color:#4c3500;
+    class EXTRACT,QUERY,ADAPTERS,MATCH,COST,RANK process;
+    class RESULT,BREAKDOWN,EVIDENCE,DECISION result;
+    class SST assumption;
+
+    style MARKETS fill:#ffffff,stroke:#6b7280,stroke-width:1.5px
+    style MAIN fill:transparent,stroke:transparent
+    style CONTEXT fill:#fffaf2,stroke:#d17b26,stroke-width:1.8px
+    style PROBLEM_ROW_1 fill:transparent,stroke:transparent
+    style PROBLEM_ROW_2 fill:transparent,stroke:transparent
+    style PRICEE fill:#f4fbff,stroke:#1f6f9f,stroke-width:2.5px,stroke-dasharray:8 5
+    style INPUT_ROW fill:#ffffff,stroke:#8bbdd6,stroke-width:1px
+    style SEARCH_ROW fill:#ffffff,stroke:#8bbdd6,stroke-width:1px
+    style DECISION_ROW fill:#ffffff,stroke:#8bbdd6,stroke-width:1px
+    style OUTCOME fill:#f4fff8,stroke:#2a7f4f,stroke-width:1.8px
+    style SUPPORT fill:#ffffff,stroke:#6b7280,stroke-width:1.5px
+
