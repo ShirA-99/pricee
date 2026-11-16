@@ -62,7 +62,7 @@ class Settings(BaseSettings):
     stale_cache_seconds: int = 86400
 
     # Politeness (app/adapters/governor.py): one request at a time per marketplace, this many seconds apart.
-    politeness_gap_seconds: dict[str, float] = {"shopee": 4.0, "taobao": 4.0, "lazada": 2.0, "aliexpress": 2.0}
+    politeness_gap_seconds: dict[str, float] = {"shopee": 6.0, "taobao": 4.0, "lazada": 3.0, "aliexpress": 2.0}
     hourly_request_budget: int = 90  # live requests per marketplace per hour
     politeness_max_wait_seconds: float = 15.0  # longer than this in the queue = use saved results
     # After a verification check: pause the marketplace this long, doubling on repeated checks.

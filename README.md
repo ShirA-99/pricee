@@ -135,6 +135,15 @@ Solve the check in that tab, and Pricee notices within seconds and resumes by it
 PC, solve it remotely with Chrome Remote Desktop, or press **I've done it, check now** in the app.
 Pricee never solves checks automatically.
 
+If a marketplace keeps asking for checks or its login seems stuck, stop the backend and reset just that
+marketplace in the Pricee Chrome. This clears its cookies and site data, closes Pricee's old tabs and opens its
+login page for you to sign in again; other logins stay:
+
+```powershell
+cd backend
+.venv\Scripts\python.exe scripts\reset_site.py shopee
+```
+
 Before a demo, run the connector canary. It makes one paced search per marketplace and reports the results,
 the fields read and any check that is waiting:
 
