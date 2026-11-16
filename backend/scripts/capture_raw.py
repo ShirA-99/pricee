@@ -18,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from app.adapters.aliexpress import READ_ITEMS_JS, search_slug  # noqa: E402
 from app.adapters.aliexpress import SEARCH_URL as ALI_URL  # noqa: E402
 from app.adapters.browser import BrowserPool, listening  # noqa: E402
+from app.adapters.driver import evaluate_in_page
 from app.adapters.lazada import SEARCH_URL as LAZADA_URL  # noqa: E402
 from app.adapters.shopee import SEARCH_URL as SHOPEE_URL  # noqa: E402
 from app.adapters.taobao import SEARCH_API, parse_jsonp  # noqa: E402
@@ -69,7 +70,7 @@ async def main() -> None:
             await page.goto(ALI_URL.format(query=search_slug(words)), wait_until="domcontentloaded")
             items = None
             for _ in range(30):
-                items = await page.evaluate(READ_ITEMS_JS)
+                items = await evaluate_in_page(page, READ_ITEMS_JS)
                 if items:
                     break
                 await asyncio.sleep(0.5)

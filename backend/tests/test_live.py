@@ -1,4 +1,4 @@
-"""Smoke tests against the real marketplaces. Opt-in: `pytest -m live` (needs Chromium installed)."""
+"""Smoke tests against the real marketplaces. Opt-in: `pytest -m live` (needs Google Chrome installed)."""
 
 import os
 from pathlib import Path
@@ -11,6 +11,7 @@ from app.adapters.browser import BrowserPool
 from app.adapters.lazada import LazadaAdapter
 from app.adapters.shopee import ShopeeAdapter
 from app.adapters.taobao import TaobaoAdapter
+from app.config import settings
 from app.extraction.url_parser import parse_source_url
 
 pytestmark = pytest.mark.live
@@ -21,7 +22,7 @@ QUERIES = ["anker power bank 10000mah", "cotton oversized t-shirt", "kitchen dis
 
 @pytest.fixture
 async def browser(tmp_path):
-    pool = BrowserPool(tmp_path / "profile")
+    pool = BrowserPool(tmp_path / "profile", channel=settings.browser_channel)  # the same Chrome the app uses
     yield pool
     await pool.close()
 

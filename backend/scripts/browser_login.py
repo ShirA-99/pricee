@@ -12,9 +12,8 @@ only be open in one place at a time.
 import asyncio
 import sys
 
-from playwright.async_api import async_playwright
-
 from app.adapters.browser import REGION_COOKIES, launch_profile
+from app.adapters.driver import async_playwright
 from app.config import settings
 
 LOGIN_PAGES = {

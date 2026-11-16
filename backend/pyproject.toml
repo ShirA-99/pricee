@@ -18,6 +18,9 @@ dependencies = [
     "diskcache>=5.6",
     # After installing, download the browser once with: python -m playwright install chromium
     "playwright>=1.47",
+    # Drop-in Playwright that page scripts can't detect; used automatically when installed (app/adapters/driver.py).
+    # Shopee needs it. Uses the installed Google Chrome, so no extra browser download.
+    "patchright>=1.52",
 ]
 
 [project.optional-dependencies]

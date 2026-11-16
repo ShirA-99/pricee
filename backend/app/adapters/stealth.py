@@ -18,7 +18,7 @@ needs none of this: that Chrome is started without automation switches.
 import logging
 from typing import Any
 
-from playwright.async_api import BrowserContext, Page
+from app.adapters.driver import BrowserContext, Page
 
 log = logging.getLogger(__name__)
 

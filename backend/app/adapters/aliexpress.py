@@ -12,6 +12,7 @@ from urllib.parse import unquote
 
 from app.adapters.base import AdapterError, PlatformAdapter, SearchQuery, looks_like_check
 from app.adapters.browser import BrowserPool
+from app.adapters.driver import evaluate_in_page
 from app.extraction.normalizer import infer_category, parse_money
 from app.extraction.trust import delivery_days, parse_count
 from app.schemas import Currency, Platform, ProductListing
@@ -105,7 +106,7 @@ class AliExpressAdapter(PlatformAdapter):
             items = None
             for _ in range(30):
                 try:
-                    items = await page.evaluate(READ_ITEMS_JS)
+                    items = await evaluate_in_page(page, READ_ITEMS_JS)
                 except Exception:  # the page navigated (e.g. to a check) while being read
                     items = None
                 if items is not None:

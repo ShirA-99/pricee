@@ -22,9 +22,8 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
 
-from playwright.async_api import Browser, BrowserContext, Page, Playwright, Route, async_playwright
-
 from app.adapters import stealth as stealth_mode
+from app.adapters.driver import DRIVER, Browser, BrowserContext, Page, Playwright, Route, async_playwright
 
 log = logging.getLogger(__name__)
 
@@ -70,7 +69,9 @@ class BrowserPool:
         async with self._lock:
             if self._context is not None and (self._browser is None or self._browser.is_connected()):
                 return self._context
-            self._playwright = self._playwright or await async_playwright().start()
+            if self._playwright is None:
+                self._playwright = await async_playwright().start()
+                log.info("Browser driver: %s", DRIVER)
             if self._cdp_url:
                 try:
                     self._browser = await self._playwright.chromium.connect_over_cdp(self._cdp_url)

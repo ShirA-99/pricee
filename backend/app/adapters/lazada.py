@@ -11,11 +11,9 @@ from decimal import Decimal
 from typing import Any
 from urllib.parse import quote_plus
 
-from playwright.async_api import Page
-from playwright.async_api import TimeoutError as PlaywrightTimeout
-
 from app.adapters.base import AdapterError, PlatformAdapter, SearchQuery, looks_like_check
 from app.adapters.browser import BrowserPool, listening
+from app.adapters.driver import DriverTimeout, Page, evaluate_in_page
 from app.adapters.taobao import is_blocked  # Lazada runs on the same Alibaba gateway
 from app.extraction.normalizer import infer_category, parse_money
 from app.extraction.trust import delivery_days, in_malaysia, parse_count
@@ -201,11 +199,11 @@ class LazadaAdapter(PlatformAdapter):
             await page.goto(source.url or source.canonical_url, wait_until="domcontentloaded")
             try:
                 await page.wait_for_selector(".pdp-v2-product-price-content-salePrice-amount", timeout=8000)
-            except PlaywrightTimeout as exc:
+            except DriverTimeout as exc:
                 raise await _explain(page, "Lazada product page didn't load in time.") from exc
             try:
                 await page.wait_for_selector(".delivery-v2", timeout=2000)
             except Exception:  # delivery block is optional; shipping is estimated without it
                 pass
-            raw = await page.evaluate(READ_PRODUCT_JS)
+            raw = await evaluate_in_page(page, READ_PRODUCT_JS)
         return parse_product(raw)

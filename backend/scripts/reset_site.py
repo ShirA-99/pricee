@@ -11,7 +11,7 @@ import asyncio
 import os
 import sys
 
-from playwright.async_api import async_playwright
+from app.adapters.driver import async_playwright
 
 SITES = {
     "shopee": (["shopee.com.my", "shopee.com", "shp.ee"], "https://shopee.com.my/buyer/login"),
