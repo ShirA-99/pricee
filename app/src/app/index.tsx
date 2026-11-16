@@ -295,7 +295,7 @@ const styles = StyleSheet.create({
   fill: { height: '100%' },
   heroRow: { gap: space.lg },
   heroRowWide: { flexDirection: 'row' },
-  heroMain: { flex: 1, minWidth: 0 },
+  heroMain: { flexGrow: 1, flexShrink: 1, minWidth: 0 },
   heroSide: { width: 300 },
   section: { gap: space.md },
   tabs: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },

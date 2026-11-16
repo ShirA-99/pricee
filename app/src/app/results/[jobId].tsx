@@ -385,7 +385,8 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: space.sm, flexWrap: 'wrap' },
   layout: { gap: space.lg },
   layoutWide: { flexDirection: 'row', alignItems: 'flex-start' },
-  main: { flex: 1, gap: space.md, minWidth: 0 },
+  // grows beside the side column on wide screens; content-sized in the phone's column (flex: 1 would collapse)
+  main: { flexGrow: 1, flexShrink: 1, gap: space.md, minWidth: 0 },
   // On the web the side column (best deal, breakdown) stays in view while the results scroll.
   side: { width: 350, gap: space.md, ...(Platform.OS === 'web'
     ? ({ position: 'sticky', top: space.lg, alignSelf: 'flex-start' } as object) : {}) },

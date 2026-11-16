@@ -143,7 +143,9 @@ export function SearchBar({ size = 'md', autoFocus = false }: { size?: 'md' | 'l
 }
 
 const styles = StyleSheet.create({
-  wrap: { gap: space.sm, flex: 1 },
+  // No flex: 1 here: in the phone header's column it collapses to zero height on Android (the desktop header's
+  // wrapper already gives it the row's free width).
+  wrap: { gap: space.sm, alignSelf: 'stretch' },
   bar: { flexDirection: 'row', alignItems: 'center', borderWidth: 2, borderRadius: radius.pill, paddingLeft: space.md,
     paddingRight: 5, gap: space.xs },
   leading: { marginRight: 2 },

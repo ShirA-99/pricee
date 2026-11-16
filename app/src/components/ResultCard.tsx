@@ -186,7 +186,8 @@ const styles = StyleSheet.create({
   image: { width: '100%', height: '100%' },
   rank: { position: 'absolute', top: 8, left: 8 },
   best: { position: 'absolute', top: 10, right: 8 },
-  body: { padding: space.md, gap: 6, flex: 1 },
+  // flexGrow, not flex: 1 (a zero flex-basis collapses content-sized cards on Android)
+  body: { padding: space.md, gap: 6, flexGrow: 1 },
   title: { fontSize: 13, lineHeight: 18, minHeight: 36 },
   total: { fontSize: 22, fontWeight: '900', fontVariant: ['tabular-nums'] },
   small: { fontSize: 12, lineHeight: 17 },
