@@ -1,8 +1,10 @@
 from typing import Annotated, Any
 
+import httpx
 from fastapi import APIRouter, Form, HTTPException, Query, Request, UploadFile, status
 from pydantic import BaseModel
 
+from app.api.image_url import ImageUrlError, fetch_image, resolve_host
 from app.extraction.url_parser import InvalidSourceUrl, parse_source_url, resolve_source_url
 from app.schemas import ComparisonJob, InputType, Platform
 from app.services.container import Services
@@ -126,6 +128,30 @@ async def compare_image(file: UploadFile, request: Request, refresh: bool = Fals
                             "Image search needs the AI models, which aren't installed on this server.")
     job = services.jobs.create(InputType.IMAGE)
     services.jobs.start(job, services.comparison.compare_image(job, data, refresh, name=name or None))
+    return JobCreated(job_id=job.id)
+
+
+class ImageUrlCompareRequest(BaseModel):
+    url: str
+    name: str | None = None
+
+
+@router.post("/compare/image-url", status_code=status.HTTP_202_ACCEPTED)
+async def compare_image_url(body: ImageUrlCompareRequest, request: Request) -> JobCreated:
+    """Photo search from an image link dropped on the page (downloaded with SSRF safeguards)."""
+    services = _services(request)
+    if not services.comparison.image_search_available:
+        raise HTTPException(status.HTTP_501_NOT_IMPLEMENTED,
+                            "Image search needs the AI models, which aren't installed on this server.")
+    try:
+        async with httpx.AsyncClient() as client:
+            data = await fetch_image(body.url, max_bytes=services.settings.max_image_bytes, timeout=8.0,
+                                     client=client, sniff=sniff_image_type,
+                                     resolve=getattr(request.app.state, "resolve_host", resolve_host))
+    except ImageUrlError as exc:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, str(exc)) from exc
+    job = services.jobs.create(InputType.IMAGE)
+    services.jobs.start(job, services.comparison.compare_image(job, data, name=body.name or None))
     return JobCreated(job_id=job.id)
 
 

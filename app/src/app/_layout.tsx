@@ -4,6 +4,7 @@ import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
 import { CheckBanner } from '@/components/CheckBanner';
 import { BottomNav } from '@/components/shell/BottomNav';
+import { DropOverlay } from '@/components/shell/DropOverlay';
 import { Header } from '@/components/shell/Header';
 import { ThemePreferenceProvider, useColors, useScheme, WIDE_BREAKPOINT } from '@/theme';
 
@@ -22,6 +23,7 @@ function Shell() {
             animation: Platform.OS === 'web' ? 'none' : 'slide_from_right' }} />
         </View>
         {narrow && <BottomNav />}
+        <DropOverlay />
       </SafeAreaView>
     </ThemeProvider>
   );

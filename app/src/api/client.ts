@@ -88,6 +88,16 @@ export async function compareImage(image: PickedImage, name?: string): Promise<s
   return body.job_id;
 }
 
+/** Photo search from an image link dropped on the page; the server downloads it safely. */
+export async function compareImageUrl(url: string): Promise<string> {
+  const body = await request<{ job_id: string }>('/api/compare/image-url', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ url }),
+  });
+  return body.job_id;
+}
+
 export async function compareProduct(platform: PlatformId, productId: string): Promise<string> {
   const body = await request<{ job_id: string }>('/api/compare/product', {
     method: 'POST',

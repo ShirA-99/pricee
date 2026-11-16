@@ -16,6 +16,19 @@ export function validatePhoto(asset: ImagePicker.ImagePickerAsset): { image?: Pi
   return { image: { uri: asset.uri, mimeType, name: asset.fileName ?? `photo.${extension}`, file: asset.file } };
 }
 
+/** A dropped or pasted image file (web), checked with the same rules as a picked photo. */
+export function photoFromFile(file: File): { image?: PickedImage; error?: string } {
+  return validatePhoto({
+    uri: URL.createObjectURL(file),
+    fileName: file.name || undefined,
+    mimeType: file.type,
+    fileSize: file.size,
+    file,
+    width: 0,
+    height: 0,
+  } as ImagePicker.ImagePickerAsset);
+}
+
 type Source = 'camera' | 'gallery';
 
 /** On a phone, ask whether to take a photo or pick one; the web always opens the file picker. */

@@ -32,7 +32,9 @@ export function SearchBar({ size = 'md', autoFocus = false }: { size?: 'md' | 'l
   const [busy, setBusy] = useState(false);
   const [focused, setFocused] = useState(false);
   const height = size === 'lg' ? 60 : 50;
-  const iconOnly = useWindowDimensions().width < 520; // keep the input usable on 360 px phones
+  const width = useWindowDimensions().width;
+  const iconOnly = width < 520; // keep the input usable on 360 px phones
+  const showHint = Platform.OS === 'web' && width >= 960 && focused; // drag/paste only exist on the web
   const input = useRef<ComponentRef<typeof TextInput>>(null);
   useEffect(() => onFocusSearch(() => {
     setPhoto(null);
@@ -127,6 +129,11 @@ export function SearchBar({ size = 'md', autoFocus = false }: { size?: 'md' | 'l
         </Pressable>
       </View>
       {error && <Notice tone="danger">{error}</Notice>}
+      {showHint && !error && (
+        <Text style={[styles.hint, { color: c.textMuted }]}>
+          Tip: drag a photo or link anywhere on the page, or paste a photo with Ctrl+V.
+        </Text>
+      )}
     </View>
   );
 }
@@ -136,6 +143,7 @@ const styles = StyleSheet.create({
   bar: { flexDirection: 'row', alignItems: 'center', borderWidth: 2, borderRadius: radius.pill, paddingLeft: space.md,
     paddingRight: 5, gap: space.xs },
   leading: { marginRight: 2 },
+  hint: { fontSize: 12, paddingLeft: space.lg },
   input: { flex: 1, minWidth: 0, fontSize: 15, height: '100%' },
   photoChip: { flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center', gap: space.sm },
   thumb: { width: 32, height: 32, borderRadius: 8 },
