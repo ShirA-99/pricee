@@ -322,3 +322,13 @@ async def test_a_cancelled_waiter_never_blocks_the_marketplace() -> None:
     async with asyncio.timeout(1):  # the marketplace is free again
         async with gov.slot():
             pass
+
+
+async def test_gaps_are_irregular_but_never_shorter_than_the_minimum() -> None:
+    clock = FakeClock()
+    gov = governor(clock, gap_jitter=0.5)
+    for _ in range(8):
+        async with gov.slot():
+            pass
+    assert all(4.0 <= gap <= 6.0 for gap in clock.slept)
+    assert len(set(clock.slept)) > 1  # not a fixed beat

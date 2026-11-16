@@ -54,6 +54,7 @@ class Services:
 def politeness(settings: Settings, platform: Platform) -> Politeness:
     return Politeness(
         min_gap_seconds=settings.politeness_gap_seconds.get(platform.value, 2.0),
+        gap_jitter=settings.politeness_gap_jitter,
         hourly_budget=settings.hourly_request_budget,
         max_wait_seconds=settings.politeness_max_wait_seconds,
         cooldown_base_seconds=settings.check_cooldown_seconds,
@@ -128,7 +129,8 @@ def build_services(
             adapters = demo_adapters()
         else:
             browser = BrowserPool(settings.browser_profile_dir, settings.browser_headless,
-                                  settings.browser_max_pages, settings.browser_channel, settings.browser_cdp_url)
+                                  settings.browser_max_pages, settings.browser_channel, settings.browser_cdp_url,
+                                  settings.browser_stealth)
             cache = open_cache(settings.data_dir)
             adapters, governed = live_adapters(settings, browser, cache)
     checks = CheckWatcher(governed, browser, settings.check_watch_interval_seconds) if governed else None

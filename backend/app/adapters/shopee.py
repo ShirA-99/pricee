@@ -20,6 +20,7 @@ from app.extraction.trust import days_until, delivery_days, in_malaysia
 from app.extraction.url_parser import ParsedSourceUrl
 from app.schemas import Currency, Platform, ProductListing, ShopVoucher
 
+HOME_URL = "https://shopee.com.my/"
 SEARCH_URL = "https://shopee.com.my/search?keyword={query}"
 IMAGE_URL = "https://down-my.img.susercontent.com/file/{hash}"
 SCALE = Decimal(100000)
@@ -175,7 +176,8 @@ class ShopeeAdapter(PlatformAdapter):
                 found.set_result(data)
 
         async with self._browser.page("shopee") as page, listening(page, "response", on_response):
-            await page.goto(url, wait_until="domcontentloaded")
+            # Arrive the way a shopper does, from Shopee itself, not as a bare deep link with no referrer.
+            await page.goto(url, wait_until="domcontentloaded", referer=HOME_URL)
             try:
                 return await asyncio.wait_for(found, timeout=15)
             except TimeoutError as exc:

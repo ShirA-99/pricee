@@ -5,7 +5,9 @@ Two modes:
   scripts/start_chrome.py. Chrome runs without automation switches, so the shopper-style logins done by
   hand in that window (Shopee, Taobao) work and are reused. Pricee only opens and closes its own tabs.
 - launch (default): start Chrome/Chromium through Playwright with a persistent profile. Enough for
-  Lazada and AliExpress, which don't need a login.
+  Lazada and AliExpress, which don't need a login. With `stealth` on (the default), the automation
+  tell-tales Playwright leaves are removed first (app/adapters/stealth.py), which keeps Shopee from
+  answering with a verification check.
 
 In attach mode each marketplace keeps one warm tab that is navigated for every request (the governor makes
 sure there is only one request per marketplace at a time), and pages load normally, as they would for a
@@ -21,6 +23,8 @@ from pathlib import Path
 from typing import Any
 
 from playwright.async_api import Browser, BrowserContext, Page, Playwright, Route, async_playwright
+
+from app.adapters import stealth as stealth_mode
 
 log = logging.getLogger(__name__)
 
@@ -44,11 +48,13 @@ class BrowserUnavailable(RuntimeError):
 
 class BrowserPool:
     def __init__(self, profile_dir: Path, headless: bool = True, max_pages: int = 6, channel: str = "",
-                 cdp_url: str = "") -> None:
+                 cdp_url: str = "", stealth: bool = True) -> None:
         self._profile_dir = profile_dir
         self._headless = headless
         self._channel = channel or None
         self._cdp_url = cdp_url
+        self._stealth = stealth and not cdp_url  # an attached Chrome has no automation switches to hide
+        self._ua_override: dict[str, Any] | None = None
         self._pages = asyncio.Semaphore(max_pages)
         self._lock = asyncio.Lock()
         self._playwright: Playwright | None = None
@@ -75,7 +81,9 @@ class BrowserPool:
                 self._context = self._browser.contexts[0]
             else:
                 self._context = await launch_profile(self._playwright, self._profile_dir, self._headless,
-                                                     self._channel)
+                                                     self._channel, self._stealth)
+                if self._stealth:
+                    self._ua_override = await stealth_mode.prepare_context(self._context)
             await self._context.add_cookies(REGION_COOKIES)
             return self._context
 
@@ -87,7 +95,7 @@ class BrowserPool:
             yield await self._warm_page(key, context)
             return
         async with self._pages:
-            page = await context.new_page()
+            page = await self._new_page(context)
             if block_resources:
                 await page.route("**/*", _block_heavy)
             try:
@@ -98,8 +106,14 @@ class BrowserPool:
     async def _warm_page(self, key: str, context: BrowserContext) -> Page:
         page = self._warm.get(key)
         if page is None or page.is_closed():
-            page = await context.new_page()
+            page = await self._new_page(context)
             self._warm[key] = page
+        return page
+
+    async def _new_page(self, context: BrowserContext) -> Page:
+        page = await context.new_page()
+        if self._stealth:
+            await stealth_mode.prepare_page(context, page, self._ua_override)
         return page
 
     def warm_page(self, key: str) -> Page | None:
@@ -137,18 +151,23 @@ class BrowserPool:
 
 
 async def launch_profile(playwright: Playwright, profile_dir: Path, headless: bool,
-                         channel: str | None) -> BrowserContext:
+                         channel: str | None, stealth: bool = True) -> BrowserContext:
     """Persistent profile for launch mode."""
     profile_dir.mkdir(parents=True, exist_ok=True)
     return await playwright.chromium.launch_persistent_context(
         str(profile_dir),
         channel=channel,
         headless=headless,
-        # Installed Chrome reports its own, current user agent; only the bundled build needs one set.
-        user_agent=None if channel else USER_AGENT,
+        args=stealth_mode.LAUNCH_ARGS if stealth else None,
+        ignore_default_args=stealth_mode.IGNORE_DEFAULT_ARGS if stealth else None,
+        # Installed Chrome reports its own, current user agent, and in stealth mode the "Headless" marker is
+        # removed per tab (keeping version and client hints true); otherwise the bundled build needs one set.
+        user_agent=None if channel or stealth else USER_AGENT,
         locale="en-MY",
         timezone_id="Asia/Kuala_Lumpur",
         viewport={"width": 1366, "height": 900} if headless else None,
+        # Headless reports an 800x600 screen, smaller than the window: a common giveaway.
+        screen={"width": 1920, "height": 1080} if headless else None,
     )
 
 

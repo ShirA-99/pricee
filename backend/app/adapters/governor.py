@@ -1,19 +1,22 @@
 """Politeness and verification-check handling, one governor per marketplace.
 
 Pricee behaves like one considerate shopper per marketplace rather than a burst of parallel tabs:
-- one request at a time per marketplace, with a minimum gap between them;
+- one request at a time per marketplace, with a minimum gap between them (lengthened at random, so the
+  requests don't arrive on a fixed beat);
 - an hourly request budget;
 - after a verification check (or a login prompt), no requests at all for a cool-down period that grows
   on repeated checks (10 min, 20, 40, ... up to 2 h). A person solves the check in Pricee's Chrome; the
   check watcher (or POST /api/platforms/{p}/resume) then probes once and lifts the cool-down.
 
-This is defensive only: no fingerprint spoofing, no automated check solving, no rotating proxies.
+Checks are never solved automatically and there are no rotating proxies. The launched browser does hide
+Playwright's automation tell-tales (app/adapters/stealth.py), but never pretends to be a different machine.
 """
 
 import asyncio
 import heapq
 import itertools
 import logging
+import random
 import time
 from collections import deque
 from collections.abc import AsyncIterator, Awaitable, Callable
@@ -34,6 +37,7 @@ NAMES = {Platform.SHOPEE: "Shopee", Platform.LAZADA: "Lazada", Platform.TAOBAO: 
 @dataclass(frozen=True)
 class Politeness:
     min_gap_seconds: float = 2.0
+    gap_jitter: float = 0.0  # each gap is min_gap × (1 + random 0..gap_jitter)
     hourly_budget: int = 90
     max_wait_seconds: float = 15.0
     cooldown_base_seconds: float = 600.0
@@ -139,7 +143,8 @@ class PlatformGovernor:
                 self._recent.popleft()
             if len(self._recent) >= self._p.hourly_budget:
                 raise AdapterError(f"Pricee has reached its hourly limit for {self.name}.", kind="busy")
-            if self._last_end is not None and (wait := self._last_end + self._p.min_gap_seconds - now) > 0:
+            gap = self._p.min_gap_seconds * (1 + random.uniform(0, self._p.gap_jitter))
+            if self._last_end is not None and (wait := self._last_end + gap - now) > 0:
                 await self._sleep(wait)
             self._recent.append(self._clock())
             try:

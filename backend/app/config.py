@@ -63,6 +63,8 @@ class Settings(BaseSettings):
 
     # Politeness (app/adapters/governor.py): one request at a time per marketplace, this many seconds apart.
     politeness_gap_seconds: dict[str, float] = {"shopee": 6.0, "taobao": 4.0, "lazada": 3.0, "aliexpress": 2.0}
+    # Each gap is lengthened by a random 0-this fraction, so requests don't arrive on a machine-like beat.
+    politeness_gap_jitter: float = 0.5
     hourly_request_budget: int = 90  # live requests per marketplace per hour
     politeness_max_wait_seconds: float = 15.0  # longer than this in the queue = use saved results
     # After a verification check: pause the marketplace this long, doubling on repeated checks.
@@ -78,6 +80,8 @@ class Settings(BaseSettings):
     browser_cdp_url: str = ""
     chrome_debug_port: int = 9222
     browser_headless: bool = True
+    # Hide Playwright's automation tell-tales in launch mode (app/adapters/stealth.py).
+    browser_stealth: bool = True
     browser_max_pages: int = 6
     allowed_source_domains: list[str] = [
         "shopee.com.my",
