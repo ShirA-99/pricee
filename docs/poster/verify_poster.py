@@ -5,6 +5,7 @@
 
 import re
 import sys
+import zlib
 from pathlib import Path
 
 from lxml import etree
@@ -20,12 +21,35 @@ SECTIONS = ["AI Cross-Platform Product Matching", "Problem Statement", "Project 
             "System Strength", "SYSTEM SCREENSHOTS", "Acknowledgement", "Student's Details"]
 EMOJI = re.compile("[\U0001F000-\U0001FAFF☀-➿️]")
 CAPTION_MIN, BODY_MIN = 18, 24
-SMALL_OK = ("Source:", "Search by photo", "Home", "References", "FINAL YEAR", "SYSTEM SCREENSHOTS")
+# The student's own edits to the poster: a rebuild must keep them.
+REQUIRED = ["Ms Noor Zuhaili Md Yasin", "BCSI", "I22022853@student.newinti.edu.my", "Dwalton Voo Jia Leung",
+            "Student ID: I22022853"]
+REMOVED = ["FINAL YEAR PROJECT", "Results ranked by true total", "[Supervisor", "[Email", "Computer Science"]
+PDF_FONTS = ("PlusJakartaSans", "JetBrainsMono")
 
 
 def header_xml(prs):
     slide = prs.slides[-1]
     return {s.name: etree.tostring(s._element) for s in slide.shapes if s.name in HEADER}
+
+
+def pdf_fonts(pdf: Path) -> list[str]:
+    """The exported PDF must embed the poster fonts (not fall back to Segoe UI or Calibri)."""
+    if not pdf.exists():
+        return [f"{pdf.name} not exported yet (export.ps1)"]
+    data = pdf.read_bytes()
+    chunks = [data]
+    for m in re.finditer(rb"stream\r?\n", data):  # font dictionaries may sit in compressed object streams
+        try:
+            chunks.append(zlib.decompressobj().decompress(data[m.end():m.end() + 2_000_000]))
+        except zlib.error:
+            pass
+    names = {n.decode("latin-1").split("+")[-1] for c in chunks for n in re.findall(rb"/BaseFont\s*/([\w+#-]+)", c)}
+    print("PDF fonts:", ", ".join(sorted(names)))
+    problems = [f"PDF lacks {f}" for f in PDF_FONTS if not any(n.startswith(f) for n in names)]
+    # (Calibri is the template's own faculty title, which stays exactly as it is)
+    problems += [f"PDF still uses {n}" for n in names if n.startswith("Segoe")]
+    return problems
 
 
 def main() -> None:
@@ -68,6 +92,9 @@ def main() -> None:
             problems.append(f"missing section: {heading}")
     if EMOJI.search(joined):
         problems.append("emoji found in slide text")
+    problems += [f"missing the student's edit: {s}" for s in REQUIRED if s not in joined]
+    problems += [f"removed text is back: {s}" for s in REMOVED if s in joined]
+    problems += pdf_fonts(poster.with_suffix(".pdf"))
 
     print(f"{len(all_text)} text paragraphs; {len(small)} captions between {CAPTION_MIN} and {BODY_MIN} pt:")
     for s in small:
