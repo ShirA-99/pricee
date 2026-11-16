@@ -47,7 +47,7 @@ export default function AboutScreen() {
 
       <Grid minItemWidth={220} maxColumns={4}>
         <StepCard step={1} icon="link" title="Start with a link or photo"
-          text="A Shopee or Lazada product link, or a photo. Photos are identified for you." />
+          text="A product name, a Shopee or Lazada product link, or a photo. Photos are identified for you." />
         <StepCard step={2} icon="globe-outline" title="Search four marketplaces"
           text="Live prices from every platform at once; results appear as each one answers." />
         <StepCard step={3} icon="sparkles" title="Match the same product"

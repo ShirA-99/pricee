@@ -119,3 +119,28 @@ async def test_saved_results_are_used_and_labelled_when_a_marketplace_needs_a_ch
     aliexpress = job.platforms[Platform.ALIEXPRESS]
     assert aliexpress.state == PlatformState.FAILED and aliexpress.needs_check
     assert "needs a quick check" in (aliexpress.message or "")
+
+
+async def test_search_by_product_name(settings, fx) -> None:
+    adapters = [
+        FakeAdapter(Platform.LAZADA, [listing(Platform.LAZADA, "7", f"{TITLE} Black", "85.00"),
+                                      listing(Platform.LAZADA, "8", "Xiaomi 20000mAh Power Bank", "70.00")]),
+        FakeAdapter(Platform.ALIEXPRESS, [listing(Platform.ALIEXPRESS, "9", TITLE, "60.00")]),
+    ]
+    services = build_services(settings, adapters={a.platform: a for a in adapters}, fx=fx)
+    job = services.jobs.create(InputType.TEXT)
+    await services.comparison.compare_text(job, "  anker powercore   10000mah ")
+
+    assert job.state == JobState.COMPLETED
+    assert job.source and job.source.input_type == InputType.TEXT
+    assert job.source.title == "anker powercore 10000mah" and job.source.search_terms
+    assert adapters[0].queries[0].text == job.source.search_terms
+    titles = [r.listing.title for r in job.results]
+    assert titles and "Xiaomi" not in titles[0]  # the named product ranks before a different one
+
+
+async def test_empty_name_fails_with_a_hint(settings, fx) -> None:
+    services = build_services(settings, adapters={}, fx=fx)
+    job = services.jobs.create(InputType.TEXT)
+    await services.comparison.compare_text(job, " !! ")
+    assert job.state == JobState.FAILED and "product name" in (job.error or "")

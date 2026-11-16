@@ -8,8 +8,9 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'Which platforms does Pricee compare?',
-    a: 'Shopee, Lazada, Taobao and AliExpress. You can paste a Shopee or Lazada product link, or search with a '
-      + 'photo. TikTok Shop is not supported because it has no product search on the web in Malaysia.',
+    a: 'Shopee, Lazada, Taobao and AliExpress. You can type a product name, paste a Shopee or Lazada product link, '
+      + 'or search with a photo (on a computer you can also drag one onto the page or paste it). TikTok Shop is '
+      + 'not supported because it has no product search on the web in Malaysia.',
   },
   {
     q: 'How do you know it is the same product?',

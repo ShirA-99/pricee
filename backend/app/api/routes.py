@@ -2,7 +2,7 @@ from typing import Annotated, Any
 
 import httpx
 from fastapi import APIRouter, Form, HTTPException, Query, Request, UploadFile, status
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from app.api.image_url import ImageUrlError, fetch_image, resolve_host
 from app.extraction.url_parser import InvalidSourceUrl, parse_source_url, resolve_source_url
@@ -128,6 +128,20 @@ async def compare_image(file: UploadFile, request: Request, refresh: bool = Fals
                             "Image search needs the AI models, which aren't installed on this server.")
     job = services.jobs.create(InputType.IMAGE)
     services.jobs.start(job, services.comparison.compare_image(job, data, refresh, name=name or None))
+    return JobCreated(job_id=job.id)
+
+
+class TextCompareRequest(BaseModel):
+    query: Annotated[str, Field(min_length=2, max_length=150)]
+    refresh: bool = False
+
+
+@router.post("/compare/text", status_code=status.HTTP_202_ACCEPTED)
+async def compare_text(body: TextCompareRequest, request: Request) -> JobCreated:
+    """Search by product name ('Anker power bank 10000mAh')."""
+    services = _services(request)
+    job = services.jobs.create(InputType.TEXT)
+    services.jobs.start(job, services.comparison.compare_text(job, body.query, body.refresh))
     return JobCreated(job_id=job.id)
 
 

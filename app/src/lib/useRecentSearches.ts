@@ -12,6 +12,7 @@ export interface RecentSearch {
   inputType: InputType;
   title: string;
   url?: string; // link searches can be compared again
+  query?: string; // name searches can be run again
   imageUrl?: string | null;
   best?: { platform: PlatformId; totalSen: number; title: string };
   savingSen?: number;

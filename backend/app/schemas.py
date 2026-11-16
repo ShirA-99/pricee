@@ -31,6 +31,7 @@ class Currency(StrEnum):
 class InputType(StrEnum):
     LINK = "link"
     IMAGE = "image"
+    TEXT = "text"  # a product name typed by the shopper
 
 
 class ShopVoucher(BaseModel):

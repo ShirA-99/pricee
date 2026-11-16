@@ -13,7 +13,7 @@ import {
   View,
 } from 'react-native';
 
-import { compareLink, type PickedImage } from '@/api/client';
+import { compareLink, compareText, looksLikeLink, type PickedImage } from '@/api/client';
 import { pickPhoto, startPhotoComparison } from '@/lib/photos';
 import { onFocusSearch } from '@/lib/searchFocus';
 import { radius, space, useColors } from '@/theme';
@@ -50,8 +50,9 @@ export function SearchBar({ size = 'md', autoFocus = false }: { size?: 'md' | 'l
 
   const submit = async () => {
     setError(null);
-    if (!photo && !url.trim()) {
-      setError('Paste a Shopee or Lazada product link, or tap the camera to search by photo.');
+    const text = url.trim();
+    if (!photo && text.length < 2) {
+      setError('Type a product name, paste a Shopee or Lazada link, or tap the camera to search by photo.');
       return;
     }
     setBusy(true);
@@ -59,9 +60,13 @@ export function SearchBar({ size = 'md', autoFocus = false }: { size?: 'md' | 'l
       if (photo) {
         await startPhotoComparison(photo);
         setPhoto(null);
+      } else if (looksLikeLink(text)) {
+        const jobId = await compareLink(text);
+        router.push({ pathname: '/results/[jobId]', params: { jobId, url: text } });
+        setUrl('');
       } else {
-        const jobId = await compareLink(url.trim());
-        router.push({ pathname: '/results/[jobId]', params: { jobId, url: url.trim() } });
+        const jobId = await compareText(text);
+        router.push({ pathname: '/results/[jobId]', params: { jobId, q: text } });
         setUrl('');
       }
     } catch (e) {
@@ -94,14 +99,13 @@ export function SearchBar({ size = 'md', autoFocus = false }: { size?: 'md' | 'l
             onFocus={() => setFocused(true)}
             onBlur={() => setFocused(false)}
             autoFocus={autoFocus}
-            placeholder="Paste a Shopee or Lazada product link…"
+            placeholder={iconOnly ? 'Product name or link…' : 'Type a product name or paste a Shopee / Lazada link…'}
             placeholderTextColor={c.textMuted}
             autoCapitalize="none"
             autoCorrect={false}
-            inputMode="url"
-            keyboardType="url"
+            inputMode="search"
             returnKeyType="search"
-            accessibilityLabel="Product link"
+            accessibilityLabel="Product name or link"
             style={[styles.input, { color: c.text }, Platform.OS === 'web' && ({ outlineStyle: 'none' } as object)]}
           />
         )}

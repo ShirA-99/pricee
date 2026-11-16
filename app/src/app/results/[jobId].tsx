@@ -3,7 +3,7 @@ import { Link, router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 
-import { compareLink } from '@/api/client';
+import { compareLink, compareText } from '@/api/client';
 import type { ComparisonJob, CurrencyRate, PlatformId } from '@/api/types';
 import { BestDealCard } from '@/components/BestDealCard';
 import { CostBreakdown } from '@/components/CostBreakdown';
@@ -30,7 +30,7 @@ type Filter = 'all' | MatchTier;
 
 export default function ResultsScreen() {
   const c = useColors();
-  const { jobId, url } = useLocalSearchParams<{ jobId: string; url?: string }>();
+  const { jobId, url, q } = useLocalSearchParams<{ jobId: string; url?: string; q?: string }>();
   const { job, error } = useComparison(jobId);
   const { vouchers, setVoucher } = useMyVouchers();
   const wide = useWindowDimensions().width >= WIDE_BREAKPOINT;
@@ -64,20 +64,26 @@ export default function ResultsScreen() {
       inputType: job.input_type,
       title: job.source.title,
       url: url ?? undefined,
+      query: job.input_type === 'text' ? (q ?? job.source.title) : undefined,
       imageUrl: job.source.image_url ?? best?.listing.image_url ?? null,
       best: best ? { platform: best.listing.platform, totalSen: best.cost.totalSen, title: best.listing.title } : undefined,
       savingSen: best && source && !best.isSource ? source.cost.totalSen - best.cost.totalSen : undefined,
       platformsCompared: Object.values(job.platforms).filter((s) => s && s.state !== 'unsupported').length,
       at: job.completed_at ?? new Date().toISOString(),
     });
-  }, [job, url, best, source]);
+  }, [job, url, q, best, source]);
 
   const refresh = async () => {
-    if (!url) return;
+    if (!url && !q) return;
     setRefreshing(true);
     try {
-      const newJobId = await compareLink(url, true);
-      router.replace({ pathname: '/results/[jobId]', params: { jobId: newJobId, url } });
+      if (url) {
+        const newJobId = await compareLink(url, true);
+        router.replace({ pathname: '/results/[jobId]', params: { jobId: newJobId, url } });
+      } else if (q) {
+        const newJobId = await compareText(q, true);
+        router.replace({ pathname: '/results/[jobId]', params: { jobId: newJobId, q } });
+      }
     } finally {
       setRefreshing(false);
     }
@@ -116,7 +122,7 @@ export default function ResultsScreen() {
         <View style={styles.main}>
           {job?.source ? (
             <FadeInUp>
-              <SourceCard source={job.source} photo={photo} onRefresh={url ? refresh : undefined} refreshing={refreshing}>
+              <SourceCard source={job.source} photo={photo} onRefresh={url || q ? refresh : undefined} refreshing={refreshing}>
                 {progress}
               </SourceCard>
             </FadeInUp>

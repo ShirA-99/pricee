@@ -88,6 +88,21 @@ export async function compareImage(image: PickedImage, name?: string): Promise<s
   return body.job_id;
 }
 
+/** Search by a product name the shopper typed. */
+export async function compareText(query: string, refresh = false): Promise<string> {
+  const body = await request<{ job_id: string }>('/api/compare/text', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ query, refresh }),
+  });
+  return body.job_id;
+}
+
+/** True for something to open as a link rather than search as a name. */
+export function looksLikeLink(text: string): boolean {
+  return /^https?:\/\//i.test(text.trim()) || /\b(shopee\.com\.my|shp\.ee|lazada\.com\.my)\//i.test(text);
+}
+
 /** Photo search from an image link dropped on the page; the server downloads it safely. */
 export async function compareImageUrl(url: string): Promise<string> {
   const body = await request<{ job_id: string }>('/api/compare/image-url', {

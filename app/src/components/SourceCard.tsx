@@ -24,6 +24,7 @@ export function SourceCard({ source, photo, onRefresh, refreshing, children }: {
   const c = useColors();
   const platform = source.platform;
   const isPhoto = source.input_type === 'image';
+  const isName = source.input_type === 'text';
   const image = isPhoto && photo ? photo.uri : source.image_url;
   const [retrying, setRetrying] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -48,7 +49,8 @@ export function SourceCard({ source, photo, onRefresh, refreshing, children }: {
           {image ? (
             <Image source={image} contentFit="contain" style={styles.image} accessibilityLabel={isPhoto ? 'Your photo' : source.title} />
           ) : (
-            <Ionicons name={isPhoto ? 'image-outline' : 'cube-outline'} size={40} color={c.textMuted} />
+            <Ionicons name={isPhoto ? 'image-outline' : isName ? 'search' : 'cube-outline'} size={40}
+              color={isName ? c.primary : c.textMuted} />
           )}
           {isPhoto && (
             <View style={[styles.photoBadge, { backgroundColor: c.primary }]}>
@@ -59,7 +61,9 @@ export function SourceCard({ source, photo, onRefresh, refreshing, children }: {
         </View>
         <View style={styles.body}>
           <Text style={[styles.caption, { color: c.textMuted }]}>
-            {isPhoto ? 'Comparing what is in your photo' : `Comparing your ${platform ? PLATFORMS[platform].name : ''} link`}
+            {isPhoto ? 'Comparing what is in your photo'
+              : isName ? 'Searching every marketplace for'
+              : `Comparing your ${platform ? PLATFORMS[platform].name : ''} link`}
           </Text>
           <Text role="heading" style={[styles.title, { color: c.text }]} numberOfLines={3}>{source.title}</Text>
           {source.brand_model ? (

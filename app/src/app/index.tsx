@@ -182,7 +182,7 @@ export default function HomeScreen() {
         <SectionTitle>How it works</SectionTitle>
         <Grid minItemWidth={250} maxColumns={3}>
           <StepCard step={1} icon="link" title="Paste a link or a photo"
-            text="Use a Shopee or Lazada product link, or a photo of the item. Photos are identified for you." />
+            text="Type a product name, paste a Shopee or Lazada link, or use a photo of the item. Photos are identified for you." />
           <StepCard step={2} icon="sparkles" title="AI finds the same product"
             text="Pricee searches four marketplaces and matches photos, titles, specs and model codes." />
           <StepCard step={3} icon="wallet" title="Pay the lowest true total"

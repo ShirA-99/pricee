@@ -15,7 +15,7 @@ from app.adapters.governor import PlatformGovernor
 from app.config import Settings
 from app.cost.fx import FxUnavailable
 from app.cost.landed import LandedCostEngine
-from app.extraction.normalizer import build_search_terms
+from app.extraction.normalizer import build_search_terms, infer_category
 from app.extraction.url_parser import ParsedSourceUrl
 from app.matching.scorer import BasicMatcher, Matcher
 from app.schemas import (
@@ -147,6 +147,24 @@ class ComparisonService:
         job.source = source
         await self._search_all(job, source, SearchQuery(source.search_terms, self._settings.search_limit, refresh),
                                seed=[], source_image=image)
+
+    async def compare_text(self, job: ComparisonJob, query: str, refresh: bool = False) -> None:
+        """Search by a product name the shopper typed: every marketplace is searched for it and listings are
+        matched against the name (title, model code and stated sizes; there is no photo to compare)."""
+        job.state = JobState.RUNNING
+        title = " ".join(query.split())
+        terms = build_search_terms(title, None)
+        if not terms:
+            return self._fail(job, "Type a product name to search for, e.g. 'Anker power bank 10000mAh'.")
+        source = SourceProduct(
+            input_type=InputType.TEXT,
+            title=title,
+            category=infer_category(title),
+            search_terms=terms,
+            note="Matched against the name you typed",
+        )
+        job.source = source
+        await self._search_all(job, source, SearchQuery(terms, self._settings.search_limit, refresh), seed=[])
 
     async def compare_listing(self, job: ComparisonJob, listing: ProductListing, refresh: bool = False) -> None:
         """Compare a listing Pricee already knows (e.g. a 'Popular to compare' card) as the source."""

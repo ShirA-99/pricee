@@ -4,17 +4,23 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { Animated, Platform, StyleSheet, Text, View } from 'react-native';
 
-import { compareLink } from '@/api/client';
+import { compareLink, compareText } from '@/api/client';
 import { Grid } from '@/components/Grid';
 import { FadeInUp, useReducedMotion } from '@/components/motion';
 import { PlatformLogo } from '@/components/PlatformLogo';
 import { Page } from '@/components/shell/Page';
-import { Button, Card, Notice, SectionTitle, Tag } from '@/components/ui';
+import { Button, Card, Notice, SectionTitle, Tag, type IconName } from '@/components/ui';
 import { formatRM } from '@/lib/money';
 import { focusSearch } from '@/lib/searchFocus';
 import { ago } from '@/lib/time';
 import { useRecentSearches, type RecentSearch } from '@/lib/useRecentSearches';
 import { radius, space, useColors } from '@/theme';
+
+const KIND: Record<RecentSearch['inputType'], { label: string; icon: IconName; thumb: IconName }> = {
+  link: { label: 'Link', icon: 'link', thumb: 'link' },
+  image: { label: 'Photo', icon: 'camera', thumb: 'image-outline' },
+  text: { label: 'Name', icon: 'search', thumb: 'search' },
+};
 
 export default function RecentScreen() {
   const c = useColors();
@@ -77,15 +83,20 @@ function RecentCard({ item, onRemove }: { item: RecentSearch; onRemove: () => vo
     useNativeDriver: Platform.OS !== 'web' }).start(onRemove);
 
   const again = async () => {
-    if (!item.url) {
+    if (!item.url && !item.query) {
       router.navigate('/');
       return;
     }
     setBusy(true);
     setError(null);
     try {
-      const jobId = await compareLink(item.url);
-      router.push({ pathname: '/results/[jobId]', params: { jobId, url: item.url } });
+      if (item.url) {
+        const jobId = await compareLink(item.url);
+        router.push({ pathname: '/results/[jobId]', params: { jobId, url: item.url } });
+      } else if (item.query) {
+        const jobId = await compareText(item.query);
+        router.push({ pathname: '/results/[jobId]', params: { jobId, q: item.query } });
+      }
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     } finally {
@@ -100,10 +111,10 @@ function RecentCard({ item, onRemove }: { item: RecentSearch; onRemove: () => vo
         <View style={styles.cardTop}>
           <View style={[styles.thumb, { backgroundColor: '#FFFFFF', borderColor: c.border }]}>
             {item.imageUrl ? <Image source={item.imageUrl} contentFit="contain" style={styles.thumbImage} accessibilityLabel="" />
-              : <Ionicons name={item.inputType === 'image' ? 'image-outline' : 'link'} size={26} color={c.textMuted} />}
+              : <Ionicons name={KIND[item.inputType].thumb} size={26} color={c.textMuted} />}
           </View>
           <View style={styles.flex}>
-            <Tag icon={item.inputType === 'image' ? 'camera' : 'link'} label={item.inputType === 'image' ? 'Photo' : 'Link'} />
+            <Tag icon={KIND[item.inputType].icon} label={KIND[item.inputType].label} />
             <Text style={[styles.title, { color: c.text }]} numberOfLines={2}>{item.title}</Text>
             <Text style={[styles.meta, { color: c.textMuted }]}>{ago(item.at)} · {item.platformsCompared} platforms</Text>
           </View>
@@ -120,7 +131,7 @@ function RecentCard({ item, onRemove }: { item: RecentSearch; onRemove: () => vo
         {item.savingSen ? <Tag tone="sale" label={`Saved ${formatRM(item.savingSen)} vs your link`} /> : null}
         {error && <Notice tone="danger">{error}</Notice>}
         <View style={styles.actions}>
-          <Button size="sm" label={item.url ? 'Compare again' : 'Search again with a photo'} icon="refresh"
+          <Button size="sm" label={item.url || item.query ? 'Compare again' : 'Search again with a photo'} icon="refresh"
             loading={busy} onPress={again} />
           <Button size="sm" variant="ghost" label="Remove" icon="close" onPress={removeAnimated} />
         </View>
