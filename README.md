@@ -90,6 +90,25 @@ Results are cached for 1 hour (`PRICEE_LISTING_CACHE_TTL_SECONDS`). "Refresh pri
 AliExpress new-user "welcome deal" prices are skipped because they only apply to new accounts. Shopee's displayed
 "final price" already has a shop voucher deducted; Pricee rebuilds the pre-voucher price so the voucher is applied once.
 
+### Photo identification (Google Lens-style)
+
+Photo search names the product with Google Cloud Vision **Web Detection** when a key is set, and otherwise falls
+back to the local visual index and CLIP. To enable it:
+1. In a Google Cloud project, enable billing and the **Cloud Vision API**.
+2. Create an API key restricted to the Cloud Vision API.
+3. Add it to `backend/.env`:
+
+```
+PRICEE_GOOGLE_VISION_API_KEY=...
+PRICEE_GOOGLE_VISION_MONTHLY_LIMIT=900   # optional; the free tier is 1,000 images a month
+```
+
+Pricee prefers the title of a product page that other matching pages agree with, then Google's own best guess
+when it names a brand. Listing and search pages and videos are used only as a last resort. Up to three other names
+are offered as "Not right? Try:"; trying one doesn't call Google again. Once the monthly limit is reached, photo
+search quietly uses the local identification until the next month. Photos are sent to Google only to identify
+them, and Pricee doesn't store them.
+
 ### App (web + Android)
 
 ```powershell

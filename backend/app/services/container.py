@@ -90,7 +90,7 @@ def build_ml(settings: Settings) -> tuple[Matcher, Any, Any, Callable[[], None]]
         from app.matching.embeddings import Encoders
         from app.matching.images import ImageVectors
         from app.matching.ml_matcher import MlMatcher
-        from app.visual.google_vision import GoogleVisionIdentifier
+        from app.visual.google_vision import GoogleVisionIdentifier, MonthlyQuota
         from app.visual.index import VisualIndex
         from app.visual.search import VisualSearch
     except ImportError:
@@ -103,8 +103,10 @@ def build_ml(settings: Settings) -> tuple[Matcher, Any, Any, Callable[[], None]]
     images = ImageVectors(encoders)
     index = VisualIndex(settings.data_dir / "visual-index")
     matcher = MlMatcher(settings, encoders, images, translator, index)
-    identifier = (GoogleVisionIdentifier(settings.google_vision_api_key, settings.google_vision_timeout_seconds)
-                  if settings.google_vision_api_key else None)
+    identifier = (GoogleVisionIdentifier(
+        settings.google_vision_api_key, settings.google_vision_timeout_seconds,
+        quota=MonthlyQuota(settings.data_dir / "google-vision-usage.json", settings.google_vision_monthly_limit),
+    ) if settings.google_vision_api_key else None)
     visual = VisualSearch(settings, encoders, images, index, translator, identifier=identifier)
 
     def warm_up() -> None:

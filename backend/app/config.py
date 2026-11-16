@@ -44,6 +44,8 @@ class Settings(BaseSettings):
     # Google Cloud Vision Web Detection (Lens-style identification); empty key = use the local index and CLIP only.
     google_vision_api_key: str = ""
     google_vision_timeout_seconds: float = 6.0
+    # Web Detection is free for the first 1,000 images a month; stop a little earlier so a demo can't run up a bill.
+    google_vision_monthly_limit: int = 900
 
     # Landed cost
     sst_rate: Decimal = Decimal("0.08")

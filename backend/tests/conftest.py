@@ -32,9 +32,18 @@ def fx() -> FxService:
     return FxService("https://fx.test/latest/MYR", ttl_seconds=3600, client=fx_client())
 
 
+@pytest.fixture(autouse=True)
+def _no_real_keys(monkeypatch) -> None:
+    """Environment variables beat backend/.env: no test may use the developer's Google or access key."""
+    monkeypatch.setenv("PRICEE_GOOGLE_VISION_API_KEY", "")
+    monkeypatch.setenv("PRICEE_ACCESS_KEY", "")
+
+
 @pytest.fixture
 def settings() -> Settings:
-    return Settings(adapter_timeout_seconds=0.5, source_timeout_seconds=0.5, matcher="basic")
+    # No Google key and no access key in tests, whatever the developer's backend/.env holds.
+    return Settings(adapter_timeout_seconds=0.5, source_timeout_seconds=0.5, matcher="basic",
+                    google_vision_api_key="", access_key="")
 
 
 def listing(platform: Platform, product_id: str, title: str, price: str, **kwargs) -> ProductListing:

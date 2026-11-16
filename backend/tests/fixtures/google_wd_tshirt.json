@@ -1,0 +1,195 @@
+{
+ "responses": [
+  {
+   "webDetection": {
+    "webEntities": [
+     {
+      "entityId": "/m/013s93",
+      "score": 1.49985,
+      "description": "T-shirt"
+     },
+     {
+      "entityId": "/m/09j2d",
+      "score": 0.7345,
+      "description": "Clothing"
+     },
+     {
+      "entityId": "/m/01n4qj",
+      "score": 0.721,
+      "description": "Shirt"
+     },
+     {
+      "entityId": "/g/11rxmh6ht5",
+      "score": 0.6954,
+      "description": "Clothing brand"
+     },
+     {
+      "entityId": "/m/03_3d",
+      "score": 0.585,
+      "description": "Japan"
+     },
+     {
+      "entityId": "/m/03gx245",
+      "score": 0.5115,
+      "description": "Top"
+     },
+     {
+      "entityId": "/m/02sb4j",
+      "score": 0.4795,
+      "description": "Jumper"
+     },
+     {
+      "entityId": "/g/11xgz1lbb1",
+      "score": 0.4769,
+      "description": "Strand Clothing"
+     },
+     {
+      "entityId": "/m/077p0h",
+      "score": 0.4301,
+      "description": "Sleeveless shirt"
+     },
+     {
+      "entityId": "/m/05bhnr",
+      "score": 0.4052,
+      "description": "Hoodie"
+     }
+    ],
+    "partialMatchingImages": [
+     {
+      "url": "https://images-na.ssl-images-amazon.com/images/I/71uzM07V8hL._AC_UL495_SR435,495_.jpg"
+     },
+     {
+      "url": "https://i.etsystatic.com/64955385/r/il/2b12a6/7884916757/il_fullxfull.7884916757_prmx.jpg"
+     },
+     {
+      "url": "https://www.tiktok.com/api/img/?itemId=7675595395975728406&location=3&aid=1988&index=5"
+     },
+     {
+      "url": "https://m.media-amazon.com/images/I/71uzM07V8hL._AC_UL450_SY450_QL70_.jpg"
+     },
+     {
+      "url": "https://www.tiktok.com/api/img/?itemId=7672704082976705815&location=3&aid=1988&index=2"
+     },
+     {
+      "url": "https://m.media-amazon.com/images/I/516APDPicRL._AC_SY350_QL65_.jpg"
+     },
+     {
+      "url": "https://www.tiktok.com/api/img/?itemId=7672704082976705815&location=3&aid=1988&index=8"
+     },
+     {
+      "url": "https://www.tiktok.com/api/img/?itemId=7675595395975728406&location=3&aid=1988&index=1"
+     },
+     {
+      "url": "https://img.ltwebstatic.com/v4/j/spmp/2026/04/23/1a/1776924475d5f3dead4cc9c82061ffc521c18c4afc_thumbnail_750x999.jpg"
+     },
+     {
+      "url": "https://www.tiktok.com/api/img/?itemId=7672704082976705815&location=3&aid=1988&index=6"
+     }
+    ],
+    "pagesWithMatchingImages": [
+     {
+      "url": "https://www.youtube.com/watch?v=m-8QxDCDl00",
+      "pageTitle": "HOW TO FIND HIGH QUALITY CLOTHES | Dos & Don'ts - YouTube"
+     },
+     {
+      "url": "https://www.youtube.com/watch?v=w0hcGZGpf0w",
+      "pageTitle": "The New Era of Clothing Brands Is Here (and you're not ready)"
+     },
+     {
+      "url": "https://www.youtube.com/watch?v=0H0qdtlRGOg",
+      "pageTitle": "The Only 5 Online Women's Clothing Stores You Can Still Trust in ..."
+     },
+     {
+      "url": "https://www.youtube.com/watch?v=575BYASqTYI",
+      "pageTitle": "I Studied The 10 BEST Clothing Stores, here's what I learned"
+     },
+     {
+      "url": "https://shopmy.us/shop/collections/6804975"
+     },
+     {
+      "url": "https://www.amazon.com/clp/B00QGWL6X6",
+      "pageTitle": "Japanese T Shirt – Tokyo Roadrunner Harajuku Kaminari Japan ...",
+      "partialMatchingImages": [
+       {
+        "url": "https://m.media-amazon.com/images/I/71uzM07V8hL._AC_UL450_SY450_QL70_.jpg"
+       }
+      ]
+     },
+     {
+      "url": "https://www.amazon.com/Streets-Tokyo-Japan-Night-Lights/dp/B08MC7KYW1",
+      "pageTitle": "Streets of Tokyo Japan Night Scene with Lights - Vaporwave T-Shirt",
+      "partialMatchingImages": [
+       {
+        "url": "https://images-na.ssl-images-amazon.com/images/I/71uzM07V8hL._AC_UL495_SR435,495_.jpg"
+       }
+      ]
+     },
+     {
+      "url": "https://www.amazon.com/Tokyo-Gifts-Japanese-Dragon-Artwork/dp/B0CKV147G7",
+      "pageTitle": "Tokyo Japan Gifts Japanese Dragon Lover Asian Artwork Tee T-Shirt",
+      "partialMatchingImages": [
+       {
+        "url": "https://images-na.ssl-images-amazon.com/images/I/71uzM07V8hL._AC_UL495_SR435,495_.jpg"
+       }
+      ]
+     },
+     {
+      "url": "https://www.amazon.com/SAKURA-CHERRY-BLOSSOM-JAPAN-T-Shirt/dp/B08FT5ZTSQ",
+      "pageTitle": "Sakura Cherry Blossom of Big City in Japan, Tokyo T-Shirt",
+      "partialMatchingImages": [
+       {
+        "url": "https://images-na.ssl-images-amazon.com/images/I/71uzM07V8hL._AC_UL495_SR435,495_.jpg"
+       }
+      ]
+     },
+     {
+      "url": "https://www.etsy.com/uk/market/japanese_dragon_tshirt",
+      "pageTitle": "Japanese Dragon Tshirt - Etsy UK",
+      "partialMatchingImages": [
+       {
+        "url": "https://i.etsystatic.com/64955385/r/il/2b12a6/7884916757/il_fullxfull.7884916757_prmx.jpg"
+       }
+      ]
+     }
+    ],
+    "visuallySimilarImages": [
+     {
+      "url": "https://wbshop.com/cdn/shop/files/unisex-oversized-garment-dyed-t-shirt-washed-black-front-69e7e76ce1a84.jpg?v=1776805821&width=533"
+     },
+     {
+      "url": "https://tcsurf.com/cdn/shop/files/TeeDrkHtrBack_838d3b6e-bbbc-41aa-8490-17e51b71fe0d.jpg?v=1794607028&width=1080"
+     },
+     {
+      "url": "https://shop.lionsgate.com/cdn/shop/files/9076900855207477481_2048.jpg?v=1790031679&width=533"
+     },
+     {
+      "url": "https://cdn11.bigcommerce.com/s-9saznil5k4/images/stencil/640w/products/7879/19321/68418__41430.1.jpg"
+     },
+     {
+      "url": "https://www.nbcstore.com/cdn/shop/files/oversized-faded-t-shirt-faded-black-front-68f65738d829c_533x.jpg?v=1760978173"
+     },
+     {
+      "url": "https://cdn.media.amplience.net/i/metallica/BBSQUINDOT_The-Metallica-Black-Box-Eruption-T-Shirt_01?$medium$&fmt=auto"
+     },
+     {
+      "url": "https://tgs.cesa.or.jp/2026/images/goods/official40.jpg?zaHFglAe7doAW4nVnoNGA"
+     },
+     {
+      "url": "https://www.netflix.shop/cdn/shop/files/Untitled_1_aa8d1ab2-28c6-4241-9ad0-afda04ec35ee_1500x.png?v=1760567219"
+     },
+     {
+      "url": "https://images.teepublic.com/derived/production/designs/725734_1/1476147441/i_m:bi_production_blanks_vckar9iig1uncttqvjgw_1446840676,c_9_0_x502,s_313,q_90.jpg"
+     },
+     {
+      "url": "https://i.ebayimg.com/images/g/IK0AAeSww8xq9oqH/s-l1200.webp"
+     }
+    ],
+    "bestGuessLabels": [
+     {
+      "label": "Clothing"
+     }
+    ]
+   }
+  }
+ ]
+}

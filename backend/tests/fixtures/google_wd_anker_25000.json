@@ -1,0 +1,221 @@
+{
+ "responses": [
+  {
+   "webDetection": {
+    "webEntities": [
+     {
+      "entityId": "/g/11c3rq9pqp",
+      "score": 0.7279,
+      "description": "Power Bank"
+     },
+     {
+      "entityId": "/g/11bw_133sv",
+      "score": 0.7269,
+      "description": "Anker"
+     },
+     {
+      "entityId": "/m/0892cv",
+      "score": 0.7213,
+      "description": "Battery charger"
+     },
+     {
+      "entityId": "/g/11wr1p72d_",
+      "score": 0.7074,
+      "description": "Anker Laptop Power Bank"
+     },
+     {
+      "entityId": "/m/07wcf",
+      "score": 0.6751,
+      "description": "USB"
+     },
+     {
+      "entityId": "/m/01c648",
+      "score": 0.6336,
+      "description": "Laptop"
+     },
+     {
+      "entityId": "/g/11bcdm077y",
+      "score": 0.6223,
+      "description": "USB-C"
+     },
+     {
+      "entityId": "/g/11css72mx4",
+      "score": 0.5695,
+      "description": "Quick Charge"
+     },
+     {
+      "entityId": "/m/01c0z",
+      "score": 0.5689,
+      "description": "Battery"
+     },
+     {
+      "entityId": "/g/11c2650jsy",
+      "score": 0.5375,
+      "description": "Anker"
+     }
+    ],
+    "fullMatchingImages": [
+     {
+      "url": "https://ae-pic-a1.aliexpress-media.com/kf/S4334c4caad404bd6a61517a1466d4b73H.jpg"
+     },
+     {
+      "url": "https://ae-pic-a1.aliexpress-media.com/kf/S4334c4caad404bd6a61517a1466d4b73H.jpg_480x480q90.jpg_.webp"
+     }
+    ],
+    "partialMatchingImages": [
+     {
+      "url": "https://static.wixstatic.com/media/9d133c_b15cc2408dca45e5a0488ed16f98d495~mv2.png/v1/fit/w_500,h_500,q_90/file.png"
+     },
+     {
+      "url": "https://three-egypt.com/cdn/shop/files/AnkerLaptopPowerBank25K_165W_Built-InandRetractableCables_3.jpg?v=1770659002&width=800"
+     },
+     {
+      "url": "https://eg.jumia.is/unsafe/fit-in/680x680/filters:fill(white)/product/39/7551531/3.jpg?0375"
+     },
+     {
+      "url": "https://i2-vnexpress.vnecdn.net/2025/09/09/A1695011ListingImageothers02SE-9410-2149-1757415442.png?w=1200&h=675&q=100&dpr=1&fit=crop&s=uf4W8zO8tAdzcfxLnsCAbA"
+     },
+     {
+      "url": "https://three-egypt.com/cdn/shop/files/AnkerLaptopPowerBank25K_165W_Built-InandRetractableCables_3.jpg?v=1770659002&width=160"
+     },
+     {
+      "url": "https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=10234245812660300"
+     },
+     {
+      "url": "https://eg.jumia.is/unsafe/fit-in/150x150/filters:fill(white)/product/39/7551531/3.jpg?0375"
+     },
+     {
+      "url": "https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=122117235501080758"
+     },
+     {
+      "url": "https://cdn-media.sforum.vn/storage/app/media/minhphuong/sac-du-phong-thang-5/sac-du-phong-anker-2.jpg"
+     },
+     {
+      "url": "https://img14.360buyimg.com/n7/jfs/t1/571888/40/6707/67620/6af49cfcF10f61b5e/0083320320248dad.jpg"
+     }
+    ],
+    "pagesWithMatchingImages": [
+     {
+      "url": "https://shopee.ph/list/anker/powerbank/multi-port",
+      "pageTitle": "Shop anker powerbank multi-port for Sale on Shopee Philippines",
+      "partialMatchingImages": [
+       {
+        "url": "https://down-ph.img.susercontent.com/file/sg-11134202-82583-mry3f9p4trep77"
+       }
+      ]
+     },
+     {
+      "url": "https://www.aliexpress.com/w/wholesale-anker-prime.html",
+      "pageTitle": "Anker Prime Wireless Charging Pad - AliExpress",
+      "fullMatchingImages": [
+       {
+        "url": "https://ae-pic-a1.aliexpress-media.com/kf/S4334c4caad404bd6a61517a1466d4b73H.jpg_480x480q90.jpg_.webp"
+       }
+      ]
+     },
+     {
+      "url": "https://www.aliexpress.com/w/wholesale-anker-battery.html",
+      "pageTitle": "Anker Battery - AliExpress",
+      "fullMatchingImages": [
+       {
+        "url": "https://ae-pic-a1.aliexpress-media.com/kf/S4334c4caad404bd6a61517a1466d4b73H.jpg"
+       },
+       {
+        "url": "https://ae-pic-a1.aliexpress-media.com/kf/S4334c4caad404bd6a61517a1466d4b73H.jpg_480x480q90.jpg_.webp"
+       }
+      ]
+     },
+     {
+      "url": "https://shopee.ph/Power-Anker-Laptop-Bank-25-000Mah-Portable-Charger-With-Triple-100W-Usb-C-Ports-Multi-Device-3-Ban-i.1914101581.46466109637?extraParams=%7B%22display_model_id%22%3A391372950291%2C%22model_selection_logic%22%3A3%7D",
+      "pageTitle": "Power Anker Laptop Bank, 25,000Mah Portable Charger With Triple ...",
+      "partialMatchingImages": [
+       {
+        "url": "https://down-ph.img.susercontent.com/file/sg-11134202-82583-mry3f9p4trep77"
+       }
+      ]
+     },
+     {
+      "url": "https://shopee.ph/Laptop-Anker-Power-Bank-25-000Mah-Portable-Charger-With-Triple-100W-Usb-C-Ports-Multi-Device-Bank--i.1923213628.55217126047",
+      "pageTitle": "Laptop Anker Power Bank, 25,000Mah Portable Charger With Triple ...",
+      "partialMatchingImages": [
+       {
+        "url": "https://down-ph.img.susercontent.com/file/sg-11134202-825ap-mskuzhxxfv2a0e"
+       }
+      ]
+     },
+     {
+      "url": "https://www.vtechloom.com/product-page/new-anker-165w-max-power-bank-25000mah-high-capacity-retractable-cables-fast-cha",
+      "pageTitle": "NEW Anker 165W Max Power Bank 25000Mah High Capacity ...",
+      "partialMatchingImages": [
+       {
+        "url": "https://static.wixstatic.com/media/9d133c_b15cc2408dca45e5a0488ed16f98d495~mv2.png/v1/fit/w_500,h_500,q_90/file.png"
+       }
+      ]
+     },
+     {
+      "url": "https://www.bestbuy.com/site/searchpage.jsp?st=powerbank+portable&_dyncharset=UTF-8&_dynSessConf=&id=pcat17071&type=page&sc=Global&cp=1&nrp=&sp=&qp=&list=n&af=true&iht=y&usc=All+Categories&ks=960&keys=keys"
+     },
+     {
+      "url": "https://shopee.ph/Laptop-Power-Anker-Bank-25-000Mah-Portable-Charger-With-Triple-100W-Usb-C-Ports-Multi-Device-3-Ban-i.1923528671.51616501929",
+      "pageTitle": "Laptop Power Anker Bank, 25000Mah Portable Charger With Triple ...",
+      "partialMatchingImages": [
+       {
+        "url": "https://down-ph.img.susercontent.com/file/sg-11134202-8259j-ms7v7quroirq4b"
+       }
+      ]
+     },
+     {
+      "url": "https://www.aliexpress.com/w/wholesale-Anker.html",
+      "pageTitle": "Buy Anker with free shipping on AliExpress",
+      "fullMatchingImages": [
+       {
+        "url": "https://ae-pic-a1.aliexpress-media.com/kf/S4334c4caad404bd6a61517a1466d4b73H.jpg"
+       }
+      ]
+     },
+     {
+      "url": "https://www.promoproductssource.com/p/catalog/all?mcat=Electronics&cat=Power+Banks",
+      "pageTitle": "Power Banks - All Products | Product Catalog | promoproductssource"
+     }
+    ],
+    "visuallySimilarImages": [
+     {
+      "url": "https://m.media-amazon.com/images/I/61CF1s8tz1L._AC_UL450_SY450_QL70_.jpg"
+     },
+     {
+      "url": "https://www.ankerjapan.com/cdn/shop/files/A1257-BLACK.jpg?crop=center&height=400&v=1715657867&width=400"
+     },
+     {
+      "url": "https://www.ankerjapan.com/cdn/shop/files/A1339-BLACK.jpg?crop=center&height=400&v=1786592989&width=400"
+     },
+     {
+      "url": "https://imagenes.elpais.com/resizer/v2/X6GKQABEGFGRHCEM6FQ2EIBNNE.jpg?auth=d293cf63c1da9614f155f98c005fdb34ea723c02c6200ddeec29da45eeb46990&width=414&height=311&smart=true"
+     },
+     {
+      "url": "https://images-fe.ssl-images-amazon.com/images/I/71KAJRSe5kL._AC_UL375_SR375,375_.jpg"
+     },
+     {
+      "url": "https://m.media-amazon.com/images/I/71BWErh4-pL._AC_UL450_SY450_QL70_.jpg"
+     },
+     {
+      "url": "https://vsprod.vijaysales.com/media/catalog/product/k/i/kickstandthumbnails-01_1.webp_1.jpg?optimize=medium&fit=bounds&height=&width="
+     },
+     {
+      "url": "https://www.ankerjapan.com/cdn/shop/files/A1654-BLACK.jpg?crop=center&height=400&v=1713239619&width=400"
+     },
+     {
+      "url": "https://www.peoplesphone.pt/wp-content/uploads/2026/11/421-29_frente-300x300.jpg"
+     },
+     {
+      "url": "https://images-na.ssl-images-amazon.com/images/I/71iJQXTXmRL._AC_UL375_SR375,375_.jpg"
+     }
+    ],
+    "bestGuessLabels": [
+     {
+      "label": "Power bank"
+     }
+    ]
+   }
+  }
+ ]
+}
