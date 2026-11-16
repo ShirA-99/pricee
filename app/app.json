@@ -36,7 +36,8 @@
         "expo-image-picker",
         {
           "photosPermission": "Pricee uses your photos to find the same product on other marketplaces.",
-          "cameraPermission": "Pricee uses the camera to photograph a product and find it on other marketplaces."
+          "cameraPermission": "Pricee uses the camera to photograph a product and find it on other marketplaces.",
+          "microphonePermission": false
         }
       ],
       [
@@ -50,13 +51,24 @@
       [
         "./plugins/withMarketplaceQueries",
         {
-          "packages": ["com.shopee.my", "com.lazada.android", "com.taobao.taobao", "com.alibaba.aliexpresshd"]
+          "packages": [
+            "com.shopee.my",
+            "com.lazada.android",
+            "com.taobao.taobao",
+            "com.alibaba.aliexpresshd"
+          ]
         }
       ]
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "4b6ee2d9-bbe0-4f3e-bcfe-42cf56ac07ac"
+      }
+    },
+    "owner": "shirayuki99"
   }
 }
