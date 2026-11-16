@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
-import { StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import type { PlatformId } from '@/api/types';
 import { formatRM } from '@/lib/money';
@@ -15,6 +16,7 @@ import { MatchBadge } from './MatchBadge';
 import { HoverCard, Skeleton } from './motion';
 import { PlatformLogo } from './PlatformLogo';
 import { Button, RankBadge, Tag } from './ui';
+import { WhyMatch } from './WhyMatch';
 
 /** A result as a storefront product card: photo, rank, platform, true total, match; breakdown on demand. */
 export function ResultCard({ view, selected, expanded, onSelect }: {
@@ -27,6 +29,7 @@ export function ResultCard({ view, selected, expanded, onSelect }: {
   const name = PLATFORMS[view.listing.platform].name;
   const { cost } = view;
   const borderColor = view.isBestDeal ? c.success : selected ? c.primary : c.border;
+  const [why, setWhy] = useState(false);
   return (
     // Not a button itself (it contains buttons); clicking anywhere selects it, and "Details" does the same by keyboard.
     <HoverCard onPress={onSelect} accessible={false}
@@ -51,7 +54,20 @@ export function ResultCard({ view, selected, expanded, onSelect }: {
           Item {formatRM(cost.afterDiscountSen)} · Ship {formatRM(cost.shippingSen)}
           {cost.shippingEstimated ? ' (est.)' : ''} · SST {formatRM(cost.sstSen)}
         </Text>
-        <MatchBadge match={view.match} isSource={view.isSource} />
+        <View style={styles.matchRow}>
+          <MatchBadge match={view.match} isSource={view.isSource} />
+          {!view.isSource && (
+            <Pressable onPress={() => setWhy((w) => !w)} accessibilityRole="button" hitSlop={6}
+              accessibilityState={{ expanded: why }} accessibilityLabel="Why this match">
+              <Text style={[styles.whyLink, { color: c.primary }]}>{why ? 'Hide why' : 'Why this match?'}</Text>
+            </Pressable>
+          )}
+        </View>
+        {why && (
+          <View style={[styles.details, { borderColor: c.border }]}>
+            <WhyMatch match={view.match} />
+          </View>
+        )}
         {expanded && (
           <View style={[styles.details, { borderColor: c.border }]}>
             <CostBreakdown view={view} showTitle={false} />
@@ -107,6 +123,8 @@ export function BlockedCard({ platform, message, needsCheck = false, onResumed }
 const styles = StyleSheet.create({
   card: { borderRadius: radius.lg, overflow: 'hidden', height: '100%' },
   dimmed: { opacity: 0.85 },
+  matchRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: space.sm },
+  whyLink: { fontSize: 12, fontWeight: '700', textDecorationLine: 'underline' },
   imageBox: { width: '100%', aspectRatio: 1.15, padding: space.md, alignItems: 'center', justifyContent: 'center' },
   image: { width: '100%', height: '100%' },
   rank: { position: 'absolute', top: 8, left: 8 },

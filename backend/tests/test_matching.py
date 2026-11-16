@@ -116,3 +116,13 @@ async def test_basic_matcher_prefers_same_product() -> None:
     same_score, other_score = await BasicMatcher(Settings(matcher="basic")).score_many(source, [same, other])
     assert same_score.confidence > other_score.confidence
     assert not same_score.low_confidence and other_score.low_confidence
+
+
+def test_match_reasons_in_plain_language() -> None:
+    from app.matching.scorer import match_reasons
+
+    assert match_reasons("Anker A1638 10000mAh", "Anker Nano A1638 Power Bank 10000mAh 30W") == [
+        "Same model code: A1638", "Same capacity: 10000 mAh"]
+    assert match_reasons("Anker A1638 10000mAh", "Anker A1695 25000mAh") == [
+        "Different model codes: A1638 vs A1695", "Different capacity: 10000 mAh vs 25000 mAh"]
+    assert match_reasons("Sony headphones", "Sony WH-1000XM5 headphones") == []

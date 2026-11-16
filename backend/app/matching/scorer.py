@@ -130,6 +130,34 @@ def rule_flags(source_text: str, listing_text: str) -> RuleFlags:
                      attribute_conflict=attribute_conflict)
 
 
+_UNIT_LABEL = {"capacity": "mAh", "power": "W", "volume": "ml", "mass": "g", "storage": "GB"}
+
+
+def _sizes(kind: str, values: set[float]) -> str:
+    unit = _UNIT_LABEL.get(kind, "")
+    return " / ".join(f"{v:g} {unit}".strip() for v in sorted(values))
+
+
+def match_reasons(source_text: str, listing_text: str) -> list[str]:
+    """The rule outcomes for 'Why this match', in plain language (same inputs as rule_flags)."""
+    reasons: list[str] = []
+    source_codes, listing_codes = model_codes(source_text), model_codes(listing_text)
+    shared = source_codes & listing_codes
+    if shared:
+        reasons.append(f"Same model code: {', '.join(sorted(c.upper() for c in shared))}")
+    elif source_codes and listing_codes:
+        reasons.append(f"Different model codes: {', '.join(sorted(c.upper() for c in source_codes))} vs "
+                       f"{', '.join(sorted(c.upper() for c in listing_codes))}")
+    source_sizes, listing_sizes = quantities(source_text), quantities(listing_text)
+    for kind in sorted(source_sizes.keys() & listing_sizes.keys()):
+        if source_sizes[kind] & listing_sizes[kind]:
+            reasons.append(f"Same {kind}: {_sizes(kind, source_sizes[kind] & listing_sizes[kind])}")
+        else:
+            reasons.append(f"Different {kind}: {_sizes(kind, source_sizes[kind])} vs "
+                           f"{_sizes(kind, listing_sizes[kind])}")
+    return reasons
+
+
 def brand_model_similarity(source: SourceProduct, listing: ProductListing) -> tuple[float | None, bool]:
     """(score, conflict): brand-word overlap and model-code agreement; conflict when model codes disagree."""
     scores: list[float] = []

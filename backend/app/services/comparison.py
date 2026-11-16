@@ -17,7 +17,7 @@ from app.cost.fx import FxUnavailable
 from app.cost.landed import LandedCostEngine
 from app.extraction.normalizer import build_search_terms, infer_category
 from app.extraction.url_parser import ParsedSourceUrl
-from app.matching.scorer import BasicMatcher, Matcher
+from app.matching.scorer import BasicMatcher, Matcher, match_reasons
 from app.schemas import (
     ComparisonJob,
     InputType,
@@ -300,7 +300,9 @@ class ComparisonService:
             log.exception("Matcher failed; using lexical matching")
             matches = await self._fallback.score_many(source, listings)
         found: list[_Candidate] = []
+        source_text = f"{source.brand_model or ''} {source.title}"
         for listing, match in zip(listings, matches, strict=True):
+            match.reasons = match_reasons(source_text, f"{listing.brand_model or ''} {listing.title}")
             try:
                 cost = await self._costs.calculate(listing)
             except FxUnavailable:

@@ -61,6 +61,8 @@ export interface MatchScore {
   confidence: number;
   low_confidence: boolean;
   strong: boolean;
+  /** Plain-language rule outcomes ("Same model code: A1638"). */
+  reasons?: string[];
 }
 
 export interface LandedCost {

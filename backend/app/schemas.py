@@ -103,6 +103,8 @@ class MatchScore(BaseModel):
     confidence: float
     low_confidence: bool
     strong: bool = False  # confident enough to be recommended as the Best Deal (set when ranking)
+    # Plain-language rule outcomes behind the score ("Same model code: A1638", "Different capacity: ...").
+    reasons: list[str] = []
 
 
 class LandedCost(BaseModel):
