@@ -103,6 +103,12 @@ export function useColors(): ThemeColors {
 
 export const space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32, xxxl: 48 };
 export const radius = { sm: 8, md: 12, lg: 16, xl: 24, pill: 999 };
+
+/**
+ * Equal-height cards in a grid row. Web only: browsers ignore a percentage height inside an auto-height parent,
+ * but Android resolves it against the scrolling page, stretching each card to about a screen tall.
+ */
+export const fillHeight: ViewStyle = Platform.OS === 'web' ? { height: '100%' } : {};
 export const font = { hero: 40, h1: 28, h2: 22, h3: 18, body: 15, small: 13, tiny: 11 };
 
 /** Content max width, like the reference's centred storefront. */

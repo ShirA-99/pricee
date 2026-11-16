@@ -8,7 +8,7 @@ import { openListing } from '@/lib/openListing';
 import { PLATFORMS } from '@/lib/platforms';
 import type { ResultView } from '@/lib/ranking';
 import { compactCount, deliveryText } from '@/lib/refine';
-import { radius, space, useColors } from '@/theme';
+import { fillHeight, radius, space, useColors } from '@/theme';
 
 import { ResumeButton } from './CheckBanner';
 import { CostBreakdown } from './CostBreakdown';
@@ -167,7 +167,7 @@ export function BlockedCard({ platform, message, needsCheck = false, onResumed }
 }
 
 const styles = StyleSheet.create({
-  card: { borderRadius: radius.lg, overflow: 'hidden', height: '100%' },
+  card: { borderRadius: radius.lg, overflow: 'hidden', ...fillHeight },
   dimmed: { opacity: 0.85 },
   matchRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: space.sm },
   trust: { gap: 3 },

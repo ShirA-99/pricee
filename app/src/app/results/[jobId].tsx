@@ -32,7 +32,7 @@ import { refine, type Refinement, type SortOrder } from '@/lib/refine';
 import { useMyVouchers } from '@/lib/useMyVouchers';
 import { rememberSearch } from '@/lib/useRecentSearches';
 import { recordPrice, unwatch, useWatchlist, watch, watchId } from '@/lib/useWatchlist';
-import { radius, space, useColors, WIDE_BREAKPOINT } from '@/theme';
+import { fillHeight, radius, space, useColors, WIDE_BREAKPOINT } from '@/theme';
 
 type Filter = 'all' | MatchTier;
 
@@ -381,7 +381,7 @@ function ExchangeRateNote({ job }: { job: ComparisonJob }) {
 
 const styles = StyleSheet.create({
   flex: { flex: 1, minWidth: 0 },
-  fill: { height: '100%' },
+  fill: fillHeight,
   row: { flexDirection: 'row', alignItems: 'center', gap: space.sm, flexWrap: 'wrap' },
   layout: { gap: space.lg },
   layoutWide: { flexDirection: 'row', alignItems: 'flex-start' },

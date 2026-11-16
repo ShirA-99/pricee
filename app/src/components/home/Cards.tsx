@@ -11,7 +11,7 @@ import { Tag, type IconName } from '@/components/ui';
 import type { Category } from '@/lib/categories';
 import { formatRM, toSen } from '@/lib/money';
 import { PLATFORMS } from '@/lib/platforms';
-import { radius, space, useColors } from '@/theme';
+import { fillHeight, radius, space, useColors } from '@/theme';
 
 /** Photo tile for a category; selected tiles get a green ring. */
 export function CategoryTile({ category, selected, onPress }: {
@@ -129,7 +129,7 @@ const styles = StyleSheet.create({
   tileIcon: { width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
   tileTitle: { fontSize: 15, fontWeight: '800' },
   tileBlurb: { fontSize: 12 },
-  product: { borderWidth: 1, borderRadius: radius.lg, overflow: 'hidden', height: '100%' },
+  product: { borderWidth: 1, borderRadius: radius.lg, overflow: 'hidden', ...fillHeight },
   productImageBox: { width: '100%', aspectRatio: 1, padding: space.md, justifyContent: 'center' },
   productImage: { width: '100%', height: '100%' },
   productLogo: { position: 'absolute', top: 8, left: 8, backgroundColor: '#FFFFFF', borderRadius: 6,
@@ -140,7 +140,7 @@ const styles = StyleSheet.create({
   productBody: { padding: space.md, gap: 6 },
   productTitle: { fontSize: 13, lineHeight: 18, minHeight: 36 },
   productPrice: { fontSize: 15, fontWeight: '800' },
-  deal: { borderWidth: 1, borderRadius: radius.lg, overflow: 'hidden', height: '100%' },
+  deal: { borderWidth: 1, borderRadius: radius.lg, overflow: 'hidden', ...fillHeight },
   dealImageBox: { width: '100%', aspectRatio: 1.25, padding: space.md },
   dealBadge: { position: 'absolute', top: 8, left: 8 },
   dealRoute: { flexDirection: 'row', alignItems: 'center', gap: 6 },
@@ -148,7 +148,7 @@ const styles = StyleSheet.create({
   dealNow: { fontSize: 18, fontWeight: '900' },
   dealWas: { fontSize: 13, textDecorationLine: 'line-through' },
   dealSave: { fontSize: 13, fontWeight: '800' },
-  step: { borderWidth: 1, borderRadius: radius.lg, padding: space.xl, gap: space.sm, height: '100%' },
+  step: { borderWidth: 1, borderRadius: radius.lg, padding: space.xl, gap: space.sm, ...fillHeight },
   stepIcon: { width: 54, height: 54, borderRadius: 27, alignItems: 'center', justifyContent: 'center' },
   stepNo: { fontSize: 12, fontWeight: '900', letterSpacing: 1, marginTop: space.sm },
   stepTitle: { fontSize: 17, fontWeight: '800' },

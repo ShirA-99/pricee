@@ -22,7 +22,7 @@ import { PLATFORM_ORDER } from '@/lib/platforms';
 import { focusSearch } from '@/lib/searchFocus';
 import { useServerUrl, useServerVersion } from '@/lib/server';
 import { useHealth } from '@/lib/useHealth';
-import { radius, space, useColors, WIDE_BREAKPOINT } from '@/theme';
+import { fillHeight, radius, space, useColors, WIDE_BREAKPOINT } from '@/theme';
 
 type CategoryId = Category['id'];
 
@@ -293,7 +293,7 @@ function PromoStrip({ onPhoto, identifier }: { onPhoto: () => void; identifier?:
 const styles = StyleSheet.create({
   offline: { gap: space.sm, alignItems: 'flex-start' },
   flex: { flex: 1, minWidth: 0 },
-  fill: { height: '100%' },
+  fill: fillHeight,
   heroRow: { gap: space.lg },
   heroRowWide: { flexDirection: 'row' },
   heroMain: { flexGrow: 1, flexShrink: 1, minWidth: 0 },

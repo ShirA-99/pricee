@@ -16,7 +16,7 @@ import { focusSearch } from '@/lib/searchFocus';
 import { ago } from '@/lib/time';
 import { useRecentSearches, type RecentSearch } from '@/lib/useRecentSearches';
 import { priceSummary, useWatchlist, type WatchItem } from '@/lib/useWatchlist';
-import { radius, space, useColors } from '@/theme';
+import { fillHeight, radius, space, useColors } from '@/theme';
 
 const KIND: Record<RecentSearch['inputType'], { label: string; icon: IconName; thumb: IconName }> = {
   link: { label: 'Link', icon: 'link', thumb: 'link' },
@@ -35,7 +35,7 @@ export default function RecentScreen() {
   return (
     <Page>
       <View style={styles.header}>
-        <View style={styles.flex}>
+        <View style={styles.titleBlock}>
           <SectionTitle>{tab === 'recent' ? 'Recent searches' : 'Watching'}</SectionTitle>
           <View style={styles.privacy}>
             <Ionicons name="phone-portrait-outline" size={14} color={c.textMuted} aria-hidden />
@@ -253,7 +253,9 @@ const styles = StyleSheet.create({
   tabText: { fontSize: 13, fontWeight: '700' },
   change: { fontSize: 12, fontWeight: '800', marginLeft: 'auto' },
   flex: { flex: 1, minWidth: 0 },
-  fill: { height: '100%' },
+  fill: fillHeight,
+  // In a wrapping row, flex: 1 (zero basis) squeezes the title to nothing on Android: give it a real minimum.
+  titleBlock: { flexGrow: 1, flexShrink: 1, minWidth: 220 },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.sm, flexWrap: 'wrap' },
   header: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: space.md },
   privacy: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 4 },
@@ -262,7 +264,7 @@ const styles = StyleSheet.create({
   emptyIcon: { width: 72, height: 72, borderRadius: 36, alignItems: 'center', justifyContent: 'center' },
   emptyTitle: { fontSize: 20, fontWeight: '800' },
   emptyText: { fontSize: 14, textAlign: 'center', maxWidth: 360 },
-  card: { height: '100%' },
+  card: fillHeight,
   cardTop: { flexDirection: 'row', gap: space.md },
   thumb: { width: 76, height: 76, borderRadius: radius.md, borderWidth: 1, alignItems: 'center', justifyContent: 'center',
     overflow: 'hidden' },

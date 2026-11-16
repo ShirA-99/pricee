@@ -11,7 +11,7 @@ import { Card, SectionTitle, Tag, type IconName } from '@/components/ui';
 import { FAQ } from '@/lib/faq';
 import { PLATFORM_ORDER, type PlatformInfo } from '@/lib/platforms';
 import { useHealth } from '@/lib/useHealth';
-import { radius, space, useColors } from '@/theme';
+import { fillHeight, radius, space, useColors } from '@/theme';
 
 const SOURCES: Record<PlatformInfo['id'], string> = {
   shopee: 'Links and search. Read live from Shopee\'s own product and search data, through Pricee\'s signed-in browser.',
@@ -182,7 +182,7 @@ const styles = StyleSheet.create({
   workedRow: { flexDirection: 'row', justifyContent: 'space-between' },
   workedLabel: { fontSize: 14 },
   workedValue: { fontSize: 14, fontVariant: ['tabular-nums'] },
-  tier: { borderWidth: 1, borderRadius: radius.md, padding: space.md, gap: space.sm, height: '100%' },
+  tier: { borderWidth: 1, borderRadius: radius.md, padding: space.md, gap: space.sm, ...fillHeight },
   tierText: { fontSize: 13, lineHeight: 19 },
   sourceRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: space.md, paddingVertical: space.sm,
     borderBottomWidth: 1 },
