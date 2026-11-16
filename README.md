@@ -3,7 +3,7 @@
 AI cross-platform product matching and price comparison for Malaysian e-commerce.
 
 Paste a Shopee or Lazada product link, or upload a product photo. Pricee finds the same product on
-**Shopee MY, Lazada MY, Taobao, AliExpress and TikTok Shop MY** and ranks the results by
+**Shopee MY, Lazada MY, Taobao and AliExpress** and ranks the results by
 **true landed cost in MYR**:
 
 ```
@@ -68,7 +68,7 @@ Run the tests with `pytest`. Connector smoke tests against the real websites are
 | Lazada MY | ✅ source links + search | reads the catalogue's own `ajax=true` JSON and the product page data |
 | Taobao | ✅ search (logged-in Chrome) | reads the search page's mtop JSONP; CNY prices, forwarder shipping estimated |
 | AliExpress | ✅ search | reads the search page's embedded data with Malaysia region and MYR prices |
-| TikTok Shop MY | ❌ not available | No web search for TikTok Shop in Malaysia (tiktok.com search only returns videos); would need the TikTok Shop Partner API |
+| TikTok Shop MY | ❌ not supported (removed) | Planned in Doc I, but there is no web search for TikTok Shop in Malaysia (tiktok.com search only returns videos) and a CAPTCHA blocks shop pages; it would need the TikTok Shop Partner API |
 
 **Shopee and Taobao need a logged-in session.** Plain or automated browsers are refused (login wall, bot check),
 so Pricee attaches to a normal Google Chrome that you start and log into yourself:

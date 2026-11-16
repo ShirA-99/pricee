@@ -41,12 +41,10 @@ PLATFORM_NAMES = {
     Platform.LAZADA: "Lazada",
     Platform.TAOBAO: "Taobao",
     Platform.ALIEXPRESS: "AliExpress",
-    Platform.TIKTOK: "TikTok Shop",
 }
 
 # Why a platform without an adapter is missing, shown to the shopper.
 UNAVAILABLE_REASONS = {
-    Platform.TIKTOK: "No web search in Malaysia",
     Platform.SHOPEE: "Needs Pricee's Chrome",
     Platform.TAOBAO: "Needs Pricee's Chrome",
 }

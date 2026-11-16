@@ -19,7 +19,7 @@ class Platform(StrEnum):
     LAZADA = "lazada"
     TAOBAO = "taobao"
     ALIEXPRESS = "aliexpress"
-    TIKTOK = "tiktok"
+    # TikTok Shop is not supported: it has no web search in Malaysia (see README).
 
 
 class Currency(StrEnum):

@@ -52,13 +52,9 @@ FIXTURES: dict[Platform, list[ProductListing]] = {
                                    "https://www.aliexpress.com/item/1005000000001.html", "105.16", "120.18",
                                    currency=Currency.USD, shipping="8.00",
                                    vouchers=[ShopVoucher(amount=Decimal("3"), min_spend=Decimal("100"))])],
-    Platform.TIKTOK: [_listing(Platform.TIKTOK, "1729000000001",
-                               "https://shop.tiktok.com/view/product/1729000000001?region=MY",
-                               "759.00", "789.00", shipping="14.00")],
 }
 
-DELAYS = {Platform.SHOPEE: 0.6, Platform.LAZADA: 1.2, Platform.TAOBAO: 2.4, Platform.ALIEXPRESS: 1.8,
-          Platform.TIKTOK: 3.0}
+DELAYS = {Platform.SHOPEE: 0.6, Platform.LAZADA: 1.2, Platform.TAOBAO: 2.4, Platform.ALIEXPRESS: 1.8}
 
 
 class DemoAdapter(PlatformAdapter):

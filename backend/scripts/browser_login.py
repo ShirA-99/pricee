@@ -1,4 +1,4 @@
-"""One-time manual login for marketplaces that require a session (Shopee, Taobao, TikTok).
+"""One-time manual login for marketplaces that require a session (Shopee, Taobao).
 
 Opens your installed Google Chrome, visibly, on Pricee's own profile (not your everyday Chrome profile).
 Log in yourself on each tab (use spare accounts), solve any CAPTCHA, then close the window; the session
@@ -20,7 +20,6 @@ from app.config import settings
 LOGIN_PAGES = {
     "shopee": "https://shopee.com.my/buyer/login",
     "taobao": "https://login.taobao.com/",
-    "tiktok": "https://www.tiktok.com/login",
 }
 
 

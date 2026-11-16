@@ -41,7 +41,7 @@ export default function HomeScreen() {
             Find the same product. Pay the lowest true total.
           </Text>
           <Text style={[styles.subtitle, { color: c.textMuted }]}>
-            Compare Shopee, Lazada, Taobao, AliExpress and TikTok Shop by the real cost in MYR.
+            Compare Shopee, Lazada, Taobao and AliExpress by the real cost in MYR.
           </Text>
         </View>
 

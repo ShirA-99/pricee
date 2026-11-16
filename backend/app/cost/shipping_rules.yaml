@@ -17,7 +17,6 @@ category_weight_kg:
 domestic:
   shopee: { first_kg: 4.90, additional_kg: 2.00 }
   lazada: { first_kg: 4.90, additional_kg: 2.00 }
-  tiktok: { first_kg: 4.90, additional_kg: 2.00 }
 
 # Cross-border, MYR unless stated.
 cross_border:
