@@ -10,6 +10,7 @@ import { CompareSheet, CompareTray } from '@/components/CompareSheet';
 import { CostBreakdown } from '@/components/CostBreakdown';
 import { Grid } from '@/components/Grid';
 import { FadeInUp, Skeleton } from '@/components/motion';
+import { PlatformLogo } from '@/components/PlatformLogo';
 import { PlatformProgress } from '@/components/PlatformProgress';
 import { BlockedCard, ResultCard, ResultSkeleton } from '@/components/ResultCard';
 import { RefineBar } from '@/components/RefineBar';
@@ -19,7 +20,9 @@ import { SourceCard } from '@/components/SourceCard';
 import { Button, Card, Notice, type IconName } from '@/components/ui';
 import { VoucherPanel } from '@/components/VoucherPanel';
 import { openListing } from '@/lib/openListing';
+import { formatRM } from '@/lib/money';
 import { photoFor } from '@/lib/photos';
+import { shareBestDeal } from '@/lib/share';
 import { focusSearch } from '@/lib/searchFocus';
 import { PLATFORM_ORDER, PLATFORMS } from '@/lib/platforms';
 import { matchTier, rankWithMyVouchers, type ListingKey, type MatchTier, type ResultView } from '@/lib/ranking';
@@ -100,6 +103,14 @@ export default function ResultsScreen() {
     }
   }, [job, url, q, best, source, watchKey]);
 
+  const [shareNote, setShareNote] = useState<string | null>(null);
+  const share = async () => {
+    if (!best || !job?.source) return;
+    const outcome = await shareBestDeal(job.source.title, best);
+    setShareNote(outcome === 'copied' ? 'Best deal copied, ready to paste.'
+      : outcome === 'failed' ? 'Sharing isn’t available here.' : null);
+  };
+
   const toggleWatch = () => {
     if (!watchKey || !job?.source) return;
     if (isWatched(watchKey)) {
@@ -154,8 +165,10 @@ export default function ResultsScreen() {
 
   return (
     <View style={styles.screen}>
-    <Page contentStyle={compareItems.length ? styles.trayRoom : undefined}>
+    <Page contentStyle={compareItems.length || (!wide && best) ? styles.trayRoom : undefined}
+      onRefresh={url || q ? refresh : undefined} refreshing={refreshing}>
       <Breadcrumb title={job?.source?.title ?? 'Comparison'} />
+      {shareNote && <Notice tone="success">{shareNote}</Notice>}
       {isDemo && <Notice tone="warning">Demo data: these are sample listings, not live prices.</Notice>}
 
       <View style={[styles.layout, wide && styles.layoutWide]}>
@@ -163,7 +176,8 @@ export default function ResultsScreen() {
           {job?.source ? (
             <FadeInUp>
               <SourceCard source={job.source} photo={photo} onRefresh={url || q ? refresh : undefined} refreshing={refreshing}
-                watched={watchKey ? isWatched(watchKey) : false} onToggleWatch={watchKey ? toggleWatch : undefined}>
+                watched={watchKey ? isWatched(watchKey) : false} onToggleWatch={watchKey ? toggleWatch : undefined}
+                onShare={best && !searching ? share : undefined}>
                 {progress}
               </SourceCard>
             </FadeInUp>
@@ -269,9 +283,28 @@ export default function ResultsScreen() {
         )}
       </View>
     </Page>
+    {!wide && best && !compareItems.length && <BuyBar best={best} />}
     <CompareTray items={compareItems} onOpen={() => setComparing(true)} onClear={() => setCompareKeys([])} />
     <CompareSheet items={compareItems} visible={comparing && compareItems.length > 1} onClose={() => setComparing(false)}
       onRemove={(key) => setCompareKeys((keys) => keys.filter((k) => k !== key))} />
+    </View>
+  );
+}
+
+/** Phones: the best deal stays one tap away while scrolling through results. */
+function BuyBar({ best }: { best: ResultView }) {
+  const c = useColors();
+  return (
+    <View style={[styles.buyBar, { backgroundColor: c.surface, borderColor: c.border }]} accessibilityRole="toolbar">
+      <View style={styles.buyInfo}>
+        <Text style={[styles.buyLabel, { color: c.textMuted }]}>Best deal</Text>
+        <View style={styles.row}>
+          <PlatformLogo platform={best.listing.platform} size={14} />
+          <Text style={[styles.buyTotal, { color: c.success }]}>{formatRM(best.cost.totalSen)}</Text>
+        </View>
+      </View>
+      <Button label={`Buy on ${PLATFORMS[best.listing.platform].name}`} icon="open-outline" variant="success"
+        onPress={() => openListing(best.listing.platform, best.listing.product_url)} />
     </View>
   );
 }
@@ -357,6 +390,13 @@ const styles = StyleSheet.create({
   side: { width: 350, gap: space.md, ...(Platform.OS === 'web'
     ? ({ position: 'sticky', top: space.lg, alignSelf: 'flex-start' } as object) : {}) },
   screen: { flex: 1 },
+  buyBar: { position: 'absolute', left: 0, right: 0, bottom: 0, flexDirection: 'row', alignItems: 'center',
+    justifyContent: 'space-between', gap: space.md, paddingHorizontal: space.lg, paddingVertical: space.sm,
+    borderTopWidth: 1, shadowColor: '#000', shadowOpacity: 0.12, shadowRadius: 12, shadowOffset: { width: 0, height: -4 },
+    elevation: 8 },
+  buyInfo: { gap: 2 },
+  buyLabel: { fontSize: 11, fontWeight: '700', textTransform: 'uppercase' },
+  buyTotal: { fontSize: 20, fontWeight: '900' },
   trayRoom: { paddingBottom: 96 },
   empty: { alignItems: 'center', gap: space.sm, paddingVertical: space.xl },
   emptyTitle: { fontSize: 17, fontWeight: '800', textAlign: 'center' },

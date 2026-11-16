@@ -14,13 +14,14 @@ import { FadeInUp } from './motion';
 import { Button, Card, Notice } from './ui';
 
 /** What is being compared: the linked product, or the shopper's photo and how it was identified. */
-export function SourceCard({ source, photo, onRefresh, refreshing, watched, onToggleWatch, children }: {
+export function SourceCard({ source, photo, onRefresh, refreshing, watched, onToggleWatch, onShare, children }: {
   source: SourceProduct;
   photo?: PickedImage;
   onRefresh?: () => void;
   refreshing?: boolean;
   watched?: boolean;
   onToggleWatch?: () => void; // links and names can be watched; photos can't be re-checked later
+  onShare?: () => void; // share the best deal once there is one
   children?: React.ReactNode; // e.g. the platform progress
 }) {
   const c = useColors();
@@ -91,6 +92,10 @@ export function SourceCard({ source, photo, onRefresh, refreshing, watched, onTo
               <Button variant={watched ? 'success' : 'outline'} size="sm" label={watched ? 'Watching' : 'Watch price'}
                 icon={watched ? 'bookmark' : 'bookmark-outline'} onPress={onToggleWatch}
                 accessibilityHint="Keeps this product on this device with its price history" />
+            ) : null}
+            {onShare ? (
+              <Button variant="ghost" size="sm" label="Share" icon="share-social-outline" onPress={onShare}
+                accessibilityHint="Shares the best deal and its link" />
             ) : null}
           </View>
         </View>

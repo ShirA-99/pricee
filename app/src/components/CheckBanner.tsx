@@ -87,7 +87,7 @@ const styles = StyleSheet.create({
     paddingVertical: space.sm, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: space.md },
   text: { flex: 1, minWidth: 220, fontSize: 13, lineHeight: 18 },
   bold: { fontWeight: '800' },
-  actions: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
+  actions: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, maxWidth: '100%', flexShrink: 1 },
   stack: { gap: 4, alignItems: 'flex-start' },
   row: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   note: { fontSize: 12, lineHeight: 16, fontWeight: '600' },

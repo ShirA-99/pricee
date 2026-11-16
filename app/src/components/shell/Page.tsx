@@ -1,19 +1,24 @@
 import type { ReactNode } from 'react';
-import { ScrollView, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import { Platform, RefreshControl, ScrollView, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { MAX_WIDTH, space, useColors } from '@/theme';
 
 import { Footer } from './Footer';
 
-/** A scrolling page: centred content at the storefront width, then the footer. */
-export function Page({ children, contentStyle, full = false }: {
+/** A scrolling page: centred content at the storefront width, then the footer. Phones can pull to refresh. */
+export function Page({ children, contentStyle, full = false, onRefresh, refreshing = false }: {
   children: ReactNode;
   contentStyle?: StyleProp<ViewStyle>;
   full?: boolean; // let children span the full width (e.g. a hero band)
+  onRefresh?: () => void;
+  refreshing?: boolean;
 }) {
   const c = useColors();
   return (
-    <ScrollView style={{ backgroundColor: c.background }} contentContainerStyle={styles.scroll}>
+    <ScrollView style={{ backgroundColor: c.background }} contentContainerStyle={styles.scroll}
+      refreshControl={onRefresh && Platform.OS !== 'web'
+        ? <RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={[c.primary]} tintColor={c.primary} />
+        : undefined}>
       <View style={[full ? styles.full : styles.content, contentStyle]}>{children}</View>
       <Footer />
     </ScrollView>
