@@ -390,8 +390,9 @@ class ComparisonService:
                 kept.append(c)
 
         kept_all = [c for kept in per_platform.values() for c in kept]
-        for c in kept_all:
+        for c in kept_all:  # recomputed on every publish, as more marketplaces answer
             c.match.strong = c.is_source or c.match.confidence >= self._settings.strong_match_threshold
+            c.match.price_warning = None
         self._flag_too_cheap(kept_all)
 
         def tier(c: _Candidate) -> int:  # strong matches first, then possible, then low
@@ -420,9 +421,9 @@ class ComparisonService:
         limit = typical * Decimal(str(self._settings.suspicious_price_ratio))
         flagged = [c for c in candidates
                    if not c.is_source and not c.match.low_confidence and c.cost.total_myr < limit]
-        # Outliers are a minority. When many listings sit far below the median, the expensive "strong" matches are
-        # the odd ones (e.g. a power bank matched to a charger by its title), so nothing is flagged.
-        if len(flagged) > len(strong) / 3:
+        # Outliers are a minority of the strong matches. When many strong matches sit far below the median, the
+        # expensive ones are the odd ones (e.g. a power bank matched to a charger by its title), so nothing is flagged.
+        if sum(1 for c in flagged if c.match.strong) > len(strong) / 3:
             return
         for c in flagged:
             c.match.price_warning = (f"Price far below the other matches (RM{c.cost.total_myr} vs typical "

@@ -181,3 +181,19 @@ async def test_a_cluster_of_cheap_listings_is_not_flagged(settings, fx) -> None:
     ])
     assert all(r.match.price_warning is None for r in job.results)
     assert next(r for r in job.results if r.is_best_deal).listing.platform == Platform.LAZADA
+
+
+async def test_a_flag_from_an_earlier_marketplace_does_not_stick(settings, fx) -> None:
+    # The ranking is republished as each marketplace answers. After Lazada, the RM25 listing looks far too cheap
+    # next to the ~RM390 ones; once AliExpress adds three more at ~RM27, cheap is typical and the flag must go.
+    first = [listing(Platform.LAZADA, "c0", TITLE, "25.00", shipping_fee=Decimal("0")),
+             listing(Platform.LAZADA, "d0", TITLE, "390.00", shipping_fee=Decimal("0")),
+             listing(Platform.LAZADA, "d1", TITLE, "391.00", shipping_fee=Decimal("0"))]
+    later = [listing(Platform.ALIEXPRESS, f"c{i}", TITLE, f"{25 + i}.00", shipping_fee=Decimal("0")) for i in (1, 2, 3)]
+    job = await run(settings.model_copy(update={"max_results_per_platform": 3}), fx, [
+        FakeAdapter(Platform.SHOPEE, [], source=listing(Platform.SHOPEE, "100", TITLE, "380.00",
+                                                       product_url=SOURCE_URL, shipping_fee=Decimal("0"))),
+        FakeAdapter(Platform.LAZADA, first), FakeAdapter(Platform.ALIEXPRESS, later, delay=0.05),
+    ])
+    assert all(r.match.price_warning is None for r in job.results)
+    assert next(r for r in job.results if r.is_best_deal).listing.product_id == "c0"
