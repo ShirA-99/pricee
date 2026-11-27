@@ -33,3 +33,6 @@ app/.env.local
 Thumbs.db
 .vscode/
 .idea/
+
+# Report build: personal images (photo, Turnitin, Gantt) and the venv stay local
+docs/report/assets/private/

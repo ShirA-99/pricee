@@ -1,0 +1,763 @@
+{
+  "id": "1181985355a64548b7b0080595212c07",
+  "input_type": "text",
+  "state": "completed",
+  "source": {
+    "input_type": "text",
+    "title": "baseus 65w gan charger",
+    "platform": null,
+    "product_id": null,
+    "product_url": null,
+    "image_url": null,
+    "brand_model": null,
+    "specifications": {},
+    "category": "electronics",
+    "search_terms": "baseus 65w gan charger",
+    "note": "Matched against the name you typed",
+    "alternatives": []
+  },
+  "platforms": {
+    "shopee": {
+      "state": "done",
+      "result_count": 10,
+      "message": null,
+      "saved_at": null,
+      "needs_check": false
+    },
+    "lazada": {
+      "state": "done",
+      "result_count": 10,
+      "message": null,
+      "saved_at": null,
+      "needs_check": false
+    },
+    "taobao": {
+      "state": "done",
+      "result_count": 10,
+      "message": null,
+      "saved_at": null,
+      "needs_check": false
+    },
+    "aliexpress": {
+      "state": "done",
+      "result_count": 10,
+      "message": null,
+      "saved_at": null,
+      "needs_check": false
+    }
+  },
+  "results": [
+    {
+      "rank": 1,
+      "is_best_deal": true,
+      "is_source": false,
+      "listing": {
+        "platform": "shopee",
+        "product_id": "51563151361",
+        "title": "Baseus GaN5 Fast Charger 30W/ 65W USB-C PD Wall Charger Mini GaN Charger USB-C USB-A Fast Charging",
+        "product_url": "https://shopee.com.my/product/92746975/51563151361",
+        "price": "89.00",
+        "currency": "MYR",
+        "original_price": "207.00",
+        "shop_vouchers": [
+          {
+            "amount": "13.35",
+            "min_spend": "50.00",
+            "label": "9MBZ2871"
+          }
+        ],
+        "shipping_fee": null,
+        "image_url": "https://down-my.img.susercontent.com/file/my-11134207-820l8-mq495o3fb4sv45",
+        "brand_model": "Baseus",
+        "specifications": {},
+        "category": "electronics",
+        "seller": "Viewnet Flagship Store",
+        "has_variants": false,
+        "rating": null,
+        "rating_count": null,
+        "sold_count": 0,
+        "official_store": "Preferred",
+        "ships_from": "W.P. Kuala Lumpur",
+        "ships_locally": true,
+        "delivery_min_days": 2,
+        "delivery_max_days": 5,
+        "retrieved_at": "2026-11-27T16:34:23.646957Z"
+      },
+      "match": {
+        "title": 0.7247,
+        "image": null,
+        "specification": null,
+        "brand_model": null,
+        "confidence": 0.7247,
+        "low_confidence": false,
+        "strong": true,
+        "reasons": [
+          "Same power: 65 W"
+        ]
+      },
+      "landed_cost": {
+        "currency_in": "MYR",
+        "item_price_myr": "207.00",
+        "discount_myr": "118.00",
+        "voucher_myr": "13.35",
+        "after_discount_myr": "75.65",
+        "sst_rate": "0.08",
+        "sst_myr": "6.05",
+        "shipping_myr": "4.90",
+        "shipping_estimated": true,
+        "total_myr": "86.60",
+        "fx": null
+      }
+    },
+    {
+      "rank": 2,
+      "is_best_deal": false,
+      "is_source": false,
+      "listing": {
+        "platform": "shopee",
+        "product_id": "53613036314",
+        "title": "OS-Baseus GaN5 Pro Fast Charger 2C+U 65W UK  Moon White (Charger & Cable Set)",
+        "product_url": "https://shopee.com.my/product/239538362/53613036314",
+        "price": "99.00",
+        "currency": "MYR",
+        "original_price": "297.00",
+        "shop_vouchers": [
+          {
+            "amount": "6.00",
+            "min_spend": "30.00",
+            "label": "D20WFSCUA"
+          }
+        ],
+        "shipping_fee": null,
+        "image_url": "https://down-my.img.susercontent.com/file/my-11134207-820l5-mq1mr9xdmzuoa3",
+        "brand_model": null,
+        "specifications": {},
+        "category": "electronics",
+        "seller": "KYMAX",
+        "has_variants": false,
+        "rating": 5.0,
+        "rating_count": 2,
+        "sold_count": 7,
+        "official_store": "Shopee Mall",
+        "ships_from": "Selangor",
+        "ships_locally": true,
+        "delivery_min_days": 2,
+        "delivery_max_days": 5,
+        "retrieved_at": "2026-11-27T16:34:23.646905Z"
+      },
+      "match": {
+        "title": 0.79,
+        "image": null,
+        "specification": null,
+        "brand_model": null,
+        "confidence": 0.79,
+        "low_confidence": false,
+        "strong": true,
+        "reasons": [
+          "Same power: 65 W"
+        ]
+      },
+      "landed_cost": {
+        "currency_in": "MYR",
+        "item_price_myr": "297.00",
+        "discount_myr": "198.00",
+        "voucher_myr": "6.00",
+        "after_discount_myr": "93.00",
+        "sst_rate": "0.08",
+        "sst_myr": "7.44",
+        "shipping_myr": "4.90",
+        "shipping_estimated": true,
+        "total_myr": "105.34",
+        "fx": null
+      }
+    },
+    {
+      "rank": 3,
+      "is_best_deal": false,
+      "is_source": false,
+      "listing": {
+        "platform": "shopee",
+        "product_id": "26055036840",
+        "title": "Baseus 65W GaN5 Pro Fast Charger 2C+U UK PD3.0 QC4.0 For All Phone Laptop For Sumsung Huawei(65W)",
+        "product_url": "https://shopee.com.my/product/931156348/26055036840",
+        "price": "99.90",
+        "currency": "MYR",
+        "original_price": "199.00",
+        "shop_vouchers": [
+          {
+            "amount": "29.97",
+            "min_spend": "30.00",
+            "label": "TOT1COFG"
+          }
+        ],
+        "shipping_fee": null,
+        "image_url": "https://down-my.img.susercontent.com/file/cn-11134207-7r98o-llyennnkyfok8c",
+        "brand_model": "Baseus",
+        "specifications": {},
+        "category": "electronics",
+        "seller": "Baseus Official Malaysia",
+        "has_variants": false,
+        "rating": 4.94,
+        "rating_count": 2906,
+        "sold_count": 633,
+        "official_store": "Shopee Mall",
+        "ships_from": "Selangor",
+        "ships_locally": true,
+        "delivery_min_days": 2,
+        "delivery_max_days": 5,
+        "retrieved_at": "2026-11-27T16:34:23.646879Z"
+      },
+      "match": {
+        "title": 0.5793,
+        "image": null,
+        "specification": null,
+        "brand_model": null,
+        "confidence": 0.5793,
+        "low_confidence": false,
+        "strong": false,
+        "reasons": [
+          "Same power: 65 W"
+        ]
+      },
+      "landed_cost": {
+        "currency_in": "MYR",
+        "item_price_myr": "199.00",
+        "discount_myr": "99.10",
+        "voucher_myr": "29.97",
+        "after_discount_myr": "69.93",
+        "sst_rate": "0.08",
+        "sst_myr": "5.59",
+        "shipping_myr": "4.90",
+        "shipping_estimated": true,
+        "total_myr": "80.42",
+        "fx": null
+      }
+    },
+    {
+      "rank": 4,
+      "is_best_deal": false,
+      "is_source": false,
+      "listing": {
+        "platform": "aliexpress",
+        "product_id": "1005006994778584",
+        "title": "Baseus 65W GaN Charger Quick Charge Type C PD QC Charger USB Charger Portable Fast Charger For Laptop iPhone 17 16 15 14 13 Pro",
+        "product_url": "https://www.aliexpress.com/item/1005006994778584.html",
+        "price": "79.98",
+        "currency": "MYR",
+        "original_price": "187.98",
+        "shop_vouchers": [],
+        "shipping_fee": "0",
+        "image_url": "https://ae-pic-a1.aliexpress-media.com/kf/S9a5f521e820d4d178e2fbd4afb14cf35Z.jpg",
+        "brand_model": null,
+        "specifications": {},
+        "category": "electronics",
+        "seller": null,
+        "has_variants": false,
+        "rating": 4.9,
+        "rating_count": null,
+        "sold_count": 10000,
+        "official_store": null,
+        "ships_from": "Overseas",
+        "ships_locally": false,
+        "delivery_min_days": 7,
+        "delivery_max_days": 15,
+        "retrieved_at": "2026-11-27T16:34:20.621545Z"
+      },
+      "match": {
+        "title": 0.5987,
+        "image": null,
+        "specification": null,
+        "brand_model": null,
+        "confidence": 0.5987,
+        "low_confidence": false,
+        "strong": false,
+        "reasons": [
+          "Same power: 65 W"
+        ]
+      },
+      "landed_cost": {
+        "currency_in": "MYR",
+        "item_price_myr": "187.98",
+        "discount_myr": "108.00",
+        "voucher_myr": "0.00",
+        "after_discount_myr": "79.98",
+        "sst_rate": "0.08",
+        "sst_myr": "6.40",
+        "shipping_myr": "0.00",
+        "shipping_estimated": false,
+        "total_myr": "86.38",
+        "fx": null
+      }
+    },
+    {
+      "rank": 5,
+      "is_best_deal": false,
+      "is_source": false,
+      "listing": {
+        "platform": "aliexpress",
+        "product_id": "1005004992957146",
+        "title": "Baseus 65W GaN Charger Quick Charge Type C PD QC Charger USB Charger Portable Fast Charger For Laptop iPhone 17 16 15 14 13 Pro",
+        "product_url": "https://www.aliexpress.com/item/1005004992957146.html",
+        "price": "83.69",
+        "currency": "MYR",
+        "original_price": "216.80",
+        "shop_vouchers": [],
+        "shipping_fee": "0",
+        "image_url": "https://ae-pic-a1.aliexpress-media.com/kf/S9a5f521e820d4d178e2fbd4afb14cf35Z.jpg",
+        "brand_model": null,
+        "specifications": {},
+        "category": "electronics",
+        "seller": null,
+        "has_variants": false,
+        "rating": 4.9,
+        "rating_count": null,
+        "sold_count": 8000,
+        "official_store": null,
+        "ships_from": "Overseas",
+        "ships_locally": false,
+        "delivery_min_days": 7,
+        "delivery_max_days": 15,
+        "retrieved_at": "2026-11-27T16:34:20.621922Z"
+      },
+      "match": {
+        "title": 0.5987,
+        "image": null,
+        "specification": null,
+        "brand_model": null,
+        "confidence": 0.5987,
+        "low_confidence": false,
+        "strong": false,
+        "reasons": [
+          "Same power: 65 W"
+        ]
+      },
+      "landed_cost": {
+        "currency_in": "MYR",
+        "item_price_myr": "216.80",
+        "discount_myr": "133.11",
+        "voucher_myr": "0.00",
+        "after_discount_myr": "83.69",
+        "sst_rate": "0.08",
+        "sst_myr": "6.70",
+        "shipping_myr": "0.00",
+        "shipping_estimated": false,
+        "total_myr": "90.39",
+        "fx": null
+      }
+    },
+    {
+      "rank": 6,
+      "is_best_deal": false,
+      "is_source": false,
+      "listing": {
+        "platform": "aliexpress",
+        "product_id": "1005009757326705",
+        "title": "Baseus 65W USB C Charger GaN Charger Support QC PD Charge Portable Fast Charger For iPhone 17 16 15 Xiaomi Laptop Charger",
+        "product_url": "https://www.aliexpress.com/item/1005009757326705.html",
+        "price": "85.08",
+        "currency": "MYR",
+        "original_price": "212.72",
+        "shop_vouchers": [],
+        "shipping_fee": "0",
+        "image_url": "https://ae-pic-a1.aliexpress-media.com/kf/S2958395475244ce2b189ccdad9034b3cO.jpg",
+        "brand_model": null,
+        "specifications": {},
+        "category": "electronics",
+        "seller": null,
+        "has_variants": false,
+        "rating": 4.9,
+        "rating_count": null,
+        "sold_count": 2000,
+        "official_store": null,
+        "ships_from": "Overseas",
+        "ships_locally": false,
+        "delivery_min_days": 7,
+        "delivery_max_days": 15,
+        "retrieved_at": "2026-11-27T16:34:20.621821Z"
+      },
+      "match": {
+        "title": 0.608,
+        "image": null,
+        "specification": null,
+        "brand_model": null,
+        "confidence": 0.608,
+        "low_confidence": false,
+        "strong": false,
+        "reasons": [
+          "Same power: 65 W"
+        ]
+      },
+      "landed_cost": {
+        "currency_in": "MYR",
+        "item_price_myr": "212.72",
+        "discount_myr": "127.64",
+        "voucher_myr": "0.00",
+        "after_discount_myr": "85.08",
+        "sst_rate": "0.08",
+        "sst_myr": "6.81",
+        "shipping_myr": "0.00",
+        "shipping_estimated": false,
+        "total_myr": "91.89",
+        "fx": null
+      }
+    },
+    {
+      "rank": 7,
+      "is_best_deal": false,
+      "is_source": false,
+      "listing": {
+        "platform": "taobao",
+        "product_id": "728465752332",
+        "title": "Baseus 65W GaN5Pro Charger Quick Charge Type C PD USB Charger UK Plug\u6e2f\u6fb3\u7248\u6b27\u89c4\u8d85\u8584\u6c2e\u5316\u9553\u53cc\u53e3\u5145\u7535\u5668",
+        "product_url": "https://item.taobao.com/item.htm?id=728465752332",
+        "price": "143.00",
+        "currency": "CNY",
+        "original_price": null,
+        "shop_vouchers": [],
+        "shipping_fee": null,
+        "image_url": "https://g-search1.alicdn.com/img/bao/uploaded/i4/i3/1110490961/O1CN01t13hbs1IyBeQyupTk_!!1110490961.jpg",
+        "brand_model": null,
+        "specifications": {},
+        "category": "electronics",
+        "seller": "tb_\u82b1\u6837\u5e74\u534e2012",
+        "has_variants": false,
+        "rating": null,
+        "rating_count": null,
+        "sold_count": 900,
+        "official_store": null,
+        "ships_from": "China",
+        "ships_locally": false,
+        "delivery_min_days": 10,
+        "delivery_max_days": 20,
+        "retrieved_at": "2026-11-27T16:34:21.146364Z"
+      },
+      "match": {
+        "title": 0.5812,
+        "image": null,
+        "specification": null,
+        "brand_model": null,
+        "confidence": 0.5812,
+        "low_confidence": false,
+        "strong": false,
+        "reasons": [
+          "Same power: 65 W"
+        ]
+      },
+      "landed_cost": {
+        "currency_in": "CNY",
+        "item_price_myr": "87.97",
+        "discount_myr": "0.00",
+        "voucher_myr": "0.00",
+        "after_discount_myr": "87.97",
+        "sst_rate": "0.08",
+        "sst_myr": "7.04",
+        "shipping_myr": "15.69",
+        "shipping_estimated": true,
+        "total_myr": "110.70",
+        "fx": {
+          "from_currency": "CNY",
+          "to_currency": "MYR",
+          "rate": "0.615195",
+          "retrieved_at": "2026-11-27T00:02:31Z",
+          "is_stale": false
+        }
+      }
+    },
+    {
+      "rank": 8,
+      "is_best_deal": false,
+      "is_source": false,
+      "listing": {
+        "platform": "lazada",
+        "product_id": "3648921240",
+        "title": "Baseus Original 65W GaN Charger Dual Port QC 3.0 PD3.0 Type C PD USB Charger Fast Charger For iP Xiaomi Samsung Charger",
+        "product_url": "https://www.lazada.com.my/products/pdp-i3648921240-s20668288911.html",
+        "price": "99.90",
+        "currency": "MYR",
+        "original_price": "199.80",
+        "shop_vouchers": [],
+        "shipping_fee": null,
+        "image_url": "https://my-live-01.slatic.net/p/f5bfd79054313e8fde8ff49a01bcedcb.jpg",
+        "brand_model": null,
+        "specifications": {},
+        "category": "electronics",
+        "seller": "Fatcat online shop",
+        "has_variants": false,
+        "rating": null,
+        "rating_count": null,
+        "sold_count": null,
+        "official_store": null,
+        "ships_from": "Wp Kuala Lumpur",
+        "ships_locally": true,
+        "delivery_min_days": 2,
+        "delivery_max_days": 5,
+        "retrieved_at": "2026-11-27T16:34:19.775374Z"
+      },
+      "match": {
+        "title": 0.6522,
+        "image": null,
+        "specification": null,
+        "brand_model": null,
+        "confidence": 0.6522,
+        "low_confidence": false,
+        "strong": false,
+        "reasons": [
+          "Same power: 65 W"
+        ]
+      },
+      "landed_cost": {
+        "currency_in": "MYR",
+        "item_price_myr": "199.80",
+        "discount_myr": "99.90",
+        "voucher_myr": "0.00",
+        "after_discount_myr": "99.90",
+        "sst_rate": "0.08",
+        "sst_myr": "7.99",
+        "shipping_myr": "4.90",
+        "shipping_estimated": true,
+        "total_myr": "112.79",
+        "fx": null
+      }
+    },
+    {
+      "rank": 9,
+      "is_best_deal": false,
+      "is_source": false,
+      "listing": {
+        "platform": "lazada",
+        "product_id": "14964441083",
+        "title": "BASEUS | Baseus 65W GaN Charger Quick Charge Type C PD QC Charger USB Charger Portable Fast Charger For Laptop iPhone 17 16 15 14 13 Pro",
+        "product_url": "https://www.lazada.com.my/products/pdp-i14964441083-s128491928743.html",
+        "price": "131.00",
+        "currency": "MYR",
+        "original_price": "196.51",
+        "shop_vouchers": [],
+        "shipping_fee": null,
+        "image_url": "https://filebroker-cdn.lazada.com.my/kf/S879f8f3224d647e8bc133d5485c61cc4E.jpg",
+        "brand_model": "BASEUS",
+        "specifications": {},
+        "category": "electronics",
+        "seller": " Prime Supply_Play Life",
+        "has_variants": false,
+        "rating": 5.0,
+        "rating_count": 287,
+        "sold_count": null,
+        "official_store": "LazMall",
+        "ships_from": "China",
+        "ships_locally": false,
+        "delivery_min_days": 7,
+        "delivery_max_days": 14,
+        "retrieved_at": "2026-11-27T16:34:19.775089Z"
+      },
+      "match": {
+        "title": 0.6253,
+        "image": null,
+        "specification": null,
+        "brand_model": null,
+        "confidence": 0.6253,
+        "low_confidence": false,
+        "strong": false,
+        "reasons": [
+          "Same power: 65 W"
+        ]
+      },
+      "landed_cost": {
+        "currency_in": "MYR",
+        "item_price_myr": "196.51",
+        "discount_myr": "65.51",
+        "voucher_myr": "0.00",
+        "after_discount_myr": "131.00",
+        "sst_rate": "0.08",
+        "sst_myr": "10.48",
+        "shipping_myr": "4.90",
+        "shipping_estimated": true,
+        "total_myr": "146.38",
+        "fx": null
+      }
+    },
+    {
+      "rank": 10,
+      "is_best_deal": false,
+      "is_source": false,
+      "listing": {
+        "platform": "lazada",
+        "product_id": "14898170564",
+        "title": "BASEUS | Baseus 65W/100W GaN Charger Desktop Laptop Fast Charger 4 in 1 Adapter For iPhone 15 14 13 Pro Max Phone Charger Xiaomi Samsung",
+        "product_url": "https://www.lazada.com.my/products/pdp-i14898170564-s128219850317.html",
+        "price": "142.95",
+        "currency": "MYR",
+        "original_price": "214.42",
+        "shop_vouchers": [],
+        "shipping_fee": null,
+        "image_url": "https://filebroker-cdn.lazada.com.my/kf/S4643964768464edaa7f0247b30f4e972X.jpg",
+        "brand_model": "BASEUS",
+        "specifications": {},
+        "category": "electronics",
+        "seller": " Prime Supply_Play Life",
+        "has_variants": false,
+        "rating": 5.0,
+        "rating_count": 893,
+        "sold_count": 52,
+        "official_store": "LazMall",
+        "ships_from": "China",
+        "ships_locally": false,
+        "delivery_min_days": 7,
+        "delivery_max_days": 14,
+        "retrieved_at": "2026-11-27T16:34:19.775248Z"
+      },
+      "match": {
+        "title": 0.6327,
+        "image": null,
+        "specification": null,
+        "brand_model": null,
+        "confidence": 0.6327,
+        "low_confidence": false,
+        "strong": false,
+        "reasons": [
+          "Same power: 65 W"
+        ]
+      },
+      "landed_cost": {
+        "currency_in": "MYR",
+        "item_price_myr": "214.42",
+        "discount_myr": "71.47",
+        "voucher_myr": "0.00",
+        "after_discount_myr": "142.95",
+        "sst_rate": "0.08",
+        "sst_myr": "11.44",
+        "shipping_myr": "4.90",
+        "shipping_estimated": true,
+        "total_myr": "159.29",
+        "fx": null
+      }
+    },
+    {
+      "rank": 11,
+      "is_best_deal": false,
+      "is_source": false,
+      "listing": {
+        "platform": "taobao",
+        "product_id": "999736666953",
+        "title": "\u500d\u601d100W\u5feb\u5145EU\u6b27\u89c4\u6c2e\u5316\u9553GaN\u684c\u9762\u63d2\u7ebf\u677f\u5145\u7535\u5668\u9002\u7528\u534e\u4e3a\u4e09\u661f\u82f9\u679c\u624b\u673a\u7b14\u8bb0\u672c65W\u5145\u7535\u5934iPad\u95ea\u5145MacBook\u6392\u63d2",
+        "product_url": "https://item.taobao.com/item.htm?id=999736666953",
+        "price": "199.00",
+        "currency": "CNY",
+        "original_price": null,
+        "shop_vouchers": [],
+        "shipping_fee": null,
+        "image_url": "https://g-search3.alicdn.com/img/bao/uploaded/i4/i4/2040125926/O1CN01T0aIad1teAC91jmzr_!!2040125926.jpg",
+        "brand_model": null,
+        "specifications": {},
+        "category": "electronics",
+        "seller": "\u8c22819845",
+        "has_variants": false,
+        "rating": null,
+        "rating_count": null,
+        "sold_count": 47,
+        "official_store": null,
+        "ships_from": "China",
+        "ships_locally": false,
+        "delivery_min_days": 10,
+        "delivery_max_days": 20,
+        "retrieved_at": "2026-11-27T16:34:21.146502Z"
+      },
+      "match": {
+        "title": 0.4392,
+        "image": null,
+        "specification": null,
+        "brand_model": null,
+        "confidence": 0.4392,
+        "low_confidence": true,
+        "strong": false,
+        "reasons": [
+          "Same power: 65 W"
+        ]
+      },
+      "landed_cost": {
+        "currency_in": "CNY",
+        "item_price_myr": "122.42",
+        "discount_myr": "0.00",
+        "voucher_myr": "0.00",
+        "after_discount_myr": "122.42",
+        "sst_rate": "0.08",
+        "sst_myr": "9.79",
+        "shipping_myr": "15.69",
+        "shipping_estimated": true,
+        "total_myr": "147.90",
+        "fx": {
+          "from_currency": "CNY",
+          "to_currency": "MYR",
+          "rate": "0.615195",
+          "retrieved_at": "2026-11-27T00:02:31Z",
+          "is_stale": false
+        }
+      }
+    },
+    {
+      "rank": 12,
+      "is_best_deal": false,
+      "is_source": false,
+      "listing": {
+        "platform": "taobao",
+        "product_id": "606838070129",
+        "title": "\u500d\u601d65W\u6c2e\u5316\u9553\u5145\u7535\u5668\u4e94\u4ee3\u8d85\u7ea7\u5feb\u5145\u5145\u7535\u5934\u5957\u88c5Gan5\u9002\u7528\u4e8e\u82f9\u679c18pd20W\u534e\u4e3a\u5c0f\u7c73Air\u95ea\u5145macbook\u7b14\u8bb0\u672c\u7535\u8111\u7535\u6e90\u7ebf",
+        "product_url": "https://item.taobao.com/item.htm?id=606838070129",
+        "price": "228.00",
+        "currency": "CNY",
+        "original_price": null,
+        "shop_vouchers": [],
+        "shipping_fee": null,
+        "image_url": "https://g-search3.alicdn.com/img/bao/uploaded/i4/i4/653258833/O1CN01vN1F5M2F7ZbgMalHa_!!4611686018427383889-0-item_pic.jpg",
+        "brand_model": null,
+        "specifications": {},
+        "category": "electronics",
+        "seller": "\u5353\u9009\u6570\u7801\u4e13\u8425\u5e97",
+        "has_variants": false,
+        "rating": null,
+        "rating_count": null,
+        "sold_count": 100,
+        "official_store": "Tmall",
+        "ships_from": "China",
+        "ships_locally": false,
+        "delivery_min_days": 10,
+        "delivery_max_days": 20,
+        "retrieved_at": "2026-11-27T16:34:21.146561Z"
+      },
+      "match": {
+        "title": 0.4288,
+        "image": null,
+        "specification": null,
+        "brand_model": null,
+        "confidence": 0.4288,
+        "low_confidence": true,
+        "strong": false,
+        "reasons": [
+          "Same power: 65 W"
+        ]
+      },
+      "landed_cost": {
+        "currency_in": "CNY",
+        "item_price_myr": "140.26",
+        "discount_myr": "0.00",
+        "voucher_myr": "0.00",
+        "after_discount_myr": "140.26",
+        "sst_rate": "0.08",
+        "sst_myr": "11.22",
+        "shipping_myr": "15.69",
+        "shipping_estimated": true,
+        "total_myr": "167.17",
+        "fx": {
+          "from_currency": "CNY",
+          "to_currency": "MYR",
+          "rate": "0.615195",
+          "retrieved_at": "2026-11-27T00:02:31Z",
+          "is_stale": false
+        }
+      }
+    }
+  ],
+  "warnings": [],
+  "error": null,
+  "created_at": "2026-11-27T16:34:18.822519Z",
+  "completed_at": "2026-11-27T16:34:25.291921Z"
+}

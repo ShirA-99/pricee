@@ -1,0 +1,42 @@
+# Minimal fixes to Chapters 1-3 as carried over from Doc I and Doc II (decision: keep them as written and fix only
+# clear errors). Each fix must match exactly `count` times (default 1), or the build stops.
+
+doc1:
+  # Figure/table numbering in the Doc II convention (chapter.number); also makes "Table 2.1" in 2.5 point at a table
+  - { old: "Figure 1: Four-Phase", new: "Figure 1.1: Four-Phase" }
+  - { old: "Figure 2: Gantt Chart", new: "Figure 1.2: Gantt Chart" }
+  - { old: "Figure 3:  Mind Map", new: "Figure 2.1: Mind Map" }
+  - { old: "Figure 4:  Google Shopping", new: "Figure 2.2: Google Shopping" }
+  - { old: "Figure 5:  iPrice Malaysia", new: "Figure 2.3: iPrice Malaysia" }
+  - { old: "Figure 6: ShopBack Malaysia,  cashback", new: "Figure 2.4: ShopBack Malaysia, cashback" }
+  - { old: "Table 1: Comparative analysis", new: "Table 2.1: Comparative analysis" }
+  - { old: "Table 1 shows that", new: "Table 2.1 shows that" }
+  # Project name typo
+  - { old: "literature on the Price system", new: "literature on the Pricee system" }
+  - { old: "for developing the Price system", new: "for developing the Pricee system" }
+  # Citations: missing author, citation not in the reference list, Harvard form, same-author-same-year letter
+  - { old: "feedback (2016)", new: "feedback (Sommerville, 2016)" }
+  - { old: "FastAPI (Lavezzoli, 2021)", new: "FastAPI (Ramírez, 2024)" }
+  - { old: "according to Statistics Department of Malaysia 2022", new: "according to the Department of Statistics Malaysia (2023)" }
+  - { old: "(Shopee, 2024; Lazada, 2024)", new: "(Shopee, 2024; Lazada, 2024c)" }
+  # Factual slips that contradict the rest of the chapter (four weighted components: 40/30/20/10; ViT-B/32)
+  - { old: "all-MiniLM-L6-v2.), CLIP ViT-32 model", new: "all-MiniLM-L6-v2), CLIP ViT-B/32 model" }
+  - { old: "(40 for image less than 30 for title and 20 for characteristics of the product)", new: "(40% for image, 30% for title, 20% for specifications and 10% for brand/model)" }
+  - { old: "weighing the three components equally as follows", new: "weighting the four components as follows" }
+  - { old: "and 10% brand/model identifier", new: "and 10% brand/model identifier." }
+  - { old: "online shoppers belong to this age category", new: "online shoppers are aged 18 to 40" }
+
+doc2:
+  - { old: "JPEG, PNG or WebP jpeg format", new: "JPEG, PNG or WebP format" }
+  # Same-author-same-year citations must carry the letter used in the reference list
+  - { old: "(Shopee, 2026)", new: "(Shopee, 2026a)" }
+  - { old: "(TikTok Shop, 2026)", new: "(TikTok Shop, 2026a)" }
+  # FR-06's requirement cell repeated its acceptance condition
+  - { old: "for each candidate listing. The four component scores and the configured weights are stored by each candidate.", new: "for each candidate listing." }
+
+doc2_appendices:
+  - { old: "APPENDIX A: PRICEE USER SURVEY QUESTIONNAIRE", new: "APPENDIX B: PRICEE USER SURVEY QUESTIONNAIRE" }
+  - { old: "APPENDIX B: TECHNICAL-FEASIBILITY EVIDENCE MATRIX", new: "APPENDIX C: TECHNICAL-FEASIBILITY EVIDENCE MATRIX" }
+  - { old: "B.1 PLATFORM CONNECTOR VERIFICATION CHECKLIST", new: "C.1 PLATFORM CONNECTOR VERIFICATION CHECKLIST" }
+  - { old: "B.2 FEASIBILITY OUTCOME", new: "C.2 FEASIBILITY OUTCOME" }
+  - { old: "Table B.1:", new: "Table C.1:" }

@@ -1,0 +1,35 @@
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial", "fontSize": "15px", "primaryColor": "#ffffff", "primaryBorderColor": "#000000", "primaryTextColor": "#000000", "lineColor": "#000000", "actorBkg": "#ffffff", "actorBorder": "#000000", "noteBkgColor": "#f7f7f7", "noteBorderColor": "#000000"}}}%%
+sequenceDiagram
+    autonumber
+    actor S as Shopper
+    participant UI as Expo app
+    participant API as FastAPI routes
+    participant J as JobStore
+    participant C as ComparisonService
+    participant A as Cached + Governed adapters (x4)
+    participant M as MlMatcher
+    participant L as LandedCostEngine
+
+    S->>UI: Paste a Shopee/Lazada link (or type a name, or add a photo)
+    UI->>API: POST /api/compare/link {url}
+    API->>API: resolve_source_url (allow-list, short links)
+    API->>J: create job, start background task
+    API-->>UI: 202 {job_id}
+    loop every 1 s until completed or failed
+        UI->>API: GET /api/compare/{job_id}
+        API-->>UI: job state, platform progress, ranked results so far
+    end
+    J->>C: compare_link(job, parsed)
+    C->>A: get_product(source) [priority 0, 15 s]
+    A-->>C: source listing (or saved copy)
+    par Shopee, Lazada, Taobao, AliExpress (20 s each)
+        C->>A: search(terms)
+        A-->>C: listings, saved results, or check/timeout
+        C->>M: score_many(source, listings)
+        M-->>C: MatchScore + reasons
+        C->>L: calculate(listing)
+        L-->>C: LandedCost (FX, shipping, SST)
+        C->>C: _publish: dedupe, top 3 per platform, rank by tier then total
+    end
+    C->>J: state = completed
+    UI-->>S: Best deal (strong match only), cost breakdown, warnings

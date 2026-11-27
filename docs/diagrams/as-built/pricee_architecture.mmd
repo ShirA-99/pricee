@@ -1,0 +1,45 @@
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial", "fontSize": "15px", "primaryColor": "#ffffff", "primaryBorderColor": "#000000", "primaryTextColor": "#000000", "lineColor": "#000000", "clusterBkg": "#f7f7f7", "clusterBorder": "#000000"}}}%%
+flowchart TB
+    subgraph CLIENT["Client: Expo app (one TypeScript codebase)"]
+        direction TB
+        WEB["Web app<br/>(exported, served by the backend)"]
+        AND["Android APK<br/>(EAS build + EAS Update)"]
+        DEV["On-device storage<br/>Recent searches · Watchlist · My vouchers"]
+    end
+
+    TUNNEL["Cloudflare quick tunnel<br/>X-Pricee-Key access key"]
+
+    subgraph BACKEND["Backend: FastAPI on the developer PC"]
+        direction TB
+        API["REST API<br/>POST /api/compare/{link,text,image,image-url,product}<br/>GET /api/compare/{job_id}"]
+        JOBS["JobStore<br/>async background jobs, 1 h TTL"]
+        CMP["ComparisonService<br/>parallel search · match · cost · dedupe · rank"]
+        VIS["VisualSearch<br/>Cloud Vision → FAISS → CLIP zero-shot"]
+        MATCH["MlMatcher<br/>CLIP ViT-B/32 · MiniLM · opus-mt-zh-en<br/>40/30/20/10 + model-code and size rules"]
+        COST["LandedCostEngine<br/>FX · shipping rules · SST 8% · vouchers"]
+        subgraph RET["Retrieval layer (one chain per marketplace)"]
+            direction TB
+            CACHE["CachedAdapter<br/>fresh 1 h · saved 24 h"]
+            GOV["GovernedAdapter<br/>pacing · hourly budget · check cool-down"]
+            ADP["Shopee · Lazada · Taobao · AliExpress<br/>PlatformAdapter connectors"]
+        end
+        CHK["CheckWatcher"]
+    end
+
+    CHROME["Pricee Chrome<br/>(logged-in profile, CDP :9222)<br/>patchright driver"]
+    MKT["Marketplaces<br/>shopee.com.my · lazada.com.my<br/>s.taobao.com · aliexpress.com"]
+    FX["ExchangeRate-API<br/>open.er-api.com"]
+    GCV["Google Cloud Vision<br/>Web Detection"]
+
+    WEB --> API
+    AND --> TUNNEL --> API
+    AND --- DEV
+    WEB --- DEV
+    API --> JOBS --> CMP
+    CMP --> VIS
+    CMP --> CACHE --> GOV --> ADP --> CHROME --> MKT
+    CMP --> MATCH
+    CMP --> COST --> FX
+    VIS --> GCV
+    CHK --> GOV
+    CHK --> CHROME

@@ -1,0 +1,147 @@
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial", "fontSize": "15px", "primaryColor": "#ffffff", "primaryBorderColor": "#000000", "primaryTextColor": "#000000", "lineColor": "#000000"}}}%%
+classDiagram
+    direction TB
+
+    class ComparisonJob {
+        <<entity>>
+        +String id
+        +InputType input_type
+        +JobState state
+        +SourceProduct source
+        +Map~Platform,PlatformStatus~ platforms
+        +RankedResult[] results
+        +String[] warnings
+    }
+    class SourceProduct {
+        <<entity>>
+        +InputType input_type
+        +String title
+        +String brand_model
+        +String category
+        +String search_terms
+        +String[] alternatives
+    }
+    class ProductListing {
+        <<entity>>
+        +Platform platform
+        +String product_id
+        +String title
+        +Decimal price
+        +Decimal original_price
+        +Currency currency
+        +Decimal shipping_fee
+        +ShopVoucher[] shop_vouchers
+        +Float rating
+        +Int sold_count
+        +Int delivery_max_days
+        +String official_store
+        +String ships_from
+    }
+    class ShopVoucher {
+        +Decimal amount
+        +Decimal min_spend
+    }
+    class MatchScore {
+        +Float title
+        +Float image
+        +Float specification
+        +Float brand_model
+        +Float confidence
+        +Boolean strong
+        +Boolean low_confidence
+        +String[] reasons
+    }
+    class LandedCost {
+        +Decimal item_price_myr
+        +Decimal discount_myr
+        +Decimal voucher_myr
+        +Decimal after_discount_myr
+        +Decimal sst_myr
+        +Decimal shipping_myr
+        +Boolean shipping_estimated
+        +Decimal total_myr
+    }
+    class CurrencyRate {
+        +Currency from_currency
+        +Decimal rate
+        +DateTime retrieved_at
+        +Boolean is_stale
+    }
+    class RankedResult {
+        +Int rank
+        +Boolean is_best_deal
+        +Boolean is_source
+    }
+    class ComparisonService {
+        <<control>>
+        +compare_link(job, url)
+        +compare_text(job, query)
+        +compare_image(job, bytes, name)
+        -_search_all()
+        -_publish()
+    }
+    class PlatformAdapter {
+        <<interface>>
+        +search(SearchQuery) ProductListing[]
+        +get_product(ParsedSourceUrl) ProductListing
+    }
+    class CachedAdapter {
+        <<decorator>>
+    }
+    class GovernedAdapter {
+        <<decorator>>
+        +probe() Boolean
+    }
+    class PlatformGovernor {
+        +slot(priority)
+        +report_check(reason)
+        +resume()
+    }
+    class ShopeeAdapter
+    class LazadaAdapter
+    class TaobaoAdapter
+    class AliExpressAdapter
+    class Matcher {
+        <<interface>>
+        +score_many(source, listings, image) MatchScore[]
+    }
+    class MlMatcher
+    class BasicMatcher
+    class LandedCostEngine {
+        +calculate(listing) LandedCost
+    }
+    class FxService {
+        +to_myr(currency) CurrencyRate
+    }
+    class ShippingRules {
+        +estimate_myr(platform, category, cny) Decimal
+    }
+    class VisualSearch {
+        +describe(image, name) SourceProduct
+    }
+
+    ComparisonJob "1" *-- "0..1" SourceProduct
+    ComparisonJob "1" *-- "*" RankedResult
+    RankedResult "1" o-- "1" ProductListing
+    RankedResult "1" *-- "1" MatchScore
+    RankedResult "1" *-- "1" LandedCost
+    LandedCost "1" o-- "0..1" CurrencyRate
+    ProductListing "1" *-- "*" ShopVoucher
+    ComparisonService --> ComparisonJob : updates
+    ComparisonService --> PlatformAdapter : searches 4 in parallel
+    ComparisonService --> Matcher
+    ComparisonService --> LandedCostEngine
+    ComparisonService --> VisualSearch
+    PlatformAdapter <|.. CachedAdapter
+    PlatformAdapter <|.. GovernedAdapter
+    PlatformAdapter <|.. ShopeeAdapter
+    PlatformAdapter <|.. LazadaAdapter
+    PlatformAdapter <|.. TaobaoAdapter
+    PlatformAdapter <|.. AliExpressAdapter
+    CachedAdapter o-- GovernedAdapter : wraps
+    GovernedAdapter o-- PlatformAdapter : wraps connector
+    GovernedAdapter --> PlatformGovernor
+    Matcher <|.. MlMatcher
+    Matcher <|.. BasicMatcher
+    LandedCostEngine --> FxService
+    LandedCostEngine --> ShippingRules
