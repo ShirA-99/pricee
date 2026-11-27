@@ -4,11 +4,12 @@ import { StyleSheet, Text, View } from 'react-native';
 import type { Advice } from '@/api/types';
 import { Skeleton } from '@/components/motion';
 import { useColors } from '@/theme';
+import { t } from '@/i18n';
 
 export function sourceLabel(source: string): string {
-  return source === 'claude' ? 'AI summary by Claude'
-    : source === 'local' ? 'AI summary by Qwen, on the Pricee server'
-      : 'Summary from Pricee\'s rules';
+  return source === 'claude' ? t('AI summary by Claude')
+    : source === 'local' ? t('AI summary by Qwen, on the Pricee server')
+      : t('Summary from Pricee\'s rules');
 }
 
 /** Which listing to buy and why: worked out by Pricee's rules, optionally reworded by an AI writer. */
@@ -17,10 +18,10 @@ export function BuyingAdvice({ advice, pending }: { advice: Advice | null | unde
   if (!advice && !pending) return null;
   return (
     <View style={[styles.card, { backgroundColor: c.surface, borderColor: c.border }]}
-      accessibilityRole="summary" accessibilityLabel="Buying advice">
+      accessibilityRole="summary" accessibilityLabel={t('Buying advice')}>
       <View style={styles.head}>
         <Ionicons name="sparkles" size={16} color={c.primary} aria-hidden />
-        <Text style={[styles.title, { color: c.text }]}>Buying advice</Text>
+        <Text style={[styles.title, { color: c.text }]}>{t('Buying advice')}</Text>
       </View>
       {advice ? (
         <>
@@ -32,12 +33,12 @@ export function BuyingAdvice({ advice, pending }: { advice: Advice | null | unde
             </View>
           ))}
           <Text style={[styles.source, { color: c.textMuted }]}>
-            {sourceLabel(advice.source)}{pending ? ' · AI wording on its way…' : ''}
+            {sourceLabel(advice.source)}{pending ? ` · ${t('AI wording on its way…')}` : ''}
           </Text>
         </>
       ) : (
         <View style={styles.pending}>
-          <Text style={[styles.text, { color: c.textMuted }]}>Reading reviews and writing advice…</Text>
+          <Text style={[styles.text, { color: c.textMuted }]}>{t('Reading reviews and writing advice…')}</Text>
           <Skeleton style={styles.line} />
           <Skeleton style={[styles.line, { width: '70%' }]} />
         </View>

@@ -12,6 +12,7 @@ import { FAQ } from '@/lib/faq';
 import { PLATFORM_ORDER, type PlatformInfo } from '@/lib/platforms';
 import { useHealth } from '@/lib/useHealth';
 import { fillHeight, radius, space, useColors } from '@/theme';
+import { t } from '@/i18n';
 
 const SOURCES: Record<PlatformInfo['id'], string> = {
   shopee: 'Links and search. Read live from Shopee\'s own product and search data, through Pricee\'s signed-in browser.',
@@ -38,84 +39,77 @@ export default function AboutScreen() {
     <Page>
       <FadeInUp>
         <View style={[styles.band, { backgroundColor: c.forest }]}>
-          <Tag tone="success" icon="sparkles" label="HOW IT WORKS" />
-          <Text role="heading" style={styles.bandTitle}>What you see is what you pay.</Text>
+          <Tag tone="success" icon="sparkles" label={t('HOW IT WORKS')} />
+          <Text role="heading" style={styles.bandTitle}>{t('What you see is what you pay.')}</Text>
           <Text style={styles.bandText}>
-            Pricee finds the same product on Shopee, Lazada, Taobao and AliExpress and ranks it by the true total in
-            ringgit: not just the price tag.
+            {t('Pricee finds the same product on Shopee, Lazada, TikTok Shop, Taobao and AliExpress and ranks it by the true total in ringgit: not just the price tag.')}
           </Text>
         </View>
       </FadeInUp>
 
       <Grid minItemWidth={220} maxColumns={4}>
-        <StepCard step={1} icon="link" title="Start with a link or photo"
-          text="A product name, a Shopee, Lazada or TikTok Shop link, or a photo. Photos are identified for you." />
-        <StepCard step={2} icon="globe-outline" title="Search five marketplaces"
-          text="Live prices from every platform at once; results appear as each one answers." />
-        <StepCard step={3} icon="sparkles" title="Match the same product"
-          text="AI compares photos, titles, specifications and model codes." />
-        <StepCard step={4} icon="wallet" title="Rank by true total"
-          text="Item, discounts, vouchers, shipping, SST and currency, all in ringgit." />
+        <StepCard step={1} icon="link" title={t('Start with a link or photo')}
+          text={t('A product name, a Shopee, Lazada or TikTok Shop link, or a photo. Photos are identified for you.')} />
+        <StepCard step={2} icon="globe-outline" title={t('Search five marketplaces')}
+          text={t('Live prices from every platform at once; results appear as each one answers.')} />
+        <StepCard step={3} icon="sparkles" title={t('Match the same product')}
+          text={t('AI compares photos, titles, specifications and model codes.')} />
+        <StepCard step={4} icon="wallet" title={t('Rank by true total')}
+          text={t('Item, discounts, vouchers, shipping, SST and currency, all in ringgit.')} />
       </Grid>
 
-      <Section icon="calculator-outline" title="The true total">
+      <Section icon="calculator-outline" title={t('The true total')}>
         <Text style={[styles.body, { color: c.textMuted }]}>
-          True total = item price − public discount − shop voucher + SST (8%) + shipping. Foreign prices are converted
-          to ringgit at a live exchange rate, shown with the time it was updated. Shipping shown by the seller is used
-          as is; otherwise it is estimated from courier and forwarder rate tables and marked &quot;estimated&quot;.
+          {t('True total = item price − public discount − shop voucher + SST (8%) + shipping. Foreign prices are converted to ringgit at a live exchange rate, shown with the time it was updated. Shipping shown by the seller is used as is; otherwise it is estimated from courier and forwarder rate tables and marked "estimated".')}
         </Text>
         <View style={[styles.worked, { borderColor: c.border }]}>
-          <Text style={[styles.workedTitle, { color: c.text }]}>Example: a Taobao listing</Text>
+          <Text style={[styles.workedTitle, { color: c.text }]}>{t('Example: a Taobao listing')}</Text>
           {WORKED.map(([label, value, total]) => (
             <View key={label} style={[styles.workedRow, total && { borderTopWidth: 1, borderColor: c.border, paddingTop: space.sm }]}>
-              <Text style={[styles.workedLabel, { color: total ? c.text : c.textMuted }, total && styles.bold]}>{label}</Text>
+              <Text style={[styles.workedLabel, { color: total ? c.text : c.textMuted }, total && styles.bold]}>{t(label)}</Text>
               <Text style={[styles.workedValue, { color: total ? c.success : c.text }, total && styles.bold]}>{value}</Text>
             </View>
           ))}
         </View>
       </Section>
 
-      <Section icon="git-compare-outline" title="Match strength">
+      <Section icon="git-compare-outline" title={t('Match strength')}>
         <Grid minItemWidth={220} maxColumns={3}>
-          <Tier tone="success" label="Strong match" text="Same product, or the same model code (e.g. A1688). Only strong matches can be the Best deal." />
-          <Tier tone="warning" label="Possible match" text="Looks similar. Shown so you can check it is the same model before buying." />
-          <Tier tone="neutral" label="Low match" text="Probably a different product, such as a different size or model; ranked last." />
+          <Tier tone="success" label={t('Strong match')} text={t('Same product, or the same model code (e.g. A1688). Only strong matches can be the Best deal.')} />
+          <Tier tone="warning" label={t('Possible match')} text={t('Looks similar. Shown so you can check it is the same model before buying.')} />
+          <Tier tone="neutral" label={t('Low match')} text={t('Probably a different product, such as a different size or model; ranked last.')} />
         </Grid>
         <Text style={[styles.body, { color: c.textMuted }]}>
-          Accuracy, measured on 173 product pairs labelled by hand and cross-validated: precision 0.73, recall 0.75,
-          F1 0.74. Different sizes or model codes (10,000 vs 20,000 mAh, A1688 vs A1685) are never treated as the same
-          product.
+          {t('Accuracy, measured on 173 product pairs labelled by hand and cross-validated: precision 0.73, recall 0.75, F1 0.74. Different sizes or model codes (10,000 vs 20,000 mAh, A1688 vs A1685) are never treated as the same product.')}
         </Text>
       </Section>
 
-      <Section icon="storefront-outline" title="Where prices come from">
+      <Section icon="storefront-outline" title={t('Where prices come from')}>
         {PLATFORM_ORDER.map((p) => {
           const s = health?.platforms?.[p];
           return (
             <View key={p} style={[styles.sourceRow, { borderColor: c.border }]}>
               <View style={styles.sourceLogo}><PlatformLogo platform={p} size={18} /></View>
-              <Text style={[styles.sourceText, { color: c.textMuted }]}>{SOURCES[p]}</Text>
-              {s && <Tag tone={s.connected ? 'success' : 'neutral'} label={s.connected ? 'Connected' : 'Not connected'} />}
+              <Text style={[styles.sourceText, { color: c.textMuted }]}>{t(SOURCES[p])}</Text>
+              {s && <Tag tone={s.connected ? 'success' : 'neutral'} label={s.connected ? t('Connected') : t('Not connected')} />}
             </View>
           );
         })}
         <Text style={[styles.body, { color: c.textMuted }]}>
-          Each platform&apos;s results are reused for up to an hour so repeat searches are fast; &quot;Refresh
-          prices&quot; fetches them again.
+          {t('Each platform\'s results are reused for up to an hour so repeat searches are fast; "Refresh prices" fetches them again.')}
         </Text>
       </Section>
 
-      <Section icon="camera-outline" title="Photo search and privacy">
+      <Section icon="camera-outline" title={t('Photo search and privacy')}>
         <Text style={[styles.body, { color: c.textMuted }]}>
           {health?.photo_identifier === 'google'
-            ? 'Your photo is identified with Google Cloud Vision (the technology behind Google Lens). '
-            : 'Your photo is identified with Pricee\'s image index and the CLIP model. '}
-          Every listing found is then compared with your photo by CLIP. The photo is used for that one search only: it
-          is not stored by Pricee, and no account is needed. Recent searches stay on your device.
+            ? t('Your photo is identified with Google Cloud Vision (the technology behind Google Lens).')
+            : t('Your photo is identified with Pricee\'s image index and the CLIP model.')}
+          {' '}{t('Every listing found is then compared with your photo by CLIP. The photo is used for that one search only: it is not stored by Pricee, and no account is needed. Recent searches stay on your device.')}
         </Text>
       </Section>
 
-      <Section icon="alert-circle-outline" title="Limitations">
+      <Section icon="alert-circle-outline" title={t('Limitations')}>
         {[
           'Marketplaces sometimes ask for a verification check; that platform is then skipped and the others still compared.',
           'Vouchers in your own account are not visible to Pricee; add them under "My vouchers".',
@@ -123,16 +117,16 @@ export default function AboutScreen() {
         ].map((text) => (
           <View key={text} style={styles.bullet}>
             <Ionicons name="ellipse" size={6} color={c.primary} style={styles.bulletDot} aria-hidden />
-            <Text style={[styles.body, styles.flex, { color: c.textMuted }]}>{text}</Text>
+            <Text style={[styles.body, styles.flex, { color: c.textMuted }]}>{t(text)}</Text>
           </View>
         ))}
       </Section>
 
       <View style={styles.faq}>
-        <SectionTitle>Frequently asked questions</SectionTitle>
+        <SectionTitle>{t('Frequently asked questions')}</SectionTitle>
         {FAQ.map((item) => (
-          <Accordion key={item.q} title={item.q}>
-            <Text style={[styles.body, { color: c.textMuted }]}>{item.a}</Text>
+          <Accordion key={item.q} title={t(item.q)}>
+            <Text style={[styles.body, { color: c.textMuted }]}>{t(item.a)}</Text>
           </Accordion>
         ))}
       </View>

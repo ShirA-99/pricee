@@ -12,6 +12,7 @@ import { MatchBadge } from './MatchBadge';
 import { CountUp, Pulse } from './motion';
 import { PlatformLogo } from './PlatformLogo';
 import { Button, Tag } from './ui';
+import { t } from '@/i18n';
 
 /** The cheapest *strong* match, with the saving against the shopper's link. Cheaper possible matches are pointed
  * out, never headlined. The total counts up and the card pulses when a better deal arrives. */
@@ -37,10 +38,10 @@ export function BestDealCard({ best, source, cheaperPossible, searching }: {
       <View style={[styles.card, { backgroundColor: c.surface, borderColor: c.border }, shadow(c)]}>
         <View style={styles.heading}>
           <Ionicons name="trophy-outline" size={20} color={c.textMuted} />
-          <Text style={[styles.headingText, { color: c.text }]}>Best deal</Text>
+          <Text style={[styles.headingText, { color: c.text }]}>{t('Best deal')}</Text>
         </View>
         <Text style={{ color: c.textMuted }}>
-          {searching ? 'Looking for the lowest true total…' : 'No strong match was found, so nothing is recommended.'}
+          {searching ? t('Looking for the lowest true total…') : t('No strong match was found, so nothing is recommended.')}
         </Text>
         {checkBelow}
       </View>
@@ -56,8 +57,8 @@ export function BestDealCard({ best, source, cheaperPossible, searching }: {
       <View style={[styles.card, { backgroundColor: c.surface, borderColor: c.success, borderWidth: 2 }, shadow(c, true)]}>
         <View style={[styles.banner, { backgroundColor: c.success }]}>
           <Ionicons name="trophy" size={18} color="#FFFFFF" aria-hidden />
-          <Text role="heading" style={styles.bannerText}>{searching ? 'Cheapest so far' : 'Best deal'}</Text>
-          {searching && <Tag label="Still searching" />}
+          <Text role="heading" style={styles.bannerText}>{searching ? t('Cheapest so far') : t('Best deal')}</Text>
+          {searching && <Tag label={t('Still searching')} />}
         </View>
         <View style={styles.product}>
           <ListingImage uri={best.listing.image_url} style={styles.thumb} iconSize={22} />
@@ -67,22 +68,22 @@ export function BestDealCard({ best, source, cheaperPossible, searching }: {
           </View>
         </View>
         <View style={styles.tags}>
-          <Tag tone="success" icon="pricetag" label="Lowest true total" />
+          <Tag tone="success" icon="pricetag" label={t('Lowest true total')} />
           <MatchBadge match={best.match} isSource={best.isSource} />
         </View>
         <CountUp value={best.cost.totalSen} format={formatRM} style={[styles.total, { color: c.success }]} />
-        {best.cost.myVoucherSen > 0 && <Text style={{ color: c.textMuted }}>Includes your voucher</Text>}
+        {best.cost.myVoucherSen > 0 && <Text style={{ color: c.textMuted }}>{t('Includes your voucher')}</Text>}
         {saving > 0 && source?.listing.platform && (
           <View style={[styles.save, { backgroundColor: c.successSoft }]}>
             <Text style={[styles.saveText, { color: c.text }]}>
-              You save{' '}
+              {t('You save')}{' '}
               <CountUp value={saving} format={formatRM} style={[styles.saveAmount, { color: c.sale }]} /> ({savingPercent}%)
-              {' '}vs your {PLATFORMS[source.listing.platform].name} link
+              {' '}{t('vs your {platform} link', { platform: PLATFORMS[source.listing.platform].name })}
             </Text>
           </View>
         )}
         {best.isSource && !searching && (
-          <Text style={{ color: c.text }}>Your link is the cheapest strong match found.</Text>
+          <Text style={{ color: c.text }}>{t('Your link is the cheapest strong match found.')}</Text>
         )}
         {checkBelow}
         <Button variant="success" size="lg" label={`Buy on ${name}`} icon="open-outline"

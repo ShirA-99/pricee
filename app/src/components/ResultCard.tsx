@@ -20,6 +20,7 @@ import { HoverCard, Skeleton } from './motion';
 import { PlatformLogo } from './PlatformLogo';
 import { Button, RankBadge, Tag } from './ui';
 import { WhyMatch } from './WhyMatch';
+import { t } from '@/i18n';
 
 /** A result as a storefront product card: photo, rank, platform, true total, match; breakdown on demand. */
 export function ResultCard({ view, selected, expanded, onSelect, compared = false, onCompare }: {
@@ -44,8 +45,8 @@ export function ResultCard({ view, selected, expanded, onSelect, compared = fals
         <ListingImage uri={view.listing.image_url} style={styles.image} transition={200} label={view.listing.title}
           iconSize={40} />
         <View style={styles.rank}><RankBadge rank={view.rank} /></View>
-        {view.isBestDeal && <View style={styles.best}><Tag tone="success" icon="trophy" label="Best deal" /></View>}
-        {view.isSource && !view.isBestDeal && <View style={styles.best}><Tag label="Your link" /></View>}
+        {view.isBestDeal && <View style={styles.best}><Tag tone="success" icon="trophy" label={t('Best deal')} /></View>}
+        {view.isSource && !view.isBestDeal && <View style={styles.best}><Tag label={t('Your link')} /></View>}
       </View>
       <View style={styles.body}>
         <PlatformLogo platform={view.listing.platform} size={15} />
@@ -53,8 +54,8 @@ export function ResultCard({ view, selected, expanded, onSelect, compared = fals
         <TrustLines view={view} />
         <Text style={[styles.total, { color: view.isBestDeal ? c.success : c.text }]}>{formatRM(cost.totalSen)}</Text>
         <Text style={[styles.small, { color: c.textMuted }]} numberOfLines={2}>
-          Item {formatRM(cost.afterDiscountSen)} · Ship {formatRM(cost.shippingSen)}
-          {cost.shippingEstimated ? ' (est.)' : ''} · SST {formatRM(cost.sstSen)}
+          {t('Item')} {formatRM(cost.afterDiscountSen)} · {t('Ship')} {formatRM(cost.shippingSen)}
+          {cost.shippingEstimated ? ` (${t('est.')})` : ''} · SST {formatRM(cost.sstSen)}
         </Text>
         <PriceWarning match={view.match} />
         {view.insight && <ReviewInsights insight={view.insight} />}
@@ -62,8 +63,8 @@ export function ResultCard({ view, selected, expanded, onSelect, compared = fals
           <MatchBadge match={view.match} isSource={view.isSource} />
           {!view.isSource && (
             <Pressable onPress={() => setWhy((w) => !w)} accessibilityRole="button" hitSlop={6}
-              accessibilityState={{ expanded: why }} accessibilityLabel="Why this match">
-              <Text style={[styles.whyLink, { color: c.primary }]}>{why ? 'Hide why' : 'Why this match?'}</Text>
+              accessibilityState={{ expanded: why }} accessibilityLabel={t('Why this match')}>
+              <Text style={[styles.whyLink, { color: c.primary }]}>{why ? t('Hide why') : t('Why this match?')}</Text>
             </Pressable>
           )}
         </View>
@@ -80,15 +81,15 @@ export function ResultCard({ view, selected, expanded, onSelect, compared = fals
         <View style={styles.actions}>
           <Button size="sm" variant={view.isBestDeal ? 'success' : 'outline'} label={`Buy on ${name}`} icon="open-outline"
             onPress={() => openListing(view.listing.platform, view.listing.product_url)} />
-          <Button size="sm" variant="ghost" label={expanded ? 'Hide' : 'Details'}
+          <Button size="sm" variant="ghost" label={expanded ? t('Hide') : t('Details')}
             icon={expanded ? 'chevron-up' : 'receipt-outline'} onPress={onSelect}
             accessibilityHint={`Shows how the ${formatRM(cost.totalSen)} true total is made up`} />
           {onCompare && (
             <Pressable onPress={onCompare} accessibilityRole="checkbox" accessibilityState={{ checked: compared }}
-              accessibilityLabel="Compare side by side" hitSlop={6} style={styles.compare}>
+              accessibilityLabel={t('Compare side by side')} hitSlop={6} style={styles.compare}>
               <Ionicons name={compared ? 'checkbox' : 'square-outline'} size={18}
                 color={compared ? c.primary : c.textMuted} />
-              <Text style={[styles.compareText, { color: compared ? c.primary : c.textMuted }]}>Compare</Text>
+              <Text style={[styles.compareText, { color: compared ? c.primary : c.textMuted }]}>{t('Compare')}</Text>
             </Pressable>
           )}
         </View>
@@ -164,7 +165,7 @@ export function BlockedCard({ platform, message, needsCheck = false, onResumed }
       <Ionicons name={needsCheck ? 'shield-checkmark-outline' : 'cloud-offline-outline'} size={30} color={c.warning} />
       <PlatformLogo platform={platform} size={18} />
       <Text style={[styles.blockedText, { color: c.warning }]}>{message}</Text>
-      <Text style={[styles.small, { color: c.textMuted }]}>The other platforms are still compared.</Text>
+      <Text style={[styles.small, { color: c.textMuted }]}>{t('The other platforms are still compared.')}</Text>
       {needsCheck && <ResumeButton platform={platform} onResumed={onResumed} />}
     </View>
   );

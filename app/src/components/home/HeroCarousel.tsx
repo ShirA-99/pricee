@@ -6,6 +6,7 @@ import { Animated, Easing, Platform, Pressable, StyleSheet, Text, useWindowDimen
 import { useReducedMotion } from '@/components/motion';
 import { Button, type IconName } from '@/components/ui';
 import { radius, space, useColors } from '@/theme';
+import { t } from '@/i18n';
 
 interface Slide {
   eyebrow: string;
@@ -17,7 +18,7 @@ interface Slide {
 
 const SLIDES: Slide[] = [
   { eyebrow: 'True total price', title: 'Find the same product.\nPay the lowest total.',
-    text: 'Compare Shopee, Lazada, Taobao and AliExpress by what you really pay in ringgit.',
+    text: 'Compare Shopee, Lazada, TikTok Shop, Taobao and AliExpress by what you really pay in ringgit.',
     image: require('@/assets/hero/headphones.jpg'), cta: { label: 'Paste a link', icon: 'link', action: 'link' } },
   { eyebrow: 'Search by photo', title: 'Snap it.\nWe will find it cheaper.',
     text: 'Identified with Google Lens technology, then matched on every platform with AI.',
@@ -75,12 +76,12 @@ export function HeroCarousel({ onLink, onPhoto, onAbout }: { onLink: () => void;
             {!narrow && <View style={[styles.panel, { backgroundColor: c.forest }]} />}
             <Animated.View style={[styles.content, narrow && styles.contentNarrow, { transform: [{ translateX }] }]}>
               <View style={[styles.eyebrow, { backgroundColor: c.primary }]}>
-                <Text style={styles.eyebrowText}>{slide.eyebrow.toUpperCase()}</Text>
+                <Text style={styles.eyebrowText}>{t(slide.eyebrow).toUpperCase()}</Text>
               </View>
-              <Text role="heading" style={[styles.title, narrow && styles.titleNarrow]}>{slide.title}</Text>
-              <Text style={styles.text}>{slide.text}</Text>
+              <Text role="heading" style={[styles.title, narrow && styles.titleNarrow]}>{t(slide.title)}</Text>
+              <Text style={styles.text}>{t(slide.text)}</Text>
               <View style={styles.ctas}>
-                <Button label={slide.cta.label} icon={slide.cta.icon} variant="light" size="lg" onPress={() => act(slide)} />
+                <Button label={t(slide.cta.label)} icon={slide.cta.icon} variant="light" size="lg" onPress={() => act(slide)} />
               </View>
             </Animated.View>
           </Animated.View>
@@ -95,7 +96,7 @@ export function HeroCarousel({ onLink, onPhoto, onAbout }: { onLink: () => void;
       )}
       <View style={styles.dots}>
         {SLIDES.map((slide, i) => (
-          <Pressable key={slide.eyebrow} accessibilityRole="button" accessibilityLabel={`Slide ${i + 1}: ${slide.eyebrow}`}
+          <Pressable key={slide.eyebrow} accessibilityRole="button" accessibilityLabel={`${i + 1}: ${t(slide.eyebrow)}`}
             accessibilityState={{ selected: i === index }} onPress={() => setIndex(i)} hitSlop={8}
             style={[styles.dot, { width: i === index ? 26 : 8, backgroundColor: i === index ? '#FFFFFF' : 'rgba(255,255,255,0.5)' }]} />
         ))}
@@ -106,7 +107,7 @@ export function HeroCarousel({ onLink, onPhoto, onAbout }: { onLink: () => void;
 
 function ArrowButton({ icon, side, onPress }: { icon: IconName; side: 'left' | 'right'; onPress: () => void }) {
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel={side === 'left' ? 'Previous slide' : 'Next slide'}
+    <Pressable accessibilityRole="button" accessibilityLabel={side === 'left' ? t('Previous slide') : t('Next slide')}
       onPress={onPress} style={[styles.arrow, side === 'left' ? { left: 14 } : { right: 14 }]}>
       <Ionicons name={icon} size={22} color="#FFFFFF" />
     </Pressable>

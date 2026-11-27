@@ -10,6 +10,7 @@ import type { IconName } from '../ui';
 
 import { Logo } from './Logo';
 import { SearchBar } from './SearchBar';
+import { t } from '@/i18n';
 
 const THEME_CYCLE: Record<ThemePreference, { next: ThemePreference; icon: IconName; label: string }> = {
   system: { next: 'light', icon: 'contrast-outline', label: 'Theme: system' },
@@ -57,9 +58,9 @@ export function Header() {
 
   const actions = (
     <View style={styles.actions}>
-      <IconButton icon="help-circle-outline" label="How it works" onPress={() => router.push('/about')} />
-      <IconButton icon={theme.icon} label={theme.label} onPress={() => setPreference(theme.next)} />
-      {wide && <IconButton icon="settings-outline" label="Settings" onPress={() => router.push('/settings')} />}
+      <IconButton icon="help-circle-outline" label={t('How it works')} onPress={() => router.push('/about')} />
+      <IconButton icon={theme.icon} label={t(theme.label)} onPress={() => setPreference(theme.next)} />
+      {wide && <IconButton icon="settings-outline" label={t('Settings')} onPress={() => router.push('/settings')} />}
     </View>
   );
 
@@ -86,12 +87,12 @@ export function Header() {
       <View style={[styles.navBar, { borderColor: c.border }]}>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={[styles.inner, styles.nav]}>
           {CATEGORIES.map((cat) => (
-            <NavLink key={cat.id} label={cat.label} icon={cat.icon} href={`/?category=${cat.id}`} />
+            <NavLink key={cat.id} label={t(cat.label)} icon={cat.icon} href={`/?category=${cat.id}`} />
           ))}
           {wide && <View style={styles.spacer} />}
-          {wide && <NavLink label="Recent searches" icon="time-outline" href="/recent" active={path === '/recent'} />}
-          {wide && <NavLink label="Basket" icon="basket-outline" href="/basket" active={path === '/basket'} />}
-          {wide && <NavLink label="How it works" icon="information-circle-outline" href="/about" active={path === '/about'} />}
+          {wide && <NavLink label={t('Recent searches')} icon="time-outline" href="/recent" active={path === '/recent'} />}
+          {wide && <NavLink label={t('Basket')} icon="basket-outline" href="/basket" active={path === '/basket'} />}
+          {wide && <NavLink label={t('How it works')} icon="information-circle-outline" href="/about" active={path === '/about'} />}
         </ScrollView>
       </View>
     </View>

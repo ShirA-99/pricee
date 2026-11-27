@@ -2,10 +2,11 @@ import type { MatchScore } from '@/api/types';
 import { matchTier } from '@/lib/ranking';
 
 import { Tag } from './ui';
+import { t } from '@/i18n';
 
 /** Strong (can be the Best Deal), possible (check it's the same model) or low match, always with a word label. */
 export function MatchBadge({ match, isSource }: { match: MatchScore; isSource?: boolean }) {
-  if (isSource) return <Tag label="Your link" />;
+  if (isSource) return <Tag label={t('Your link')} />;
   const percent = `${Math.round(match.confidence * 100)}%`;
   switch (matchTier(match)) {
     case 'strong':

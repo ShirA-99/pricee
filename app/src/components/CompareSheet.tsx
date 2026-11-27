@@ -11,6 +11,7 @@ import { radius, space, useColors } from '@/theme';
 import { ListingImage } from './ListingImage';
 import { PlatformLogo } from './PlatformLogo';
 import { Button } from './ui';
+import { t } from '@/i18n';
 
 type Row = {
   label: string;
@@ -34,7 +35,7 @@ const ROWS: Row[] = [
   { label: 'Sold', value: (r) => (r.listing.sold_count ? compactCount(r.listing.sold_count) : '–'),
     score: (r) => r.listing.sold_count ?? null, better: 'high' },
   { label: 'Store', value: (r) => r.listing.official_store ?? r.listing.seller ?? '–' },
-  { label: 'Match', value: (r) => (r.isSource ? 'Your product'
+  { label: 'Match', value: (r) => (r.isSource ? t('Your product')
     : `${{ strong: 'Strong', possible: 'Possible', low: 'Low' }[matchTier(r.match)]} · ${Math.round(r.match.confidence * 100)}%`),
     score: (r) => (r.isSource ? 1 : r.match.confidence), better: 'high' },
 ];
@@ -63,8 +64,8 @@ export function CompareSheet({ items, visible, onClose, onRemove }: {
       <View style={[styles.backdrop, { backgroundColor: 'rgba(0,0,0,0.45)' }]}>
         <View style={[styles.sheet, { backgroundColor: c.surface }]} accessibilityViewIsModal>
           <View style={[styles.head, { borderColor: c.border }]}>
-            <Text role="heading" style={[styles.title, { color: c.text }]}>Compare side by side</Text>
-            <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel="Close" hitSlop={10}>
+            <Text role="heading" style={[styles.title, { color: c.text }]}>{t('Compare side by side')}</Text>
+            <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel={t('Close')} hitSlop={10}>
               <Ionicons name="close" size={24} color={c.text} />
             </Pressable>
           </View>
@@ -73,14 +74,14 @@ export function CompareSheet({ items, visible, onClose, onRemove }: {
               <View style={styles.labels}>
                 <View style={styles.headerCell} />
                 {ROWS.map((row) => (
-                  <Text key={row.label} style={[styles.label, styles.cell, { color: c.textMuted }]}>{row.label}</Text>
+                  <Text key={row.label} style={[styles.label, styles.cell, { color: c.textMuted }]}>{t(row.label)}</Text>
                 ))}
               </View>
               {items.map((item, col) => (
                 <View key={item.key} style={[styles.column, { width: column, borderColor: c.border }]}>
                   <View style={styles.headerCell}>
                     <Pressable onPress={() => onRemove(item.key)} accessibilityRole="button" hitSlop={8}
-                      accessibilityLabel="Remove from comparison" style={styles.remove}>
+                      accessibilityLabel={t('Remove from comparison')} style={styles.remove}>
                       <Ionicons name="close-circle" size={20} color={c.textMuted} />
                     </Pressable>
                     <View style={[styles.thumb, { backgroundColor: '#FFFFFF' }]}>
@@ -93,7 +94,7 @@ export function CompareSheet({ items, visible, onClose, onRemove }: {
                     const best = bestIndex(row, items) === col;
                     return (
                       <View key={row.label} style={[styles.cell, styles.valueCell, best && { backgroundColor: c.primarySoft }]}>
-                        {best && <Ionicons name="checkmark-circle" size={14} color={c.success} aria-label="Best" />}
+                        {best && <Ionicons name="checkmark-circle" size={14} color={c.success} aria-label={t('Best')} />}
                         <Text style={[styles.value, { color: best ? c.success : c.text },
                           row.label === 'True total' && styles.total]} numberOfLines={2}>{row.value(item)}</Text>
                       </View>
@@ -133,9 +134,9 @@ export function CompareTray({ items, onOpen, onClear }: {
         ))}
       </View>
       <Text style={[styles.trayText, { color: c.text }]}>
-        {items.length === 1 ? 'Pick one or two more to compare' : `${items.length} selected`}
+        {items.length === 1 ? t('Pick one or two more to compare') : `${items.length} selected`}
       </Text>
-      <Button size="sm" variant="ghost" label="Clear" onPress={onClear} />
+      <Button size="sm" variant="ghost" label={t('Clear')} onPress={onClear} />
       <Button size="sm" label={`Compare ${items.length}`} icon="git-compare-outline" onPress={onOpen}
         disabled={items.length < 2} />
     </View>

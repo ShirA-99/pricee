@@ -7,6 +7,7 @@ import { PLATFORM_ORDER, PLATFORMS } from '@/lib/platforms';
 import { MAX_WIDTH, radius, space, useColors } from '@/theme';
 
 import { Logo } from './Logo';
+import { t } from '@/i18n';
 
 function FooterLink({ label, href }: { label: string; href: string }) {
   const c = useColors();
@@ -28,18 +29,17 @@ export function Footer() {
           <View style={[styles.column, styles.about]}>
             <Logo inverse />
             <Text style={[styles.text, { color: c.onForestMuted }]}>
-              Pricee finds the same product across Malaysia&apos;s marketplaces and ranks it by what you really pay:
-              item price, discounts, shop vouchers, shipping, SST and currency conversion.
+              {t('Pricee finds the same product across Malaysia\'s marketplaces and ranks it by what you really pay: item price, discounts, shop vouchers, shipping, SST and currency conversion.')}
             </Text>
           </View>
           <View style={styles.column}>
-            <Text style={[styles.heading, { color: c.onForest }]}>Explore</Text>
-            <FooterLink label="Compare prices" href="/" />
-            <FooterLink label="Recent searches" href="/recent" />
-            <FooterLink label="How it works" href="/about" />
+            <Text style={[styles.heading, { color: c.onForest }]}>{t('Explore')}</Text>
+            <FooterLink label={t('Compare prices')} href="/" />
+            <FooterLink label={t('Recent searches')} href="/recent" />
+            <FooterLink label={t('How it works')} href="/about" />
           </View>
           <View style={styles.column}>
-            <Text style={[styles.heading, { color: c.onForest }]}>Platforms</Text>
+            <Text style={[styles.heading, { color: c.onForest }]}>{t('Platforms')}</Text>
             <View style={styles.logos}>
               {PLATFORM_ORDER.map((p) => {
                 const status = health?.platforms?.[p];
@@ -57,8 +57,7 @@ export function Footer() {
         </View>
         <View style={[styles.bottom, { borderColor: 'rgba(255,255,255,0.12)' }]}>
           <Text style={[styles.small, { color: c.onForestMuted }]}>
-            © 2026 Pricee · Final-year project prototype · Prices change often; check the seller&apos;s page before you
-            buy. Marketplace names and logos belong to their owners. Photos: Unsplash.
+            {t('© 2026 Pricee · Final-year project prototype · Prices change often; check the seller\'s page before you buy. Marketplace names and logos belong to their owners. Photos: Unsplash.')}
           </Text>
         </View>
       </View>

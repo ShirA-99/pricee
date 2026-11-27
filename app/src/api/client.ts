@@ -3,6 +3,7 @@ import { Platform } from 'react-native';
 import { getAccessKey, getServerUrl, serverReady } from '@/lib/server';
 
 import type { ComparisonJob, Deal, FeaturedProduct, Health, PlatformId } from './types';
+import { getLanguage } from '@/i18n';
 
 export class ApiError extends Error {
   constructor(
@@ -27,6 +28,7 @@ async function request<T>(path: string, init?: RequestInit, server?: string, key
   const accessKey = key ?? getAccessKey();
   const headers = new Headers(init?.headers);
   if (accessKey) headers.set('X-Pricee-Key', accessKey);
+  headers.set('Accept-Language', getLanguage()); // advice and review summaries come back in the app's language
   let response: Response;
   try {
     response = await fetch(`${base}${path}`, { ...init, headers });

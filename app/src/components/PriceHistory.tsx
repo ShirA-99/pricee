@@ -3,6 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import type { PricePoint } from '@/lib/useWatchlist';
 import { formatRM } from '@/lib/money';
 import { space, useColors } from '@/theme';
+import { t } from '@/i18n';
 
 /**
  * A small column chart of the best true total at each check (oldest left), drawn with plain views so it
@@ -14,7 +15,7 @@ export function PriceHistory({ points, height = 44 }: { points: PricePoint[]; he
   if (points.length < 2) {
     return (
       <Text style={[styles.empty, { color: c.textMuted }]}>
-        {points.length ? 'Check again later to start a price history.' : 'No checks yet.'}
+        {points.length ? t('Check again later to start a price history.') : t('No checks yet.')}
       </Text>
     );
   }
@@ -39,7 +40,7 @@ export function PriceHistory({ points, height = 44 }: { points: PricePoint[]; he
       </View>
       <View style={styles.axis}>
         <Text style={[styles.tick, { color: c.textMuted }]}>{new Date(shown[0].at).toLocaleDateString()}</Text>
-        <Text style={[styles.tick, { color: c.textMuted }]}>now</Text>
+        <Text style={[styles.tick, { color: c.textMuted }]}>{t('now')}</Text>
       </View>
     </View>
   );

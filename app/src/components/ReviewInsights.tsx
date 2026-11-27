@@ -3,6 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import type { ReviewInsight } from '@/api/types';
 import { sourceLabel } from '@/components/BuyingAdvice';
 import { useColors } from '@/theme';
+import { t } from '@/i18n';
 
 /** What shoppers say about one listing: star bars (when the marketplace shows them), summary, praise, complaints. */
 export function ReviewInsights({ insight }: { insight: ReviewInsight }) {
@@ -11,7 +12,7 @@ export function ReviewInsights({ insight }: { insight: ReviewInsight }) {
   return (
     <View style={[styles.box, { backgroundColor: c.surfaceMuted, borderColor: c.border }]}
       accessibilityLabel={`Review insights: ${insight.summary}`}>
-      <Text style={[styles.title, { color: c.text }]}>Review insights</Text>
+      <Text style={[styles.title, { color: c.text }]}>{t('Review insights')}</Text>
       {total > 0 && (
         <View style={styles.bars} accessibilityElementsHidden>
           {[5, 4, 3, 2, 1].map((star) => {

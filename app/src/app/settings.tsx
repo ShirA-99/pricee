@@ -13,6 +13,7 @@ import {
   DEFAULT_SERVER, getAccessKey, isValidServerUrl, normalizeServerUrl, setServer, useServerUrl, useServerVersion,
 } from '@/lib/server';
 import { radius, space, useColors, useThemePreference, type ThemePreference } from '@/theme';
+import { LANGUAGES, setLanguage, t, useLanguage } from '@/i18n';
 
 type Check = { state: 'idle' } | { state: 'checking' } | { state: 'ok'; url: string; health: Health }
   | { state: 'error'; message: string };
@@ -29,6 +30,7 @@ export default function SettingsScreen() {
   useServerVersion(); // re-render when the saved key changes
   const savedKey = getAccessKey();
   const { preference, setPreference } = useThemePreference();
+  const language = useLanguage();
   const [draft, setDraft] = useState(server);
   const [keyDraft, setKeyDraft] = useState(savedKey);
   const [showKey, setShowKey] = useState(false);
@@ -69,7 +71,7 @@ export default function SettingsScreen() {
 
   return (
     <Page>
-      <SectionTitle>Settings</SectionTitle>
+      <SectionTitle>{t('Settings')}</SectionTitle>
 
       <Card style={styles.card}>
         <View style={styles.cardHead}>
@@ -77,17 +79,16 @@ export default function SettingsScreen() {
             <Ionicons name="server-outline" size={20} color={c.primary} />
           </View>
           <View style={styles.flex}>
-            <Text style={[styles.cardTitle, { color: c.text }]}>Pricee server</Text>
+            <Text style={[styles.cardTitle, { color: c.text }]}>{t('Pricee server')}</Text>
             <Text style={[styles.muted, { color: c.textMuted }]}>
               {Platform.OS === 'web'
-                ? 'The backend this site talks to.'
-                : 'The PC running the Pricee backend: its tunnel address (https://….trycloudflare.com) or its ' +
-                  'Wi-Fi address, for example 192.168.0.22:8000.'}
+                ? t('The backend this site talks to.')
+                : t('The PC running the Pricee backend: its tunnel address (https://….trycloudflare.com) or its Wi-Fi address, for example 192.168.0.22:8000.')}
             </Text>
           </View>
         </View>
 
-        <Text style={[styles.label, { color: c.text }]}>Server address</Text>
+        <Text style={[styles.label, { color: c.text }]}>{t('Server address')}</Text>
         <TextInput
           value={draft}
           onChangeText={edit(setDraft)}
@@ -95,17 +96,17 @@ export default function SettingsScreen() {
           autoCapitalize="none"
           autoCorrect={false}
           keyboardType={Platform.OS === 'web' ? 'default' : 'url'}
-          placeholder="http://192.168.0.22:8000"
+          placeholder={t('http://192.168.0.22:8000')}
           placeholderTextColor={c.textMuted}
-          accessibilityLabel="Server address"
+          accessibilityLabel={t('Server address')}
           style={[styles.input, { color: c.text, borderColor: valid ? c.border : c.danger, backgroundColor: c.background }]}
         />
-        {!valid && <Text style={[styles.muted, { color: c.danger }]}>Enter an address like 192.168.0.22:8000.</Text>}
+        {!valid && <Text style={[styles.muted, { color: c.danger }]}>{t('Enter an address like 192.168.0.22:8000.')}</Text>}
         <Text style={[styles.muted, { color: c.textMuted }]}>
-          In use: {server}{server === DEFAULT_SERVER ? ' (default)' : ''}
+          {t('In use:')} {server}{server === DEFAULT_SERVER ? ` (${t('default')})` : ''}
         </Text>
 
-        <Text style={[styles.label, { color: c.text }]}>Access key</Text>
+        <Text style={[styles.label, { color: c.text }]}>{t('Access key')}</Text>
         <View style={[styles.keyRow, { borderColor: c.border, backgroundColor: c.background }]}>
           <TextInput
             value={keyDraft}
@@ -114,35 +115,35 @@ export default function SettingsScreen() {
             secureTextEntry={!showKey}
             autoCapitalize="none"
             autoCorrect={false}
-            placeholder="Only needed for a tunnel address"
+            placeholder={t('Only needed for a tunnel address')}
             placeholderTextColor={c.textMuted}
-            accessibilityLabel="Access key"
+            accessibilityLabel={t('Access key')}
             style={[styles.keyInput, { color: c.text }]}
           />
           <Pressable onPress={() => setShowKey((s) => !s)} accessibilityRole="button"
-            accessibilityLabel={showKey ? 'Hide access key' : 'Show access key'} style={styles.eye}>
+            accessibilityLabel={showKey ? t('Hide access key') : t('Show access key')} style={styles.eye}>
             <Ionicons name={showKey ? 'eye-off-outline' : 'eye-outline'} size={20} color={c.textMuted} />
           </Pressable>
         </View>
 
         <View style={styles.row}>
-          <Button label="Test connection" icon="pulse-outline" variant="outline" size="sm" onPress={test}
+          <Button label={t('Test connection')} icon="pulse-outline" variant="outline" size="sm" onPress={test}
             disabled={!valid || check.state === 'checking'} />
-          <Button label="Save" icon="checkmark" size="sm" onPress={save} disabled={!changed} />
+          <Button label={t('Save')} icon="checkmark" size="sm" onPress={save} disabled={!changed} />
           {(server !== DEFAULT_SERVER || savedKey !== '') && (
-            <Button label="Use default" icon="refresh-outline" variant="ghost" size="sm" onPress={reset} />
+            <Button label={t('Use default')} icon="refresh-outline" variant="ghost" size="sm" onPress={reset} />
           )}
         </View>
 
-        {check.state === 'checking' && <Notice tone="info">Checking {normalizeServerUrl(draft)}…</Notice>}
+        {check.state === 'checking' && <Notice tone="info">{t('Checking {url}…', { url: normalizeServerUrl(draft) })}</Notice>}
         {check.state === 'error' && <Notice tone="danger">{check.message}</Notice>}
         {check.state === 'ok' && (
           <View style={[styles.result, { borderColor: c.border }]}>
             <View style={styles.row}>
               <Ionicons name="checkmark-circle" size={20} color={c.success} />
-              <Text style={[styles.ok, { color: c.text }]}>Connected to {check.url}</Text>
+              <Text style={[styles.ok, { color: c.text }]}>{t('Connected to {url}', { url: check.url })}</Text>
             </View>
-            {check.health.demo_mode && <Notice tone="warning">This server is in demo mode (sample data).</Notice>}
+            {check.health.demo_mode && <Notice tone="warning">{t('This server is in demo mode (sample data).')}</Notice>}
             {PLATFORM_ORDER.map((p) => {
               const status = check.health.platforms?.[p];
               const connected = status?.connected !== false;
@@ -152,7 +153,7 @@ export default function SettingsScreen() {
                   <View style={styles.logo}><PlatformLogo platform={p} size={18} /></View>
                   <View style={[styles.flex, styles.statusCol]}>
                     <Text style={[styles.muted, { color: ready ? c.success : c.warning }]}>
-                      {ready ? 'Ready' : status?.needs_check ? 'Needs a quick check in the Pricee Chrome'
+                      {ready ? t('Ready') : status?.needs_check ? t('Needs a quick check in the Pricee Chrome')
                         : status?.message ?? `${PLATFORMS[p].name} needs attention`}
                     </Text>
                     {status?.needs_check && <ResumeButton platform={p} onResumed={test} />}
@@ -169,22 +170,47 @@ export default function SettingsScreen() {
           <View style={[styles.headIcon, { backgroundColor: c.primarySoft }]}>
             <Ionicons name="contrast-outline" size={20} color={c.primary} />
           </View>
-          <Text style={[styles.cardTitle, styles.flex, { color: c.text }]}>Appearance</Text>
+          <Text style={[styles.cardTitle, styles.flex, { color: c.text }]}>{t('Appearance')}</Text>
         </View>
         <View style={styles.segment} accessibilityRole="radiogroup">
-          {THEMES.map((t) => {
-            const active = preference === t.id;
+          {THEMES.map((theme) => {
+            const active = preference === theme.id;
             return (
-              <Pressable key={t.id} accessibilityRole="radio" accessibilityState={{ checked: active }}
-                onPress={() => setPreference(t.id)}
+              <Pressable key={theme.id} accessibilityRole="radio" accessibilityState={{ checked: active }}
+                onPress={() => setPreference(theme.id)}
                 style={[styles.segmentItem, { borderColor: active ? c.primary : c.border,
                   backgroundColor: active ? c.primarySoft : c.surface }]}>
-                <Ionicons name={t.icon} size={18} color={active ? c.primary : c.textMuted} />
-                <Text style={[styles.segmentText, { color: active ? c.primary : c.text }]}>{t.label}</Text>
+                <Ionicons name={theme.icon} size={18} color={active ? c.primary : c.textMuted} />
+                <Text style={[styles.segmentText, { color: active ? c.primary : c.text }]}>{t(theme.label)}</Text>
               </Pressable>
             );
           })}
         </View>
+      </Card>
+
+      <Card style={styles.card}>
+        <View style={styles.cardHead}>
+          <View style={[styles.headIcon, { backgroundColor: c.primarySoft }]}>
+            <Ionicons name="language-outline" size={20} color={c.primary} />
+          </View>
+          <Text style={[styles.cardTitle, styles.flex, { color: c.text }]}>{t('Language')}</Text>
+        </View>
+        <View style={styles.segment} accessibilityRole="radiogroup">
+          {LANGUAGES.map((lang) => {
+            const active = language === lang.code;
+            return (
+              <Pressable key={lang.code} accessibilityRole="radio" accessibilityState={{ checked: active }}
+                accessibilityLabel={lang.label} onPress={() => setLanguage(lang.code)}
+                style={[styles.segmentItem, { borderColor: active ? c.primary : c.border,
+                  backgroundColor: active ? c.primarySoft : c.surface }]}>
+                <Text style={[styles.segmentText, { color: active ? c.primary : c.text }]}>{lang.label}</Text>
+              </Pressable>
+            );
+          })}
+        </View>
+        <Text style={{ color: c.textMuted, fontSize: 13, lineHeight: 18 }}>
+          {t('Buying advice and review summaries are also written in this language.')}
+        </Text>
       </Card>
     </Page>
   );

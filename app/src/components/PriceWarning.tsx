@@ -3,6 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import type { MatchScore } from '@/api/types';
 import { useColors } from '@/theme';
+import { t } from '@/i18n';
 
 /** "Too cheap" warning: priced far below the other strong matches, so possibly fake, used or another variant. */
 export function PriceWarning({ match, compact = false }: { match: MatchScore; compact?: boolean }) {
@@ -13,7 +14,7 @@ export function PriceWarning({ match, compact = false }: { match: MatchScore; co
       accessibilityLabel={`Warning: ${match.price_warning}`}>
       <Ionicons name="warning-outline" size={13} color={c.warning} aria-hidden />
       <Text style={[styles.text, { color: c.warning }]} numberOfLines={compact ? 1 : 3}>
-        {compact ? 'Too cheap? Check it' : match.price_warning}
+        {compact ? t('Too cheap? Check it') : match.price_warning}
       </Text>
     </View>
   );

@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { ResultView } from '@/lib/ranking';
 import { REFINEMENTS, SORTS, type Refinement, type SortOrder } from '@/lib/refine';
 import { radius, space, useColors } from '@/theme';
+import { t } from '@/i18n';
 
 /** Filter chips (only those that would keep at least one result) and the sort order. */
 export function RefineBar({ results, active, onToggle, sort, onSort }: {
@@ -23,19 +24,19 @@ export function RefineBar({ results, active, onToggle, sort, onSort }: {
           const count = results.filter(f.test).length;
           return (
             <Pressable key={f.id} onPress={() => onToggle(f.id)} accessibilityRole="checkbox"
-              accessibilityState={{ checked: on }} accessibilityLabel={`${f.label}, ${count} results`}
+              accessibilityState={{ checked: on }} accessibilityLabel={`${t(f.label)}, ${count}`}
               style={({ pressed }) => [styles.chip, {
                 borderColor: on ? c.primary : c.border,
                 backgroundColor: on ? c.primarySoft : pressed ? c.surfaceMuted : c.surface }]}>
               <Ionicons name={on ? 'checkmark-circle' : 'ellipse-outline'} size={14} color={on ? c.primary : c.textMuted}
                 aria-hidden />
-              <Text style={[styles.chipText, { color: on ? c.primary : c.text }]}>{f.label}</Text>
+              <Text style={[styles.chipText, { color: on ? c.primary : c.text }]}>{t(f.label)}</Text>
               <Text style={[styles.count, { color: c.textMuted }]}>{count}</Text>
             </Pressable>
           );
         })}
       </View>
-      <View style={styles.sort} accessibilityRole="radiogroup" accessibilityLabel="Sort by">
+      <View style={styles.sort} accessibilityRole="radiogroup" accessibilityLabel={t('Sort by')}>
         <Ionicons name="swap-vertical" size={14} color={c.textMuted} aria-hidden />
         {SORTS.map((s) => {
           const on = sort === s.id;
@@ -43,7 +44,7 @@ export function RefineBar({ results, active, onToggle, sort, onSort }: {
             <Pressable key={s.id} onPress={() => onSort(s.id)} accessibilityRole="radio"
               accessibilityState={{ checked: on }}
               style={[styles.sortItem, on && { backgroundColor: c.primarySoft }]}>
-              <Text style={[styles.sortText, { color: on ? c.primary : c.textMuted }]}>{s.label}</Text>
+              <Text style={[styles.sortText, { color: on ? c.primary : c.textMuted }]}>{t(s.label)}</Text>
             </Pressable>
           );
         })}

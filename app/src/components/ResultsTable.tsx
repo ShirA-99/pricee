@@ -10,6 +10,7 @@ import { MatchBadge } from './MatchBadge';
 import { PriceWarning } from './PriceWarning';
 import { PlatformLogo } from './PlatformLogo';
 import { RankBadge } from './ui';
+import { t } from '@/i18n';
 
 const COLUMNS = [
   { key: 'rank', label: 'Rank', flex: 0.6 },
@@ -44,7 +45,7 @@ export function ResultsTable({ results, selected, onSelect }: {
         <View style={[styles.row, styles.header, { borderColor: c.border }]} role="row">
           {COLUMNS.map((col) => (
             <Text key={col.key} role="columnheader" style={[styles.cell, styles.headerText, { flex: col.flex, color: c.text }]}>
-              {col.label}
+              {t(col.label)}
             </Text>
           ))}
         </View>
@@ -58,7 +59,7 @@ export function ResultsTable({ results, selected, onSelect }: {
               accessibilityRole="button"
               accessibilityState={{ selected: isSelected }}
               accessibilityLabel={`Rank ${r.rank}, ${PLATFORMS[r.listing.platform].name}, true total ${formatRM(r.cost.totalSen)}`}
-              accessibilityHint="Shows the cost breakdown"
+              accessibilityHint={t('Shows the cost breakdown')}
               onPress={() => onSelect(r.key)}
               style={({ pressed }) => [
                 styles.row,
@@ -76,13 +77,13 @@ export function ResultsTable({ results, selected, onSelect }: {
               <Money flex={1} sen={r.cost.itemSen} />
               <View style={[styles.cell, { flex: 1 }]}>
                 <Text style={[styles.money, { color: reductions ? c.success : c.textMuted }]}>{formatRM(-reductions)}</Text>
-                {r.cost.myVoucherSen > 0 && <Text style={[styles.small, { color: c.textMuted }]}>incl. your voucher</Text>}
+                {r.cost.myVoucherSen > 0 && <Text style={[styles.small, { color: c.textMuted }]}>{t('incl. your voucher')}</Text>}
               </View>
               <Money flex={1.1} sen={r.cost.afterDiscountSen} />
               <Money flex={0.9} sen={r.cost.sstSen} />
               <View style={[styles.cell, { flex: 1 }]}>
                 <Text style={[styles.money, { color: c.text }]}>{formatRM(r.cost.shippingSen)}</Text>
-                {r.cost.shippingEstimated && <Text style={[styles.small, { color: c.textMuted }]}>estimated</Text>}
+                {r.cost.shippingEstimated && <Text style={[styles.small, { color: c.textMuted }]}>{t('estimated')}</Text>}
               </View>
               <Text style={[styles.cell, styles.money, styles.total, { flex: 1.1, color: r.isBestDeal ? c.success : c.text }]}>
                 {formatRM(r.cost.totalSen)}

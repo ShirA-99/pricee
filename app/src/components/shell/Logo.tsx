@@ -3,17 +3,18 @@ import { Link } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { useColors } from '@/theme';
+import { t } from '@/i18n';
 
 /** Pricee mark: a price tag in a green tile plus the wordmark. */
 export function Logo({ inverse = false, compact = false }: { inverse?: boolean; compact?: boolean }) {
   const c = useColors();
   return (
-    <Link href="/" accessibilityLabel="Pricee home" style={styles.link}>
+    <Link href="/" accessibilityLabel={t('Pricee home')} style={styles.link}>
       <View style={styles.row}>
         <View style={[styles.mark, { backgroundColor: inverse ? '#FFFFFF' : c.primary }]}>
           <Ionicons name="pricetag" size={18} color={inverse ? c.primary : '#FFFFFF'} aria-hidden />
         </View>
-        {!compact && <Text style={[styles.word, { color: inverse ? '#FFFFFF' : c.text }]}>Pricee</Text>}
+        {!compact && <Text style={[styles.word, { color: inverse ? '#FFFFFF' : c.text }]}>{t('Pricee')}</Text>}
       </View>
     </Link>
   );

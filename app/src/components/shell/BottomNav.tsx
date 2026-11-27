@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { space, useColors } from '@/theme';
 
 import type { IconName } from '../ui';
+import { t } from '@/i18n';
 
 const TABS: { label: string; href: string; icon: IconName; activeIcon: IconName }[] = [
   { label: 'Compare', href: '/', icon: 'search-outline', activeIcon: 'search' },
@@ -32,7 +33,7 @@ export function BottomNav() {
             onPress={() => router.navigate(tab.href as never)}
             style={styles.tab}>
             <Ionicons name={active ? tab.activeIcon : tab.icon} size={22} color={active ? c.primary : c.textMuted} />
-            <Text style={[styles.label, { color: active ? c.primary : c.textMuted }]}>{tab.label}</Text>
+            <Text style={[styles.label, { color: active ? c.primary : c.textMuted }]}>{t(tab.label)}</Text>
           </Pressable>
         );
       })}

@@ -5,6 +5,7 @@ import { ActivityIndicator, Animated, Platform, Pressable, StyleSheet, Text, Vie
 import { useReducedMotion } from '@/components/motion';
 import { useImageDrop } from '@/lib/useImageDrop';
 import { radius, space, useColors } from '@/theme';
+import { t } from '@/i18n';
 
 /** Web: the "drop it here" layer for photos, product links and image links, plus progress and errors. */
 export function DropOverlay() {
@@ -40,8 +41,8 @@ export function DropOverlay() {
             <View style={[styles.icon, { backgroundColor: c.primary }]}>
               <Ionicons name="images-outline" size={40} color="#FFFFFF" />
             </View>
-            <Text style={styles.title}>Drop to find it cheaper</Text>
-            <Text style={styles.text}>A product photo, a Shopee, Lazada or TikTok Shop link, or an image from another site</Text>
+            <Text style={styles.title}>{t('Drop to find it cheaper')}</Text>
+            <Text style={styles.text}>{t('A product photo, a Shopee, Lazada or TikTok Shop link, or an image from another site')}</Text>
           </Animated.View>
         </View>
       )}
@@ -52,7 +53,7 @@ export function DropOverlay() {
             {busy ? <ActivityIndicator color={c.primary} /> : <Ionicons name="alert-circle" size={20} color={c.danger} />}
             <Text style={[styles.toastText, { color: error ? c.danger : c.text }]}>{busy ?? error}</Text>
             {error && (
-              <Pressable onPress={dismiss} accessibilityRole="button" accessibilityLabel="Dismiss" hitSlop={8}>
+              <Pressable onPress={dismiss} accessibilityRole="button" accessibilityLabel={t('Dismiss')} hitSlop={8}>
                 <Ionicons name="close" size={18} color={c.textMuted} />
               </Pressable>
             )}

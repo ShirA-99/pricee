@@ -12,6 +12,7 @@ import type { Category } from '@/lib/categories';
 import { formatRM, toSen } from '@/lib/money';
 import { PLATFORMS } from '@/lib/platforms';
 import { fillHeight, radius, space, useColors } from '@/theme';
+import { t } from '@/i18n';
 
 /** Photo tile for a category; selected tiles get a green ring. */
 export function CategoryTile({ category, selected, onPress }: {
@@ -22,7 +23,7 @@ export function CategoryTile({ category, selected, onPress }: {
   const c = useColors();
   return (
     <HoverCard onPress={onPress} accessibilityRole="button" accessibilityState={{ selected }}
-      accessibilityLabel={`${category.label}: ${category.blurb}`}
+      accessibilityLabel={`${t(category.label)}: ${t(category.blurb)}`}
       style={[styles.tile, { backgroundColor: c.surface, borderColor: selected ? c.primary : c.border,
         borderWidth: selected ? 2 : 1 }]}>
       <Image source={category.image} contentFit="cover" style={styles.tileImage} accessibilityLabel="" />
@@ -31,8 +32,8 @@ export function CategoryTile({ category, selected, onPress }: {
           <Ionicons name={category.icon} size={16} color={selected ? c.onPrimary : c.primary} />
         </View>
         <View style={styles.flex}>
-          <Text style={[styles.tileTitle, { color: c.text }]}>{category.label}</Text>
-          <Text style={[styles.tileBlurb, { color: c.textMuted }]} numberOfLines={1}>{category.blurb}</Text>
+          <Text style={[styles.tileTitle, { color: c.text }]}>{t(category.label)}</Text>
+          <Text style={[styles.tileBlurb, { color: c.textMuted }]} numberOfLines={1}>{t(category.blurb)}</Text>
         </View>
       </View>
     </HoverCard>
@@ -63,7 +64,7 @@ export function ProductCard({ product, loading, onCompare }: {
           {loading ? <ActivityIndicator color={c.onPrimary} /> : (
             <>
               <Ionicons name="git-compare-outline" size={16} color={c.onPrimary} aria-hidden />
-              <Text style={[styles.compareText, { color: c.onPrimary }]}>Compare prices</Text>
+              <Text style={[styles.compareText, { color: c.onPrimary }]}>{t('Compare prices')}</Text>
             </>
           )}
         </Animated.View>
@@ -72,7 +73,7 @@ export function ProductCard({ product, loading, onCompare }: {
         <Text style={[styles.productTitle, { color: c.text }]} numberOfLines={2}>{product.title}</Text>
         <Text style={[styles.productPrice, { color: price ? c.primary : c.textMuted }]}>
           {price && product.currency === 'MYR' ? `from ${formatRM(toSen(price))}` : price
-            ? `from ${product.currency} ${price.toFixed(2)}` : 'Compare prices'}
+            ? `from ${product.currency} ${price.toFixed(2)}` : t('Compare prices')}
         </Text>
       </View>
     </HoverCard>
@@ -101,7 +102,7 @@ export function DealCard({ deal, onPress }: { deal: Deal; onPress: () => void })
           <Text style={[styles.dealNow, { color: c.primary }]}>{formatRM(toSen(deal.best_total_myr))}</Text>
           <Text style={[styles.dealWas, { color: c.textMuted }]}>{formatRM(toSen(deal.source_total_myr))}</Text>
         </View>
-        <Text style={[styles.dealSave, { color: c.sale }]}>You save {formatRM(toSen(deal.saving_myr))}</Text>
+        <Text style={[styles.dealSave, { color: c.sale }]}>{t('You save')} {formatRM(toSen(deal.saving_myr))}</Text>
       </View>
     </HoverCard>
   );
@@ -114,7 +115,7 @@ export function StepCard({ icon, step, title, text }: { icon: IconName; step: nu
       <View style={[styles.stepIcon, { backgroundColor: c.primarySoft }]}>
         <Ionicons name={icon} size={26} color={c.primary} />
       </View>
-      <Text style={[styles.stepNo, { color: c.primary }]}>STEP {step}</Text>
+      <Text style={[styles.stepNo, { color: c.primary }]}>{t('STEP')} {step}</Text>
       <Text style={[styles.stepTitle, { color: c.text }]}>{title}</Text>
       <Text style={[styles.stepText, { color: c.textMuted }]}>{text}</Text>
     </View>

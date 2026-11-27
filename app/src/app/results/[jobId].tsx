@@ -35,6 +35,7 @@ import { useMyVouchers } from '@/lib/useMyVouchers';
 import { rememberSearch } from '@/lib/useRecentSearches';
 import { recordPrice, unwatch, useWatchlist, watch, watchId } from '@/lib/useWatchlist';
 import { fillHeight, radius, space, useColors, WIDE_BREAKPOINT } from '@/theme';
+import { t } from '@/i18n';
 
 type Filter = 'all' | MatchTier;
 
@@ -110,8 +111,8 @@ export default function ResultsScreen() {
   const share = async () => {
     if (!best || !job?.source) return;
     const outcome = await shareBestDeal(job.source.title, best);
-    setShareNote(outcome === 'copied' ? 'Best deal copied, ready to paste.'
-      : outcome === 'failed' ? 'Sharing isn’t available here.' : null);
+    setShareNote(outcome === 'copied' ? t('Best deal copied, ready to paste.')
+      : outcome === 'failed' ? t('Sharing isn’t available here.') : null);
   };
 
   const toggleWatch = () => {
@@ -156,13 +157,13 @@ export default function ResultsScreen() {
   if (error || job?.state === 'failed') {
     return (
       <Page>
-        <Breadcrumb title="Comparison" />
+        <Breadcrumb title={t('Comparison')} />
         <Card style={styles.failed}>
           <Ionicons name="alert-circle-outline" size={40} color={c.danger} />
           <Notice tone="danger">{job?.error ?? error}</Notice>
           <View style={styles.row}>
-            <Button label="Back to search" icon="arrow-back" onPress={() => router.navigate('/')} />
-            {url && <Button variant="outline" label="Try again" icon="refresh" onPress={refresh} loading={refreshing} />}
+            <Button label={t('Back to search')} icon="arrow-back" onPress={() => router.navigate('/')} />
+            {url && <Button variant="outline" label={t('Try again')} icon="refresh" onPress={refresh} loading={refreshing} />}
           </View>
         </Card>
       </Page>
@@ -186,9 +187,9 @@ export default function ResultsScreen() {
     <View style={styles.screen}>
     <Page contentStyle={compareItems.length || (!wide && best) ? styles.trayRoom : undefined}
       onRefresh={url || q ? refresh : undefined} refreshing={refreshing}>
-      <Breadcrumb title={job?.source?.title ?? 'Comparison'} />
+      <Breadcrumb title={job?.source?.title ?? t('Comparison')} />
       {shareNote && <Notice tone="success">{shareNote}</Notice>}
-      {isDemo && <Notice tone="warning">Demo data: these are sample listings, not live prices.</Notice>}
+      {isDemo && <Notice tone="warning">{t('Demo data: these are sample listings, not live prices.')}</Notice>}
 
       <View style={[styles.layout, wide && styles.layoutWide]}>
         <View style={styles.main}>
@@ -210,7 +211,7 @@ export default function ResultsScreen() {
                   <Skeleton style={{ height: 14, width: '40%' }} />
                   <Skeleton style={{ height: 22, width: '85%' }} />
                   <Text style={{ color: c.textMuted }}>
-                    {photo ? 'Identifying your photo…' : 'Reading the product…'}
+                    {photo ? t('Identifying your photo…') : t('Reading the product…')}
                   </Text>
                 </View>
               </View>
@@ -223,13 +224,13 @@ export default function ResultsScreen() {
           <View style={styles.toolbar}>
             <View style={styles.tabs} role="tablist">
               {(['all', 'strong', 'possible', 'low'] as Filter[]).map((f) => (counts[f] > 0 || f === 'all') && (
-                <FilterTab key={f} label={{ all: 'All results', strong: 'Strong', possible: 'Possible', low: 'Low' }[f]}
+                <FilterTab key={f} label={t({ all: 'All results', strong: 'Strong', possible: 'Possible', low: 'Low' }[f])}
                   count={counts[f]} active={filter === f} onPress={() => setFilter(f)} />
               ))}
             </View>
             <View style={styles.row}>
-              <ViewToggle icon="grid-outline" label="Cards" active={view === 'cards'} onPress={() => setView('cards')} />
-              <ViewToggle icon="list-outline" label="Table" active={view === 'table'} onPress={() => setView('table')} />
+              <ViewToggle icon="grid-outline" label={t('Cards')} active={view === 'cards'} onPress={() => setView('cards')} />
+              <ViewToggle icon="list-outline" label={t('Table')} active={view === 'table'} onPress={() => setView('table')} />
             </View>
           </View>
           {results.length > 0 && (
@@ -237,9 +238,8 @@ export default function ResultsScreen() {
           )}
           <Text style={[styles.explain, { color: c.textMuted }]}>
             {refined
-              ? `Showing ${shown.length} of ${byTier.length}. Rank numbers still show each result's place by true total.`
-              : 'Ranked by the lowest true total in MYR (item, discounts, shop vouchers, shipping, currency and SST): '
-                + 'strong matches first, then possible matches to check, then low matches.'}
+              ? t('Showing {shown} of {total}. Rank numbers still show each result\'s place by true total.', { shown: shown.length, total: byTier.length })
+              : t('Ranked by the lowest true total in MYR (item, discounts, shop vouchers, shipping, currency and SST): strong matches first, then possible matches to check, then low matches.')}
           </Text>
 
           {job?.warnings.filter((w) => !blocked.some(([p]) => w.includes(PLATFORMS[p].name))).map((w) => (
@@ -269,16 +269,16 @@ export default function ResultsScreen() {
           {!searching && results.length === 0 && (
             <Card style={styles.empty}>
               <Ionicons name="search-outline" size={34} color={c.textMuted} />
-              <Text style={[styles.emptyTitle, { color: c.text }]}>No comparable listings were found</Text>
+              <Text style={[styles.emptyTitle, { color: c.text }]}>{t('No comparable listings were found')}</Text>
               <Text style={[styles.noteText, { color: c.textMuted }]}>
                 Try a shorter product name (brand and model, e.g. &quot;Anker A1638&quot;), another link, or a
                 photo of the product.
               </Text>
-              <Button label="New search" icon="search" onPress={() => { router.navigate('/'); focusSearch(); }} />
+              <Button label={t('New search')} icon="search" onPress={() => { router.navigate('/'); focusSearch(); }} />
             </Card>
           )}
           {!searching && results.length > 0 && shown.length === 0 && (
-            <Notice>No results match these filters. Clear a filter to see more.</Notice>
+            <Notice>{t('No results match these filters. Clear a filter to see more.')}</Notice>
           )}
 
           {job && <ExchangeRateNote job={job} />}
@@ -293,11 +293,10 @@ export default function ResultsScreen() {
             <Card>
               <View style={styles.row}>
                 <Ionicons name="information-circle-outline" size={18} color={c.textMuted} aria-hidden />
-                <Text style={[styles.noteTitle, { color: c.text }]}>Note</Text>
+                <Text style={[styles.noteTitle, { color: c.text }]}>{t('Note')}</Text>
               </View>
               <Text style={[styles.noteText, { color: c.textMuted }]}>
-                Prices, discounts and delivery fees change often, and estimated shipping may differ from checkout.
-                Check the seller&apos;s page before you buy.
+                {t('Prices, discounts and delivery fees change often, and estimated shipping may differ from checkout. Check the seller\'s page before you buy.')}
               </Text>
             </Card>
           </View>
@@ -318,7 +317,7 @@ function BuyBar({ best }: { best: ResultView }) {
   return (
     <View style={[styles.buyBar, { backgroundColor: c.surface, borderColor: c.border }]} accessibilityRole="toolbar">
       <View style={styles.buyInfo}>
-        <Text style={[styles.buyLabel, { color: c.textMuted }]}>Best deal</Text>
+        <Text style={[styles.buyLabel, { color: c.textMuted }]}>{t('Best deal')}</Text>
         <View style={styles.row}>
           <PlatformLogo platform={best.listing.platform} size={14} />
           <Text style={[styles.buyTotal, { color: c.success }]}>{formatRM(best.cost.totalSen)}</Text>
@@ -334,7 +333,7 @@ function Breadcrumb({ title }: { title: string }) {
   const c = useColors();
   return (
     <View style={styles.breadcrumb}>
-      <Link href="/" style={[styles.crumb, { color: c.primary }]}>Compare</Link>
+      <Link href="/" style={[styles.crumb, { color: c.primary }]}>{t('Compare')}</Link>
       <Ionicons name="chevron-forward" size={14} color={c.textMuted} aria-hidden />
       <Text style={[styles.crumb, styles.flex, { color: c.textMuted }]} numberOfLines={1}>{title}</Text>
     </View>
@@ -390,9 +389,8 @@ function ExchangeRateNote({ job }: { job: ComparisonJob }) {
         <View key={rate.from_currency} style={styles.row}>
           <Ionicons name="swap-horizontal" size={14} color={c.textMuted} aria-hidden />
           <Text style={[styles.fxText, { color: c.textMuted }]}>
-            Exchange rate used: 1 {rate.from_currency} = {Number(rate.rate).toFixed(4)} MYR · updated{' '}
-            {formatDateTime(rate.retrieved_at)}
-            {rate.is_stale ? ' (couldn’t refresh, using last known rate)' : ''}
+            {t('Exchange rate used: 1 {from} = {rate} MYR · updated {when}', { from: rate.from_currency, rate: Number(rate.rate).toFixed(4), when: formatDateTime(rate.retrieved_at) })}
+            {rate.is_stale ? ` ${t('(couldn’t refresh, using last known rate)')}` : ''}
           </Text>
         </View>
       ))}

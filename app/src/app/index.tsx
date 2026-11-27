@@ -23,6 +23,7 @@ import { focusSearch } from '@/lib/searchFocus';
 import { useServerUrl, useServerVersion } from '@/lib/server';
 import { useHealth } from '@/lib/useHealth';
 import { fillHeight, radius, space, useColors, WIDE_BREAKPOINT } from '@/theme';
+import { t } from '@/i18n';
 
 type CategoryId = Category['id'];
 
@@ -98,19 +99,19 @@ export default function HomeScreen() {
         <View style={styles.offline}>
           {problem === 'needs-key' ? (
             <Notice tone="warning">
-              This Pricee server needs an access key. Enter it in Settings to start comparing.
+              {t('This Pricee server needs an access key. Enter it in Settings to start comparing.')}
             </Notice>
           ) : (
             <Notice tone="danger">
-              Can&apos;t reach the Pricee server at {server}. Start the backend, or check the server address.
+              {t('Can\'t reach the Pricee server at {server}. Start the backend, or check the server address.', { server })}
             </Notice>
           )}
-          <Button label={problem === 'needs-key' ? 'Enter access key' : 'Server settings'}
+          <Button label={problem === 'needs-key' ? t('Enter access key') : t('Server settings')}
             icon={problem === 'needs-key' ? 'key-outline' : 'settings-outline'} variant="outline" size="sm"
             onPress={() => router.push('/settings')} />
         </View>
       )}
-      {health?.demo_mode && <Notice tone="warning">Demo mode: results use sample data, not live marketplace prices.</Notice>}
+      {health?.demo_mode && <Notice tone="warning">{t('Demo mode: results use sample data, not live marketplace prices.')}</Notice>}
       {error && <Notice tone="danger">{error}</Notice>}
 
       <View style={[styles.heroRow, wide && styles.heroRowWide]}>
@@ -125,7 +126,7 @@ export default function HomeScreen() {
       </View>
 
       <View style={styles.section}>
-        <SectionTitle>Shop by category</SectionTitle>
+        <SectionTitle>{t('Shop by category')}</SectionTitle>
         <Grid minItemWidth={150} maxColumns={4}>
           {CATEGORIES.map((cat, i) => (
             <FadeInUp key={cat.id} delay={i * 60}>
@@ -137,11 +138,11 @@ export default function HomeScreen() {
       </View>
 
       <View style={styles.section}>
-        <SectionTitle>Popular to compare</SectionTitle>
+        <SectionTitle>{t('Popular to compare')}</SectionTitle>
         <View style={styles.tabs} role="tablist">
-          <CategoryTab label="All" active={!category} onPress={() => setCategory(undefined)} />
+          <CategoryTab label={t('All')} active={!category} onPress={() => setCategory(undefined)} />
           {CATEGORIES.map((cat) => (
-            <CategoryTab key={cat.id} label={cat.label} active={cat.id === category} onPress={() => setCategory(cat.id)} />
+            <CategoryTab key={cat.id} label={t(cat.label)} active={cat.id === category} onPress={() => setCategory(cat.id)} />
           ))}
         </View>
         {featured === null ? (
@@ -150,8 +151,9 @@ export default function HomeScreen() {
           </Grid>
         ) : featured.length === 0 ? (
           <Notice>
-            Products appear here once Pricee has compared or indexed some listings
-            {category ? ' in this category' : ''}. Paste a link or search by photo to get started.
+            {category
+              ? t('Products appear here once Pricee has compared or indexed some listings in this category. Paste a link or search by photo to get started.')
+              : t('Products appear here once Pricee has compared or indexed some listings. Paste a link or search by photo to get started.')}
           </Notice>
         ) : (
           <Grid minItemWidth={160} maxColumns={6}>
@@ -168,7 +170,7 @@ export default function HomeScreen() {
 
       {deals.length > 0 && (
         <View style={styles.section}>
-          <SectionTitle>Biggest savings found</SectionTitle>
+          <SectionTitle>{t('Biggest savings found')}</SectionTitle>
           <Grid minItemWidth={190} maxColumns={5}>
             {[...deals].sort((a, b) => Number(b.saving_myr) - Number(a.saving_myr)).slice(0, 10).map((d, i) => (
               <FadeInUp key={`${d.title}-${d.found_at}`} delay={i * 40} style={styles.fill}>
@@ -180,22 +182,22 @@ export default function HomeScreen() {
       )}
 
       <View style={styles.section}>
-        <SectionTitle>How it works</SectionTitle>
+        <SectionTitle>{t('How it works')}</SectionTitle>
         <Grid minItemWidth={250} maxColumns={3}>
-          <StepCard step={1} icon="link" title="Paste a link or a photo"
-            text="Type a product name, paste a Shopee, Lazada or TikTok Shop link, or use a photo of the item. Photos are identified for you." />
-          <StepCard step={2} icon="sparkles" title="AI finds the same product"
-            text="Pricee searches five marketplaces and matches photos, titles, specs and model codes." />
-          <StepCard step={3} icon="wallet" title="Pay the lowest true total"
-            text="Results are ranked by item price, vouchers, shipping, SST and currency, all in ringgit." />
+          <StepCard step={1} icon="link" title={t('Paste a link or a photo')}
+            text={t('Type a product name, paste a Shopee, Lazada or TikTok Shop link, or use a photo of the item. Photos are identified for you.')} />
+          <StepCard step={2} icon="sparkles" title={t('AI finds the same product')}
+            text={t('Pricee searches five marketplaces and matches photos, titles, specs and model codes.')} />
+          <StepCard step={3} icon="wallet" title={t('Pay the lowest true total')}
+            text={t('Results are ranked by item price, vouchers, shipping, SST and currency, all in ringgit.')} />
         </Grid>
       </View>
 
       <View style={[styles.section, styles.faq]}>
-        <SectionTitle>Frequently asked questions</SectionTitle>
+        <SectionTitle>{t('Frequently asked questions')}</SectionTitle>
         {FAQ.map((item) => (
-          <Accordion key={item.q} title={item.q}>
-            <Text style={[styles.answer, { color: c.textMuted }]}>{item.a}</Text>
+          <Accordion key={item.q} title={t(item.q)}>
+            <Text style={[styles.answer, { color: c.textMuted }]}>{t(item.a)}</Text>
           </Accordion>
         ))}
       </View>
@@ -220,7 +222,7 @@ function SavingsPanel({ deals, health }: { deals: Deal[]; health: ReturnType<typ
     <View style={[styles.panel, { backgroundColor: c.surface, borderColor: c.border }]}>
       <View style={styles.panelHeader}>
         <View style={[styles.liveDot, { backgroundColor: c.sale }]} />
-        <Text style={[styles.panelTitle, { color: c.text }]}>{deals.length ? 'Live savings' : 'Searching now'}</Text>
+        <Text style={[styles.panelTitle, { color: c.text }]}>{deals.length ? t('Live savings') : t('Searching now')}</Text>
       </View>
       {deals.slice(0, 3).map((d, i) => (
         <FadeInUp key={`${d.title}-${d.found_at}`} delay={i * 80}>
@@ -240,7 +242,7 @@ function SavingsPanel({ deals, health }: { deals: Deal[]; health: ReturnType<typ
       {deals.length < 3 && (
         <>
           {deals.length > 0 && (
-            <Text style={[styles.panelSub, { color: c.textMuted }]}>SEARCHING NOW</Text>
+            <Text style={[styles.panelSub, { color: c.textMuted }]}>{t('SEARCHING NOW')}</Text>
           )}
           {PLATFORM_ORDER.map((p) => {
             const s = health?.platforms?.[p];
@@ -249,13 +251,13 @@ function SavingsPanel({ deals, health }: { deals: Deal[]; health: ReturnType<typ
               <View key={p} style={styles.statusRow}>
                 <PlatformLogo platform={p} size={16} />
                 <Text style={[styles.statusText, { color: ok ? c.success : c.textMuted }]}>
-                  {!s ? '…' : !s.connected ? 'Not connected' : ok ? 'Live prices' : 'Needs a check'}
+                  {!s ? '…' : !s.connected ? t('Not connected') : ok ? t('Live prices') : t('Needs a check')}
                 </Text>
               </View>
             );
           })}
           <Text style={[styles.panelNote, { color: c.textMuted }]}>
-            Savings found by comparisons appear here.
+            {t('Savings found by comparisons appear here.')}
           </Text>
         </>
       )}
@@ -271,17 +273,17 @@ function PromoStrip({ onPhoto, identifier }: { onPhoto: () => void; identifier?:
       <View style={[styles.promoText, wide && styles.flex]}>
         <View style={[styles.promoBadge, { backgroundColor: c.primary }]}>
           <Ionicons name="camera" size={14} color="#FFFFFF" aria-hidden />
-          <Text style={styles.promoBadgeText}>PHOTO SEARCH</Text>
+          <Text style={styles.promoBadgeText}>{t('PHOTO SEARCH')}</Text>
         </View>
-        <Text style={styles.promoTitle}>Seen it somewhere? Snap it and compare.</Text>
+        <Text style={styles.promoTitle}>{t('Seen it somewhere? Snap it and compare.')}</Text>
         <Text style={styles.promoBody}>
           {identifier === 'google'
-            ? 'Your photo is identified with Google Cloud Vision, then matched across five marketplaces.'
-            : 'Your photo is identified with Pricee\'s image index and AI, then matched across five marketplaces.'}
+            ? t('Your photo is identified with Google Cloud Vision, then matched across five marketplaces.')
+            : t('Your photo is identified with Pricee\'s image index and AI, then matched across five marketplaces.')}
           {' '}The photo is used for that search only.
         </Text>
         <View style={styles.promoCta}>
-          <Button label="Search by photo" icon="camera-outline" variant="light" size="lg" onPress={onPhoto} />
+          <Button label={t('Search by photo')} icon="camera-outline" variant="light" size="lg" onPress={onPhoto} />
         </View>
       </View>
       <Image source={require('@/assets/hero/watch.jpg')} contentFit="cover" accessibilityLabel=""

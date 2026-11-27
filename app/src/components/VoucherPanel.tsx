@@ -10,6 +10,7 @@ import { radius, space, useColors } from '@/theme';
 
 import { PlatformLogo } from './PlatformLogo';
 import { Card } from './ui';
+import { t } from '@/i18n';
 
 /** Optional vouchers only the shopper can see (account vouchers, coins, bank promos), kept on-device. */
 export function VoucherPanel({ platforms, vouchers, onChange }: {
@@ -31,11 +32,11 @@ export function VoucherPanel({ platforms, vouchers, onChange }: {
         <View style={styles.titleRow}>
           <Ionicons name="ticket-outline" size={18} color={c.primary} aria-hidden />
           <Text role="heading" style={[styles.title, { color: c.text }]}>
-            My vouchers{active ? ` (${active})` : ''}
+            {t('My vouchers')}{active ? ` (${active})` : ''}
           </Text>
         </View>
         <View style={styles.titleRow}>
-          <Text style={{ color: c.primary, fontWeight: '700' }}>{open ? 'Hide' : 'Add'}</Text>
+          <Text style={{ color: c.primary, fontWeight: '700' }}>{open ? t('Hide') : t('Add')}</Text>
           <Ionicons name={open ? 'chevron-up' : 'chevron-down'} size={16} color={c.primary} aria-hidden />
         </View>
       </Pressable>
@@ -66,7 +67,7 @@ function VoucherInput({ platform, sen, onChange }: { platform: PlatformId; sen: 
     <View style={styles.inputRow}>
       <PlatformLogo platform={platform} size={18} />
       <View style={[styles.inputBox, { borderColor: c.border, backgroundColor: c.surfaceMuted }]}>
-        <Text style={{ color: c.textMuted }}>RM</Text>
+        <Text style={{ color: c.textMuted }}>{t('RM')}</Text>
         <TextInput
           value={text}
           onChangeText={(value) => {

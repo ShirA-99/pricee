@@ -18,6 +18,7 @@ import { rankWithMyVouchers } from '@/lib/ranking';
 import { focusSearch } from '@/lib/searchFocus';
 import { ago } from '@/lib/time';
 import { space, useColors } from '@/theme';
+import { t } from '@/i18n';
 
 const PAUSE_MS = 4000; // between re-checks, so no marketplace sees a burst
 
@@ -43,7 +44,7 @@ export default function BasketScreen() {
 
   const refreshAll = async () => {
     for (const [i, item] of items.entries()) {
-      setBusy(`Checking ${i + 1} of ${items.length}: ${item.title}`);
+      setBusy(`${t('Checking {i} of {n}', { i: i + 1, n: items.length })}: ${item.title}`);
       await recheck(item).catch(() => {});
       if (i < items.length - 1) await new Promise((r) => setTimeout(r, PAUSE_MS));
     }
@@ -54,25 +55,24 @@ export default function BasketScreen() {
     <Page>
       <SectionTitle action={items.length > 0 ? (
         <View style={styles.row}>
-          <Button size="sm" variant="outline" label="Refresh all prices" icon="refresh" onPress={refreshAll}
+          <Button size="sm" variant="outline" label={t('Refresh all prices')} icon="refresh" onPress={refreshAll}
             loading={busy !== null} />
-          <Button size="sm" variant="ghost" label="Clear" icon="trash-outline" onPress={() => clearBasket()} />
+          <Button size="sm" variant="ghost" label={t('Clear')} icon="trash-outline" onPress={() => clearBasket()} />
         </View>
-      ) : undefined}>Basket</SectionTitle>
+      ) : undefined}>{t('Basket')}</SectionTitle>
       <Text style={[styles.muted, { color: c.textMuted }]}>
-        The cheapest way to buy several products: across marketplaces, or all from one. Saved on this device only.
+        {t('The cheapest way to buy several products: across marketplaces, or all from one. Saved on this device only.')}
       </Text>
       {busy && <Notice>{busy}</Notice>}
 
       {items.length === 0 ? (
         <Card style={styles.empty}>
           <Ionicons name="basket-outline" size={34} color={c.primary} />
-          <Text style={[styles.title, { color: c.text }]}>Your basket is empty</Text>
+          <Text style={[styles.title, { color: c.text }]}>{t('Your basket is empty')}</Text>
           <Text style={[styles.muted, { color: c.textMuted }]}>
-            Compare a product, then tap &quot;Add to basket&quot;. Add a few and Pricee works out the cheapest way to buy
-            them all.
+            {t('Compare a product, then tap "Add to basket". Add a few and Pricee works out the cheapest way to buy them all.')}
           </Text>
-          <Button label="Compare a product" icon="search" onPress={() => { router.navigate('/'); focusSearch(); }} />
+          <Button label={t('Compare a product')} icon="search" onPress={() => { router.navigate('/'); focusSearch(); }} />
         </Card>
       ) : (
         <>
@@ -81,20 +81,20 @@ export default function BasketScreen() {
           ))}
           {unmatched.length > 0 && (
             <Notice tone="warning">
-              No strong match for: {unmatched.map((i) => i.title).join(', ')}. They are left out of the totals.
+              {t('No strong match for: {items}. They are left out of the totals.', { items: unmatched.map((i) => i.title).join(', ') })}
             </Notice>
           )}
-          <SectionTitle>Items ({items.length})</SectionTitle>
+          <SectionTitle>{t('Items ({n})', { n: items.length })}</SectionTitle>
           {items.map((item) => (
             <Card key={item.id} style={styles.item}>
               <ListingImage uri={item.imageUrl ?? undefined} style={styles.thumb} />
               <View style={styles.grow}>
                 <Text style={[styles.itemTitle, { color: c.text }]} numberOfLines={2}>{item.title}</Text>
                 <Text style={[styles.muted, { color: c.textMuted }]}>
-                  {item.options.length} strong match{item.options.length === 1 ? '' : 'es'} · checked {ago(item.checkedAt)}
+                  {t('Strong matches: {n}', { n: item.options.length })} · {t('checked {when}', { when: ago(item.checkedAt) })}
                 </Text>
               </View>
-              <Button size="sm" variant="ghost" label="Remove" icon="close" onPress={() => removeFromBasket(item.id)} />
+              <Button size="sm" variant="ghost" label={t('Remove')} icon="close" onPress={() => removeFromBasket(item.id)} />
             </Card>
           ))}
         </>
@@ -105,7 +105,7 @@ export default function BasketScreen() {
 
 function PlanCard({ plan, best, savingSen }: { plan: BasketPlan; best: boolean; savingSen: number }) {
   const c = useColors();
-  const name = plan.kind === 'cheapest' ? 'Cheapest overall' : `Everything from ${PLATFORMS[plan.platform!].name}`;
+  const name = plan.kind === 'cheapest' ? t('Cheapest overall') : t('Everything from {platform}', { platform: PLATFORMS[plan.platform!].name });
   const marketplaces = new Set(plan.lines.map((l) => l.option.platform)).size;
   return (
     <Card style={[styles.plan, best && { borderColor: c.primary, borderWidth: 2 }]}>
@@ -113,14 +113,14 @@ function PlanCard({ plan, best, savingSen }: { plan: BasketPlan; best: boolean; 
         <View style={styles.grow}>
           <Text style={[styles.title, { color: c.text }]}>{name}</Text>
           <Text style={[styles.muted, { color: c.textMuted }]}>
-            {plan.lines.length} item{plan.lines.length === 1 ? '' : 's'} · {marketplaces} marketplace{marketplaces === 1 ? '' : 's'}
-            {plan.shippingSavedSen > 0 ? ` · RM${(plan.shippingSavedSen / 100).toFixed(2)} shipping saved (same seller)` : ''}
+            {t('Items: {n}', { n: plan.lines.length })} · {t('Marketplaces: {n}', { n: marketplaces })}
+            {plan.shippingSavedSen > 0 ? ` · ${t('{amount} shipping saved (same seller)', { amount: formatRM(plan.shippingSavedSen) })}` : ''}
           </Text>
         </View>
         <View style={styles.right}>
-          {best && <Tag tone="success" icon="trophy" label="Best plan" />}
+          {best && <Tag tone="success" icon="trophy" label={t('Best plan')} />}
           <Text style={[styles.total, { color: best ? c.success : c.text }]}>{formatRM(plan.totalSen)}</Text>
-          {savingSen > 0 && <Text style={[styles.muted, { color: c.success }]}>{formatRM(savingSen)} less than the dearest plan</Text>}
+          {savingSen > 0 && <Text style={[styles.muted, { color: c.success }]}>{t('{amount} less than the dearest plan', { amount: formatRM(savingSen) })}</Text>}
         </View>
       </View>
       {plan.lines.map((line) => (
@@ -130,7 +130,7 @@ function PlanCard({ plan, best, savingSen }: { plan: BasketPlan; best: boolean; 
           <Text style={[styles.lineTotal, { color: c.text }]}>
             {formatRM(line.option.totalSen - line.shippingWaivedSen)}
           </Text>
-          <Button size="sm" variant="outline" label="Buy" icon="open-outline"
+          <Button size="sm" variant="outline" label={t('Buy')} icon="open-outline"
             onPress={() => openListing(line.option.platform, line.option.url)} />
         </View>
       ))}

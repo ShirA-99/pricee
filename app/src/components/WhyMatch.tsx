@@ -3,6 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import type { MatchScore } from '@/api/types';
 import { radius, space, useColors } from '@/theme';
+import { t } from '@/i18n';
 
 /** The matcher's components and their weights (backend config MatchWeights). */
 const COMPONENTS: { key: 'image' | 'title' | 'specification' | 'brand_model'; label: string; weight: number }[] = [
@@ -31,7 +32,7 @@ function ruleNote(reasons: string[]): string | null {
 export function WhyMatch({ match, isSource }: { match: MatchScore; isSource?: boolean }) {
   const c = useColors();
   if (isSource) {
-    return <Text style={[styles.note, { color: c.textMuted }]}>This is the product you started from.</Text>;
+    return <Text style={[styles.note, { color: c.textMuted }]}>{t('This is the product you started from.')}</Text>;
   }
   const used = COMPONENTS.filter((k) => match[k.key] !== null);
   const totalWeight = used.reduce((sum, k) => sum + k.weight, 0) || 1;
@@ -47,9 +48,9 @@ export function WhyMatch({ match, isSource }: { match: MatchScore; isSource?: bo
         const value = match[k.key];
         const share = value === null ? null : Math.round((k.weight / totalWeight) * 100);
         return (
-          <View key={k.key} style={styles.row} accessibilityLabel={value === null ? `${k.label}: not available`
+          <View key={k.key} style={styles.row} accessibilityLabel={value === null ? `${t(k.label)}: ${t('not available')}`
             : `${k.label}: ${pct(value)}, ${share}% of the score`}>
-            <Text style={[styles.label, { color: c.text }]}>{k.label}</Text>
+            <Text style={[styles.label, { color: c.text }]}>{t(k.label)}</Text>
             <View style={[styles.track, { backgroundColor: c.primarySoft }]}>
               {value !== null && (
                 <View style={[styles.fill, { backgroundColor: c.primary, width: `${Math.max(2, value * 100)}%` }]} />
@@ -64,7 +65,7 @@ export function WhyMatch({ match, isSource }: { match: MatchScore; isSource?: bo
       })}
       {used.length < COMPONENTS.length && (
         <Text style={[styles.note, { color: c.textMuted }]}>
-          n/a parts weren&apos;t available for this listing, so the others count for more.
+          {t("n/a parts weren't available for this listing, so the others count for more.")}
         </Text>
       )}
       {ruleNote(match.reasons ?? []) && (

@@ -3,6 +3,7 @@ import { router } from 'expo-router';
 import { Alert, Platform } from 'react-native';
 
 import { compareImage, type PickedImage } from '@/api/client';
+import { t } from '@/i18n';
 
 const MAX_BYTES = 5 * 1024 * 1024;
 const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
@@ -10,8 +11,8 @@ const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 export function validatePhoto(asset: ImagePicker.ImagePickerAsset): { image?: PickedImage; error?: string } {
   const size = asset.fileSize ?? asset.file?.size;
   const mimeType = asset.mimeType ?? asset.file?.type ?? 'image/jpeg';
-  if (!ALLOWED_TYPES.includes(mimeType)) return { error: 'Choose a JPEG, PNG or WebP image.' };
-  if (size !== undefined && size > MAX_BYTES) return { error: 'That image is larger than 5 MB. Choose a smaller one.' };
+  if (!ALLOWED_TYPES.includes(mimeType)) return { error: t('Choose a JPEG, PNG or WebP image.') };
+  if (size !== undefined && size > MAX_BYTES) return { error: t('That image is larger than 5 MB. Choose a smaller one.') };
   const extension = mimeType.split('/')[1].replace('jpeg', 'jpg');
   return { image: { uri: asset.uri, mimeType, name: asset.fileName ?? `photo.${extension}`, file: asset.file } };
 }
@@ -35,10 +36,10 @@ type Source = 'camera' | 'gallery';
 function askSource(): Promise<Source | null> {
   if (Platform.OS === 'web') return Promise.resolve('gallery');
   return new Promise((resolve) => {
-    Alert.alert('Search by photo', 'Take a photo of the product, or choose one you already have.', [
-      { text: 'Cancel', style: 'cancel', onPress: () => resolve(null) },
-      { text: 'Gallery', onPress: () => resolve('gallery') },
-      { text: 'Take photo', onPress: () => resolve('camera') },
+    Alert.alert(t('Search by photo'), t('Take a photo of the product, or choose one you already have.'), [
+      { text: t('Cancel'), style: 'cancel', onPress: () => resolve(null) },
+      { text: t('Gallery'), onPress: () => resolve('gallery') },
+      { text: t('Take photo'), onPress: () => resolve('camera') },
     ], { cancelable: true, onDismiss: () => resolve(null) });
   });
 }
@@ -53,7 +54,7 @@ export async function pickPhoto(source?: Source): Promise<{ image?: PickedImage;
   if (from === 'camera') {
     const permission = await ImagePicker.requestCameraPermissionsAsync();
     if (!permission.granted) {
-      return { error: 'Camera permission is needed to take a photo. You can choose one from your gallery instead.' };
+      return { error: t('Camera permission is needed to take a photo. You can choose one from your gallery instead.') };
     }
   }
   // Phone cameras make large files; 0.7 keeps a 12 MP photo well under the 5 MB limit.

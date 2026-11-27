@@ -17,6 +17,7 @@ import { ago } from '@/lib/time';
 import { useRecentSearches, type RecentSearch } from '@/lib/useRecentSearches';
 import { priceSummary, useWatchlist, type WatchItem } from '@/lib/useWatchlist';
 import { fillHeight, radius, space, useColors } from '@/theme';
+import { t } from '@/i18n';
 
 const KIND: Record<RecentSearch['inputType'], { label: string; icon: IconName; thumb: IconName }> = {
   link: { label: 'Link', icon: 'link', thumb: 'link' },
@@ -36,10 +37,10 @@ export default function RecentScreen() {
     <Page>
       <View style={styles.header}>
         <View style={styles.titleBlock}>
-          <SectionTitle>{tab === 'recent' ? 'Recent searches' : 'Watching'}</SectionTitle>
+          <SectionTitle>{tab === 'recent' ? t('Recent searches') : t('Watching')}</SectionTitle>
           <View style={styles.privacy}>
             <Ionicons name="phone-portrait-outline" size={14} color={c.textMuted} aria-hidden />
-            <Text style={[styles.privacyText, { color: c.textMuted }]}>Saved on this device only. No account needed.</Text>
+            <Text style={[styles.privacyText, { color: c.textMuted }]}>{t('Saved on this device only. No account needed.')}</Text>
           </View>
         </View>
         <View style={[styles.tabs, { borderColor: c.border }]} role="tablist">
@@ -56,12 +57,12 @@ export default function RecentScreen() {
         </View>
         {tab === 'recent' && items.length > 0 && (confirming ? (
           <View style={styles.row}>
-            <Text style={{ color: c.text }}>Clear all {items.length}?</Text>
-            <Button size="sm" label="Clear" icon="trash-outline" onPress={() => { clear(); setConfirming(false); }} />
-            <Button size="sm" variant="outline" label="Cancel" onPress={() => setConfirming(false)} />
+            <Text style={{ color: c.text }}>{t('Clear all {n}?', { n: items.length })}</Text>
+            <Button size="sm" label={t('Clear')} icon="trash-outline" onPress={() => { clear(); setConfirming(false); }} />
+            <Button size="sm" variant="outline" label={t('Cancel')} onPress={() => setConfirming(false)} />
           </View>
         ) : (
-          <Button size="sm" variant="outline" label="Clear all" icon="trash-outline" onPress={() => setConfirming(true)} />
+          <Button size="sm" variant="outline" label={t('Clear all')} icon="trash-outline" onPress={() => setConfirming(true)} />
         ))}
       </View>
 
@@ -71,10 +72,9 @@ export default function RecentScreen() {
             <View style={[styles.emptyIcon, { backgroundColor: c.primarySoft }]}>
               <Ionicons name="bookmark-outline" size={34} color={c.primary} />
             </View>
-            <Text style={[styles.emptyTitle, { color: c.text }]}>Nothing watched yet</Text>
+            <Text style={[styles.emptyTitle, { color: c.text }]}>{t('Nothing watched yet')}</Text>
             <Text style={[styles.emptyText, { color: c.textMuted }]}>
-              On a comparison, tap Watch price. Each time you check it again, Pricee adds the best total to its price
-              history, so you can see when it&apos;s cheapest.
+              {t('On a comparison, tap Watch price. Each time you check it again, Pricee adds the best total to its price history, so you can see when it\'s cheapest.')}
             </Text>
           </Card>
         ) : (
@@ -91,11 +91,11 @@ export default function RecentScreen() {
           <View style={[styles.emptyIcon, { backgroundColor: c.primarySoft }]}>
             <Ionicons name="time-outline" size={34} color={c.primary} />
           </View>
-          <Text style={[styles.emptyTitle, { color: c.text }]}>No searches yet</Text>
+          <Text style={[styles.emptyTitle, { color: c.text }]}>{t('No searches yet')}</Text>
           <Text style={[styles.emptyText, { color: c.textMuted }]}>
-            Your comparisons will appear here, so you can check prices again later.
+            {t('Your comparisons will appear here, so you can check prices again later.')}
           </Text>
-          <Button label="Compare a product" icon="search" onPress={() => { router.navigate('/'); focusSearch(); }} />
+          <Button label={t('Compare a product')} icon="search" onPress={() => { router.navigate('/'); focusSearch(); }} />
         </Card>
       ) : (
         <Grid minItemWidth={260} maxColumns={3}>
@@ -152,26 +152,26 @@ function RecentCard({ item, onRemove }: { item: RecentSearch; onRemove: () => vo
               : <Ionicons name={KIND[item.inputType].thumb} size={26} color={c.textMuted} />}
           </View>
           <View style={styles.flex}>
-            <Tag icon={KIND[item.inputType].icon} label={KIND[item.inputType].label} />
+            <Tag icon={KIND[item.inputType].icon} label={t(KIND[item.inputType].label)} />
             <Text style={[styles.title, { color: c.text }]} numberOfLines={2}>{item.title}</Text>
             <Text style={[styles.meta, { color: c.textMuted }]}>{ago(item.at)} · {item.platformsCompared} platforms</Text>
           </View>
         </View>
         {item.best ? (
           <View style={[styles.best, { backgroundColor: c.primarySoft }]}>
-            <Text style={[styles.bestLabel, { color: c.textMuted }]}>Best deal</Text>
+            <Text style={[styles.bestLabel, { color: c.textMuted }]}>{t('Best deal')}</Text>
             <PlatformLogo platform={item.best.platform} size={14} />
             <Text style={[styles.bestTotal, { color: c.success }]}>{formatRM(item.best.totalSen)}</Text>
           </View>
         ) : (
-          <Text style={[styles.meta, { color: c.textMuted }]}>No strong match was found.</Text>
+          <Text style={[styles.meta, { color: c.textMuted }]}>{t('No strong match was found.')}</Text>
         )}
         {item.savingSen ? <Tag tone="sale" label={`Saved ${formatRM(item.savingSen)} vs your link`} /> : null}
         {error && <Notice tone="danger">{error}</Notice>}
         <View style={styles.actions}>
-          <Button size="sm" label={item.url || item.query ? 'Compare again' : 'Search again with a photo'} icon="refresh"
+          <Button size="sm" label={item.url || item.query ? t('Compare again') : t('Search again with a photo')} icon="refresh"
             loading={busy} onPress={again} />
-          <Button size="sm" variant="ghost" label="Remove" icon="close" onPress={removeAnimated} />
+          <Button size="sm" variant="ghost" label={t('Remove')} icon="close" onPress={removeAnimated} />
         </View>
       </Card>
     </Animated.View>
@@ -211,7 +211,7 @@ function WatchCard({ item, onRemove }: { item: WatchItem; onRemove: () => void }
             : <Ionicons name={item.kind === 'text' ? 'search' : 'link'} size={26} color={c.textMuted} />}
         </View>
         <View style={styles.flex}>
-          <Tag icon="bookmark" label={item.kind === 'text' ? 'Name' : 'Link'} />
+          <Tag icon="bookmark" label={item.kind === 'text' ? t('Name') : t('Link')} />
           <Text style={[styles.title, { color: c.text }]} numberOfLines={2}>{item.title}</Text>
           <Text style={[styles.meta, { color: c.textMuted }]}>
             {item.history.length} {item.history.length === 1 ? 'check' : 'checks'}
@@ -221,7 +221,7 @@ function WatchCard({ item, onRemove }: { item: WatchItem; onRemove: () => void }
       </View>
       {latest ? (
         <View style={[styles.best, { backgroundColor: c.primarySoft }]}>
-          <Text style={[styles.bestLabel, { color: c.textMuted }]}>Best now</Text>
+          <Text style={[styles.bestLabel, { color: c.textMuted }]}>{t('Best now')}</Text>
           <PlatformLogo platform={latest.platform} size={14} />
           <Text style={[styles.bestTotal, { color: c.success }]}>{formatRM(latest.totalSen)}</Text>
           {change !== undefined && change !== 0 && (
@@ -234,13 +234,13 @@ function WatchCard({ item, onRemove }: { item: WatchItem; onRemove: () => void }
       <PriceHistory points={item.history} />
       {lowest !== undefined && item.history.length > 1 && (
         <Tag tone={isLowest ? 'sale' : 'neutral'} icon={isLowest ? 'trending-down' : 'analytics-outline'}
-          label={isLowest ? 'Lowest in 30 days' : `Lowest in 30 days: ${formatRM(lowest)}`} />
+          label={isLowest ? t('Lowest in 30 days') : `${t('Lowest in 30 days')}: ${formatRM(lowest)}`} />
       )}
       {error && <Notice tone="danger">{error}</Notice>}
       <View style={styles.actions}>
-        <Button size="sm" label="Check again" icon="refresh" loading={busy} onPress={check}
-          accessibilityHint="Runs a fresh comparison and adds it to the price history" />
-        <Button size="sm" variant="ghost" label="Stop watching" icon="close" onPress={onRemove} />
+        <Button size="sm" label={t('Check again')} icon="refresh" loading={busy} onPress={check}
+          accessibilityHint={t('Runs a fresh comparison and adds it to the price history')} />
+        <Button size="sm" variant="ghost" label={t('Stop watching')} icon="close" onPress={onRemove} />
       </View>
     </Card>
   );

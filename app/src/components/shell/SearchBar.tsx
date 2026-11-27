@@ -19,6 +19,7 @@ import { onFocusSearch } from '@/lib/searchFocus';
 import { radius, space, useColors } from '@/theme';
 
 import { Notice } from '../ui';
+import { t } from '@/i18n';
 
 /**
  * The storefront's big search bar, used everywhere: paste a Shopee/Lazada link, or tap the camera to search by
@@ -83,9 +84,9 @@ export function SearchBar({ size = 'md', autoFocus = false }: { size?: 'md' | 'l
         <Ionicons name={photo ? 'image' : 'link'} size={20} color={c.textMuted} style={styles.leading} aria-hidden />
         {photo ? (
           <View style={styles.photoChip}>
-            <Image source={photo.uri} style={styles.thumb} contentFit="cover" accessibilityLabel="Chosen photo" />
-            <Text style={[styles.photoText, { color: c.text }]} numberOfLines={1}>Photo ready to search</Text>
-            <Pressable accessibilityRole="button" accessibilityLabel="Remove photo" onPress={() => setPhoto(null)}
+            <Image source={photo.uri} style={styles.thumb} contentFit="cover" accessibilityLabel={t('Chosen photo')} />
+            <Text style={[styles.photoText, { color: c.text }]} numberOfLines={1}>{t('Photo ready to search')}</Text>
+            <Pressable accessibilityRole="button" accessibilityLabel={t('Remove photo')} onPress={() => setPhoto(null)}
               hitSlop={8}>
               <Ionicons name="close-circle" size={20} color={c.textMuted} />
             </Pressable>
@@ -99,27 +100,27 @@ export function SearchBar({ size = 'md', autoFocus = false }: { size?: 'md' | 'l
             onFocus={() => setFocused(true)}
             onBlur={() => setFocused(false)}
             autoFocus={autoFocus}
-            placeholder={iconOnly ? 'Product name or link…' : 'Type a product name or paste a Shopee / Lazada / TikTok link…'}
+            placeholder={iconOnly ? t('Product name or link…') : t('Type a product name or paste a Shopee / Lazada / TikTok link…')}
             placeholderTextColor={c.textMuted}
             autoCapitalize="none"
             autoCorrect={false}
             inputMode="search"
             returnKeyType="search"
-            accessibilityLabel="Product name or link"
+            accessibilityLabel={t('Product name or link')}
             style={[styles.input, { color: c.text }, Platform.OS === 'web' && ({ outlineStyle: 'none' } as object)]}
           />
         )}
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Search by photo"
-          accessibilityHint="Choose a product photo; Pricee identifies it and compares prices"
+          accessibilityLabel={t('Search by photo')}
+          accessibilityHint={t('Choose a product photo; Pricee identifies it and compares prices')}
           onPress={choosePhoto}
           style={({ pressed }) => [styles.camera, { backgroundColor: pressed ? c.primarySoft : 'transparent' }]}>
           <Ionicons name="camera-outline" size={22} color={c.primary} />
         </Pressable>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={photo ? 'Search photo' : 'Compare'}
+          accessibilityLabel={photo ? t('Search photo') : t('Compare')}
           disabled={busy}
           onPress={submit}
           style={({ pressed }) => [styles.go, { backgroundColor: pressed ? c.primaryHover : c.primary,
@@ -127,7 +128,7 @@ export function SearchBar({ size = 'md', autoFocus = false }: { size?: 'md' | 'l
           {busy ? <ActivityIndicator color={c.onPrimary} /> : (
             <>
               <Ionicons name="search" size={18} color={c.onPrimary} aria-hidden />
-              {!iconOnly && <Text style={[styles.goText, { color: c.onPrimary }]}>{photo ? 'Search photo' : 'Compare'}</Text>}
+              {!iconOnly && <Text style={[styles.goText, { color: c.onPrimary }]}>{photo ? t('Search photo') : t('Compare')}</Text>}
             </>
           )}
         </Pressable>
@@ -135,7 +136,7 @@ export function SearchBar({ size = 'md', autoFocus = false }: { size?: 'md' | 'l
       {error && <Notice tone="danger">{error}</Notice>}
       {showHint && !error && (
         <Text style={[styles.hint, { color: c.textMuted }]}>
-          Tip: drag a photo or link anywhere on the page, or paste a photo with Ctrl+V.
+          {t('Tip: drag a photo or link anywhere on the page, or paste a photo with Ctrl+V.')}
         </Text>
       )}
     </View>

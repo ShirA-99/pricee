@@ -9,6 +9,7 @@ import { refreshHealth, useHealth } from '@/lib/useHealth';
 import { MAX_WIDTH, space, useColors } from '@/theme';
 
 import { Button } from './ui';
+import { t } from '@/i18n';
 
 type Outcome = 'idle' | 'checking' | 'resumed' | 'still';
 
@@ -44,7 +45,7 @@ export function ResumeButton({ platform, onResumed, named = false }: {
   }
   return (
     <View style={styles.stack}>
-      <Button label={outcome === 'checking' ? 'Checking…' : named ? `Done on ${name}, check now` : "I've done it, check now"}
+      <Button label={outcome === 'checking' ? t('Checking…') : named ? t('Done on {name}, check now', { name }) : t("I've done it, check now")}
         icon="refresh-outline"
         size="sm" variant="outline" onPress={resume} disabled={outcome === 'checking'} />
       {outcome === 'still' && (

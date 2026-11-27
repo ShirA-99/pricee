@@ -2,6 +2,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Platform, useColorScheme, type ViewStyle } from 'react-native';
 
+import { useLanguage } from '@/i18n';
+
 // Emerald storefront palette (green accent, forest-green hero/footer), light and dark.
 const light = {
   background: '#F5F7F6',
@@ -98,6 +100,7 @@ export function useScheme(): Scheme {
 }
 
 export function useColors(): ThemeColors {
+  useLanguage(); // nearly every component reads colours, so this re-renders them in the new language in place
   return useScheme() === 'dark' ? dark : light;
 }
 

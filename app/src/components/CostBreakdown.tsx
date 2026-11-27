@@ -5,6 +5,7 @@ import { PLATFORMS } from '@/lib/platforms';
 import type { ResultView } from '@/lib/ranking';
 import { ago } from '@/lib/time';
 import { space, useColors } from '@/theme';
+import { t } from '@/i18n';
 
 function Row({ label, value, note, emphasis, positive }: {
   label: string;
@@ -45,23 +46,23 @@ export function CostBreakdown({ view, showTitle = true }: { view: ResultView; sh
     <View style={styles.wrap}>
       {showTitle && (
         <Text role="heading" style={[styles.title, { color: c.text }]}>
-          Cost breakdown ({PLATFORMS[listing.platform].name})
+          {t('Cost breakdown')} ({PLATFORMS[listing.platform].name})
         </Text>
       )}
-      <Row label="Item price (MYR)" value={formatRM(cost.itemSen)} note={fxNote} />
-      <Row label="Discount" value={formatRM(-cost.discountSen)} positive={cost.discountSen > 0} />
-      <Row label="Shop voucher" value={formatRM(-cost.shopVoucherSen)} positive={cost.shopVoucherSen > 0} />
-      {cost.myVoucherSen > 0 && <Row label="Your voucher" value={formatRM(-cost.myVoucherSen)} positive />}
-      <Row label="After discount" value={formatRM(cost.afterDiscountSen)} />
+      <Row label={t('Item price (MYR)')} value={formatRM(cost.itemSen)} note={fxNote} />
+      <Row label={t('Discount')} value={formatRM(-cost.discountSen)} positive={cost.discountSen > 0} />
+      <Row label={t('Shop voucher')} value={formatRM(-cost.shopVoucherSen)} positive={cost.shopVoucherSen > 0} />
+      {cost.myVoucherSen > 0 && <Row label={t('Your voucher')} value={formatRM(-cost.myVoucherSen)} positive />}
+      <Row label={t('After discount')} value={formatRM(cost.afterDiscountSen)} />
       <Row label={`SST (${sstPercent})`} value={formatRM(cost.sstSen)} />
       <Row
-        label="Shipping to Malaysia"
+        label={t('Shipping to Malaysia')}
         value={formatRM(cost.shippingSen)}
-        note={cost.shippingEstimated ? 'Estimated from rate tables' : 'Shown by the seller'}
+        note={cost.shippingEstimated ? t('Estimated from rate tables') : t('Shown by the seller')}
       />
       <View style={[styles.divider, { backgroundColor: c.border }]} />
-      <Row label="True total (MYR)" value={formatRM(cost.totalSen)} emphasis />
-      <Text style={[styles.note, { color: c.textMuted }]}>Price retrieved {ago(listing.retrieved_at)}</Text>
+      <Row label={t('True total (MYR)')} value={formatRM(cost.totalSen)} emphasis />
+      <Text style={[styles.note, { color: c.textMuted }]}>{t('Price retrieved {when}', { when: ago(listing.retrieved_at) })}</Text>
     </View>
   );
 }

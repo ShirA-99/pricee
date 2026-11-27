@@ -9,26 +9,27 @@ import { radius, space, useColors } from '@/theme';
 import { useReducedMotion } from './motion';
 import { PlatformLogo } from './PlatformLogo';
 import type { IconName } from './ui';
+import { t } from '@/i18n';
 
 function describe(status: PlatformStatus): { icon: IconName; text: string; tone: 'ok' | 'bad' | 'idle' } {
   switch (status.state) {
     case 'pending':
-      return { icon: 'ellipsis-horizontal', text: 'Waiting', tone: 'idle' };
+      return { icon: 'ellipsis-horizontal', text: t('Waiting'), tone: 'idle' };
     case 'running':
-      return { icon: 'sync', text: 'Searching…', tone: 'idle' };
+      return { icon: 'sync', text: t('Searching…'), tone: 'idle' };
     case 'done':
-      if (status.saved_at) return { icon: 'archive-outline', text: `${status.result_count} saved`, tone: 'idle' };
+      if (status.saved_at) return { icon: 'archive-outline', text: t('{n} saved', { n: status.result_count }), tone: 'idle' };
       return status.result_count
-        ? { icon: 'checkmark-circle', text: `${status.result_count} found`, tone: 'ok' }
-        : { icon: 'remove-circle-outline', text: 'No listings', tone: 'idle' };
+        ? { icon: 'checkmark-circle', text: t('{n} found', { n: status.result_count }), tone: 'ok' }
+        : { icon: 'remove-circle-outline', text: t('No listings'), tone: 'idle' };
     case 'timeout':
-      return { icon: 'time-outline', text: 'Timed out', tone: 'bad' };
+      return { icon: 'time-outline', text: t('Timed out'), tone: 'bad' };
     case 'failed':
       return status.needs_check
-        ? { icon: 'shield-checkmark-outline', text: 'Needs a check', tone: 'bad' }
-        : { icon: 'alert-circle', text: 'Unavailable', tone: 'bad' };
+        ? { icon: 'shield-checkmark-outline', text: t('Needs a check'), tone: 'bad' }
+        : { icon: 'alert-circle', text: t('Unavailable'), tone: 'bad' };
     case 'unsupported':
-      return { icon: 'remove-circle-outline', text: status.message ?? 'Not connected', tone: 'idle' };
+      return { icon: 'remove-circle-outline', text: status.message ?? t('Not connected'), tone: 'idle' };
   }
 }
 
@@ -66,8 +67,8 @@ export function PlatformProgress({ job }: { job: ComparisonJob }) {
   return (
     <View style={styles.wrap} accessibilityLiveRegion="polite">
       <Text style={[styles.summary, { color: c.textMuted }]}>
-        {searching ? `Searching ${active.length} platforms… ${finished} of ${active.length} done`
-          : `Compared ${active.length} platforms`}
+        {searching ? t('Searching {n} platforms… {done} of {n} done', { n: active.length, done: finished })
+          : t('Compared {n} platforms', { n: active.length })}
       </Text>
       {entries.map(([platform, status]) => {
         const { icon, text, tone } = describe(status);

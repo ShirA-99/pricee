@@ -13,6 +13,7 @@ import { radius, space, useColors } from '@/theme';
 
 import { FadeInUp } from './motion';
 import { Button, Card, Notice } from './ui';
+import { t } from '@/i18n';
 
 /** What is being compared: the linked product, or the shopper's photo and how it was identified. */
 export function SourceCard({ source, photo, onRefresh, refreshing, watched, onToggleWatch, inBasket, onToggleBasket,
@@ -55,7 +56,7 @@ export function SourceCard({ source, photo, onRefresh, refreshing, watched, onTo
       <View style={styles.top}>
         <View style={[styles.imageBox, { backgroundColor: '#FFFFFF', borderColor: c.border }]}>
           {image ? (
-            <Image source={image} contentFit="contain" style={styles.image} accessibilityLabel={isPhoto ? 'Your photo' : source.title} />
+            <Image source={image} contentFit="contain" style={styles.image} accessibilityLabel={isPhoto ? t('Your photo') : source.title} />
           ) : (
             <Ionicons name={isPhoto ? 'image-outline' : isName ? 'search' : 'cube-outline'} size={40}
               color={isName ? c.primary : c.textMuted} />
@@ -63,19 +64,19 @@ export function SourceCard({ source, photo, onRefresh, refreshing, watched, onTo
           {isPhoto && (
             <View style={[styles.photoBadge, { backgroundColor: c.primary }]}>
               <Ionicons name="camera" size={12} color="#FFFFFF" aria-hidden />
-              <Text style={styles.photoBadgeText}>YOUR PHOTO</Text>
+              <Text style={styles.photoBadgeText}>{t('YOUR PHOTO')}</Text>
             </View>
           )}
         </View>
         <View style={styles.body}>
           <Text style={[styles.caption, { color: c.textMuted }]}>
-            {isPhoto ? 'Comparing what is in your photo'
-              : isName ? 'Searching every marketplace for'
-              : `Comparing your ${platform ? PLATFORMS[platform].name : ''} link`}
+            {isPhoto ? t('Comparing what is in your photo')
+              : isName ? t('Searching every marketplace for')
+              : t('Comparing your {platform} link', { platform: platform ? PLATFORMS[platform].name : '' })}
           </Text>
           <Text role="heading" style={[styles.title, { color: c.text }]} numberOfLines={3}>{source.title}</Text>
           {source.brand_model ? (
-            <Text style={[styles.brand, { color: c.textMuted }]}>Brand: {source.brand_model}</Text>
+            <Text style={[styles.brand, { color: c.textMuted }]}>{t('Brand')}: {source.brand_model}</Text>
           ) : null}
           {source.note ? (
             <View style={styles.noteRow}>
@@ -89,23 +90,23 @@ export function SourceCard({ source, photo, onRefresh, refreshing, watched, onTo
                 onPress={() => openListing(platform, source.product_url!)} />
             ) : null}
             {onRefresh ? (
-              <Button variant="outline" size="sm" label="Refresh prices" icon="refresh" loading={refreshing}
+              <Button variant="outline" size="sm" label={t('Refresh prices')} icon="refresh" loading={refreshing}
                 onPress={onRefresh}
-                accessibilityHint="Fetches live prices again instead of using prices from the last hour" />
+                accessibilityHint={t('Fetches live prices again instead of using prices from the last hour')} />
             ) : null}
             {onToggleWatch ? (
-              <Button variant={watched ? 'success' : 'outline'} size="sm" label={watched ? 'Watching' : 'Watch price'}
+              <Button variant={watched ? 'success' : 'outline'} size="sm" label={watched ? t('Watching') : t('Watch price')}
                 icon={watched ? 'bookmark' : 'bookmark-outline'} onPress={onToggleWatch}
-                accessibilityHint="Keeps this product on this device with its price history" />
+                accessibilityHint={t('Keeps this product on this device with its price history')} />
             ) : null}
             {onToggleBasket ? (
-              <Button variant={inBasket ? 'success' : 'outline'} size="sm" label={inBasket ? 'In basket' : 'Add to basket'}
+              <Button variant={inBasket ? 'success' : 'outline'} size="sm" label={inBasket ? t('In basket') : t('Add to basket')}
                 icon={inBasket ? 'basket' : 'basket-outline'} onPress={onToggleBasket}
-                accessibilityHint="Adds this product to your basket to find the cheapest way to buy several products" />
+                accessibilityHint={t('Adds this product to your basket to find the cheapest way to buy several products')} />
             ) : null}
             {onShare ? (
-              <Button variant="ghost" size="sm" label="Share" icon="share-social-outline" onPress={onShare}
-                accessibilityHint="Shares the best deal and its link" />
+              <Button variant="ghost" size="sm" label={t('Share')} icon="share-social-outline" onPress={onShare}
+                accessibilityHint={t('Shares the best deal and its link')} />
             ) : null}
           </View>
         </View>
@@ -113,7 +114,7 @@ export function SourceCard({ source, photo, onRefresh, refreshing, watched, onTo
 
       {isPhoto && source.alternatives.length > 0 && photo && (
         <View style={styles.alternatives}>
-          <Text style={[styles.altLabel, { color: c.text }]}>Not right? Try:</Text>
+          <Text style={[styles.altLabel, { color: c.text }]}>{t('Not right? Try:')}</Text>
           <View style={styles.chips}>
             {source.alternatives.map((name, i) => (
               <FadeInUp key={name} delay={i * 70}>
