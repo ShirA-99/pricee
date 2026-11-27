@@ -90,6 +90,7 @@ export function Header() {
           ))}
           {wide && <View style={styles.spacer} />}
           {wide && <NavLink label="Recent searches" icon="time-outline" href="/recent" active={path === '/recent'} />}
+          {wide && <NavLink label="Basket" icon="basket-outline" href="/basket" active={path === '/basket'} />}
           {wide && <NavLink label="How it works" icon="information-circle-outline" href="/about" active={path === '/about'} />}
         </ScrollView>
       </View>

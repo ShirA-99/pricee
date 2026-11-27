@@ -20,6 +20,7 @@ import { Page } from '@/components/shell/Page';
 import { SourceCard } from '@/components/SourceCard';
 import { Button, Card, Notice, type IconName } from '@/components/ui';
 import { VoucherPanel } from '@/components/VoucherPanel';
+import { optionsFrom, putInBasket, removeFromBasket, useBasket } from '@/lib/basket';
 import { openListing } from '@/lib/openListing';
 import { formatRM } from '@/lib/money';
 import { photoFor } from '@/lib/photos';
@@ -62,6 +63,7 @@ export default function ResultsScreen() {
   const [refreshing, setRefreshing] = useState(false);
   const photo = jobId ? photoFor(jobId) : undefined;
   const { isWatched } = useWatchlist();
+  const basket = useBasket();
   const watchKey = url ? watchId('link', url) : q ? watchId('text', q) : null;
 
   const results = useMemo(() => rankWithMyVouchers(job?.results ?? [], vouchers), [job?.results, vouchers]);
@@ -124,6 +126,17 @@ export default function ResultsScreen() {
       totalSen: best.cost.totalSen, platform: best.listing.platform } : undefined);
   };
 
+  const toggleBasket = () => {
+    if (!watchKey || !job?.source || job.state !== 'completed') return;
+    if (basket.has(watchKey)) {
+      removeFromBasket(watchKey);
+      return;
+    }
+    putInBasket({ id: watchKey, kind: url ? 'link' : 'text', url: url ?? undefined, query: q ?? undefined,
+      title: job.source.title, imageUrl: job.source.image_url ?? best?.listing.image_url ?? null,
+      options: optionsFrom(results) });
+  };
+
   const refresh = async () => {
     if (!url && !q) return;
     setRefreshing(true);
@@ -183,6 +196,8 @@ export default function ResultsScreen() {
             <FadeInUp>
               <SourceCard source={job.source} photo={photo} onRefresh={url || q ? refresh : undefined} refreshing={refreshing}
                 watched={watchKey ? isWatched(watchKey) : false} onToggleWatch={watchKey ? toggleWatch : undefined}
+                inBasket={watchKey ? basket.has(watchKey) : false}
+                onToggleBasket={watchKey && job?.state === 'completed' ? toggleBasket : undefined}
                 onShare={best && !searching ? share : undefined}>
                 {progress}
               </SourceCard>
