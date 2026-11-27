@@ -102,7 +102,7 @@ export function CompareSheet({ items, visible, onClose, onRemove }: {
                   })}
                   <View style={styles.buy}>
                     <Button size="sm" variant={item.isBestDeal ? 'success' : 'outline'} icon="open-outline"
-                      label={`Buy on ${PLATFORMS[item.listing.platform].name}`}
+                      label={t('Buy on {platform}', { platform: PLATFORMS[item.listing.platform].name })}
                       onPress={() => openListing(item.listing.platform, item.listing.product_url)} />
                   </View>
                 </View>

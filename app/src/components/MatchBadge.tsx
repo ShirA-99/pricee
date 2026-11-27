@@ -10,10 +10,10 @@ export function MatchBadge({ match, isSource }: { match: MatchScore; isSource?: 
   const percent = `${Math.round(match.confidence * 100)}%`;
   switch (matchTier(match)) {
     case 'strong':
-      return <Tag tone="success" label={`Strong match · ${percent}`} />;
+      return <Tag tone="success" label={`${t('Strong match')} · ${percent}`} />;
     case 'possible':
-      return <Tag tone="warning" label={`Possible match · ${percent}`} />;
+      return <Tag tone="warning" label={`${t('Possible match')} · ${percent}`} />;
     case 'low':
-      return <Tag label={`Low match · ${percent}`} />;
+      return <Tag label={`${t('Low match')} · ${percent}`} />;
   }
 }

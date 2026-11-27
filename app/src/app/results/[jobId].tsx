@@ -261,7 +261,7 @@ export default function ResultsScreen() {
                 ...(filter === 'all' ? Array.from({ length: Math.min(running, 3) }, (_, i) => <ResultSkeleton key={`s${i}`} />) : []),
                 ...(filter === 'all' ? blocked.map(([p, s]) => (
                   <BlockedCard key={`b${p}`} platform={p} needsCheck={s.needs_check}
-                    message={s.message ?? `${PLATFORMS[p].name} is unavailable right now.`} />
+                    message={s.message ?? t('{platform} is unavailable right now.', { platform: PLATFORMS[p].name })} />
                 )) : []),
               ]}
             </Grid>
@@ -323,7 +323,7 @@ function BuyBar({ best }: { best: ResultView }) {
           <Text style={[styles.buyTotal, { color: c.success }]}>{formatRM(best.cost.totalSen)}</Text>
         </View>
       </View>
-      <Button label={`Buy on ${PLATFORMS[best.listing.platform].name}`} icon="open-outline" variant="success"
+      <Button label={t('Buy on {platform}', { platform: PLATFORMS[best.listing.platform].name })} icon="open-outline" variant="success"
         onPress={() => openListing(best.listing.platform, best.listing.product_url)} />
     </View>
   );
@@ -369,7 +369,7 @@ function BreakdownCard({ view }: { view: ResultView }) {
     <Card>
       <CostBreakdown view={view} />
       {!view.isBestDeal && (
-        <Button variant="outline" label={`Buy on ${PLATFORMS[view.listing.platform].name}`} icon="open-outline"
+        <Button variant="outline" label={t('Buy on {platform}', { platform: PLATFORMS[view.listing.platform].name })} icon="open-outline"
           onPress={() => openListing(view.listing.platform, view.listing.product_url)} />
       )}
     </Card>

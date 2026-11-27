@@ -79,7 +79,7 @@ export function ResultCard({ view, selected, expanded, onSelect, compared = fals
           </View>
         )}
         <View style={styles.actions}>
-          <Button size="sm" variant={view.isBestDeal ? 'success' : 'outline'} label={`Buy on ${name}`} icon="open-outline"
+          <Button size="sm" variant={view.isBestDeal ? 'success' : 'outline'} label={t('Buy on {platform}', { platform: name })} icon="open-outline"
             onPress={() => openListing(view.listing.platform, view.listing.product_url)} />
           <Button size="sm" variant="ghost" label={expanded ? t('Hide') : t('Details')}
             icon={expanded ? 'chevron-up' : 'receipt-outline'} onPress={onSelect}

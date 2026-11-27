@@ -154,7 +154,7 @@ export default function SettingsScreen() {
                   <View style={[styles.flex, styles.statusCol]}>
                     <Text style={[styles.muted, { color: ready ? c.success : c.warning }]}>
                       {ready ? t('Ready') : status?.needs_check ? t('Needs a quick check in the Pricee Chrome')
-                        : status?.message ?? `${PLATFORMS[p].name} needs attention`}
+                        : status?.message ?? t('{platform} needs attention', { platform: PLATFORMS[p].name })}
                     </Text>
                     {status?.needs_check && <ResumeButton platform={p} onResumed={test} />}
                   </View>

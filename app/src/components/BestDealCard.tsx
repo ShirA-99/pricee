@@ -27,8 +27,9 @@ export function BestDealCard({ best, source, cheaperPossible, searching }: {
     <View style={styles.checkRow}>
       <Ionicons name="alert-circle-outline" size={16} color={c.warning} aria-hidden />
       <Text style={[styles.check, { color: c.warning }]}>
-        {cheaperPossible === 1 ? '1 cheaper possible match' : `${cheaperPossible} cheaper possible matches`} below:
-        check it&apos;s the same model before buying.
+        {cheaperPossible === 1
+          ? t('1 cheaper possible match below: check it\'s the same model before buying.')
+          : t('{n} cheaper possible matches below: check it\'s the same model before buying.', { n: cheaperPossible })}
       </Text>
     </View>
   );
@@ -86,7 +87,7 @@ export function BestDealCard({ best, source, cheaperPossible, searching }: {
           <Text style={{ color: c.text }}>{t('Your link is the cheapest strong match found.')}</Text>
         )}
         {checkBelow}
-        <Button variant="success" size="lg" label={`Buy on ${name}`} icon="open-outline"
+        <Button variant="success" size="lg" label={t('Buy on {platform}', { platform: name })} icon="open-outline"
           onPress={() => openListing(best.listing.platform, best.listing.product_url)}
           accessibilityHint={`Opens this product in the ${name} app or website`} />
       </View>

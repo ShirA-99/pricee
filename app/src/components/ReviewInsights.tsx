@@ -41,7 +41,7 @@ export function ReviewInsights({ insight }: { insight: ReviewInsight }) {
         </View>
       )}
       <Text style={[styles.source, { color: c.textMuted }]}>
-        {sourceLabel(insight.source)}{insight.sample_size ? ` · ${insight.sample_size} recent reviews read` : ''}
+        {sourceLabel(insight.source)}{insight.sample_size ? ` · ${t('{n} recent reviews read', { n: insight.sample_size })}` : ''}
       </Text>
     </View>
   );

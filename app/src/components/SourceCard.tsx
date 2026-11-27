@@ -81,12 +81,12 @@ export function SourceCard({ source, photo, onRefresh, refreshing, watched, onTo
           {source.note ? (
             <View style={styles.noteRow}>
               <Ionicons name={isPhoto ? 'scan-outline' : 'information-circle-outline'} size={15} color={c.primary} aria-hidden />
-              <Text style={[styles.note, { color: c.primary }]}>{source.note}</Text>
+              <Text style={[styles.note, { color: c.primary }]}>{t(source.note)}</Text>
             </View>
           ) : null}
           <View style={styles.actions}>
             {platform && source.product_url ? (
-              <Button variant="outline" size="sm" label={`View on ${PLATFORMS[platform].name}`} icon="open-outline"
+              <Button variant="outline" size="sm" label={t('View on {platform}', { platform: PLATFORMS[platform].name })} icon="open-outline"
                 onPress={() => openListing(platform, source.product_url!)} />
             ) : null}
             {onRefresh ? (

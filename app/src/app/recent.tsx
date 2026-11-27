@@ -166,7 +166,7 @@ function RecentCard({ item, onRemove }: { item: RecentSearch; onRemove: () => vo
         ) : (
           <Text style={[styles.meta, { color: c.textMuted }]}>{t('No strong match was found.')}</Text>
         )}
-        {item.savingSen ? <Tag tone="sale" label={`Saved ${formatRM(item.savingSen)} vs your link`} /> : null}
+        {item.savingSen ? <Tag tone="sale" label={t('Saved {amount} vs your link', { amount: formatRM(item.savingSen) })} /> : null}
         {error && <Notice tone="danger">{error}</Notice>}
         <View style={styles.actions}>
           <Button size="sm" label={item.url || item.query ? t('Compare again') : t('Search again with a photo')} icon="refresh"
