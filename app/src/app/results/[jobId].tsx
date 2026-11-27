@@ -323,7 +323,9 @@ function BuyBar({ best }: { best: ResultView }) {
           <Text style={[styles.buyTotal, { color: c.success }]}>{formatRM(best.cost.totalSen)}</Text>
         </View>
       </View>
-      <Button label={t('Buy on {platform}', { platform: PLATFORMS[best.listing.platform].name })} icon="open-outline" variant="success"
+      {/* the logo beside the total names the marketplace; a short label keeps the bar inside 360 px */}
+      <Button label={t('Buy')} icon="open-outline" variant="success"
+        accessibilityLabel={t('Buy on {platform}', { platform: PLATFORMS[best.listing.platform].name })}
         onPress={() => openListing(best.listing.platform, best.listing.product_url)} />
     </View>
   );

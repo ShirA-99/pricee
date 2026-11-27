@@ -42,6 +42,7 @@ export function Button({
   iconRight,
   size = 'md',
   accessibilityHint,
+  accessibilityLabel,
 }: {
   label: string;
   onPress: () => void;
@@ -52,6 +53,7 @@ export function Button({
   iconRight?: IconName;
   size?: 'sm' | 'md' | 'lg';
   accessibilityHint?: string;
+  accessibilityLabel?: string; // when the visible label is shortened, e.g. "Buy" for "Buy on TikTok Shop"
 }) {
   const c = useColors();
   const palette = {
@@ -66,7 +68,7 @@ export function Button({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={label}
+      accessibilityLabel={accessibilityLabel ?? label}
       accessibilityHint={accessibilityHint}
       accessibilityState={{ disabled: disabled || loading, busy: loading }}
       disabled={disabled || loading}
