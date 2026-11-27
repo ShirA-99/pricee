@@ -271,6 +271,12 @@ async def features(browser) -> None:
     await page.goto(URL + "/basket", wait_until="networkidle")
     await page.wait_for_timeout(2000)
     await shot(page, "basket")
+    # the basket as stored on the device, so the plan totals can be checked by hand (TC-23)
+    basket = await page.evaluate("localStorage.getItem('pricee.basket.v1')")
+    (LIVE / "basket.json").write_text(json.dumps(json.loads(basket or "[]"), indent=1, ensure_ascii=False),
+                                      encoding="utf-8")
+    plans = await page.inner_text("body")
+    (LIVE / "basket_page.txt").write_text(plans, encoding="utf-8")
     await scroll_to(page, "Items (", 120)
     await shot(page, "basket_items")
 

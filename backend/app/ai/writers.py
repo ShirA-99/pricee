@@ -115,6 +115,9 @@ class ClaudeWriter:
         return parse_reply(text)
 
 
+REPLY_START = '{"headline": "'
+
+
 class LocalWriter:
     """A small instruction model on the CPU. Loaded once, in the background; generations run one at a time."""
 
@@ -152,10 +155,13 @@ class LocalWriter:
 
     def _generate(self, prompt: str) -> str:
         messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}]
-        inputs = self._tokenizer.apply_chat_template(messages, add_generation_prompt=True, return_tensors="pt",
-                                                     return_dict=True)
+        text = self._tokenizer.apply_chat_template(messages, add_generation_prompt=True, tokenize=False)
+        # A 1.5B model often answers "headline: ..." in prose. Starting its reply with the JSON object's first key
+        # makes it continue the structure instead.
+        inputs = self._tokenizer(text + REPLY_START, return_tensors="pt")
         output = self._model.generate(**inputs, max_new_tokens=self._max_new_tokens, do_sample=False)
-        return self._tokenizer.decode(output[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True)
+        reply = self._tokenizer.decode(output[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True)
+        return REPLY_START + reply
 
     async def write(self, prompt: str) -> dict[str, Any] | None:
         if not self.ready:  # still loading in the background: the rules answer this time
