@@ -3,10 +3,11 @@
 Needs the backend on :8000 (attached to the Pricee Chrome) serving the current web export. Uses queries that
 the live session (live_session.py) has just cached, so it sends almost no new marketplace requests.
 
-    ..\\..\\backend\\.venv\\Scripts\\python.exe report_shots.py
+    ..\\..\\backend\\.venv\\Scripts\\python.exe report_shots.py [extras | features]
 """
 
 import asyncio
+import json
 import sys
 import time
 from pathlib import Path
@@ -19,7 +20,9 @@ URL = "http://127.0.0.1:8000"
 QUERY = "anker power bank 10000mah"
 PHOTO = HERE.parent / "poster" / "assets" / "sample-photo.jpg"
 LINK = "https://shopee.com.my/product/123456/7890123456"
-LIGHT = "localStorage.setItem('pricee.theme.v1', 'light')"
+LIGHT = "localStorage.setItem('pricee.theme.v1', 'light'); localStorage.setItem('pricee.lang.v1', 'en')"
+SECOND = "baseus 65w gan charger"  # second basket item (also cached by the live session)
+LIVE = HERE / "assets" / "live"
 
 
 async def wait_done(page: Page, timeout: float = 90) -> float:
@@ -226,12 +229,108 @@ async def extras(browser) -> None:
     await ctx.close()
 
 
+async def wait_enriched(page: Page, timeout: float = 200) -> None:
+    """Wait until the buying advice has its final wording (rules first, then an AI writer if one is set up)."""
+    start = time.perf_counter()
+    while time.perf_counter() - start < timeout:
+        body = await page.inner_text("body")
+        if "Buying advice" in body and "on its way" not in body and "Reading reviews" not in body:
+            return
+        await page.wait_for_timeout(1000)
+    print("enrichment still pending; shooting anyway", flush=True)
+
+
+async def add_to_basket(page: Page) -> None:
+    button = page.get_by_role("button", name="Add to basket").filter(visible=True)
+    if await button.count():
+        await button.first.click()
+        await page.wait_for_timeout(800)
+
+
+async def features(browser) -> None:
+    """The v2 features: buying advice, review insights, too-cheap badge, basket, a TikTok Shop link, languages."""
+    ctx = await browser.new_context(viewport={"width": 1440, "height": 900}, device_scale_factor=1.5,
+                                    color_scheme="light")
+    await ctx.add_init_script(LIGHT)
+    page = await ctx.new_page()
+
+    print(f"results in {await name_search(page, QUERY):.1f}s", flush=True)
+    await wait_enriched(page)
+    await shot(page, "advice_top")
+    await scroll_to(page, "Buying advice", 120)
+    await shot(page, "advice")
+    await scroll_to(page, "Review insights", 160)
+    await shot(page, "review_insights")
+    if await page.get_by_text("Too cheap? Check it").filter(visible=True).count():
+        await scroll_to(page, "Too cheap", 300)
+        await shot(page, "price_warning")
+    await scroll_top(page)
+    await add_to_basket(page)
+    await name_search(page, SECOND)
+    await add_to_basket(page)
+    await page.goto(URL + "/basket", wait_until="networkidle")
+    await page.wait_for_timeout(2000)
+    await shot(page, "basket")
+    await scroll_to(page, "Items (", 120)
+    await shot(page, "basket_items")
+
+    tiktok = LIVE / "job_link_tiktok.json"
+    if tiktok.is_file():
+        url = json.loads(tiktok.read_text(encoding="utf-8"))["source"]["product_url"]
+        await page.goto(URL, wait_until="networkidle")
+        box = page.get_by_label("Product name or link").filter(visible=True)
+        await box.fill(url)
+        await box.press("Enter")
+        await page.wait_for_url("**/results/**", timeout=30000)
+        print(f"tiktok link in {await wait_done(page):.1f}s", flush=True)
+        await page.wait_for_timeout(3000)
+        await shot(page, "tiktok_link")
+
+    await page.goto(URL + "/settings", wait_until="networkidle")
+    await page.wait_for_timeout(1500)
+    await scroll_to(page, "Language", 300)
+    await shot(page, "settings_language")
+    await page.get_by_role("radio", name="Bahasa Melayu").click()
+    await page.goto(URL, wait_until="networkidle")
+    await page.wait_for_timeout(2500)
+    await shot(page, "home_ms")
+    await page.goto(URL + "/settings", wait_until="networkidle")
+    await page.get_by_role("radio", name="中文").click()
+    await page.wait_for_timeout(500)
+    await page.goto(URL, wait_until="networkidle")
+    box = page.get_by_label("商品名称或链接").filter(visible=True)
+    await box.fill(QUERY)
+    await box.press("Enter")
+    await page.wait_for_url("**/results/**", timeout=30000)
+    start = time.perf_counter()
+    while "已比较" not in await page.inner_text("body") and time.perf_counter() - start < 90:
+        await page.wait_for_timeout(500)
+    await page.wait_for_timeout(3000)
+    await shot(page, "results_zh")
+    await ctx.close()
+
+    ctx = await browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2.5,
+                                    is_mobile=True, has_touch=True, color_scheme="light")
+    await ctx.add_init_script(LIGHT)
+    page = await ctx.new_page()
+    await name_search(page, QUERY)
+    await wait_enriched(page)
+    await scroll_to(page, "Buying advice", 120)
+    await shot(page, "phone_advice")
+    await page.goto(URL + "/basket", wait_until="networkidle")
+    await page.wait_for_timeout(1500)
+    await shot(page, "phone_basket")
+    await ctx.close()
+
+
 async def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     async with async_playwright() as p:
         browser = await p.chromium.launch()
         if "extras" in sys.argv:
             await extras(browser)
+        elif "features" in sys.argv:
+            await features(browser)
         else:
             await desktop(browser)
             await phone(browser)

@@ -41,7 +41,7 @@ def _host_matches(host: str, domain: str) -> bool:
 def _split(url: str) -> tuple[str, str]:
     url = url.strip()
     if not url:
-        raise InvalidSourceUrl("Paste a Shopee or Lazada product link.")
+        raise InvalidSourceUrl("Paste a Shopee, Lazada or TikTok Shop product link.")
     if "://" not in url:
         url = "https://" + url
     parsed = urlparse(url)

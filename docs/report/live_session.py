@@ -1,8 +1,10 @@
 """Timed live comparisons through the running backend (final report, Chapter 6 performance evidence).
 
 One comparison at a time, paced, against http://127.0.0.1:8000 with refresh=true (no cache), covering the four
-in-scope categories plus one Shopee link and one photo search. Each job's final JSON and its timings are saved to
-assets/live/ so the report's figures can be checked.
+in-scope categories plus one Shopee link, one TikTok Shop link and one photo search, across all five marketplaces.
+After a comparison completes, the script keeps polling until the enrichment step (review insights for the top 3 and
+the buying advice) finishes, and records when it did and which writer produced the advice. Each job's final JSON and
+its timings are saved to assets/live/ so the report's figures can be checked.
 
 Run with the backend attached to the logged-in Pricee Chrome:
     .venv\\Scripts\\python.exe live_session.py
@@ -49,6 +51,13 @@ def run(client: httpx.Client, label: str, start: callable) -> dict:
             break
         time.sleep(0.25)
     total = time.perf_counter() - t0
+    enriched = None
+    while job["state"] == "completed" and job.get("enrichment") == "pending" and time.perf_counter() - t0 < 200:
+        time.sleep(1)
+        job = client.get(f"{API}/compare/{job_id}").json()
+    if job.get("enrichment") in ("done", "skipped"):
+        enriched = time.perf_counter() - t0
+    insights = [r["review_insight"] for r in job["results"] if r.get("review_insight")]
     best = next((r for r in job["results"] if r["is_best_deal"]), None)
     record = {
         "label": label,
@@ -62,6 +71,12 @@ def run(client: httpx.Client, label: str, start: callable) -> dict:
             "platform": best["listing"]["platform"], "title": best["listing"]["title"],
             "total_myr": best["landed_cost"]["total_myr"], "confidence": best["match"]["confidence"]},
         "warnings": job["warnings"],
+        "price_warnings": sum(1 for r in job["results"] if r["match"].get("price_warning")),
+        "enrichment": job.get("enrichment"),
+        "seconds_enriched": round(enriched, 2) if enriched is not None else None,
+        "advice_source": (job.get("advice") or {}).get("source"),
+        "insight_sources": [i["source"] for i in insights],
+        "insight_review_counts": [i.get("sample_size") for i in insights],
     }
     slug = "".join(ch if ch.isalnum() else "_" for ch in label)[:50]
     (OUT / f"job_{slug}.json").write_text(json.dumps(job, indent=2), encoding="utf-8")
@@ -73,6 +88,7 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     records = []
     shopee_link = None
+    tiktok_link = None
     with httpx.Client(timeout=60) as client:
         for i, (category, query) in enumerate(QUERIES):
             if i:
@@ -86,11 +102,22 @@ def main() -> None:
                                  .read_text(encoding="utf-8"))
                 shopee_link = next((r["listing"]["product_url"] for r in job["results"]
                                     if r["listing"]["platform"] == "shopee"), None)
+            if tiktok_link is None:
+                job = json.loads((OUT / f"job_{''.join(c if c.isalnum() else '_' for c in rec['label'])[:50]}.json")
+                                 .read_text(encoding="utf-8"))
+                tiktok_link = next((r["listing"]["product_url"] for r in job["results"]
+                                    if r["listing"]["platform"] == "tiktok"), None)
         if shopee_link:
             time.sleep(PAUSE_SECONDS)
             rec = run(client, "link:shopee",
                       lambda: client.post(f"{API}/compare/link", json={"url": shopee_link, "refresh": True}))
             rec["url"] = shopee_link
+            records.append(rec)
+        if tiktok_link:
+            time.sleep(PAUSE_SECONDS)
+            rec = run(client, "link:tiktok",
+                      lambda: client.post(f"{API}/compare/link", json={"url": tiktok_link, "refresh": True}))
+            rec["url"] = tiktok_link
             records.append(rec)
         if PHOTO.is_file():
             time.sleep(PAUSE_SECONDS)
@@ -109,6 +136,12 @@ def main() -> None:
         "max_total_s": max(totals) if totals else None,
         "min_total_s": min(totals) if totals else None,
         "median_first_result_s": round(statistics.median(firsts), 2) if firsts else None,
+        "median_enriched_s": round(statistics.median(enr), 2) if (enr := [r["seconds_enriched"] for r in records
+                                                                          if r["seconds_enriched"]]) else None,
+        "best_deal_platforms": {p: sum(1 for r in records if (r["best_deal"] or {}).get("platform") == p)
+                                for p in ("shopee", "lazada", "tiktok", "taobao", "aliexpress")},
+        "tiktok_results": sum(r["platforms"].get("tiktok", {}).get("count") or 0 for r in records),
+        "advice_sources": {s: sum(1 for r in records if r["advice_source"] == s) for s in ("claude", "local", "rules")},
         "records": records,
     }
     (OUT / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")

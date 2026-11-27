@@ -60,7 +60,7 @@ class PlatformAdapter(ABC):
         """Return candidate listings for the query; an empty list means no results."""
 
     async def get_product(self, source: ParsedSourceUrl, refresh: bool = False) -> ProductListing:
-        """Fetch the full listing behind a source link. Only Shopee and Lazada accept source links."""
+        """Fetch the full listing behind a source link (Shopee, Lazada and TikTok Shop accept source links)."""
         raise NotImplementedError(f"{self.platform} links are not supported as a source.")
 
     def reads_reviews(self) -> bool:

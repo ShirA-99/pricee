@@ -1,10 +1,10 @@
-%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial", "fontSize": "15px", "primaryColor": "#ffffff", "primaryBorderColor": "#000000", "primaryTextColor": "#000000", "lineColor": "#000000", "clusterBkg": "#f7f7f7", "clusterBorder": "#000000"}}}%%
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial", "fontSize": "15px", "primaryColor": "#ffffff", "primaryBorderColor": "#000000", "primaryTextColor": "#000000", "lineColor": "#000000", "clusterBkg": "#f7f7f7", "clusterBorder": "#000000"}, "flowchart": {"wrappingWidth": 330}}}%%
 flowchart TB
     subgraph CLIENT["Client: Expo app (one TypeScript codebase)"]
         direction TB
         WEB["Web app<br/>(exported, served by the backend)"]
-        AND["Android APK<br/>(EAS build + EAS Update)"]
-        DEV["On-device storage<br/>Recent searches · Watchlist · My vouchers"]
+        AND["Android APK<br/>(EAS build + EAS Update)<br/>Share to Pricee target"]
+        DEV["On-device storage<br/>Recent searches · Watchlist · My vouchers<br/>Basket · language (EN / BM / 中文)"]
     end
 
     TUNNEL["Cloudflare quick tunnel<br/>X-Pricee-Key access key"]
@@ -17,19 +17,21 @@ flowchart TB
         VIS["VisualSearch<br/>Cloud Vision → FAISS → CLIP zero-shot"]
         MATCH["MlMatcher<br/>CLIP ViT-B/32 · MiniLM · opus-mt-zh-en<br/>40/30/20/10 + model-code and size rules"]
         COST["LandedCostEngine<br/>FX · shipping rules · SST 8% · vouchers"]
+        ENR["Enricher (after the ranking)<br/>reviews of the top 3 · rule-based advice<br/>reworded by Claude or local Qwen2.5, grounded"]
         subgraph RET["Retrieval layer (one chain per marketplace)"]
             direction TB
             CACHE["CachedAdapter<br/>fresh 1 h · saved 24 h"]
             GOV["GovernedAdapter<br/>pacing · hourly budget · check cool-down"]
-            ADP["Shopee · Lazada · Taobao · AliExpress<br/>PlatformAdapter connectors"]
+            ADP["Shopee · Lazada · TikTok Shop · Taobao · AliExpress<br/>PlatformAdapter connectors (search, product, reviews)"]
         end
         CHK["CheckWatcher"]
     end
 
     CHROME["Pricee Chrome<br/>(logged-in profile, CDP :9222)<br/>patchright driver"]
-    MKT["Marketplaces<br/>shopee.com.my · lazada.com.my<br/>s.taobao.com · aliexpress.com"]
+    MKT["Marketplaces<br/>shopee.com.my · lazada.com.my · shop.tiktok.com<br/>s.taobao.com · aliexpress.com"]
     FX["ExchangeRate-API<br/>open.er-api.com"]
     GCV["Google Cloud Vision<br/>Web Detection"]
+    ANT["Anthropic Claude API<br/>(optional, with a key)"]
 
     WEB --> API
     AND --> TUNNEL --> API
@@ -39,6 +41,8 @@ flowchart TB
     CMP --> VIS
     CMP --> CACHE --> GOV --> ADP --> CHROME --> MKT
     CMP --> MATCH
+    CMP --> ENR --> CACHE
+    ENR -.-> ANT
     CMP --> COST --> FX
     VIS --> GCV
     CHK --> GOV

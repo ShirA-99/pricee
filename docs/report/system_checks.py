@@ -19,7 +19,7 @@ OUT = HERE / "assets" / "live" / "system_checks.json"
 API = "http://127.0.0.1:8000/api"
 URL = "http://127.0.0.1:8000"
 QUERY = "anker power bank 10000mah"
-LIGHT = "localStorage.setItem('pricee.theme.v1', 'light')"
+LIGHT = "localStorage.setItem('pricee.theme.v1', 'light'); localStorage.setItem('pricee.lang.v1', 'en')"
 
 
 def api_checks() -> list[dict]:
@@ -31,6 +31,8 @@ def api_checks() -> list[dict]:
 
         record("link from an unsupported site", c.post(f"{API}/compare/link", json={"url": "https://www.amazon.com/dp/B0C1234"}))
         record("Shopee link that is not a product page", c.post(f"{API}/compare/link", json={"url": "https://shopee.com.my/mall"}))
+        record("TikTok Shop link that is not a product page",
+               c.post(f"{API}/compare/link", json={"url": "https://shop.tiktok.com/my"}))
         record("empty link", c.post(f"{API}/compare/link", json={"url": "   "}))
         record("image over 5 MB", c.post(f"{API}/compare/image",
                                          files={"file": ("big.jpg", b"\xff\xd8\xff" + b"0" * (5 * 1024 * 1024 + 10), "image/jpeg")}))
@@ -38,6 +40,9 @@ def api_checks() -> list[dict]:
                                                     files={"file": ("notes.png", b"hello, not an image", "image/png")}))
         record("name too short", c.post(f"{API}/compare/text", json={"query": "a"}))
         record("unknown or expired job", c.get(f"{API}/compare/0123456789abcdef"))
+        job = c.post(f"{API}/compare/text", json={"query": QUERY}, headers={"Accept-Language": "ms-MY,ms;q=0.9"}).json()
+        results.append({"case": "Accept-Language ms", "status": 202,
+                        "detail": c.get(f"{API}/compare/{job['job_id']}").json().get("language")})
         health = c.get(f"{API}/health").json()
         results.append({"case": "health", "status": 200,
                         "detail": {p: v["connected"] for p, v in health["platforms"].items()},
@@ -104,6 +109,29 @@ async def ui_checks() -> list[dict]:
         results.append({"case": "own voucher re-ranks", "voucher": "Lazada RM60", "before": before, "after": after})
         await field.fill("")
         await field.press("Tab")
+        await ctx.close()
+
+        # Languages: switching in Settings re-renders the page in place, and Malay (the longest strings) still fits
+        ctx = await browser.new_context(viewport={"width": 1440, "height": 900})
+        await ctx.add_init_script(LIGHT)
+        page = await ctx.new_page()
+        await page.goto(URL + "/settings", wait_until="networkidle")
+        await page.get_by_role("radio", name="中文").click()
+        await page.wait_for_timeout(600)
+        body = await page.inner_text("body")
+        results.append({"case": "language switch without reload", "shows": ["设置" in body, "购物篮" in body],
+                        "url": page.url, "pass": "设置" in body and "购物篮" in body})
+        await ctx.close()
+        ctx = await browser.new_context(viewport={"width": 360, "height": 780}, is_mobile=True, has_touch=True)
+        await ctx.add_init_script(LIGHT + "; localStorage.setItem('pricee.lang.v1', 'ms')")
+        page = await ctx.new_page()
+        widths = {}
+        for path in ("/", "/basket", "/settings", "/about"):
+            await page.goto(URL + path, wait_until="networkidle")
+            await page.wait_for_timeout(1200)
+            widths[path] = await page.evaluate("document.documentElement.scrollWidth")
+        results.append({"case": "360 px layout in Bahasa Melayu", "scroll_widths": widths,
+                        "pass": all(w <= 360 for w in widths.values())})
         await ctx.close()
         await browser.close()
     return results

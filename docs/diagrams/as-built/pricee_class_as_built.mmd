@@ -11,6 +11,9 @@ classDiagram
         +Map~Platform,PlatformStatus~ platforms
         +RankedResult[] results
         +String[] warnings
+        +String language
+        +Enrichment enrichment
+        +Advice advice
     }
     class SourceProduct {
         <<entity>>
@@ -50,6 +53,7 @@ classDiagram
         +Boolean strong
         +Boolean low_confidence
         +String[] reasons
+        +String price_warning
     }
     class LandedCost {
         +Decimal item_price_myr
@@ -72,6 +76,32 @@ classDiagram
         +Boolean is_best_deal
         +Boolean is_source
     }
+    class ReviewInsight {
+        +String source
+        +Float rating
+        +Int count
+        +Int[] distribution
+        +String summary
+        +String[] pros
+        +String[] cons
+    }
+    class Advice {
+        +String source
+        +String headline
+        +String[] points
+        +Int pick_rank
+    }
+    class Enricher {
+        <<control>>
+        +base(job, reviews) Advice
+        +reword(advice, facts) Advice
+    }
+    class Writer {
+        <<interface>>
+        +write(facts, language) Text
+    }
+    class ClaudeWriter
+    class LocalWriter
     class ComparisonService {
         <<control>>
         +compare_link(job, url)
@@ -84,6 +114,7 @@ classDiagram
         <<interface>>
         +search(SearchQuery) ProductListing[]
         +get_product(ParsedSourceUrl) ProductListing
+        +get_reviews(ProductListing) ReviewSet
     }
     class CachedAdapter {
         <<decorator>>
@@ -101,6 +132,7 @@ classDiagram
     class LazadaAdapter
     class TaobaoAdapter
     class AliExpressAdapter
+    class TikTokAdapter
     class Matcher {
         <<interface>>
         +score_many(source, listings, image) MatchScore[]
@@ -128,16 +160,24 @@ classDiagram
     LandedCost "1" o-- "0..1" CurrencyRate
     ProductListing "1" *-- "*" ShopVoucher
     ComparisonService --> ComparisonJob : updates
-    ComparisonService --> PlatformAdapter : searches 4 in parallel
+    ComparisonService --> PlatformAdapter : searches 5 in parallel
     ComparisonService --> Matcher
     ComparisonService --> LandedCostEngine
     ComparisonService --> VisualSearch
+    ComparisonService --> Enricher : after ranking
+    Enricher --> PlatformAdapter : reviews of the top 3
+    Enricher --> Writer : optional rewording
+    Writer <|.. ClaudeWriter
+    Writer <|.. LocalWriter
+    RankedResult "1" *-- "0..1" ReviewInsight
+    ComparisonJob "1" *-- "0..1" Advice
     PlatformAdapter <|.. CachedAdapter
     PlatformAdapter <|.. GovernedAdapter
     PlatformAdapter <|.. ShopeeAdapter
     PlatformAdapter <|.. LazadaAdapter
     PlatformAdapter <|.. TaobaoAdapter
     PlatformAdapter <|.. AliExpressAdapter
+    PlatformAdapter <|.. TikTokAdapter
     CachedAdapter o-- GovernedAdapter : wraps
     GovernedAdapter o-- PlatformAdapter : wraps connector
     GovernedAdapter --> PlatformGovernor
