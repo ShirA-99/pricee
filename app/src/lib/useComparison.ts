@@ -4,6 +4,8 @@ import { ApiError, getComparison } from '@/api/client';
 import type { ComparisonJob } from '@/api/types';
 
 const POLL_MS = 1000;
+const ENRICH_POLL_MS = 2000; // advice and review insights arrive after the ranking
+const ENRICH_MAX_MS = 150_000;
 const MAX_NETWORK_RETRIES = 5;
 
 /** Poll a comparison job every second until it completes or fails (NFR: progress within 2 s). */
@@ -24,7 +26,13 @@ export function useComparison(jobId: string | undefined) {
         failures = 0;
         setJob(next);
         setError(null);
-        if (next.state === 'completed' || next.state === 'failed') return;
+        if (next.state === 'failed') return;
+        if (next.state === 'completed') {
+          const doneAt = next.completed_at ? Date.parse(next.completed_at) : Date.now();
+          if (next.enrichment !== 'pending' || Date.now() - doneAt > ENRICH_MAX_MS) return;
+          timer = setTimeout(poll, ENRICH_POLL_MS);
+          return;
+        }
       } catch (e) {
         if (cancelled) return;
         const apiError = e instanceof ApiError ? e : new ApiError(String(e));

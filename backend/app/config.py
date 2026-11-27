@@ -27,6 +27,17 @@ class Settings(BaseSettings):
     # A listing whose true total is below this share of the typical (median) strong match is flagged as possibly
     # fake, used or a different variant, and is never the Best Deal (needs at least 3 strong matches).
     suspicious_price_ratio: float = 0.5
+
+    # Review insights and buying advice (added after the ranking, for the top results).
+    review_insights_top: int = 3
+    review_timeout_seconds: float = 25.0
+    enrichment_timeout_seconds: float = 60.0  # reading the reviews; the AI rewording has its own limit
+    # Claude rewords the advice when a key is set (billed per use on the Anthropic API, not covered by Claude Pro).
+    anthropic_api_key: str = ""
+    ai_model: str = "claude-opus-5-5"
+    # Free local model used when there is no key (downloaded once, ~3 GB; empty disables it).
+    local_llm_model: str = "Qwen/Qwen2.5-1.5B-Instruct"
+    ai_writer_timeout_seconds: float = 120.0
     # Rules from the evaluation's error analysis (eval/results.md). They act relative to the threshold, so they
     # keep working when it's tuned: conflicts end just below it, agreement just above it.
     rule_margin: float = 0.05

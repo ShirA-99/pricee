@@ -63,6 +63,9 @@ class PlatformAdapter(ABC):
         """Fetch the full listing behind a source link. Only Shopee and Lazada accept source links."""
         raise NotImplementedError(f"{self.platform} links are not supported as a source.")
 
+    def reads_reviews(self) -> bool:
+        return type(self).get_reviews is not PlatformAdapter.get_reviews
+
     async def get_reviews(self, listing: ProductListing) -> "ReviewSet":
         """A listing's rating breakdown and recent reviews (review insights). Optional per marketplace."""
         raise NotImplementedError(f"{self.platform} reviews are not supported.")

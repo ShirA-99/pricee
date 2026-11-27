@@ -13,9 +13,10 @@ from urllib.parse import unquote
 from app.adapters.base import AdapterError, PlatformAdapter, SearchQuery, looks_like_check
 from app.adapters.browser import BrowserPool
 from app.adapters.driver import evaluate_in_page
+from app.adapters.reviews import aliexpress_has_reviews, capture_reviews, parse_aliexpress_reviews
 from app.extraction.normalizer import infer_category, parse_money
 from app.extraction.trust import delivery_days, parse_count
-from app.schemas import Currency, Platform, ProductListing
+from app.schemas import Currency, Platform, ProductListing, ReviewSet
 
 SEARCH_URL = "https://www.aliexpress.com/w/wholesale-{query}.html?shipCountry=my"
 CHECK_MESSAGE = "AliExpress is asking for a verification check in Pricee's Chrome window."
@@ -126,3 +127,8 @@ class AliExpressAdapter(PlatformAdapter):
 def search_slug(text: str) -> str:
     """'Anker Zolo 10000mAh/20000mAh' → 'anker-zolo-10000mah-20000mah' (letters, digits and hyphens only)."""
     return "-".join(re.findall(r"[a-z0-9]+", text.lower())) or "product"
+
+    async def get_reviews(self, listing: ProductListing) -> ReviewSet:
+        data = await capture_reviews(self._browser, "aliexpress", listing.product_url,
+                                     "mtop.aliexpress.review.pc.list", aliexpress_has_reviews)
+        return parse_aliexpress_reviews(data, listing)

@@ -1,0 +1,64 @@
+{
+ "api": "mtop.lazada.review.item.getpcreviewlist",
+ "data": {
+  "module": {
+   "impressionTags": [
+    {
+     "count": 1,
+     "formatCount": "1",
+     "polarity": "positive",
+     "tagIcon": "https://gw.alicdn.com/imgextra/i1/O1CN01sqYghh1aDA0cUpTX4_!!6000000003295-2-tps-36-36.png",
+     "tagId": -3,
+     "tagName": "Repeat customer"
+    }
+   ],
+   "reviews": [
+    {
+     "rating": 5,
+     "reviewContentList": [
+      {
+       "attribute": "",
+       "content": "Small size. Only box indicates China CCC sign. Battery body does not show any certification sign like CCC, CE. Hopefully no issue at airport"
+      }
+     ],
+     "skuInfo": "Colour:BLACK",
+     "reviewTime": "2026-10-02"
+    },
+    {
+     "rating": 5,
+     "reviewContentList": [
+      {
+       "attribute": "",
+       "content": ""
+      }
+     ],
+     "skuInfo": "Colour:BLACK",
+     "reviewTime": "2026-09-29"
+    },
+    {
+     "rating": 5,
+     "reviewContentList": [
+      {
+       "attribute": "",
+       "content": ""
+      }
+     ],
+     "skuInfo": "Colour:BLACK",
+     "reviewTime": "2026-10-19"
+    }
+   ]
+  },
+  "notSuccess": false,
+  "paging": {
+   "pageNo": 1,
+   "pageSize": 5,
+   "totalItems": 3,
+   "totalPages": 1
+  }
+ },
+ "ret": [
+  "SUCCESS::调用成功"
+ ],
+ "traceId": "2101631b17958132161796780eb20e",
+ "v": "1.0"
+}

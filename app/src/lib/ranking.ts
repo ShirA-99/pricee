@@ -1,4 +1,4 @@
-import type { CurrencyRate, MatchScore, PlatformId, ProductListing, RankedResult } from '@/api/types';
+import type { CurrencyRate, MatchScore, PlatformId, ProductListing, RankedResult, ReviewInsight } from '@/api/types';
 
 import { percentOfSen, toSen } from './money';
 
@@ -27,6 +27,7 @@ export interface ResultView {
   listing: ProductListing;
   match: MatchScore;
   cost: CostView;
+  insight: ReviewInsight | null;
 }
 
 export const listingKey = (listing: ProductListing): ListingKey => `${listing.platform}:${listing.product_id}`;
@@ -48,6 +49,7 @@ export function rankWithMyVouchers(results: RankedResult[], vouchers: MyVouchers
       isSource: r.is_source,
       listing: r.listing,
       match: r.match,
+      insight: r.review_insight ?? null,
       cost: {
         itemSen: toSen(c.item_price_myr),
         discountSen: toSen(c.discount_myr),

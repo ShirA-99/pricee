@@ -26,7 +26,7 @@ from datetime import UTC, datetime, timedelta
 
 from app.adapters.base import AdapterError, PlatformAdapter, SearchQuery
 from app.extraction.url_parser import ParsedSourceUrl
-from app.schemas import Platform, ProductListing
+from app.schemas import Platform, ProductListing, ReviewSet
 
 log = logging.getLogger(__name__)
 
@@ -185,6 +185,15 @@ class GovernedAdapter(PlatformAdapter):
     async def get_product(self, source: ParsedSourceUrl, refresh: bool = False) -> ProductListing:
         return await self._run(lambda: self._inner.get_product(source, refresh),  # type: ignore[return-value]
                                priority=0)
+
+    def reads_reviews(self) -> bool:
+        return self._inner.reads_reviews()
+
+    async def get_reviews(self, listing: ProductListing) -> ReviewSet:
+        """Reviews wait behind searches and product reads (priority 2)."""
+        if not self._inner.reads_reviews():
+            raise NotImplementedError(f"{self.platform} reviews are not supported.")
+        return await self._run(lambda: self._inner.get_reviews(listing), priority=2)  # type: ignore[return-value]
 
     async def probe(self) -> bool:
         """One small live search, even while cooling down; lifts the cool-down when it works."""

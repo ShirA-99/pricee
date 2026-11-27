@@ -167,3 +167,17 @@ async def test_no_flag_without_three_strong_matches(settings, fx) -> None:
                                                   shipping_fee=Decimal("0"))]),
     ])
     assert all(r.match.price_warning is None for r in job.results)
+
+
+async def test_a_cluster_of_cheap_listings_is_not_flagged(settings, fx) -> None:
+    # Most strong matches are ~RM80 and two expensive look-alikes inflate the median: the cheap ones are the real
+    # product, so nothing may be flagged (and the Best Deal stays a cheap one).
+    cheap = [listing(Platform.LAZADA, f"c{i}", TITLE, f"{25 + i}.00", shipping_fee=Decimal("0")) for i in range(3)]
+    dear = [listing(Platform.ALIEXPRESS, f"d{i}", TITLE, f"{390 + i}.00", shipping_fee=Decimal("0")) for i in range(3)]
+    job = await run(settings.model_copy(update={"max_results_per_platform": 3}), fx, [
+        FakeAdapter(Platform.SHOPEE, [], source=listing(Platform.SHOPEE, "100", TITLE, "380.00",
+                                                       product_url=SOURCE_URL, shipping_fee=Decimal("0"))),
+        FakeAdapter(Platform.LAZADA, cheap), FakeAdapter(Platform.ALIEXPRESS, dear),
+    ])
+    assert all(r.match.price_warning is None for r in job.results)
+    assert next(r for r in job.results if r.is_best_deal).listing.platform == Platform.LAZADA

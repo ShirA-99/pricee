@@ -11,6 +11,13 @@ from app.services.container import Services
 from app.services.deals import Deal
 from app.services.featured import FeaturedProduct, listing_from_meta, pick_featured
 
+
+def language_of(request: Request) -> str:
+    """The shopper's language for advice and review insights (the app sends Accept-Language): en, ms or zh."""
+    wanted = request.headers.get("accept-language", "").lower()
+    return next((code for code in ("ms", "zh") if wanted.startswith(code)), "en")
+
+
 router = APIRouter(prefix="/api")
 
 # Leading bytes of the accepted image formats; the client-supplied content type is not trusted.
@@ -89,7 +96,7 @@ async def compare_product(body: ProductCompareRequest, request: Request) -> JobC
     meta = services.visual_index.get(body.platform.value, body.product_id) if services.visual_index else None
     if meta is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "That product isn't available any more.")
-    job = services.jobs.create(InputType.LINK)
+    job = services.jobs.create(InputType.LINK, language_of(request))
     if services.comparison.reads_links(body.platform):
         parsed = parse_source_url(meta["product_url"], services.settings.allowed_source_domains)
         work = services.comparison.compare_link(job, parsed, body.refresh)
@@ -106,7 +113,7 @@ async def compare_link(body: LinkCompareRequest, request: Request) -> JobCreated
         parsed = await resolve_source_url(body.url, services.settings.allowed_source_domains)
     except InvalidSourceUrl as exc:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, str(exc)) from exc
-    job = services.jobs.create(InputType.LINK)
+    job = services.jobs.create(InputType.LINK, language_of(request))
     services.jobs.start(job, services.comparison.compare_link(job, parsed, body.refresh))
     return JobCreated(job_id=job.id)
 
@@ -126,7 +133,7 @@ async def compare_image(file: UploadFile, request: Request, refresh: bool = Fals
     if not services.comparison.image_search_available:
         raise HTTPException(status.HTTP_501_NOT_IMPLEMENTED,
                             "Image search needs the AI models, which aren't installed on this server.")
-    job = services.jobs.create(InputType.IMAGE)
+    job = services.jobs.create(InputType.IMAGE, language_of(request))
     services.jobs.start(job, services.comparison.compare_image(job, data, refresh, name=name or None))
     return JobCreated(job_id=job.id)
 
@@ -140,7 +147,7 @@ class TextCompareRequest(BaseModel):
 async def compare_text(body: TextCompareRequest, request: Request) -> JobCreated:
     """Search by product name ('Anker power bank 10000mAh')."""
     services = _services(request)
-    job = services.jobs.create(InputType.TEXT)
+    job = services.jobs.create(InputType.TEXT, language_of(request))
     services.jobs.start(job, services.comparison.compare_text(job, body.query, body.refresh))
     return JobCreated(job_id=job.id)
 
@@ -164,7 +171,7 @@ async def compare_image_url(body: ImageUrlCompareRequest, request: Request) -> J
                                      resolve=getattr(request.app.state, "resolve_host", resolve_host))
     except ImageUrlError as exc:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, str(exc)) from exc
-    job = services.jobs.create(InputType.IMAGE)
+    job = services.jobs.create(InputType.IMAGE, language_of(request))
     services.jobs.start(job, services.comparison.compare_image(job, data, name=body.name or None))
     return JobCreated(job_id=job.id)
 

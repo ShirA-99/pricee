@@ -151,6 +151,28 @@ class LandedCost(BaseModel):
     fx: CurrencyRate | None = None
 
 
+class ReviewInsight(BaseModel):
+    """Review insights for one result: what shoppers say, summarised (by Claude, the local model, or rules)."""
+
+    source: str  # "claude" | "local" | "rules"
+    rating: float | None = None
+    count: int = 0
+    distribution: dict[int, int] = {}
+    summary: str
+    pros: list[str] = []
+    cons: list[str] = []
+    sample_size: int = 0  # how many review texts the summary is based on
+
+
+class Advice(BaseModel):
+    """Buying advice for a comparison: which listing to buy and why, with the trade-offs."""
+
+    source: str  # "claude" | "local" | "rules"
+    headline: str
+    points: list[str] = []
+    pick_rank: int | None = None
+
+
 class RankedResult(BaseModel):
     rank: int
     is_best_deal: bool = False
@@ -158,6 +180,7 @@ class RankedResult(BaseModel):
     listing: ProductListing
     match: MatchScore
     landed_cost: LandedCost
+    review_insight: ReviewInsight | None = None
 
 
 class PlatformState(StrEnum):
@@ -197,5 +220,9 @@ class ComparisonJob(BaseModel):
     results: list[RankedResult] = []
     warnings: list[str] = []
     error: str | None = None
+    language: str = "en"  # en | ms | zh, for advice and review insights
+    # Review insights and advice are added after the ranking: none → pending → done (or skipped)
+    enrichment: str = "none"
+    advice: Advice | None = None
     created_at: datetime = Field(default_factory=utcnow)
     completed_at: datetime | None = None

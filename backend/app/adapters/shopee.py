@@ -15,10 +15,11 @@ from urllib.parse import quote
 
 from app.adapters.base import AdapterError, PlatformAdapter, SearchQuery
 from app.adapters.browser import BrowserPool, listening
+from app.adapters.reviews import capture_reviews, parse_shopee_reviews, shopee_has_reviews
 from app.extraction.normalizer import CENT, infer_category
 from app.extraction.trust import days_until, delivery_days, in_malaysia
 from app.extraction.url_parser import ParsedSourceUrl
-from app.schemas import Currency, Platform, ProductListing, ShopVoucher
+from app.schemas import Currency, Platform, ProductListing, ReviewSet, ShopVoucher
 
 HOME_URL = "https://shopee.com.my/"
 SEARCH_URL = "https://shopee.com.my/search?keyword={query}"
@@ -191,3 +192,10 @@ class ShopeeAdapter(PlatformAdapter):
 
     async def get_product(self, source: ParsedSourceUrl, refresh: bool = False) -> ProductListing:
         return parse_product(await self._capture(source.url or source.canonical_url, "/api/v4/pdp/get_pc"))
+
+    async def get_reviews(self, listing: ProductListing) -> ReviewSet:
+        data = await capture_reviews(self._browser, "shopee", listing.product_url, "/api/v2/item/get_ratings",
+                                     shopee_has_reviews)
+        if (data or {}).get("error") in BLOCKED_ERRORS:
+            raise AdapterError(SESSION_MESSAGE, kind="check")
+        return parse_shopee_reviews(data, listing)

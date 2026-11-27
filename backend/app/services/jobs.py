@@ -18,9 +18,9 @@ class JobStore:
         self._jobs: dict[str, ComparisonJob] = {}
         self._tasks: set[asyncio.Task] = set()
 
-    def create(self, input_type: InputType) -> ComparisonJob:
+    def create(self, input_type: InputType, language: str = "en") -> ComparisonJob:
         self._prune()
-        job = ComparisonJob(id=uuid.uuid4().hex, input_type=input_type)
+        job = ComparisonJob(id=uuid.uuid4().hex, input_type=input_type, language=language)
         self._jobs[job.id] = job
         return job
 

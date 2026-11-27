@@ -21,7 +21,7 @@ import diskcache
 from app.adapters.base import AdapterError, PlatformAdapter, SearchQuery, StaleResults
 from app.extraction.normalizer import clean_title
 from app.extraction.url_parser import ParsedSourceUrl
-from app.schemas import ProductListing
+from app.schemas import ProductListing, ReviewSet
 
 log = logging.getLogger(__name__)
 
@@ -115,6 +115,19 @@ class CachedAdapter(PlatformAdapter):
         return StaleResults(saved.items, reason, saved.saved_at)
 
     # -- adapter API -------------------------------------------------------------------------------
+
+    def reads_reviews(self) -> bool:
+        return self._inner.reads_reviews()
+
+    async def get_reviews(self, listing: ProductListing) -> ReviewSet:
+        """Reviews change slowly: kept for a day (the stale window), and never presented as fresher than they are."""
+        key = f"{self.platform}:reviews:v1:{listing.product_id}"
+        raw = self._cache.get(key)
+        if raw is not None:
+            return ReviewSet.model_validate(raw)
+        reviews = await self._shared(key, lambda: self._inner.get_reviews(listing))
+        self._cache.set(key, reviews.model_dump(mode="json"), expire=self._stale)
+        return reviews
 
     async def search(self, query: SearchQuery) -> list[ProductListing]:
         key = search_key(self.platform, query.text)

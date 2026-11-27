@@ -14,6 +14,7 @@ from typing import TYPE_CHECKING
 
 from app.adapters.base import AdapterError, PlatformAdapter, SearchQuery, StaleResults
 from app.adapters.governor import PlatformGovernor
+from app.adapters.reviews import from_listing
 from app.config import Settings
 from app.cost.fx import FxUnavailable
 from app.cost.landed import LandedCostEngine
@@ -31,11 +32,14 @@ from app.schemas import (
     PlatformStatus,
     ProductListing,
     RankedResult,
+    ReviewSet,
     SourceProduct,
 )
 from app.services.deals import DealLog
 
 if TYPE_CHECKING:  # the ML stack is optional
+    from app.ai import Enricher
+    from app.schemas import Advice, ReviewInsight
     from app.visual.search import VisualSearch
 
 log = logging.getLogger(__name__)
@@ -94,6 +98,7 @@ class ComparisonService:
         visual: "VisualSearch | None" = None,
         deals: DealLog | None = None,
         governors: dict[Platform, PlatformGovernor] | None = None,
+        enricher: "Enricher | None" = None,
     ) -> None:
         self._adapters = adapters
         self._matcher = matcher
@@ -102,6 +107,7 @@ class ComparisonService:
         self._visual = visual
         self._deals = deals
         self._governors = governors or {}
+        self._enricher = enricher
         self._fallback = BasicMatcher(settings)
         # Last outcome per platform, for the header status dots (GET /api/health).
         self._last_status: dict[Platform, tuple[PlatformState, str | None, datetime]] = {}
@@ -290,6 +296,54 @@ class ComparisonService:
             self._last_status[platform] = (status.state, status.message, job.completed_at)
         if self._deals is not None:
             self._deals.record(job)
+        await self._enrich(job)
+
+    async def _enrich(self, job: ComparisonJob) -> None:
+        """Review insights for the top results and buying advice, after the ranking is already shown. Never fails
+        the comparison: on any problem the job simply has no advice (enrichment 'skipped')."""
+        if self._enricher is None or not job.results:
+            job.enrichment = "skipped"
+            return
+        job.enrichment = "pending"
+        top = job.results[: self._settings.review_insights_top]
+
+        async def reviews_for(result: RankedResult) -> ReviewSet:
+            adapter = self._adapters.get(result.listing.platform)
+            if adapter is not None and adapter.reads_reviews():
+                try:
+                    async with asyncio.timeout(self._settings.review_timeout_seconds):
+                        return await adapter.get_reviews(result.listing)
+                except Exception as exc:  # check, busy, slow or changed page: use what the search showed
+                    log.warning("Reviews unavailable for %s %s: %s", result.listing.platform,
+                             result.listing.product_id, exc)
+            return from_listing(result.listing)
+
+        async def platform_reviews(results: list[RankedResult]) -> dict[int, ReviewSet]:
+            # one marketplace's review pages one after another (its governor allows one request at a time anyway)
+            return {r.rank: await reviews_for(r) for r in results}
+
+        by_platform: dict[Platform, list[RankedResult]] = {}
+        for result in top:
+            by_platform.setdefault(result.listing.platform, []).append(result)
+        def show(advice: "Advice", insights: dict[int, "ReviewInsight"]) -> None:
+            for result in job.results:
+                result.review_insight = insights.get(result.rank)
+            job.advice = advice
+
+        try:
+            async with asyncio.timeout(self._settings.enrichment_timeout_seconds):
+                reviews: dict[int, ReviewSet] = {}
+                for part in await asyncio.gather(*(platform_reviews(rs) for rs in by_platform.values())):
+                    reviews.update(part)
+            advice, insights = self._enricher.base(job, reviews, job.language)
+            show(advice, insights)  # the rule-based text right away; an AI writer may reword it below
+            if self._enricher.has_writers:
+                show(*await self._enricher.reword(job, reviews, advice, insights, job.language))
+        except Exception:
+            log.exception("Enrichment failed for job %s", job.id)
+            job.enrichment = "done" if job.advice else "skipped"
+            return
+        job.enrichment = "done"
 
     async def _evaluate(
         self, job: ComparisonJob, source: SourceProduct, listings: list[ProductListing],
@@ -364,9 +418,13 @@ class ComparisonService:
             return
         typical = statistics.median(strong)
         limit = typical * Decimal(str(self._settings.suspicious_price_ratio))
-        for c in candidates:
-            if c.is_source or c.match.low_confidence or c.cost.total_myr >= limit:
-                continue
+        flagged = [c for c in candidates
+                   if not c.is_source and not c.match.low_confidence and c.cost.total_myr < limit]
+        # Outliers are a minority. When many listings sit far below the median, the expensive "strong" matches are
+        # the odd ones (e.g. a power bank matched to a charger by its title), so nothing is flagged.
+        if len(flagged) > len(strong) / 3:
+            return
+        for c in flagged:
             c.match.price_warning = (f"Price far below the other matches (RM{c.cost.total_myr} vs typical "
                                      f"RM{typical:.2f}): it could be fake, used or a different variant")
             c.match.strong = False

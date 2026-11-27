@@ -6,6 +6,7 @@ import { Platform, Pressable, StyleSheet, Text, useWindowDimensions, View } from
 import { compareLink, compareText } from '@/api/client';
 import type { ComparisonJob, CurrencyRate, PlatformId } from '@/api/types';
 import { BestDealCard } from '@/components/BestDealCard';
+import { BuyingAdvice } from '@/components/BuyingAdvice';
 import { CompareSheet, CompareTray } from '@/components/CompareSheet';
 import { CostBreakdown } from '@/components/CostBreakdown';
 import { Grid } from '@/components/Grid';
@@ -157,7 +158,12 @@ export default function ResultsScreen() {
 
   const bestTotal = best?.cost.totalSen ?? Number.POSITIVE_INFINITY;
   const cheaperPossible = results.filter((r) => matchTier(r.match) === 'possible' && r.cost.totalSen < bestTotal).length;
-  const bestDeal = <BestDealCard best={best} source={source} cheaperPossible={cheaperPossible} searching={searching} />;
+  const bestDeal = (
+    <View style={{ gap: 12 }}>
+      <BestDealCard best={best} source={source} cheaperPossible={cheaperPossible} searching={searching} />
+      <BuyingAdvice advice={job?.advice} pending={job?.enrichment === 'pending'} />
+    </View>
+  );
   const vouchersPanel = voucherPlatforms.length > 0 && (
     <VoucherPanel platforms={voucherPlatforms} vouchers={vouchers} onChange={setVoucher} />
   );

@@ -32,6 +32,8 @@ ml = [
     "transformers>=4.44",
     "sentencepiece>=0.2",
 ]
+# Claude for buying advice and review summaries, used only when PRICEE_ANTHROPIC_API_KEY is set.
+ai = ["anthropic"]
 dev = ["pytest>=8.3", "pytest-asyncio>=0.24", "ruff>=0.6"]
 
 [tool.setuptools.packages.find]

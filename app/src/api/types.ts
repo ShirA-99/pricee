@@ -97,6 +97,28 @@ export interface RankedResult {
   listing: ProductListing;
   match: MatchScore;
   landed_cost: LandedCost;
+  review_insight?: ReviewInsight | null;
+}
+
+export type InsightSource = 'claude' | 'local' | 'rules';
+
+export interface ReviewInsight {
+  source: InsightSource;
+  rating: number | null;
+  count: number;
+  /** Stars (5 → 1) to number of reviews, when the marketplace shows it. */
+  distribution: Partial<Record<number, number>>;
+  summary: string;
+  pros: string[];
+  cons: string[];
+  sample_size: number;
+}
+
+export interface Advice {
+  source: InsightSource;
+  headline: string;
+  points: string[];
+  pick_rank: number | null;
 }
 
 export interface PlatformStatus {
@@ -120,6 +142,10 @@ export interface ComparisonJob {
   error: string | null;
   created_at: string;
   completed_at: string | null;
+  language?: string;
+  /** Review insights and buying advice arrive after the ranking. */
+  enrichment?: 'none' | 'pending' | 'done' | 'skipped';
+  advice?: Advice | null;
 }
 
 export interface PlatformHealth {

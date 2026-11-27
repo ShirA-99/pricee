@@ -14,12 +14,13 @@ from urllib.parse import quote_plus
 from app.adapters.base import AdapterError, PlatformAdapter, SearchQuery, looks_like_check
 from app.adapters.browser import BrowserPool, listening
 from app.adapters.driver import DriverTimeout, Page, evaluate_in_page
+from app.adapters.reviews import capture_reviews, lazada_has_reviews, parse_lazada_reviews
 from app.adapters.taobao import is_blocked  # Lazada runs on the same Alibaba gateway
 from app.extraction.normalizer import infer_category, parse_money
 from app.extraction.trust import delivery_days, in_malaysia, parse_count
 from app.extraction.url_parser import ParsedSourceUrl
 from app.extraction.vouchers import parse_vouchers
-from app.schemas import Currency, Platform, ProductListing
+from app.schemas import Currency, Platform, ProductListing, ReviewSet
 
 SEARCH_URL = "https://www.lazada.com.my/catalog/?q={query}"
 GENERIC_BRANDS = {"no brand", "oem", "generic", "none"}
@@ -207,3 +208,8 @@ class LazadaAdapter(PlatformAdapter):
                 pass
             raw = await evaluate_in_page(page, READ_PRODUCT_JS)
         return parse_product(raw)
+
+    async def get_reviews(self, listing: ProductListing) -> ReviewSet:
+        data = await capture_reviews(self._browser, "lazada", listing.product_url,
+                                     "mtop.lazada.review.item.getpcreviewlist", lazada_has_reviews)
+        return parse_lazada_reviews(data, listing)

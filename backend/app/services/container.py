@@ -17,6 +17,7 @@ from app.adapters.lazada import LazadaAdapter
 from app.adapters.shopee import ShopeeAdapter
 from app.adapters.taobao import TaobaoAdapter
 from app.adapters.tiktok import TikTokAdapter
+from app.ai import Enricher
 from app.config import Settings
 from app.cost.fx import FxService
 from app.cost.landed import LandedCostEngine
@@ -118,6 +119,36 @@ def build_ml(settings: Settings) -> tuple[Matcher, Any, Any, Callable[[], None]]
     return matcher, visual, index, warm_up
 
 
+def build_enricher(settings: Settings, ml_available: bool) -> tuple[Enricher, Callable[[], object] | None]:
+    """Advice and review insights: Claude when a key is set, then the free local model (with the ML extra), then
+    rules. Returns the enricher and the local model's loader, which runs in the background at startup."""
+    writers: list = []
+    load = None
+    if settings.anthropic_api_key:
+        try:
+            from app.ai.writers import ClaudeWriter
+
+            writers.append(ClaudeWriter(settings.anthropic_api_key, settings.ai_model))
+        except ImportError:
+            log.warning("PRICEE_ANTHROPIC_API_KEY is set but the anthropic package isn't installed "
+                        "(pip install -e .[ai])")
+    if ml_available and settings.local_llm_model:
+        from app.ai.writers import LocalWriter
+
+        local = LocalWriter(settings.local_llm_model)
+        writers.append(local)
+        load = local.load
+    return Enricher(writers, settings.ai_writer_timeout_seconds), load
+
+
+def _chain(first: Callable[[], None] | None, second: Callable[[], object]) -> Callable[[], None]:
+    def run() -> None:
+        if first:
+            first()
+        second()
+    return run
+
+
 def build_services(
     settings: Settings,
     adapters: dict[Platform, PlatformAdapter] | None = None,
@@ -144,8 +175,12 @@ def build_services(
     if (ml := build_ml(settings)) is not None:
         matcher, visual, index, warm_up = ml
 
+    enricher, load_writer = build_enricher(settings, ml_available=ml is not None)
+    if load_writer is not None:
+        warm_up = _chain(warm_up, load_writer)
+
     deals = DealLog(cache)  # persisted with the listing cache when there is one
     governors = {p: g.governor for p, g in governed.items()}
-    comparison = ComparisonService(adapters, matcher, cost_engine, settings, visual, deals, governors)
+    comparison = ComparisonService(adapters, matcher, cost_engine, settings, visual, deals, governors, enricher)
     return Services(settings=settings, jobs=JobStore(), comparison=comparison, browser=browser, cache=cache,
                     visual_index=index, warm_up=warm_up, deals=deals, checks=checks)

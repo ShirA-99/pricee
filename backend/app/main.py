@@ -1,4 +1,5 @@
 import asyncio
+import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -12,6 +13,10 @@ from app.api.routes import router
 from app.api.web import mount_web_app
 from app.config import settings
 from app.services.container import Services, build_services
+
+# Pricee's own log lines (reviews unavailable, AI writer outcomes, checks) next to uvicorn's
+logging.basicConfig(level=logging.INFO, format="%(levelname)s:     %(name)s: %(message)s")
+logging.getLogger("httpx").setLevel(logging.WARNING)
 
 
 def create_app(services: Services | None = None, access_key: str | None = None,
