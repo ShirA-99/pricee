@@ -144,3 +144,26 @@ async def test_empty_name_fails_with_a_hint(settings, fx) -> None:
     job = services.jobs.create(InputType.TEXT)
     await services.comparison.compare_text(job, " !! ")
     assert job.state == JobState.FAILED and "product name" in (job.error or "")
+
+
+async def test_a_listing_far_below_the_others_is_flagged_and_never_the_best_deal(settings, fx) -> None:
+    job = await run(settings, fx, [
+        FakeAdapter(Platform.SHOPEE, [], source=source_listing()),
+        FakeAdapter(Platform.LAZADA, [listing(Platform.LAZADA, "7", TITLE, "95.00", shipping_fee=Decimal("4.90"))]),
+        FakeAdapter(Platform.ALIEXPRESS, [listing(Platform.ALIEXPRESS, "8", TITLE, "25.00",
+                                                  shipping_fee=Decimal("0"))]),
+    ])
+    suspicious = next(r for r in job.results if r.listing.product_id == "8")
+    assert suspicious.match.price_warning and "far below" in suspicious.match.price_warning
+    assert not suspicious.match.strong and not suspicious.is_best_deal
+    best = next(r for r in job.results if r.is_best_deal)
+    assert best.listing.product_id == "7"
+
+
+async def test_no_flag_without_three_strong_matches(settings, fx) -> None:
+    job = await run(settings, fx, [
+        FakeAdapter(Platform.SHOPEE, [], source=source_listing()),
+        FakeAdapter(Platform.ALIEXPRESS, [listing(Platform.ALIEXPRESS, "8", TITLE, "25.00",
+                                                  shipping_fee=Decimal("0"))]),
+    ])
+    assert all(r.match.price_warning is None for r in job.results)

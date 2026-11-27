@@ -14,6 +14,7 @@ import { ResumeButton } from './CheckBanner';
 import { CostBreakdown } from './CostBreakdown';
 import { ListingImage } from './ListingImage';
 import { MatchBadge } from './MatchBadge';
+import { PriceWarning } from './PriceWarning';
 import { HoverCard, Skeleton } from './motion';
 import { PlatformLogo } from './PlatformLogo';
 import { Button, RankBadge, Tag } from './ui';
@@ -54,6 +55,7 @@ export function ResultCard({ view, selected, expanded, onSelect, compared = fals
           Item {formatRM(cost.afterDiscountSen)} · Ship {formatRM(cost.shippingSen)}
           {cost.shippingEstimated ? ' (est.)' : ''} · SST {formatRM(cost.sstSen)}
         </Text>
+        <PriceWarning match={view.match} />
         <View style={styles.matchRow}>
           <MatchBadge match={view.match} isSource={view.isSource} />
           {!view.isSource && (

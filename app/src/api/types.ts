@@ -72,6 +72,8 @@ export interface MatchScore {
   strong: boolean;
   /** Plain-language rule outcomes ("Same model code: A1638"). */
   reasons?: string[];
+  /** Priced far below the other strong matches: possibly fake, used or a different variant (never the Best Deal). */
+  price_warning?: string | null;
 }
 
 export interface LandedCost {

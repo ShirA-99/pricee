@@ -24,6 +24,9 @@ class Settings(BaseSettings):
     match_threshold: float = 0.50
     # Only strong matches can be the Best Deal: a cheap 'possible' match is shown but never headlined.
     strong_match_threshold: float = 0.70
+    # A listing whose true total is below this share of the typical (median) strong match is flagged as possibly
+    # fake, used or a different variant, and is never the Best Deal (needs at least 3 strong matches).
+    suspicious_price_ratio: float = 0.5
     # Rules from the evaluation's error analysis (eval/results.md). They act relative to the threshold, so they
     # keep working when it's tuned: conflicts end just below it, agreement just above it.
     rule_margin: float = 0.05

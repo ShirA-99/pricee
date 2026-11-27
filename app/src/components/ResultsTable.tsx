@@ -7,6 +7,7 @@ import type { ListingKey, ResultView } from '@/lib/ranking';
 import { space, useColors } from '@/theme';
 
 import { MatchBadge } from './MatchBadge';
+import { PriceWarning } from './PriceWarning';
 import { PlatformLogo } from './PlatformLogo';
 import { RankBadge } from './ui';
 
@@ -88,6 +89,7 @@ export function ResultsTable({ results, selected, onSelect }: {
               </Text>
               <View style={[styles.cell, { flex: 1.6 }]}>
                 <MatchBadge match={r.match} isSource={r.isSource} />
+                <PriceWarning match={r.match} compact />
               </View>
             </Pressable>
           );

@@ -134,6 +134,7 @@ class MatchScore(BaseModel):
     strong: bool = False  # confident enough to be recommended as the Best Deal (set when ranking)
     # Plain-language rule outcomes behind the score ("Same model code: A1638", "Different capacity: ...").
     reasons: list[str] = []
+    price_warning: str | None = None  # far below the typical price of the other strong matches
 
 
 class LandedCost(BaseModel):

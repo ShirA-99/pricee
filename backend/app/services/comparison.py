@@ -6,8 +6,10 @@ early and a slow or failing platform never blocks the others (NFR Availability a
 
 import asyncio
 import logging
+import statistics
 from dataclasses import dataclass
 from datetime import UTC, datetime
+from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from app.adapters.base import AdapterError, PlatformAdapter, SearchQuery, StaleResults
@@ -336,6 +338,7 @@ class ComparisonService:
         kept_all = [c for kept in per_platform.values() for c in kept]
         for c in kept_all:
             c.match.strong = c.is_source or c.match.confidence >= self._settings.strong_match_threshold
+        self._flag_too_cheap(kept_all)
 
         def tier(c: _Candidate) -> int:  # strong matches first, then possible, then low
             return 0 if c.match.strong else 2 if c.match.low_confidence else 1
@@ -352,6 +355,21 @@ class ComparisonService:
             )
             for i, c in enumerate(ranked, start=1)
         ]
+
+    def _flag_too_cheap(self, candidates: list[_Candidate]) -> None:
+        """A strong match priced far below the others is more likely fake, used or a different variant than a
+        bargain: warn, and keep it out of the Best Deal (it ranks with the possible matches)."""
+        strong = [c.cost.total_myr for c in candidates if c.match.strong]
+        if len(strong) < 3:
+            return
+        typical = statistics.median(strong)
+        limit = typical * Decimal(str(self._settings.suspicious_price_ratio))
+        for c in candidates:
+            if c.is_source or c.match.low_confidence or c.cost.total_myr >= limit:
+                continue
+            c.match.price_warning = (f"Price far below the other matches (RM{c.cost.total_myr} vs typical "
+                                     f"RM{typical:.2f}): it could be fake, used or a different variant")
+            c.match.strong = False
 
     @staticmethod
     def _fail(job: ComparisonJob, message: str) -> None:
