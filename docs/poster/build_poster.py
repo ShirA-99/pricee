@@ -29,6 +29,7 @@ ICONS = ASSETS / "icons"
 SCREENS = ASSETS / "screens"
 FONTS = ASSETS / "fonts"
 LOGOS = HERE.parent.parent / "app" / "assets" / "platforms"
+MARK = HERE.parent.parent / "app" / "assets" / "images" / "splash-icon.png"
 FYP = HERE.parent.parent.parent
 TEMPLATE = FYP / "FDSIT Poster Presentation Template.pptx"
 OUT = FYP / "poster" / "Pricee_Poster_A1.pptx"
@@ -434,9 +435,10 @@ def build(template: Path, out: Path) -> None:
     # ---- hero, left: the project
     hx, hw = 2.4, 33.5
     tile = 3.7
-    box(slide, hx, 10.55, tile, tile, fill=WHITE, radius=0.95, rotation=-8,
+    # the app's mark (speed tag on a white tile), rendered by app/scripts/make_icons.py
+    box(slide, hx, 10.55, tile, tile, fill=WHITE, radius=tile * 116 / 512,
         shade={"blur": 1.0, "dist": 0.3, "alpha": 0.35})
-    icon(slide, "pricetag", "green", hx + 0.7, 11.25, tile - 1.4)
+    slide.shapes.add_picture(str(MARK), Cm(hx), Cm(10.55), Cm(tile), Cm(tile))
     text(slide, hx + tile + 0.8, 9.7, 28, "Pricee", pt=150, weight="extrabold", color=WHITE, h=5.7, anchor="m",
          line=1.0, spacing=-2)
     y = 15.75
