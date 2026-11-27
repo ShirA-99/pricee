@@ -60,6 +60,13 @@
             "com.zhiliaoapp.musically"
           ]
         }
+      ],
+      [
+        "expo-share-intent",
+        {
+          "androidIntentFilters": ["text/*", "image/*"],
+          "disableIOS": true
+        }
       ]
     ],
     "experiments": {

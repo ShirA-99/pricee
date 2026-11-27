@@ -3,6 +3,7 @@ import { Platform, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
 import { CheckBanner } from '@/components/CheckBanner';
+import { ShareIntentHandler } from '@/components/ShareIntentHandler';
 import { BottomNav } from '@/components/shell/BottomNav';
 import { DropOverlay } from '@/components/shell/DropOverlay';
 import { Header } from '@/components/shell/Header';
@@ -24,6 +25,7 @@ function Shell() {
         </View>
         {narrow && <BottomNav />}
         <DropOverlay />
+        <ShareIntentHandler />
       </SafeAreaView>
     </ThemeProvider>
   );
