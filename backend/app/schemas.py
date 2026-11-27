@@ -19,7 +19,7 @@ class Platform(StrEnum):
     LAZADA = "lazada"
     TAOBAO = "taobao"
     ALIEXPRESS = "aliexpress"
-    # TikTok Shop is not supported: it has no web search in Malaysia (see README).
+    TIKTOK = "tiktok"  # TikTok Shop Malaysia, through the shop.tiktok.com/my storefront
 
 
 class Currency(StrEnum):
@@ -40,6 +40,26 @@ class ShopVoucher(BaseModel):
     amount: Decimal
     min_spend: Decimal = Decimal("0")
     label: str | None = None
+
+
+class Review(BaseModel):
+    rating: int  # 1-5 stars
+    text: str
+    variant: str | None = None
+    verified: bool = False
+
+
+class ReviewSet(BaseModel):
+    """A listing's rating, review count, star distribution (5 → 1, when the marketplace shows it) and recent
+    reviews, as read from the marketplace for review insights."""
+
+    platform: "Platform"
+    product_id: str
+    rating: float | None = None
+    count: int = 0
+    distribution: dict[int, int] = {}
+    reviews: list[Review] = []
+    fetched_at: datetime = Field(default_factory=utcnow)
 
 
 class ProductListing(BaseModel):

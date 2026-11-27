@@ -11,6 +11,7 @@ from app.adapters.browser import BrowserPool
 from app.adapters.lazada import LazadaAdapter
 from app.adapters.shopee import ShopeeAdapter
 from app.adapters.taobao import TaobaoAdapter
+from app.adapters.tiktok import TikTokAdapter
 from app.config import settings
 from app.extraction.url_parser import parse_source_url
 
@@ -46,7 +47,7 @@ async def chrome():
     await pool.close()
 
 
-@pytest.mark.parametrize("adapter_cls", [ShopeeAdapter, TaobaoAdapter])
+@pytest.mark.parametrize("adapter_cls", [ShopeeAdapter, TaobaoAdapter, TikTokAdapter])
 async def test_logged_in_search(chrome, adapter_cls) -> None:
     listings = await adapter_cls(chrome).search(SearchQuery("anker power bank 10000mah", limit=5))
     assert listings and all(item.price > 0 for item in listings)
@@ -65,3 +66,12 @@ async def test_lazada_product_page(browser) -> None:
     parsed = parse_source_url(hit.product_url, ["lazada.com.my"])
     product = await adapter.get_product(parsed)
     assert product.product_id == hit.product_id and product.price > 0
+
+
+async def test_tiktok_product_page_and_reviews(chrome) -> None:
+    adapter = TikTokAdapter(chrome)
+    [hit] = await adapter.search(SearchQuery("anker power bank", limit=1))
+    product = await adapter.get_product(parse_source_url(hit.product_url, ["shop.tiktok.com"]))
+    assert product.product_id == hit.product_id and product.price > 0
+    reviews = await adapter.get_reviews(product)
+    assert reviews.count >= len(reviews.reviews)

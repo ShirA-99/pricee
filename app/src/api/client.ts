@@ -100,7 +100,7 @@ export async function compareText(query: string, refresh = false): Promise<strin
 
 /** True for something to open as a link rather than search as a name. */
 export function looksLikeLink(text: string): boolean {
-  return /^https?:\/\//i.test(text.trim()) || /\b(shopee\.com\.my|shp\.ee|lazada\.com\.my)\//i.test(text);
+  return /^https?:\/\//i.test(text.trim()) || /\b(shopee\.com\.my|shp\.ee|lazada\.com\.my|tiktok\.com)\//i.test(text);
 }
 
 /** Photo search from an image link dropped on the page; the server downloads it safely. */

@@ -26,7 +26,7 @@ async def test_health(client) -> None:
     health = (await client.get("/api/health")).json()
     assert health["status"] == "ok" and health["demo_mode"] is False
     assert health["image_search"] is False and health["photo_identifier"] == "local"
-    assert set(health["platforms"]) == {"shopee", "lazada", "taobao", "aliexpress"}
+    assert set(health["platforms"]) == {"shopee", "lazada", "taobao", "aliexpress", "tiktok"}
     assert health["platforms"]["shopee"]["connected"] and not health["platforms"]["lazada"]["connected"]
 
 

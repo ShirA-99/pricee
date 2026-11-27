@@ -3,7 +3,7 @@
 AI cross-platform product matching and price comparison for Malaysian e-commerce.
 
 Paste a Shopee or Lazada product link, or upload a product photo. Pricee finds the same product on
-**Shopee MY, Lazada MY, Taobao and AliExpress** and ranks the results by
+**Shopee MY, Lazada MY, TikTok Shop MY, Taobao and AliExpress** and ranks the results by
 **true landed cost in MYR**:
 
 ```
@@ -68,14 +68,14 @@ Run the tests with `pytest`. Connector smoke tests against the real websites are
 | Lazada MY | ✅ source links + search | reads the catalogue's own `ajax=true` JSON and the product page data |
 | Taobao | ✅ search (logged-in Chrome) | reads the search page's mtop JSONP; CNY prices, forwarder shipping estimated |
 | AliExpress | ✅ search | reads the search page's embedded data with Malaysia region and MYR prices |
-| TikTok Shop MY | ❌ not supported (removed) | Planned in Doc I, but there is no web search for TikTok Shop in Malaysia (tiktok.com search only returns videos) and a CAPTCHA blocks shop pages; it would need the TikTok Shop Partner API |
+| TikTok Shop MY | ✅ source links + search (logged-in Chrome) | reads the shop.tiktok.com/my storefront's own page data (`__MODERN_ROUTER_DATA__`); search needs a TikTok login, product pages don't; reviews come with the product page |
 
-**Shopee and Taobao need a logged-in session.** Plain or automated browsers are refused (login wall, bot check),
+**Shopee, Taobao and TikTok Shop need a logged-in session.** Plain or automated browsers are refused (login wall, bot check),
 so Pricee attaches to a normal Google Chrome that you start and log into yourself:
 
 ```powershell
 python scripts/start_chrome.py                     # opens Chrome on Pricee's own profile (.data/chrome-profile)
-# log in to spare Shopee and Taobao accounts in that window and leave it open (minimised is fine)
+# log in to spare Shopee, Taobao and TikTok accounts in that window and leave it open (minimised is fine)
 $env:PRICEE_BROWSER_CDP_URL="http://127.0.0.1:9222"
 uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```

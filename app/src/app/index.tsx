@@ -183,9 +183,9 @@ export default function HomeScreen() {
         <SectionTitle>How it works</SectionTitle>
         <Grid minItemWidth={250} maxColumns={3}>
           <StepCard step={1} icon="link" title="Paste a link or a photo"
-            text="Type a product name, paste a Shopee or Lazada link, or use a photo of the item. Photos are identified for you." />
+            text="Type a product name, paste a Shopee, Lazada or TikTok Shop link, or use a photo of the item. Photos are identified for you." />
           <StepCard step={2} icon="sparkles" title="AI finds the same product"
-            text="Pricee searches four marketplaces and matches photos, titles, specs and model codes." />
+            text="Pricee searches five marketplaces and matches photos, titles, specs and model codes." />
           <StepCard step={3} icon="wallet" title="Pay the lowest true total"
             text="Results are ranked by item price, vouchers, shipping, SST and currency, all in ringgit." />
         </Grid>
@@ -276,8 +276,8 @@ function PromoStrip({ onPhoto, identifier }: { onPhoto: () => void; identifier?:
         <Text style={styles.promoTitle}>Seen it somewhere? Snap it and compare.</Text>
         <Text style={styles.promoBody}>
           {identifier === 'google'
-            ? 'Your photo is identified with Google Cloud Vision, then matched across four marketplaces.'
-            : 'Your photo is identified with Pricee\'s image index and AI, then matched across four marketplaces.'}
+            ? 'Your photo is identified with Google Cloud Vision, then matched across five marketplaces.'
+            : 'Your photo is identified with Pricee\'s image index and AI, then matched across five marketplaces.'}
           {' '}The photo is used for that search only.
         </Text>
         <View style={styles.promoCta}>

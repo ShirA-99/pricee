@@ -31,7 +31,7 @@ from app.schemas import Platform, ProductListing
 log = logging.getLogger(__name__)
 
 NAMES = {Platform.SHOPEE: "Shopee", Platform.LAZADA: "Lazada", Platform.TAOBAO: "Taobao",
-         Platform.ALIEXPRESS: "AliExpress"}
+         Platform.ALIEXPRESS: "AliExpress", Platform.TIKTOK: "TikTok Shop"}
 
 
 @dataclass(frozen=True)

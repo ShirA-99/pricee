@@ -6,7 +6,7 @@ from datetime import datetime
 from typing import ClassVar, Literal
 
 from app.extraction.url_parser import ParsedSourceUrl
-from app.schemas import Platform, ProductListing
+from app.schemas import Platform, ProductListing, ReviewSet
 
 ErrorKind = Literal["check", "busy", "error"]
 
@@ -62,6 +62,10 @@ class PlatformAdapter(ABC):
     async def get_product(self, source: ParsedSourceUrl, refresh: bool = False) -> ProductListing:
         """Fetch the full listing behind a source link. Only Shopee and Lazada accept source links."""
         raise NotImplementedError(f"{self.platform} links are not supported as a source.")
+
+    async def get_reviews(self, listing: ProductListing) -> "ReviewSet":
+        """A listing's rating breakdown and recent reviews (review insights). Optional per marketplace."""
+        raise NotImplementedError(f"{self.platform} reviews are not supported.")
 
     async def is_available(self) -> bool:
         return True

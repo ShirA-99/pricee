@@ -16,7 +16,7 @@ def meta(platform: str, n: int, category: str = "electronics", image: bool = Tru
 
 
 ITEMS = ([meta("aliexpress", i) for i in range(10)] + [meta("lazada", 100 + i) for i in range(3)]
-         + [meta("taobao", 200, "beauty"), meta("lazada", 300, image=False), meta("tiktok", 400)])
+         + [meta("taobao", 200, "beauty"), meta("lazada", 300, image=False), meta("temu", 400)])
 
 
 def test_featured_mixes_platforms_and_needs_images() -> None:
@@ -25,7 +25,7 @@ def test_featured_mixes_platforms_and_needs_images() -> None:
     # round-robin: AliExpress has plenty, so the 3 Lazada and 1 Taobao items with images aren't crowded out
     assert len(picked) == 6 and platforms == {Platform.ALIEXPRESS: 3, Platform.LAZADA: 2, Platform.TAOBAO: 1}
     assert all(p.image_url for p in picked)
-    assert all(p.product_id != "400" for p in picked)  # unknown platform (TikTok) is ignored
+    assert all(p.product_id != "400" for p in picked)  # unknown platform (Temu) is ignored
 
 
 def test_featured_category_filter_and_daily_mix() -> None:

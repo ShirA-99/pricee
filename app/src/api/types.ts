@@ -1,6 +1,6 @@
 // Mirrors backend/app/schemas.py. Money values arrive as decimal strings to avoid float rounding.
 
-export type PlatformId = 'shopee' | 'lazada' | 'taobao' | 'aliexpress';
+export type PlatformId = 'shopee' | 'lazada' | 'taobao' | 'aliexpress' | 'tiktok';
 export type CurrencyCode = 'MYR' | 'CNY' | 'USD';
 export type InputType = 'link' | 'image' | 'text';
 export type JobState = 'pending' | 'running' | 'completed' | 'failed';

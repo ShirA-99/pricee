@@ -39,6 +39,14 @@ export const PLATFORMS: Record<PlatformId, PlatformInfo> = {
     wordmark: true,
     androidPackages: ['com.alibaba.aliexpresshd'],
   },
+  tiktok: {
+    id: 'tiktok',
+    name: 'TikTok Shop',
+    logo: require('@/assets/platforms/tiktok.png'),
+    wordmark: false,
+    // TikTok's Asia build is the one installed in Malaysia; the global build is the fallback.
+    androidPackages: ['com.ss.android.ugc.trill', 'com.zhiliaoapp.musically'],
+  },
 };
 
-export const PLATFORM_ORDER: PlatformId[] = ['shopee', 'lazada', 'taobao', 'aliexpress'];
+export const PLATFORM_ORDER: PlatformId[] = ['shopee', 'lazada', 'tiktok', 'taobao', 'aliexpress'];

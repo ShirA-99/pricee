@@ -22,7 +22,7 @@ log = logging.getLogger(__name__)
 router = APIRouter()
 
 ALLOWED_HOSTS = ("aliexpress-media.com", "alicdn.com", "aliexpress.com", "susercontent.com", "slatic.net",
-                 "lazcdn.com", "lazada.com.my", "taobaocdn.com", "tbcdn.cn")
+                 "lazcdn.com", "lazada.com.my", "taobaocdn.com", "tbcdn.cn", "ibyteimg.com", "tiktokcdn.com")
 THUMB_HOSTS = ("aliexpress-media.com", "alicdn.com")
 _SIZED = re.compile(r"_\d+x\d+", re.IGNORECASE)
 _PLAIN_IMAGE = re.compile(r"\.(jpe?g|png|webp)$", re.IGNORECASE)

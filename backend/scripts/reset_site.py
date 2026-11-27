@@ -1,6 +1,6 @@
 """Reset one marketplace in the Pricee Chrome: clear its cookies and site data, then reopen its login page.
 
-    .venv/Scripts/python.exe scripts/reset_site.py shopee      (or lazada, taobao, aliexpress)
+    .venv/Scripts/python.exe scripts/reset_site.py shopee      (or lazada, taobao, aliexpress, tiktok)
 
 Use it when a marketplace keeps asking for checks or its login looks stuck. Only that marketplace's data is
 cleared; other logins in the Pricee Chrome (e.g. Taobao) stay. Stop the backend first so it doesn't send
@@ -18,6 +18,7 @@ SITES = {
     "lazada": (["lazada.com.my", "lazada.com"], "https://member.lazada.com.my/user/login"),
     "taobao": (["taobao.com", "tmall.com"], "https://login.taobao.com/"),
     "aliexpress": (["aliexpress.com", "aliexpress.us"], "https://login.aliexpress.com/"),
+    "tiktok": (["tiktok.com", "tiktokshop.com"], "https://www.tiktok.com/login"),
 }
 
 # Run inside the marketplace's own page: browsers only let a site's own pages clear its storage reliably.

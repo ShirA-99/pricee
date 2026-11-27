@@ -15,8 +15,9 @@ MALAYSIA = ("selangor", "kuala lumpur", "w.p.", "wp ", "putrajaya", "labuan", "p
 
 # Delivery estimates by route, in days (min, max), when the marketplace doesn't show one.
 LOCAL_DAYS = (2, 5)
-OVERSEAS_DAYS = {Platform.SHOPEE: (7, 14), Platform.LAZADA: (7, 14), Platform.ALIEXPRESS: (7, 15),
-                 Platform.TAOBAO: (10, 20)}  # Taobao: to a forwarder in China, then on to Malaysia
+# Taobao: to a forwarder in China, then on to Malaysia
+OVERSEAS_DAYS = {Platform.SHOPEE: (7, 14), Platform.LAZADA: (7, 14), Platform.TIKTOK: (7, 14),
+                 Platform.ALIEXPRESS: (7, 15), Platform.TAOBAO: (10, 20)}
 CHOICE_DAYS = (5, 10)  # AliExpress Choice
 
 

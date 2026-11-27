@@ -1,4 +1,4 @@
-"""Validate and parse Shopee Malaysia / Lazada Malaysia product links (FR: link input)."""
+"""Validate and parse Shopee Malaysia / Lazada Malaysia / TikTok Shop Malaysia product links (FR: link input)."""
 
 import re
 from dataclasses import dataclass
@@ -8,13 +8,16 @@ import httpx
 
 from app.schemas import Platform
 
-SHORT_LINK_HOSTS = {"shp.ee", "s.shopee.com.my", "s.lazada.com.my", "c.lazada.com.my"}
+SHORT_LINK_HOSTS = {"shp.ee", "s.shopee.com.my", "s.lazada.com.my", "c.lazada.com.my", "vt.tiktok.com",
+                    "vm.tiktok.com"}
 
 # shopee.com.my/Some-Name-i.<shop>.<item>  |  shopee.com.my/product/<shop>/<item>
 _SHOPEE_SLUG = re.compile(r"-i\.(\d+)\.(\d+)")
 _SHOPEE_PRODUCT = re.compile(r"^/product/(\d+)/(\d+)")
 # lazada.com.my/products/some-name-i<item>(-s<sku>).html
 _LAZADA_ITEM = re.compile(r"-i(\d+)(?:-s(\d+))?\.html")
+# shop.tiktok.com/my/pdp/<slug>/<id>  |  shop.tiktok.com/my/pdp/<id>  |  www.tiktok.com/view/product/<id>
+_TIKTOK_PRODUCT = re.compile(r"/(?:pdp(?:/[^/?#]+)?|view/product|product)/(\d{12,})")
 
 
 class InvalidSourceUrl(ValueError):
@@ -53,7 +56,8 @@ def parse_source_url(url: str, allowed_domains: list[str]) -> ParsedSourceUrl:
     full_url = url.strip() if "://" in url else "https://" + url.strip()
     if not any(_host_matches(host, d) for d in allowed_domains):
         raise InvalidSourceUrl(
-            "Only Shopee Malaysia (shopee.com.my) and Lazada Malaysia (lazada.com.my) links are supported."
+            "Only Shopee Malaysia (shopee.com.my), Lazada Malaysia (lazada.com.my) and TikTok Shop "
+            "(shop.tiktok.com) product links are supported."
         )
 
     if _host_matches(host, "shopee.com.my"):
@@ -82,6 +86,15 @@ def parse_source_url(url: str, allowed_domains: list[str]) -> ParsedSourceUrl:
             url=full_url,
         )
 
+    if _host_matches(host, "tiktok.com"):
+        match = _TIKTOK_PRODUCT.search(path)
+        if not match:
+            raise InvalidSourceUrl("This TikTok link isn't a TikTok Shop product. Open the product and share its link.")
+        product_id = match.group(1)
+        canonical = f"https://shop.tiktok.com/my/pdp/{product_id}"
+        return ParsedSourceUrl(platform=Platform.TIKTOK, product_id=product_id, canonical_url=canonical,
+                               url=canonical)
+
     raise InvalidSourceUrl("This link is from a supported domain but isn't a product page.")
 
 
@@ -97,7 +110,9 @@ async def resolve_source_url(
         client = client or httpx.AsyncClient(timeout=10)
         try:
             response = await client.get(url, follow_redirects=True)
-            url = str(response.url)
+            # TikTok share links can pass through pages that aren't the product; any hop naming it will do.
+            hops = [str(response.url), *(str(r.url) for r in reversed(response.history))]
+            url = next((hop for hop in hops if _TIKTOK_PRODUCT.search(urlparse(hop).path)), hops[0])
         except httpx.HTTPError as exc:
             raise InvalidSourceUrl("Couldn't open that short link. Try copying the full product link.") from exc
         finally:

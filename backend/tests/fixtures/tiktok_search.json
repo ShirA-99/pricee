@@ -1,0 +1,3933 @@
+{
+ "loaderData": {
+  "(region)/(route_page_name)/page": {
+   "page_config": {
+    "components_map": [
+     {
+      "component_type": "feed_list",
+      "component_name": "feed_list_search_word",
+      "fe_config": {
+       "is_main_feed": true,
+       "is_fmp_significant": true,
+       "show_structure_data": false,
+       "show_empty_page": true,
+       "empty_text": {
+        "title": "No results found",
+        "sub_title": "Try another search"
+       },
+       "title": "Results for {keyword}",
+       "data_source": {
+        "type": "search_word",
+        "storage_global_product_info": true,
+        "params": {
+         "count": 30,
+         "clamp": true
+        }
+       }
+      },
+      "component_data": {
+       "products": [
+        {
+         "product_id": "1735471689831384245",
+         "title": "【Anker MY Local CCC】Bank Kuasa, Anker, 25000mAh, Pengecas Mudah Alih Ultra-Pantas 165W, dengan Kabel USB C Terbina Dalam dan Boleh Ditarik - A1695",
+         "image": {
+          "height": 800,
+          "width": 800,
+          "uri": "tos-alisg-i-aphluv4xwc-sg/5e6dce4a0c714feda7ef910097731518",
+          "url_list": [
+           "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/5e6dce4a0c714feda7ef910097731518~tplv-aphluv4xwc-crop-webp:800:800.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839",
+           "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/5e6dce4a0c714feda7ef910097731518~tplv-aphluv4xwc-crop-webp:800:800.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839"
+          ]
+         },
+         "product_price_info": {
+          "sku_id": "1736632538769163445",
+          "symbol_position": 1,
+          "show_currency_space": false,
+          "currency_show_mode": 1,
+          "currency_name": "MYR",
+          "currency_symbol": "RM",
+          "sale_price_decimal": "380.17",
+          "origin_price_decimal": "515",
+          "sale_price_format": "380.17",
+          "origin_price_format": "515.00",
+          "discount_format": "26%",
+          "discount_decimal": "0.26",
+          "reduce_price_format": "Saving RM134.83",
+          "single_product_price_format": "447.26",
+          "single_product_price_decimal": "447.26",
+          "sale_price_integer_part_format": "380",
+          "sale_price_decimal_part_format": "17",
+          "decimal_point_symbol": ".",
+          "promotion_deduction_details": {
+           "seller_subtotal_deduction": "134.83",
+           "seller_subtotal_deduction_decimal": "134.83"
+          },
+          "raw_origin_price_decimal": "515",
+          "raw_origin_price_format": "515.00"
+         },
+         "rate_info": {
+          "score": 4.9,
+          "review_count": "83"
+         },
+         "sold_info": {
+          "sold_count": 448
+         },
+         "seller_info": {
+          "seller_id": "7494516635202782389",
+          "shop_name": "Anker Official Malaysia",
+          "shop_logo": {
+           "height": 300,
+           "width": 300,
+           "uri": "tos-alisg-i-aphluv4xwc-sg/e2ee35f84772431ab3d10ca4793379e5",
+           "url_list": [
+            "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/e2ee35f84772431ab3d10ca4793379e5~tplv-aphluv4xwc-resize-png:300:300.png?dr=15580&t=555f072d&ps=933b5bde&shp=905da467&shcp=d9d491bf&idc=my2&from=2422056039",
+            "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/e2ee35f84772431ab3d10ca4793379e5~tplv-aphluv4xwc-resize-png:300:300.png?dr=15580&t=555f072d&ps=933b5bde&shp=905da467&shcp=d9d491bf&idc=my2&from=2422056039"
+           ]
+          }
+         },
+         "seo_url": {
+          "updated_at": "0",
+          "canonical_url": "https://shop.tiktok.com/my/pdp/1735471689831384245",
+          "slug": "",
+          "type": 1,
+          "version": 2
+         },
+         "product_marketing_info": {
+          "placement_labels": {
+           "2": [
+            {
+             "id": "40",
+             "type": 40,
+             "text": "",
+             "icon": {
+              "light_icon": {
+               "height": 39,
+               "width": 195,
+               "url_list": [
+                "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/6ef269f61f674e01b5f300b0b4d506b8~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299",
+                "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/6ef269f61f674e01b5f300b0b4d506b8~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299"
+               ]
+              },
+              "dark_icon": {
+               "height": 39,
+               "width": 195,
+               "url_list": [
+                "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/5712212629584926a647193b1987f779~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299",
+                "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/5712212629584926a647193b1987f779~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299"
+               ]
+              }
+             },
+             "background": {
+              "bundle_img": {
+               "light_icon": {
+                "height": 39,
+                "width": 195,
+                "url_list": [
+                 "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/6ef269f61f674e01b5f300b0b4d506b8~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299",
+                 "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/6ef269f61f674e01b5f300b0b4d506b8~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299"
+                ]
+               },
+               "dark_icon": {
+                "height": 39,
+                "width": 195,
+                "url_list": [
+                 "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/5712212629584926a647193b1987f779~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299",
+                 "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/5712212629584926a647193b1987f779~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299"
+                ]
+               }
+              }
+             },
+             "da_info": "{\"placement\":\"BEFORE_NAME\",\"ranking\":\"1\",\"label_type\":\"BIG_SALE\",\"activity_name\":\"40\",\"has_icon\":\"true\",\"is_big_sale_label\":\"1\",\"promotion_id\":\"7709431485736288513\"}",
+             "feature": [
+              {
+               "property_name": "promotion_id",
+               "property_value": "NOV PDS Product tag",
+               "property_type": 1
+              },
+              {
+               "property_name": "task_id",
+               "property_value": "7709431485736288513",
+               "property_type": 1
+              },
+              {
+               "property_name": "task_priority_level_one",
+               "property_value": "104",
+               "property_type": 1
+              },
+              {
+               "property_name": "task_priority_level_two",
+               "property_value": "10",
+               "property_type": 1
+              },
+              {
+               "property_name": "ndid",
+               "property_value": "nd202611271752365786000000000021345337570113796",
+               "property_type": 1
+              }
+             ]
+            }
+           ],
+           "3": [
+            {
+             "id": "8",
+             "default_style": 10,
+             "is_show_icon": true,
+             "type": 8,
+             "text": "Free shipping",
+             "icon": {
+              "light_icon": {
+               "height": 800,
+               "width": 800,
+               "minetype": "",
+               "uri": "tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light.png",
+               "url_list": [
+                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                "https://p21-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+               ]
+              },
+              "dark_icon": {
+               "height": 800,
+               "width": 800,
+               "minetype": "",
+               "uri": "tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light_dark.png",
+               "url_list": [
+                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light_dark.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                "https://p19-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light_dark.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+               ]
+              }
+             },
+             "da_info": "{\"is_overseas\":\"IS_NOT_OVERSEAS_SHIPPING\",\"placement\":\"FREE_SHIPPING\",\"label_type\":\"PRODUCT_FREE_SHIPPING\",\"activity_name\":\"8\",\"has_icon\":\"true\",\"promotion_id\":\"-999\",\"delivery_tag\":\"free_shipping\",\"is_fbt\":\"0\",\"is_free_shipping\":\"1\",\"ranking\":\"1\"}",
+             "feature": [
+              {
+               "property_name": "shipping_fee",
+               "property_value": "0"
+              }
+             ]
+            }
+           ],
+           "10": [
+            {
+             "id": "8",
+             "default_style": 10,
+             "is_show_icon": true,
+             "type": 8,
+             "text": "Free shipping",
+             "icon": {
+              "light_icon": {
+               "height": 800,
+               "width": 800,
+               "minetype": "",
+               "uri": "tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light.png",
+               "url_list": [
+                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                "https://p21-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+               ]
+              },
+              "dark_icon": {
+               "height": 800,
+               "width": 800,
+               "minetype": "",
+               "uri": "tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light_dark.png",
+               "url_list": [
+                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light_dark.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                "https://p19-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light_dark.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+               ]
+              }
+             },
+             "da_info": "{\"has_icon\":\"true\",\"promotion_id\":\"-999\",\"is_free_shipping\":\"1\",\"activity_name\":\"8\",\"is_overseas\":\"IS_NOT_OVERSEAS_SHIPPING\",\"placement\":\"DEFAULT_SPLIT_ONE\",\"ranking\":\"1\",\"label_type\":\"PRODUCT_FREE_SHIPPING\",\"delivery_tag\":\"free_shipping\",\"is_fbt\":\"0\"}",
+             "feature": [
+              {
+               "property_name": "shipping_fee",
+               "property_value": "0"
+              }
+             ]
+            }
+           ]
+          },
+          "placement_labels_ui": {
+           "ui_list": [
+            {
+             "placement": 2,
+             "labels": [
+              {
+               "meta": {
+                "label_type": "40",
+                "da_info": "{\"placement\":\"BEFORE_NAME\",\"ranking\":\"1\",\"label_type\":\"BIG_SALE\",\"activity_name\":\"40\",\"has_icon\":\"true\",\"is_big_sale_label\":\"1\",\"promotion_id\":\"7709431485736288513\"}",
+                "label_style_id": "185"
+               },
+               "lom": {
+                "hidden": false,
+                "type": "Image",
+                "value": "{{theme({\"light\":\"https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/6ef269f61f674e01b5f300b0b4d506b8~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299\",\"dark\":\"https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/5712212629584926a647193b1987f779~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299\"})}}",
+                "styles": "height: 12rpx;max-width: max-content",
+                "click_event": {
+                 "type": "",
+                 "arguments": {
+                  "schema": ""
+                 }
+                },
+                "extra": "",
+                "strictMode": "",
+                "visibilityScript": "",
+                "children": []
+               }
+              }
+             ],
+             "divider": {
+              "value": "",
+              "styles": "width:2rpx;height:16rpx;background:rgba(0,0,0,0.12);margin-left:8rpx;margin-right:8rpx;"
+             }
+            },
+            {
+             "placement": 3,
+             "labels": [
+              {
+               "meta": {
+                "label_type": "8",
+                "da_info": "{\"is_overseas\":\"IS_NOT_OVERSEAS_SHIPPING\",\"placement\":\"FREE_SHIPPING\",\"label_type\":\"PRODUCT_FREE_SHIPPING\",\"activity_name\":\"8\",\"has_icon\":\"true\",\"promotion_id\":\"-999\",\"delivery_tag\":\"free_shipping\",\"is_fbt\":\"0\",\"is_free_shipping\":\"1\",\"ranking\":\"1\"}",
+                "label_style_id": "199"
+               },
+               "lom": {
+                "hidden": false,
+                "type": "View",
+                "value": "",
+                "styles": "padding:0rpx 4rpx 2rpx 4rpx;background-color:#007B7B;border-radius:4rpx;",
+                "click_event": {
+                 "type": "",
+                 "arguments": {
+                  "schema": ""
+                 }
+                },
+                "extra": "",
+                "strictMode": "",
+                "visibilityScript": "",
+                "children": [
+                 {
+                  "hidden": false,
+                  "type": "Text",
+                  "value": "Free shipping",
+                  "styles": "color:#fff;font-family:TikTokFont;font-size:11rpx;white-space:nowrap;text-overflow: ellipsis;line-height:1",
+                  "click_event": {
+                   "type": "",
+                   "arguments": {
+                    "schema": ""
+                   }
+                  },
+                  "extra": "",
+                  "strictMode": "",
+                  "visibilityScript": "",
+                  "children": []
+                 }
+                ]
+               }
+              }
+             ],
+             "divider": {
+              "value": "",
+              "styles": "width:2rpx;height:16rpx;background:rgba(0,0,0,0.12);margin-left:8rpx;margin-right:8rpx;"
+             }
+            },
+            {
+             "placement": 10,
+             "labels": [
+              {
+               "meta": {
+                "label_type": "8",
+                "da_info": "{\"has_icon\":\"true\",\"promotion_id\":\"-999\",\"is_free_shipping\":\"1\",\"activity_name\":\"8\",\"is_overseas\":\"IS_NOT_OVERSEAS_SHIPPING\",\"placement\":\"DEFAULT_SPLIT_ONE\",\"ranking\":\"1\",\"label_type\":\"PRODUCT_FREE_SHIPPING\",\"delivery_tag\":\"free_shipping\",\"is_fbt\":\"0\"}",
+                "label_style_id": "194"
+               },
+               "lom": {
+                "hidden": false,
+                "type": "Text",
+                "value": "Free shipping",
+                "styles": "line-height:1;color:{{theme({ \"light\": \"#007b7b\", \"dark\": \"#00b8b9\" })}};font-family:TikTokFont;font-size:12rpx;white-space:nowrap;text-overflow:ellipsis;",
+                "click_event": {
+                 "type": "",
+                 "arguments": {
+                  "schema": ""
+                 }
+                },
+                "extra": "",
+                "strictMode": "",
+                "visibilityScript": "",
+                "children": []
+               }
+              }
+             ],
+             "divider": {
+              "value": "",
+              "styles": "width:2rpx;height:16rpx;background:rgba(0,0,0,0.12);margin-left:8rpx;margin-right:8rpx;"
+             }
+            }
+           ]
+          }
+         },
+         "brand_info": {
+          "brand_name": "ANKER"
+         },
+         "sku_info": [
+          {
+           "SkuId": "1736632538769163445",
+           "PriceInfo": {
+            "sku_id": "1736632538769163445",
+            "symbol_position": 1,
+            "show_currency_space": false,
+            "currency_show_mode": 1,
+            "currency_name": "MYR",
+            "currency_symbol": "RM",
+            "sale_price_decimal": "380.17",
+            "origin_price_decimal": "515",
+            "sale_price_format": "380.17",
+            "origin_price_format": "515.00",
+            "discount_format": "26%",
+            "discount_decimal": "0.26",
+            "reduce_price_format": "Saving RM134.83",
+            "single_product_price_format": "447.26",
+            "single_product_price_decimal": "447.26",
+            "sale_price_integer_part_format": "380",
+            "sale_price_decimal_part_format": "17",
+            "decimal_point_symbol": ".",
+            "promotion_deduction_details": {
+             "seller_subtotal_deduction": "134.83",
+             "seller_subtotal_deduction_decimal": "134.83"
+            },
+            "raw_origin_price_decimal": "515",
+            "raw_origin_price_format": "515.00"
+           }
+          },
+          {
+           "SkuId": "1736632538769228981",
+           "PriceInfo": {
+            "sku_id": "1736632538769228981",
+            "symbol_position": 1,
+            "show_currency_space": false,
+            "currency_show_mode": 1,
+            "currency_name": "MYR",
+            "currency_symbol": "RM",
+            "sale_price_decimal": "380.17",
+            "origin_price_decimal": "515",
+            "sale_price_format": "380.17",
+            "origin_price_format": "515.00",
+            "discount_format": "26%",
+            "discount_decimal": "0.26",
+            "reduce_price_format": "Saving RM134.83",
+            "single_product_price_format": "447.26",
+            "single_product_price_decimal": "447.26",
+            "sale_price_integer_part_format": "380",
+            "sale_price_decimal_part_format": "17",
+            "decimal_point_symbol": ".",
+            "promotion_deduction_details": {
+             "seller_subtotal_deduction": "134.83",
+             "seller_subtotal_deduction_decimal": "134.83"
+            },
+            "raw_origin_price_decimal": "515",
+            "raw_origin_price_format": "515.00"
+           }
+          },
+          {
+           "SkuId": "1738316012748440757",
+           "PriceInfo": {
+            "sku_id": "1738316012748440757",
+            "symbol_position": 1,
+            "show_currency_space": false,
+            "currency_show_mode": 1,
+            "currency_name": "MYR",
+            "currency_symbol": "RM",
+            "sale_price_decimal": "734.46",
+            "origin_price_decimal": "1120",
+            "sale_price_format": "734.46",
+            "origin_price_format": "1,120.00",
+            "discount_format": "34%",
+            "discount_decimal": "0.34",
+            "reduce_price_format": "Saving RM385.54",
+            "single_product_price_format": "896.00",
+            "single_product_price_decimal": "896",
+            "sale_price_integer_part_format": "734",
+            "sale_price_decimal_part_format": "46",
+            "decimal_point_symbol": ".",
+            "promotion_deduction_details": {
+             "seller_subtotal_deduction": "385.54",
+             "seller_subtotal_deduction_decimal": "385.54"
+            },
+            "raw_origin_price_decimal": "1120",
+            "raw_origin_price_format": "1,120.00"
+           }
+          },
+          {
+           "SkuId": "1738316012748506293",
+           "PriceInfo": {
+            "sku_id": "1738316012748506293",
+            "symbol_position": 1,
+            "show_currency_space": false,
+            "currency_show_mode": 1,
+            "currency_name": "MYR",
+            "currency_symbol": "RM",
+            "sale_price_decimal": "605.77",
+            "origin_price_decimal": "929",
+            "sale_price_format": "605.77",
+            "origin_price_format": "929.00",
+            "discount_format": "35%",
+            "discount_decimal": "0.35",
+            "reduce_price_format": "Saving RM323.23",
+            "single_product_price_format": "739.00",
+            "single_product_price_decimal": "739",
+            "sale_price_integer_part_format": "605",
+            "sale_price_decimal_part_format": "77",
+            "decimal_point_symbol": ".",
+            "promotion_deduction_details": {
+             "seller_subtotal_deduction": "323.23",
+             "seller_subtotal_deduction_decimal": "323.23"
+            },
+            "raw_origin_price_decimal": "929",
+            "raw_origin_price_format": "929.00"
+           }
+          }
+         ],
+         "transparent_image": {
+          "height": 500,
+          "width": 500,
+          "uri": "tos-alisg-i-aphluv4xwc-sg/234cc314c127eb104cefcb861a9ddb01",
+          "url_list": [
+           "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/234cc314c127eb104cefcb861a9ddb01~tplv-aphluv4xwc-crop-webp:500:500.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839",
+           "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/234cc314c127eb104cefcb861a9ddb01~tplv-aphluv4xwc-crop-webp:500:500.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839"
+          ]
+         }
+        },
+        {
+         "product_id": "1730365535890474846",
+         "title": "Power bank Anker Zolo, pengecas mudah alih 10,000 mAh 30 W dengan kabel USB‑C terbina dalam untuk perjalanan, serasi dengan Siri iPhone 16/15 - A1689",
+         "image": {
+          "height": 800,
+          "width": 800,
+          "uri": "tos-alisg-i-aphluv4xwc-sg/b693eac0139142d0b26067f99176eee0",
+          "url_list": [
+           "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/b693eac0139142d0b26067f99176eee0~tplv-aphluv4xwc-crop-webp:800:800.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839",
+           "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/b693eac0139142d0b26067f99176eee0~tplv-aphluv4xwc-crop-webp:800:800.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839"
+          ]
+         },
+         "product_price_info": {
+          "sku_id": "1735562242512357214",
+          "symbol_position": 1,
+          "show_currency_space": false,
+          "currency_show_mode": 1,
+          "currency_name": "MYR",
+          "currency_symbol": "RM",
+          "sale_price_decimal": "87.43",
+          "origin_price_decimal": "167",
+          "sale_price_format": "87.43",
+          "origin_price_format": "167.00",
+          "discount_format": "48%",
+          "discount_decimal": "0.48",
+          "reduce_price_format": "Saving RM79.57",
+          "single_product_price_format": "133.39",
+          "single_product_price_decimal": "133.39",
+          "sale_price_integer_part_format": "87",
+          "sale_price_decimal_part_format": "43",
+          "decimal_point_symbol": ".",
+          "promotion_deduction_details": {
+           "seller_subtotal_deduction": "79.57",
+           "seller_subtotal_deduction_decimal": "79.57"
+          },
+          "raw_origin_price_decimal": "167",
+          "raw_origin_price_format": "167.00"
+         },
+         "rate_info": {
+          "score": 4.9,
+          "review_count": "672"
+         },
+         "sold_info": {
+          "sold_count": 2877
+         },
+         "seller_info": {
+          "seller_id": "7495845424636791646",
+          "shop_name": "AnkerOfficial",
+          "shop_logo": {
+           "height": 300,
+           "width": 300,
+           "uri": "tos-alisg-i-aphluv4xwc-sg/0906425925fe4efebc5e39c58a165594",
+           "url_list": [
+            "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/0906425925fe4efebc5e39c58a165594~tplv-aphluv4xwc-resize-png:300:300.png?dr=15580&t=555f072d&ps=933b5bde&shp=905da467&shcp=d9d491bf&idc=my2&from=2422056039",
+            "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/0906425925fe4efebc5e39c58a165594~tplv-aphluv4xwc-resize-png:300:300.png?dr=15580&t=555f072d&ps=933b5bde&shp=905da467&shcp=d9d491bf&idc=my2&from=2422056039"
+           ]
+          }
+         },
+         "seo_url": {
+          "updated_at": "1754404516732",
+          "canonical_url": "https://shop.tiktok.com/my/pdp/anker-zolo-power-bank-10000mah-30w-kabel-usb-c-terbina-dalam/1730365535890474846",
+          "slug": "anker-zolo-power-bank-10000mah-30w-kabel-usb-c-terbina-dalam",
+          "type": 2,
+          "version": 2
+         },
+         "product_marketing_info": {
+          "placement_labels": {
+           "1": [
+            {
+             "id": "7711302086092719873",
+             "default_style": 7,
+             "type": 1,
+             "text": "Deal",
+             "icon": {
+              "light_icon": {
+               "height": 800,
+               "width": 800,
+               "minetype": "",
+               "uri": "tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png",
+               "url_list": [
+                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                "https://p19-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+               ]
+              },
+              "dark_icon": {
+               "height": 800,
+               "width": 800,
+               "minetype": "",
+               "uri": "tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png",
+               "url_list": [
+                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                "https://p19-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+               ]
+              }
+             },
+             "da_info": "{\"promotion_id\":\"7711302086092719873\",\"placement\":\"DEFAULT\",\"ranking\":\"1\",\"label_type\":\"PRODUCT_DIRECT_SUBSIDY\",\"activity_name\":\"1\",\"has_icon\":\"true\"}"
+            }
+           ],
+           "2": [
+            {
+             "id": "40",
+             "type": 40,
+             "text": "",
+             "icon": {
+              "light_icon": {
+               "height": 39,
+               "width": 195,
+               "url_list": [
+                "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/6ef269f61f674e01b5f300b0b4d506b8~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299",
+                "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/6ef269f61f674e01b5f300b0b4d506b8~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299"
+               ]
+              },
+              "dark_icon": {
+               "height": 39,
+               "width": 195,
+               "url_list": [
+                "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/5712212629584926a647193b1987f779~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299",
+                "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/5712212629584926a647193b1987f779~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299"
+               ]
+              }
+             },
+             "background": {
+              "bundle_img": {
+               "light_icon": {
+                "height": 39,
+                "width": 195,
+                "url_list": [
+                 "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/6ef269f61f674e01b5f300b0b4d506b8~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299",
+                 "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/6ef269f61f674e01b5f300b0b4d506b8~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299"
+                ]
+               },
+               "dark_icon": {
+                "height": 39,
+                "width": 195,
+                "url_list": [
+                 "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/5712212629584926a647193b1987f779~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299",
+                 "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/5712212629584926a647193b1987f779~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299"
+                ]
+               }
+              }
+             },
+             "da_info": "{\"has_icon\":\"true\",\"is_big_sale_label\":\"1\",\"promotion_id\":\"7709431485736288513\",\"placement\":\"BEFORE_NAME\",\"ranking\":\"1\",\"label_type\":\"BIG_SALE\",\"activity_name\":\"40\"}",
+             "feature": [
+              {
+               "property_name": "promotion_id",
+               "property_value": "NOV PDS Product tag",
+               "property_type": 1
+              },
+              {
+               "property_name": "task_id",
+               "property_value": "7709431485736288513",
+               "property_type": 1
+              },
+              {
+               "property_name": "task_priority_level_one",
+               "property_value": "104",
+               "property_type": 1
+              },
+              {
+               "property_name": "task_priority_level_two",
+               "property_value": "10",
+               "property_type": 1
+              },
+              {
+               "property_name": "ndid",
+               "property_value": "nd202611271752365786000000000021345337570113796",
+               "property_type": 1
+              }
+             ]
+            }
+           ],
+           "3": [
+            {
+             "id": "8",
+             "default_style": 10,
+             "is_show_icon": true,
+             "type": 8,
+             "text": "Free shipping",
+             "icon": {
+              "light_icon": {
+               "height": 800,
+               "width": 800,
+               "minetype": "",
+               "uri": "tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light.png",
+               "url_list": [
+                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                "https://p21-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+               ]
+              },
+              "dark_icon": {
+               "height": 800,
+               "width": 800,
+               "minetype": "",
+               "uri": "tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light_dark.png",
+               "url_list": [
+                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light_dark.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                "https://p19-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light_dark.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+               ]
+              }
+             },
+             "da_info": "{\"is_overseas\":\"IS_NOT_OVERSEAS_SHIPPING\",\"is_free_shipping\":\"1\",\"activity_name\":\"8\",\"has_icon\":\"true\",\"promotion_id\":\"-999\",\"is_fbt\":\"0\",\"delivery_tag\":\"free_shipping\",\"placement\":\"FREE_SHIPPING\",\"ranking\":\"1\",\"label_type\":\"PRODUCT_FREE_SHIPPING\"}",
+             "feature": [
+              {
+               "property_name": "shipping_fee",
+               "property_value": "0"
+              }
+             ]
+            }
+           ],
+           "10": [
+            {
+             "id": "8",
+             "default_style": 10,
+             "is_show_icon": true,
+             "type": 8,
+             "text": "Free shipping",
+             "icon": {
+              "light_icon": {
+               "height": 800,
+               "width": 800,
+               "minetype": "",
+               "uri": "tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light.png",
+               "url_list": [
+                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                "https://p21-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+               ]
+              },
+              "dark_icon": {
+               "height": 800,
+               "width": 800,
+               "minetype": "",
+               "uri": "tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light_dark.png",
+               "url_list": [
+                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light_dark.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                "https://p19-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light_dark.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+               ]
+              }
+             },
+             "da_info": "{\"is_fbt\":\"0\",\"delivery_tag\":\"free_shipping\",\"placement\":\"DEFAULT_SPLIT_ONE\",\"ranking\":\"1\",\"label_type\":\"PRODUCT_FREE_SHIPPING\",\"promotion_id\":\"-999\",\"is_overseas\":\"IS_NOT_OVERSEAS_SHIPPING\",\"is_free_shipping\":\"1\",\"activity_name\":\"8\",\"has_icon\":\"true\"}",
+             "feature": [
+              {
+               "property_name": "shipping_fee",
+               "property_value": "0"
+              }
+             ]
+            },
+            {
+             "id": "7711302086092719873",
+             "default_style": 7,
+             "type": 1,
+             "text": "Deal",
+             "icon": {
+              "light_icon": {
+               "height": 800,
+               "width": 800,
+               "minetype": "",
+               "uri": "tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png",
+               "url_list": [
+                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                "https://p19-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+               ]
+              },
+              "dark_icon": {
+               "height": 800,
+               "width": 800,
+               "minetype": "",
+               "uri": "tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png",
+               "url_list": [
+                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                "https://p19-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+               ]
+              }
+             },
+             "da_info": "{\"ranking\":\"2\",\"label_type\":\"PRODUCT_DIRECT_SUBSIDY\",\"activity_name\":\"1\",\"has_icon\":\"true\",\"promotion_id\":\"7711302086092719873\",\"placement\":\"DEFAULT_SPLIT_ONE\"}"
+            }
+           ]
+          },
+          "placement_labels_ui": {
+           "ui_list": [
+            {
+             "placement": 10,
+             "labels": [
+              {
+               "meta": {
+                "label_type": "8",
+                "da_info": "{\"is_fbt\":\"0\",\"delivery_tag\":\"free_shipping\",\"placement\":\"DEFAULT_SPLIT_ONE\",\"ranking\":\"1\",\"label_type\":\"PRODUCT_FREE_SHIPPING\",\"promotion_id\":\"-999\",\"is_overseas\":\"IS_NOT_OVERSEAS_SHIPPING\",\"is_free_shipping\":\"1\",\"activity_name\":\"8\",\"has_icon\":\"true\"}",
+                "label_style_id": "194"
+               },
+               "lom": {
+                "hidden": false,
+                "type": "Text",
+                "value": "Free shipping",
+                "styles": "line-height:1;color:{{theme({ \"light\": \"#007b7b\", \"dark\": \"#00b8b9\" })}};font-family:TikTokFont;font-size:12rpx;white-space:nowrap;text-overflow:ellipsis;",
+                "click_event": {
+                 "type": "",
+                 "arguments": {
+                  "schema": ""
+                 }
+                },
+                "extra": "",
+                "strictMode": "",
+                "visibilityScript": "",
+                "children": []
+               }
+              },
+              {
+               "meta": {
+                "label_type": "1",
+                "da_info": "{\"ranking\":\"2\",\"label_type\":\"PRODUCT_DIRECT_SUBSIDY\",\"activity_name\":\"1\",\"has_icon\":\"true\",\"promotion_id\":\"7711302086092719873\",\"placement\":\"DEFAULT_SPLIT_ONE\"}",
+                "label_style_id": "195"
+               },
+               "lom": {
+                "hidden": false,
+                "type": "View",
+                "value": "",
+                "styles": "display:flex;flex-direction:row;align-items:center;justify-content:flex-start;padding:0;flex-wrap:nowrap;gap:2rpx;",
+                "click_event": {
+                 "type": "",
+                 "arguments": {
+                  "schema": ""
+                 }
+                },
+                "extra": "",
+                "strictMode": "",
+                "visibilityScript": "",
+                "children": [
+                 {
+                  "hidden": false,
+                  "type": "Image",
+                  "value": "{{ theme({ \"light\": \"https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299\", \"dark\": \"https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299\" }) }}",
+                  "styles": "height:12rpx;width:12rpx;flex-shrink:0;flex-grow:0;",
+                  "click_event": {
+                   "type": "",
+                   "arguments": {
+                    "schema": ""
+                   }
+                  },
+                  "extra": "",
+                  "strictMode": "",
+                  "visibilityScript": "",
+                  "children": []
+                 },
+                 {
+                  "hidden": false,
+                  "type": "Text",
+                  "value": "Deal",
+                  "styles": "color:{{ theme({ \"light\": \"#E10543\", \"dark\": \"#FF576F\" }) }};font-family:TikTokFont;font-size:12rpx;text-overflow:ellipsis;",
+                  "click_event": {
+                   "type": "",
+                   "arguments": {
+                    "schema": ""
+                   }
+                  },
+                  "extra": "",
+                  "strictMode": "",
+                  "visibilityScript": "",
+                  "children": []
+                 }
+                ]
+               }
+              }
+             ],
+             "divider": {
+              "value": "",
+              "styles": "width:2rpx;height:16rpx;background:rgba(0,0,0,0.12);margin-left:8rpx;margin-right:8rpx;"
+             }
+            },
+            {
+             "placement": 2,
+             "labels": [
+              {
+               "meta": {
+                "label_type": "40",
+                "da_info": "{\"has_icon\":\"true\",\"is_big_sale_label\":\"1\",\"promotion_id\":\"7709431485736288513\",\"placement\":\"BEFORE_NAME\",\"ranking\":\"1\",\"label_type\":\"BIG_SALE\",\"activity_name\":\"40\"}",
+                "label_style_id": "185"
+               },
+               "lom": {
+                "hidden": false,
+                "type": "Image",
+                "value": "{{theme({\"light\":\"https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/6ef269f61f674e01b5f300b0b4d506b8~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299\",\"dark\":\"https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/5712212629584926a647193b1987f779~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299\"})}}",
+                "styles": "height: 12rpx;max-width: max-content",
+                "click_event": {
+                 "type": "",
+                 "arguments": {
+                  "schema": ""
+                 }
+                },
+                "extra": "",
+                "strictMode": "",
+                "visibilityScript": "",
+                "children": []
+               }
+              }
+             ],
+             "divider": {
+              "value": "",
+              "styles": "width:2rpx;height:16rpx;background:rgba(0,0,0,0.12);margin-left:8rpx;margin-right:8rpx;"
+             }
+            },
+            {
+             "placement": 1,
+             "labels": [
+              {
+               "meta": {
+                "label_type": "1",
+                "da_info": "{\"promotion_id\":\"7711302086092719873\",\"placement\":\"DEFAULT\",\"ranking\":\"1\",\"label_type\":\"PRODUCT_DIRECT_SUBSIDY\",\"activity_name\":\"1\",\"has_icon\":\"true\"}",
+                "label_style_id": "195"
+               },
+               "lom": {
+                "hidden": false,
+                "type": "View",
+                "value": "",
+                "styles": "display:flex;flex-direction:row;align-items:center;justify-content:flex-start;padding:0;flex-wrap:nowrap;gap:2rpx;",
+                "click_event": {
+                 "type": "",
+                 "arguments": {
+                  "schema": ""
+                 }
+                },
+                "extra": "",
+                "strictMode": "",
+                "visibilityScript": "",
+                "children": [
+                 {
+                  "hidden": false,
+                  "type": "Image",
+                  "value": "{{ theme({ \"light\": \"https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299\", \"dark\": \"https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299\" }) }}",
+                  "styles": "height:12rpx;width:12rpx;flex-shrink:0;flex-grow:0;",
+                  "click_event": {
+                   "type": "",
+                   "arguments": {
+                    "schema": ""
+                   }
+                  },
+                  "extra": "",
+                  "strictMode": "",
+                  "visibilityScript": "",
+                  "children": []
+                 },
+                 {
+                  "hidden": false,
+                  "type": "Text",
+                  "value": "Deal",
+                  "styles": "color:{{ theme({ \"light\": \"#E10543\", \"dark\": \"#FF576F\" }) }};font-family:TikTokFont;font-size:12rpx;text-overflow:ellipsis;",
+                  "click_event": {
+                   "type": "",
+                   "arguments": {
+                    "schema": ""
+                   }
+                  },
+                  "extra": "",
+                  "strictMode": "",
+                  "visibilityScript": "",
+                  "children": []
+                 }
+                ]
+               }
+              }
+             ],
+             "divider": {
+              "value": "",
+              "styles": "width:2rpx;height:16rpx;background:rgba(0,0,0,0.12);margin-left:8rpx;margin-right:8rpx;"
+             }
+            },
+            {
+             "placement": 3,
+             "labels": [
+              {
+               "meta": {
+                "label_type": "8",
+                "da_info": "{\"is_overseas\":\"IS_NOT_OVERSEAS_SHIPPING\",\"is_free_shipping\":\"1\",\"activity_name\":\"8\",\"has_icon\":\"true\",\"promotion_id\":\"-999\",\"is_fbt\":\"0\",\"delivery_tag\":\"free_shipping\",\"placement\":\"FREE_SHIPPING\",\"ranking\":\"1\",\"label_type\":\"PRODUCT_FREE_SHIPPING\"}",
+                "label_style_id": "199"
+               },
+               "lom": {
+                "hidden": false,
+                "type": "View",
+                "value": "",
+                "styles": "padding:0rpx 4rpx 2rpx 4rpx;background-color:#007B7B;border-radius:4rpx;",
+                "click_event": {
+                 "type": "",
+                 "arguments": {
+                  "schema": ""
+                 }
+                },
+                "extra": "",
+                "strictMode": "",
+                "visibilityScript": "",
+                "children": [
+                 {
+                  "hidden": false,
+                  "type": "Text",
+                  "value": "Free shipping",
+                  "styles": "color:#fff;font-family:TikTokFont;font-size:11rpx;white-space:nowrap;text-overflow: ellipsis;line-height:1",
+                  "click_event": {
+                   "type": "",
+                   "arguments": {
+                    "schema": ""
+                   }
+                  },
+                  "extra": "",
+                  "strictMode": "",
+                  "visibilityScript": "",
+                  "children": []
+                 }
+                ]
+               }
+              }
+             ],
+             "divider": {
+              "value": "",
+              "styles": "width:2rpx;height:16rpx;background:rgba(0,0,0,0.12);margin-left:8rpx;margin-right:8rpx;"
+             }
+            }
+           ]
+          }
+         },
+         "brand_info": {
+          "brand_name": "ANKER"
+         },
+         "sku_info": [
+          {
+           "SkuId": "1735562242512226142",
+           "PriceInfo": {
+            "sku_id": "1735562242512226142",
+            "symbol_position": 1,
+            "show_currency_space": false,
+            "currency_show_mode": 1,
+            "currency_name": "MYR",
+            "currency_symbol": "RM",
+            "sale_price_decimal": "87.43",
+            "origin_price_decimal": "167",
+            "sale_price_format": "87.43",
+            "origin_price_format": "167.00",
+            "discount_format": "48%",
+            "discount_decimal": "0.48",
+            "reduce_price_format": "Saving RM79.57",
+            "single_product_price_format": "133.39",
+            "single_product_price_decimal": "133.39",
+            "sale_price_integer_part_format": "87",
+            "sale_price_decimal_part_format": "43",
+            "decimal_point_symbol": ".",
+            "promotion_deduction_details": {
+             "seller_subtotal_deduction": "79.57",
+             "seller_subtotal_deduction_decimal": "79.57"
+            },
+            "raw_origin_price_decimal": "167",
+            "raw_origin_price_format": "167.00"
+           }
+          },
+          {
+           "SkuId": "1735562242512291678",
+           "PriceInfo": {
+            "sku_id": "1735562242512291678",
+            "symbol_position": 1,
+            "show_currency_space": false,
+            "currency_show_mode": 1,
+            "currency_name": "MYR",
+            "currency_symbol": "RM",
+            "sale_price_decimal": "110",
+            "origin_price_decimal": "189",
+            "sale_price_format": "110.00",
+            "origin_price_format": "189.00",
+            "discount_format": "42%",
+            "discount_decimal": "0.42",
+            "reduce_price_format": "Saving RM79.00",
+            "single_product_price_format": "156.00",
+            "single_product_price_decimal": "156",
+            "sale_price_integer_part_format": "110",
+            "sale_price_decimal_part_format": "00",
+            "decimal_point_symbol": ".",
+            "promotion_deduction_details": {
+             "seller_subtotal_deduction": "79.00",
+             "seller_subtotal_deduction_decimal": "79"
+            },
+            "raw_origin_price_decimal": "189",
+            "raw_origin_price_format": "189.00"
+           }
+          },
+          {
+           "SkuId": "1735562242512357214",
+           "PriceInfo": {
+            "sku_id": "1735562242512357214",
+            "symbol_position": 1,
+            "show_currency_space": false,
+            "currency_show_mode": 1,
+            "currency_name": "MYR",
+            "currency_symbol": "RM",
+            "sale_price_decimal": "87.43",
+            "origin_price_decimal": "167",
+            "sale_price_format": "87.43",
+            "origin_price_format": "167.00",
+            "discount_format": "48%",
+            "discount_decimal": "0.48",
+            "reduce_price_format": "Saving RM79.57",
+            "single_product_price_format": "133.39",
+            "single_product_price_decimal": "133.39",
+            "sale_price_integer_part_format": "87",
+            "sale_price_decimal_part_format": "43",
+            "decimal_point_symbol": ".",
+            "promotion_deduction_details": {
+             "seller_subtotal_deduction": "79.57",
+             "seller_subtotal_deduction_decimal": "79.57"
+            },
+            "raw_origin_price_decimal": "167",
+            "raw_origin_price_format": "167.00"
+           }
+          },
+          {
+           "SkuId": "1735562242512422750",
+           "PriceInfo": {
+            "sku_id": "1735562242512422750",
+            "symbol_position": 1,
+            "show_currency_space": false,
+            "currency_show_mode": 1,
+            "currency_name": "MYR",
+            "currency_symbol": "RM",
+            "sale_price_decimal": "110",
+            "origin_price_decimal": "189",
+            "sale_price_format": "110.00",
+            "origin_price_format": "189.00",
+            "discount_format": "42%",
+            "discount_decimal": "0.42",
+            "reduce_price_format": "Saving RM79.00",
+            "single_product_price_format": "156.00",
+            "single_product_price_decimal": "156",
+            "sale_price_integer_part_format": "110",
+            "sale_price_decimal_part_format": "00",
+            "decimal_point_symbol": ".",
+            "promotion_deduction_details": {
+             "seller_subtotal_deduction": "79.00",
+             "seller_subtotal_deduction_decimal": "79"
+            },
+            "raw_origin_price_decimal": "189",
+            "raw_origin_price_format": "189.00"
+           }
+          },
+          {
+           "SkuId": "1735562242512488286",
+           "PriceInfo": {
+            "sku_id": "1735562242512488286",
+            "symbol_position": 1,
+            "show_currency_space": false,
+            "currency_show_mode": 1,
+            "currency_name": "MYR",
+            "currency_symbol": "RM",
+            "sale_price_decimal": "87.43",
+            "origin_price_decimal": "167",
+            "sale_price_format": "87.43",
+            "origin_price_format": "167.00",
+            "discount_format": "48%",
+            "discount_decimal": "0.48",
+            "reduce_price_format": "Saving RM79.57",
+            "single_product_price_format": "133.39",
+            "single_product_price_decimal": "133.39",
+            "sale_price_integer_part_format": "87",
+            "sale_price_decimal_part_format": "43",
+            "decimal_point_symbol": ".",
+            "promotion_deduction_details": {
+             "seller_subtotal_deduction": "79.57",
+             "seller_subtotal_deduction_decimal": "79.57"
+            },
+            "raw_origin_price_decimal": "167",
+            "raw_origin_price_format": "167.00"
+           }
+          },
+          {
+           "SkuId": "1735562242512553822",
+           "PriceInfo": {
+            "sku_id": "1735562242512553822",
+            "symbol_position": 1,
+            "show_currency_space": false,
+            "currency_show_mode": 1,
+            "currency_name": "MYR",
+            "currency_symbol": "RM",
+            "sale_price_decimal": "110",
+            "origin_price_decimal": "189",
+            "sale_price_format": "110.00",
+            "origin_price_format": "189.00",
+            "discount_format": "42%",
+            "discount_decimal": "0.42",
+            "reduce_price_format": "Saving RM79.00",
+            "single_product_price_format": "156.00",
+            "single_product_price_decimal": "156",
+            "sale_price_integer_part_format": "110",
+            "sale_price_decimal_part_format": "00",
+            "decimal_point_symbol": ".",
+            "promotion_deduction_details": {
+             "seller_subtotal_deduction": "79.00",
+             "seller_subtotal_deduction_decimal": "79"
+            },
+            "raw_origin_price_decimal": "189",
+            "raw_origin_price_format": "189.00"
+           }
+          },
+          {
+           "SkuId": "1735562242512619358",
+           "PriceInfo": {
+            "sku_id": "1735562242512619358",
+            "symbol_position": 1,
+            "show_currency_space": false,
+            "currency_show_mode": 1,
+            "currency_name": "MYR",
+            "currency_symbol": "RM",
+            "sale_price_decimal": "87.43",
+            "origin_price_decimal": "167",
+            "sale_price_format": "87.43",
+            "origin_price_format": "167.00",
+            "discount_format": "48%",
+            "discount_decimal": "0.48",
+            "reduce_price_format": "Saving RM79.57",
+            "single_product_price_format": "133.39",
+            "single_product_price_decimal": "133.39",
+            "sale_price_integer_part_format": "87",
+            "sale_price_decimal_part_format": "43",
+            "decimal_point_symbol": ".",
+            "promotion_deduction_details": {
+             "seller_subtotal_deduction": "79.57",
+             "seller_subtotal_deduction_decimal": "79.57"
+            },
+            "raw_origin_price_decimal": "167",
+            "raw_origin_price_format": "167.00"
+           }
+          },
+          {
+           "SkuId": "1735562242512684894",
+           "PriceInfo": {
+            "sku_id": "1735562242512684894",
+            "symbol_position": 1,
+            "show_currency_space": false,
+            "currency_show_mode": 1,
+            "currency_name": "MYR",
+            "currency_symbol": "RM",
+            "sale_price_decimal": "110",
+            "origin_price_decimal": "189",
+            "sale_price_format": "110.00",
+            "origin_price_format": "189.00",
+            "discount_format": "42%",
+            "discount_decimal": "0.42",
+            "reduce_price_format": "Saving RM79.00",
+            "single_product_price_format": "156.00",
+            "single_product_price_decimal": "156",
+            "sale_price_integer_part_format": "110",
+            "sale_price_decimal_part_format": "00",
+            "decimal_point_symbol": ".",
+            "promotion_deduction_details": {
+             "seller_subtotal_deduction": "79.00",
+             "seller_subtotal_deduction_decimal": "79"
+            },
+            "raw_origin_price_decimal": "189",
+            "raw_origin_price_format": "189.00"
+           }
+          }
+         ],
+         "transparent_image": {
+          "height": 500,
+          "width": 500,
+          "uri": "tos-alisg-i-aphluv4xwc-sg/fcf69fd4d5078c8477ea3234674f8442",
+          "url_list": [
+           "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/fcf69fd4d5078c8477ea3234674f8442~tplv-aphluv4xwc-crop-webp:500:500.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839",
+           "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/fcf69fd4d5078c8477ea3234674f8442~tplv-aphluv4xwc-crop-webp:500:500.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839"
+          ]
+         }
+        },
+        {
+         "product_id": "1736018391453303989",
+         "title": "【Anker Local MY 3C Certified】Anker Prime Power Bank 26,250mAh 300W PD 3.1 Fast Charging Portable Charger Global New Arrival, Hand-luggage Approved / App Control for MacBook Pro, iPhone 17/16 Series & More- A110A",
+         "image": {
+          "height": 800,
+          "width": 800,
+          "uri": "tos-alisg-i-aphluv4xwc-sg/537e5f803ed3406294171e6f306ef062",
+          "url_list": [
+           "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/537e5f803ed3406294171e6f306ef062~tplv-aphluv4xwc-crop-webp:800:800.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839",
+           "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/537e5f803ed3406294171e6f306ef062~tplv-aphluv4xwc-crop-webp:800:800.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839"
+          ]
+         },
+         "product_price_info": {
+          "sku_id": "1736018338169128117",
+          "symbol_position": 1,
+          "show_currency_space": false,
+          "currency_show_mode": 1,
+          "currency_name": "MYR",
+          "currency_symbol": "RM",
+          "sale_price_decimal": "569",
+          "origin_price_decimal": "929",
+          "sale_price_format": "569.00",
+          "origin_price_format": "929.00",
+          "discount_format": "39%",
+          "discount_decimal": "0.39",
+          "reduce_price_format": "Saving RM360.00",
+          "single_product_price_format": "694.00",
+          "single_product_price_decimal": "694",
+          "sale_price_integer_part_format": "569",
+          "sale_price_decimal_part_format": "00",
+          "decimal_point_symbol": ".",
+          "promotion_deduction_details": {
+           "seller_subtotal_deduction": "360.00",
+           "seller_subtotal_deduction_decimal": "360"
+          },
+          "raw_origin_price_decimal": "929",
+          "raw_origin_price_format": "929.00"
+         },
+         "rate_info": {
+          "score": 5,
+          "review_count": "7"
+         },
+         "sold_info": {
+          "sold_count": 34
+         },
+         "seller_info": {
+          "seller_id": "7494516635202782389",
+          "shop_name": "Anker Official Malaysia",
+          "shop_logo": {
+           "height": 300,
+           "width": 300,
+           "uri": "tos-alisg-i-aphluv4xwc-sg/e2ee35f84772431ab3d10ca4793379e5",
+           "url_list": [
+            "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/e2ee35f84772431ab3d10ca4793379e5~tplv-aphluv4xwc-resize-png:300:300.png?dr=15580&t=555f072d&ps=933b5bde&shp=905da467&shcp=d9d491bf&idc=my2&from=2422056039",
+            "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/e2ee35f84772431ab3d10ca4793379e5~tplv-aphluv4xwc-resize-png:300:300.png?dr=15580&t=555f072d&ps=933b5bde&shp=905da467&shcp=d9d491bf&idc=my2&from=2422056039"
+           ]
+          }
+         },
+         "seo_url": {
+          "updated_at": "0",
+          "canonical_url": "https://shop.tiktok.com/my/pdp/1736018391453303989",
+          "slug": "",
+          "type": 1,
+          "version": 2
+         },
+         "product_marketing_info": {
+          "placement_labels": {
+           "2": [
+            {
+             "id": "40",
+             "type": 40,
+             "text": "",
+             "icon": {
+              "light_icon": {
+               "height": 39,
+               "width": 195,
+               "url_list": [
+                "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/6ef269f61f674e01b5f300b0b4d506b8~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299",
+                "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/6ef269f61f674e01b5f300b0b4d506b8~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299"
+               ]
+              },
+              "dark_icon": {
+               "height": 39,
+               "width": 195,
+               "url_list": [
+                "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/5712212629584926a647193b1987f779~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299",
+                "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/5712212629584926a647193b1987f779~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299"
+               ]
+              }
+             },
+             "background": {
+              "bundle_img": {
+               "light_icon": {
+                "height": 39,
+                "width": 195,
+                "url_list": [
+                 "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/6ef269f61f674e01b5f300b0b4d506b8~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299",
+                 "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/6ef269f61f674e01b5f300b0b4d506b8~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299"
+                ]
+               },
+               "dark_icon": {
+                "height": 39,
+                "width": 195,
+                "url_list": [
+                 "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/5712212629584926a647193b1987f779~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299",
+                 "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/5712212629584926a647193b1987f779~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299"
+                ]
+               }
+              }
+             },
+             "da_info": "{\"placement\":\"BEFORE_NAME\",\"ranking\":\"1\",\"label_type\":\"BIG_SALE\",\"activity_name\":\"40\",\"has_icon\":\"true\",\"is_big_sale_label\":\"1\",\"promotion_id\":\"7709431485736288513\"}",
+             "feature": [
+              {
+               "property_name": "promotion_id",
+               "property_value": "NOV PDS Product tag",
+               "property_type": 1
+              },
+              {
+               "property_name": "task_id",
+               "property_value": "7709431485736288513",
+               "property_type": 1
+              },
+              {
+               "property_name": "task_priority_level_one",
+               "property_value": "104",
+               "property_type": 1
+              },
+              {
+               "property_name": "task_priority_level_two",
+               "property_value": "10",
+               "property_type": 1
+              },
+              {
+               "property_name": "ndid",
+               "property_value": "nd202611271752365786000000000021345337570113796",
+               "property_type": 1
+              }
+             ]
+            }
+           ],
+           "3": [
+            {
+             "id": "8",
+             "default_style": 10,
+             "is_show_icon": true,
+             "type": 8,
+             "text": "Free shipping",
+             "icon": {
+              "light_icon": {
+               "height": 800,
+               "width": 800,
+               "minetype": "",
+               "uri": "tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light.png",
+               "url_list": [
+                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                "https://p21-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+               ]
+              },
+              "dark_icon": {
+               "height": 800,
+               "width": 800,
+               "minetype": "",
+               "uri": "tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light_dark.png",
+               "url_list": [
+                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light_dark.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                "https://p19-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light_dark.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+               ]
+              }
+             },
+             "da_info": "{\"is_overseas\":\"IS_NOT_OVERSEAS_SHIPPING\",\"placement\":\"FREE_SHIPPING\",\"promotion_id\":\"-999\",\"is_free_shipping\":\"1\",\"delivery_tag\":\"free_shipping\",\"label_type\":\"PRODUCT_FREE_SHIPPING\",\"activity_name\":\"8\",\"has_icon\":\"true\",\"is_fbt\":\"0\",\"ranking\":\"1\"}",
+             "feature": [
+              {
+               "property_name": "shipping_fee",
+               "property_value": "0"
+              }
+             ]
+            }
+           ],
+           "10": [
+            {
+             "id": "8",
+             "default_style": 10,
+             "is_show_icon": true,
+             "type": 8,
+             "text": "Free shipping",
+             "icon": {
+              "light_icon": {
+               "height": 800,
+               "width": 800,
+               "minetype": "",
+               "uri": "tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light.png",
+               "url_list": [
+                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                "https://p21-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+               ]
+              },
+              "dark_icon": {
+               "height": 800,
+               "width": 800,
+               "minetype": "",
+               "uri": "tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light_dark.png",
+               "url_list": [
+                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light_dark.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                "https://p19-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light_dark.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+               ]
+              }
+             },
+             "da_info": "{\"delivery_tag\":\"free_shipping\",\"is_overseas\":\"IS_NOT_OVERSEAS_SHIPPING\",\"is_fbt\":\"0\",\"is_free_shipping\":\"1\",\"placement\":\"DEFAULT_SPLIT_ONE\",\"ranking\":\"1\",\"label_type\":\"PRODUCT_FREE_SHIPPING\",\"activity_name\":\"8\",\"has_icon\":\"true\",\"promotion_id\":\"-999\"}",
+             "feature": [
+              {
+               "property_name": "shipping_fee",
+               "property_value": "0"
+              }
+             ]
+            }
+           ]
+          },
+          "placement_labels_ui": {
+           "ui_list": [
+            {
+             "placement": 3,
+             "labels": [
+              {
+               "meta": {
+                "label_type": "8",
+                "da_info": "{\"is_overseas\":\"IS_NOT_OVERSEAS_SHIPPING\",\"placement\":\"FREE_SHIPPING\",\"promotion_id\":\"-999\",\"is_free_shipping\":\"1\",\"delivery_tag\":\"free_shipping\",\"label_type\":\"PRODUCT_FREE_SHIPPING\",\"activity_name\":\"8\",\"has_icon\":\"true\",\"is_fbt\":\"0\",\"ranking\":\"1\"}",
+                "label_style_id": "199"
+               },
+               "lom": {
+                "hidden": false,
+                "type": "View",
+                "value": "",
+                "styles": "padding:0rpx 4rpx 2rpx 4rpx;background-color:#007B7B;border-radius:4rpx;",
+                "click_event": {
+                 "type": "",
+                 "arguments": {
+                  "schema": ""
+                 }
+                },
+                "extra": "",
+                "strictMode": "",
+                "visibilityScript": "",
+                "children": [
+                 {
+                  "hidden": false,
+                  "type": "Text",
+                  "value": "Free shipping",
+                  "styles": "color:#fff;font-family:TikTokFont;font-size:11rpx;white-space:nowrap;text-overflow: ellipsis;line-height:1",
+                  "click_event": {
+                   "type": "",
+                   "arguments": {
+                    "schema": ""
+                   }
+                  },
+                  "extra": "",
+                  "strictMode": "",
+                  "visibilityScript": "",
+                  "children": []
+                 }
+                ]
+               }
+              }
+             ],
+             "divider": {
+              "value": "",
+              "styles": "width:2rpx;height:16rpx;background:rgba(0,0,0,0.12);margin-left:8rpx;margin-right:8rpx;"
+             }
+            },
+            {
+             "placement": 10,
+             "labels": [
+              {
+               "meta": {
+                "label_type": "8",
+                "da_info": "{\"delivery_tag\":\"free_shipping\",\"is_overseas\":\"IS_NOT_OVERSEAS_SHIPPING\",\"is_fbt\":\"0\",\"is_free_shipping\":\"1\",\"placement\":\"DEFAULT_SPLIT_ONE\",\"ranking\":\"1\",\"label_type\":\"PRODUCT_FREE_SHIPPING\",\"activity_name\":\"8\",\"has_icon\":\"true\",\"promotion_id\":\"-999\"}",
+                "label_style_id": "194"
+               },
+               "lom": {
+                "hidden": false,
+                "type": "Text",
+                "value": "Free shipping",
+                "styles": "line-height:1;color:{{theme({ \"light\": \"#007b7b\", \"dark\": \"#00b8b9\" })}};font-family:TikTokFont;font-size:12rpx;white-space:nowrap;text-overflow:ellipsis;",
+                "click_event": {
+                 "type": "",
+                 "arguments": {
+                  "schema": ""
+                 }
+                },
+                "extra": "",
+                "strictMode": "",
+                "visibilityScript": "",
+                "children": []
+               }
+              }
+             ],
+             "divider": {
+              "value": "",
+              "styles": "width:2rpx;height:16rpx;background:rgba(0,0,0,0.12);margin-left:8rpx;margin-right:8rpx;"
+             }
+            },
+            {
+             "placement": 2,
+             "labels": [
+              {
+               "meta": {
+                "label_type": "40",
+                "da_info": "{\"placement\":\"BEFORE_NAME\",\"ranking\":\"1\",\"label_type\":\"BIG_SALE\",\"activity_name\":\"40\",\"has_icon\":\"true\",\"is_big_sale_label\":\"1\",\"promotion_id\":\"7709431485736288513\"}",
+                "label_style_id": "185"
+               },
+               "lom": {
+                "hidden": false,
+                "type": "Image",
+                "value": "{{theme({\"light\":\"https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/6ef269f61f674e01b5f300b0b4d506b8~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299\",\"dark\":\"https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/5712212629584926a647193b1987f779~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299\"})}}",
+                "styles": "height: 12rpx;max-width: max-content",
+                "click_event": {
+                 "type": "",
+                 "arguments": {
+                  "schema": ""
+                 }
+                },
+                "extra": "",
+                "strictMode": "",
+                "visibilityScript": "",
+                "children": []
+               }
+              }
+             ],
+             "divider": {
+              "value": "",
+              "styles": "width:2rpx;height:16rpx;background:rgba(0,0,0,0.12);margin-left:8rpx;margin-right:8rpx;"
+             }
+            }
+           ]
+          }
+         },
+         "brand_info": {
+          "brand_name": "ANKER"
+         },
+         "sku_info": [
+          {
+           "SkuId": "1736018338169062581",
+           "PriceInfo": {
+            "sku_id": "1736018338169062581",
+            "symbol_position": 1,
+            "show_currency_space": false,
+            "currency_show_mode": 1,
+            "currency_name": "MYR",
+            "currency_symbol": "RM",
+            "sale_price_decimal": "688.5",
+            "origin_price_decimal": "1120",
+            "sale_price_format": "688.50",
+            "origin_price_format": "1,120.00",
+            "discount_format": "39%",
+            "discount_decimal": "0.39",
+            "reduce_price_format": "Saving RM431.50",
+            "single_product_price_format": "840.00",
+            "single_product_price_decimal": "840",
+            "sale_price_integer_part_format": "688",
+            "sale_price_decimal_part_format": "50",
+            "decimal_point_symbol": ".",
+            "promotion_deduction_details": {
+             "seller_subtotal_deduction": "431.50",
+             "seller_subtotal_deduction_decimal": "431.5"
+            },
+            "raw_origin_price_decimal": "1120",
+            "raw_origin_price_format": "1,120.00"
+           }
+          },
+          {
+           "SkuId": "1736018338169128117",
+           "PriceInfo": {
+            "sku_id": "1736018338169128117",
+            "symbol_position": 1,
+            "show_currency_space": false,
+            "currency_show_mode": 1,
+            "currency_name": "MYR",
+            "currency_symbol": "RM",
+            "sale_price_decimal": "569",
+            "origin_price_decimal": "929",
+            "sale_price_format": "569.00",
+            "origin_price_format": "929.00",
+            "discount_format": "39%",
+            "discount_decimal": "0.39",
+            "reduce_price_format": "Saving RM360.00",
+            "single_product_price_format": "694.00",
+            "single_product_price_decimal": "694",
+            "sale_price_integer_part_format": "569",
+            "sale_price_decimal_part_format": "00",
+            "decimal_point_symbol": ".",
+            "promotion_deduction_details": {
+             "seller_subtotal_deduction": "360.00",
+             "seller_subtotal_deduction_decimal": "360"
+            },
+            "raw_origin_price_decimal": "929",
+            "raw_origin_price_format": "929.00"
+           }
+          }
+         ],
+         "transparent_image": {
+          "height": 500,
+          "width": 500,
+          "uri": "tos-alisg-i-aphluv4xwc-sg/ce2b84a6073917961dc664d925bb5483",
+          "url_list": [
+           "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/ce2b84a6073917961dc664d925bb5483~tplv-aphluv4xwc-crop-webp:500:500.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839",
+           "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/ce2b84a6073917961dc664d925bb5483~tplv-aphluv4xwc-crop-webp:500:500.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839"
+          ]
+         }
+        },
+        {
+         "product_id": "1733507775420335966",
+         "title": "【CCC Certified, New】Anker Zolo power bank 10000 mAh/20000 mAh, pengecasan pantas 22.5 W dengan kabel USB‑C terbina dalam dan paparan digital untuk telefon — A110D/A110E",
+         "image": {
+          "height": 800,
+          "width": 800,
+          "uri": "tos-alisg-i-aphluv4xwc-sg/9e25755a18a249e0b8744246e7187631",
+          "url_list": [
+           "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/9e25755a18a249e0b8744246e7187631~tplv-aphluv4xwc-crop-webp:800:800.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839",
+           "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/9e25755a18a249e0b8744246e7187631~tplv-aphluv4xwc-crop-webp:800:800.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839"
+          ]
+         },
+         "product_price_info": {
+          "sku_id": "1733507947664738142",
+          "symbol_position": 1,
+          "show_currency_space": false,
+          "currency_show_mode": 1,
+          "currency_name": "MYR",
+          "currency_symbol": "RM",
+          "sale_price_decimal": "76",
+          "origin_price_decimal": "156",
+          "sale_price_format": "76.00",
+          "origin_price_format": "156.00",
+          "discount_format": "51%",
+          "discount_decimal": "0.51",
+          "reduce_price_format": "Saving RM80.00",
+          "single_product_price_format": "122.00",
+          "single_product_price_decimal": "122",
+          "sale_price_integer_part_format": "76",
+          "sale_price_decimal_part_format": "00",
+          "decimal_point_symbol": ".",
+          "promotion_deduction_details": {
+           "seller_subtotal_deduction": "80.00",
+           "seller_subtotal_deduction_decimal": "80"
+          },
+          "raw_origin_price_decimal": "156",
+          "raw_origin_price_format": "156.00"
+         },
+         "rate_info": {
+          "score": 4.9,
+          "review_count": "360"
+         },
+         "sold_info": {
+          "sold_count": 1941
+         },
+         "seller_info": {
+          "seller_id": "7495845424636791646",
+          "shop_name": "AnkerOfficial",
+          "shop_logo": {
+           "height": 300,
+           "width": 300,
+           "uri": "tos-alisg-i-aphluv4xwc-sg/0906425925fe4efebc5e39c58a165594",
+           "url_list": [
+            "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/0906425925fe4efebc5e39c58a165594~tplv-aphluv4xwc-resize-png:300:300.png?dr=15580&t=555f072d&ps=933b5bde&shp=905da467&shcp=d9d491bf&idc=my2&from=2422056039",
+            "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/0906425925fe4efebc5e39c58a165594~tplv-aphluv4xwc-resize-png:300:300.png?dr=15580&t=555f072d&ps=933b5bde&shp=905da467&shcp=d9d491bf&idc=my2&from=2422056039"
+           ]
+          }
+         },
+         "seo_url": {
+          "updated_at": "1768978560734",
+          "canonical_url": "https://shop.tiktok.com/my/pdp/anker-zolo-power-bank-10000mah-pengecas-pantas-usb-c-sesuai-untuk-iphone-ipad/1733507775420335966",
+          "slug": "anker-zolo-power-bank-10000mah-pengecas-pantas-usb-c-sesuai-untuk-iphone-ipad",
+          "type": 2,
+          "version": 2
+         },
+         "product_marketing_info": {
+          "placement_labels": {
+           "1": [
+            {
+             "id": "7711302086092719873",
+             "default_style": 7,
+             "type": 1,
+             "text": "Deal",
+             "icon": {
+              "light_icon": {
+               "height": 800,
+               "width": 800,
+               "minetype": "",
+               "uri": "tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png",
+               "url_list": [
+                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                "https://p19-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+               ]
+              },
+              "dark_icon": {
+               "height": 800,
+               "width": 800,
+               "minetype": "",
+               "uri": "tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png",
+               "url_list": [
+                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                "https://p19-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+               ]
+              }
+             },
+             "da_info": "{\"promotion_id\":\"7711302086092719873\",\"placement\":\"DEFAULT\",\"ranking\":\"1\",\"label_type\":\"PRODUCT_DIRECT_SUBSIDY\",\"activity_name\":\"1\",\"has_icon\":\"true\"}"
+            }
+           ],
+           "2": [
+            {
+             "id": "40",
+             "type": 40,
+             "text": "",
+             "icon": {
+              "light_icon": {
+               "height": 39,
+               "width": 195,
+               "url_list": [
+                "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/6ef269f61f674e01b5f300b0b4d506b8~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299",
+                "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/6ef269f61f674e01b5f300b0b4d506b8~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299"
+               ]
+              },
+              "dark_icon": {
+               "height": 39,
+               "width": 195,
+               "url_list": [
+                "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/5712212629584926a647193b1987f779~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299",
+                "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/5712212629584926a647193b1987f779~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299"
+               ]
+              }
+             },
+             "background": {
+              "bundle_img": {
+               "light_icon": {
+                "height": 39,
+                "width": 195,
+                "url_list": [
+                 "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/6ef269f61f674e01b5f300b0b4d506b8~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299",
+                 "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/6ef269f61f674e01b5f300b0b4d506b8~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299"
+                ]
+               },
+               "dark_icon": {
+                "height": 39,
+                "width": 195,
+                "url_list": [
+                 "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/5712212629584926a647193b1987f779~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299",
+                 "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/5712212629584926a647193b1987f779~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299"
+                ]
+               }
+              }
+             },
+             "da_info": "{\"label_type\":\"BIG_SALE\",\"activity_name\":\"40\",\"has_icon\":\"true\",\"is_big_sale_label\":\"1\",\"promotion_id\":\"7709431485736288513\",\"placement\":\"BEFORE_NAME\",\"ranking\":\"1\"}",
+             "feature": [
+              {
+               "property_name": "promotion_id",
+               "property_value": "NOV PDS Product tag",
+               "property_type": 1
+              },
+              {
+               "property_name": "task_id",
+               "property_value": "7709431485736288513",
+               "property_type": 1
+              },
+              {
+               "property_name": "task_priority_level_one",
+               "property_value": "104",
+               "property_type": 1
+              },
+              {
+               "property_name": "task_priority_level_two",
+               "property_value": "10",
+               "property_type": 1
+              },
+              {
+               "property_name": "ndid",
+               "property_value": "nd202611271752365786000000000021345337570113796",
+               "property_type": 1
+              }
+             ]
+            }
+           ],
+           "3": [
+            {
+             "id": "8",
+             "default_style": 10,
+             "is_show_icon": true,
+             "type": 8,
+             "text": "Free shipping",
+             "icon": {
+              "light_icon": {
+               "height": 800,
+               "width": 800,
+               "minetype": "",
+               "uri": "tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light.png",
+               "url_list": [
+                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                "https://p21-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+               ]
+              },
+              "dark_icon": {
+               "height": 800,
+               "width": 800,
+               "minetype": "",
+               "uri": "tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light_dark.png",
+               "url_list": [
+                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light_dark.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                "https://p19-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light_dark.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+               ]
+              }
+             },
+             "da_info": "{\"is_fbt\":\"0\",\"activity_name\":\"8\",\"promotion_id\":\"-999\",\"is_overseas\":\"IS_NOT_OVERSEAS_SHIPPING\",\"is_free_shipping\":\"1\",\"delivery_tag\":\"free_shipping\",\"placement\":\"FREE_SHIPPING\",\"ranking\":\"1\",\"label_type\":\"PRODUCT_FREE_SHIPPING\",\"has_icon\":\"true\"}",
+             "feature": [
+              {
+               "property_name": "shipping_fee",
+               "property_value": "0"
+              }
+             ]
+            }
+           ],
+           "10": [
+            {
+             "id": "8",
+             "default_style": 10,
+             "is_show_icon": true,
+             "type": 8,
+             "text": "Free shipping",
+             "icon": {
+              "light_icon": {
+               "height": 800,
+               "width": 800,
+               "minetype": "",
+               "uri": "tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light.png",
+               "url_list": [
+                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                "https://p21-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+               ]
+              },
+              "dark_icon": {
+               "height": 800,
+               "width": 800,
+               "minetype": "",
+               "uri": "tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light_dark.png",
+               "url_list": [
+                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light_dark.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                "https://p19-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light_dark.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+               ]
+              }
+             },
+             "da_info": "{\"delivery_tag\":\"free_shipping\",\"placement\":\"DEFAULT_SPLIT_ONE\",\"label_type\":\"PRODUCT_FREE_SHIPPING\",\"activity_name\":\"8\",\"promotion_id\":\"-999\",\"is_free_shipping\":\"1\",\"is_fbt\":\"0\",\"is_overseas\":\"IS_NOT_OVERSEAS_SHIPPING\",\"ranking\":\"1\",\"has_icon\":\"true\"}",
+             "feature": [
+              {
+               "property_name": "shipping_fee",
+               "property_value": "0"
+              }
+             ]
+            },
+            {
+             "id": "7711302086092719873",
+             "default_style": 7,
+             "type": 1,
+             "text": "Deal",
+             "icon": {
+              "light_icon": {
+               "height": 800,
+               "width": 800,
+               "minetype": "",
+               "uri": "tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png",
+               "url_list": [
+                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                "https://p19-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+               ]
+              },
+              "dark_icon": {
+               "height": 800,
+               "width": 800,
+               "minetype": "",
+               "uri": "tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png",
+               "url_list": [
+                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                "https://p19-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+               ]
+              }
+             },
+             "da_info": "{\"promotion_id\":\"7711302086092719873\",\"placement\":\"DEFAULT_SPLIT_ONE\",\"ranking\":\"2\",\"label_type\":\"PRODUCT_DIRECT_SUBSIDY\",\"activity_name\":\"1\",\"has_icon\":\"true\"}"
+            }
+           ]
+          },
+          "placement_labels_ui": {
+           "ui_list": [
+            {
+             "placement": 10,
+             "labels": [
+              {
+               "meta": {
+                "label_type": "8",
+                "da_info": "{\"delivery_tag\":\"free_shipping\",\"placement\":\"DEFAULT_SPLIT_ONE\",\"label_type\":\"PRODUCT_FREE_SHIPPING\",\"activity_name\":\"8\",\"promotion_id\":\"-999\",\"is_free_shipping\":\"1\",\"is_fbt\":\"0\",\"is_overseas\":\"IS_NOT_OVERSEAS_SHIPPING\",\"ranking\":\"1\",\"has_icon\":\"true\"}",
+                "label_style_id": "194"
+               },
+               "lom": {
+                "hidden": false,
+                "type": "Text",
+                "value": "Free shipping",
+                "styles": "line-height:1;color:{{theme({ \"light\": \"#007b7b\", \"dark\": \"#00b8b9\" })}};font-family:TikTokFont;font-size:12rpx;white-space:nowrap;text-overflow:ellipsis;",
+                "click_event": {
+                 "type": "",
+                 "arguments": {
+                  "schema": ""
+                 }
+                },
+                "extra": "",
+                "strictMode": "",
+                "visibilityScript": "",
+                "children": []
+               }
+              },
+              {
+               "meta": {
+                "label_type": "1",
+                "da_info": "{\"promotion_id\":\"7711302086092719873\",\"placement\":\"DEFAULT_SPLIT_ONE\",\"ranking\":\"2\",\"label_type\":\"PRODUCT_DIRECT_SUBSIDY\",\"activity_name\":\"1\",\"has_icon\":\"true\"}",
+                "label_style_id": "195"
+               },
+               "lom": {
+                "hidden": false,
+                "type": "View",
+                "value": "",
+                "styles": "display:flex;flex-direction:row;align-items:center;justify-content:flex-start;padding:0;flex-wrap:nowrap;gap:2rpx;",
+                "click_event": {
+                 "type": "",
+                 "arguments": {
+                  "schema": ""
+                 }
+                },
+                "extra": "",
+                "strictMode": "",
+                "visibilityScript": "",
+                "children": [
+                 {
+                  "hidden": false,
+                  "type": "Image",
+                  "value": "{{ theme({ \"light\": \"https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299\", \"dark\": \"https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299\" }) }}",
+                  "styles": "height:12rpx;width:12rpx;flex-shrink:0;flex-grow:0;",
+                  "click_event": {
+                   "type": "",
+                   "arguments": {
+                    "schema": ""
+                   }
+                  },
+                  "extra": "",
+                  "strictMode": "",
+                  "visibilityScript": "",
+                  "children": []
+                 },
+                 {
+                  "hidden": false,
+                  "type": "Text",
+                  "value": "Deal",
+                  "styles": "color:{{ theme({ \"light\": \"#E10543\", \"dark\": \"#FF576F\" }) }};font-family:TikTokFont;font-size:12rpx;text-overflow:ellipsis;",
+                  "click_event": {
+                   "type": "",
+                   "arguments": {
+                    "schema": ""
+                   }
+                  },
+                  "extra": "",
+                  "strictMode": "",
+                  "visibilityScript": "",
+                  "children": []
+                 }
+                ]
+               }
+              }
+             ],
+             "divider": {
+              "value": "",
+              "styles": "width:2rpx;height:16rpx;background:rgba(0,0,0,0.12);margin-left:8rpx;margin-right:8rpx;"
+             }
+            },
+            {
+             "placement": 2,
+             "labels": [
+              {
+               "meta": {
+                "label_type": "40",
+                "da_info": "{\"label_type\":\"BIG_SALE\",\"activity_name\":\"40\",\"has_icon\":\"true\",\"is_big_sale_label\":\"1\",\"promotion_id\":\"7709431485736288513\",\"placement\":\"BEFORE_NAME\",\"ranking\":\"1\"}",
+                "label_style_id": "185"
+               },
+               "lom": {
+                "hidden": false,
+                "type": "Image",
+                "value": "{{theme({\"light\":\"https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/6ef269f61f674e01b5f300b0b4d506b8~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299\",\"dark\":\"https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/5712212629584926a647193b1987f779~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299\"})}}",
+                "styles": "height: 12rpx;max-width: max-content",
+                "click_event": {
+                 "type": "",
+                 "arguments": {
+                  "schema": ""
+                 }
+                },
+                "extra": "",
+                "strictMode": "",
+                "visibilityScript": "",
+                "children": []
+               }
+              }
+             ],
+             "divider": {
+              "value": "",
+              "styles": "width:2rpx;height:16rpx;background:rgba(0,0,0,0.12);margin-left:8rpx;margin-right:8rpx;"
+             }
+            },
+            {
+             "placement": 1,
+             "labels": [
+              {
+               "meta": {
+                "label_type": "1",
+                "da_info": "{\"promotion_id\":\"7711302086092719873\",\"placement\":\"DEFAULT\",\"ranking\":\"1\",\"label_type\":\"PRODUCT_DIRECT_SUBSIDY\",\"activity_name\":\"1\",\"has_icon\":\"true\"}",
+                "label_style_id": "195"
+               },
+               "lom": {
+                "hidden": false,
+                "type": "View",
+                "value": "",
+                "styles": "display:flex;flex-direction:row;align-items:center;justify-content:flex-start;padding:0;flex-wrap:nowrap;gap:2rpx;",
+                "click_event": {
+                 "type": "",
+                 "arguments": {
+                  "schema": ""
+                 }
+                },
+                "extra": "",
+                "strictMode": "",
+                "visibilityScript": "",
+                "children": [
+                 {
+                  "hidden": false,
+                  "type": "Image",
+                  "value": "{{ theme({ \"light\": \"https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299\", \"dark\": \"https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299\" }) }}",
+                  "styles": "height:12rpx;width:12rpx;flex-shrink:0;flex-grow:0;",
+                  "click_event": {
+                   "type": "",
+                   "arguments": {
+                    "schema": ""
+                   }
+                  },
+                  "extra": "",
+                  "strictMode": "",
+                  "visibilityScript": "",
+                  "children": []
+                 },
+                 {
+                  "hidden": false,
+                  "type": "Text",
+                  "value": "Deal",
+                  "styles": "color:{{ theme({ \"light\": \"#E10543\", \"dark\": \"#FF576F\" }) }};font-family:TikTokFont;font-size:12rpx;text-overflow:ellipsis;",
+                  "click_event": {
+                   "type": "",
+                   "arguments": {
+                    "schema": ""
+                   }
+                  },
+                  "extra": "",
+                  "strictMode": "",
+                  "visibilityScript": "",
+                  "children": []
+                 }
+                ]
+               }
+              }
+             ],
+             "divider": {
+              "value": "",
+              "styles": "width:2rpx;height:16rpx;background:rgba(0,0,0,0.12);margin-left:8rpx;margin-right:8rpx;"
+             }
+            },
+            {
+             "placement": 3,
+             "labels": [
+              {
+               "meta": {
+                "label_type": "8",
+                "da_info": "{\"is_fbt\":\"0\",\"activity_name\":\"8\",\"promotion_id\":\"-999\",\"is_overseas\":\"IS_NOT_OVERSEAS_SHIPPING\",\"is_free_shipping\":\"1\",\"delivery_tag\":\"free_shipping\",\"placement\":\"FREE_SHIPPING\",\"ranking\":\"1\",\"label_type\":\"PRODUCT_FREE_SHIPPING\",\"has_icon\":\"true\"}",
+                "label_style_id": "199"
+               },
+               "lom": {
+                "hidden": false,
+                "type": "View",
+                "value": "",
+                "styles": "padding:0rpx 4rpx 2rpx 4rpx;background-color:#007B7B;border-radius:4rpx;",
+                "click_event": {
+                 "type": "",
+                 "arguments": {
+                  "schema": ""
+                 }
+                },
+                "extra": "",
+                "strictMode": "",
+                "visibilityScript": "",
+                "children": [
+                 {
+                  "hidden": false,
+                  "type": "Text",
+                  "value": "Free shipping",
+                  "styles": "color:#fff;font-family:TikTokFont;font-size:11rpx;white-space:nowrap;text-overflow: ellipsis;line-height:1",
+                  "click_event": {
+                   "type": "",
+                   "arguments": {
+                    "schema": ""
+                   }
+                  },
+                  "extra": "",
+                  "strictMode": "",
+                  "visibilityScript": "",
+                  "children": []
+                 }
+                ]
+               }
+              }
+             ],
+             "divider": {
+              "value": "",
+              "styles": "width:2rpx;height:16rpx;background:rgba(0,0,0,0.12);margin-left:8rpx;margin-right:8rpx;"
+             }
+            }
+           ]
+          }
+         },
+         "brand_info": {
+          "brand_name": "ANKER"
+         },
+         "sku_info": [
+          {
+           "SkuId": "1733507947664738142",
+           "PriceInfo": {
+            "sku_id": "1733507947664738142",
+            "symbol_position": 1,
+            "show_currency_space": false,
+            "currency_show_mode": 1,
+            "currency_name": "MYR",
+            "currency_symbol": "RM",
+            "sale_price_decimal": "76",
+            "origin_price_decimal": "156",
+            "sale_price_format": "76.00",
+            "origin_price_format": "156.00",
+            "discount_format": "51%",
+            "discount_decimal": "0.51",
+            "reduce_price_format": "Saving RM80.00",
+            "single_product_price_format": "122.00",
+            "single_product_price_decimal": "122",
+            "sale_price_integer_part_format": "76",
+            "sale_price_decimal_part_format": "00",
+            "decimal_point_symbol": ".",
+            "promotion_deduction_details": {
+             "seller_subtotal_deduction": "80.00",
+             "seller_subtotal_deduction_decimal": "80"
+            },
+            "raw_origin_price_decimal": "156",
+            "raw_origin_price_format": "156.00"
+           }
+          },
+          {
+           "SkuId": "1733507947664803678",
+           "PriceInfo": {
+            "sku_id": "1733507947664803678",
+            "symbol_position": 1,
+            "show_currency_space": false,
+            "currency_show_mode": 1,
+            "currency_name": "MYR",
+            "currency_symbol": "RM",
+            "sale_price_decimal": "99",
+            "origin_price_decimal": "212",
+            "sale_price_format": "99.00",
+            "origin_price_format": "212.00",
+            "discount_format": "53%",
+            "discount_decimal": "0.53",
+            "reduce_price_format": "Saving RM113.00",
+            "single_product_price_format": "145.00",
+            "single_product_price_decimal": "145",
+            "sale_price_integer_part_format": "99",
+            "sale_price_decimal_part_format": "00",
+            "decimal_point_symbol": ".",
+            "promotion_deduction_details": {
+             "seller_subtotal_deduction": "113.00",
+             "seller_subtotal_deduction_decimal": "113"
+            },
+            "raw_origin_price_decimal": "212",
+            "raw_origin_price_format": "212.00"
+           }
+          },
+          {
+           "SkuId": "1733507947664869214",
+           "PriceInfo": {
+            "sku_id": "1733507947664869214",
+            "symbol_position": 1,
+            "show_currency_space": false,
+            "currency_show_mode": 1,
+            "currency_name": "MYR",
+            "currency_symbol": "RM",
+            "sale_price_decimal": "76",
+            "origin_price_decimal": "156",
+            "sale_price_format": "76.00",
+            "origin_price_format": "156.00",
+            "discount_format": "51%",
+            "discount_decimal": "0.51",
+            "reduce_price_format": "Saving RM80.00",
+            "single_product_price_format": "122.00",
+            "single_product_price_decimal": "122",
+            "sale_price_integer_part_format": "76",
+            "sale_price_decimal_part_format": "00",
+            "decimal_point_symbol": ".",
+            "promotion_deduction_details": {
+             "seller_subtotal_deduction": "80.00",
+             "seller_subtotal_deduction_decimal": "80"
+            },
+            "raw_origin_price_decimal": "156",
+            "raw_origin_price_format": "156.00"
+           }
+          },
+          {
+           "SkuId": "1733507947664934750",
+           "PriceInfo": {
+            "sku_id": "1733507947664934750",
+            "symbol_position": 1,
+            "show_currency_space": false,
+            "currency_show_mode": 1,
+            "currency_name": "MYR",
+            "currency_symbol": "RM",
+            "sale_price_decimal": "99",
+            "origin_price_decimal": "212",
+            "sale_price_format": "99.00",
+            "origin_price_format": "212.00",
+            "discount_format": "53%",
+            "discount_decimal": "0.53",
+            "reduce_price_format": "Saving RM113.00",
+            "single_product_price_format": "145.00",
+            "single_product_price_decimal": "145",
+            "sale_price_integer_part_format": "99",
+            "sale_price_decimal_part_format": "00",
+            "decimal_point_symbol": ".",
+            "promotion_deduction_details": {
+             "seller_subtotal_deduction": "113.00",
+             "seller_subtotal_deduction_decimal": "113"
+            },
+            "raw_origin_price_decimal": "212",
+            "raw_origin_price_format": "212.00"
+           }
+          }
+         ],
+         "transparent_image": {
+          "height": 500,
+          "width": 500,
+          "uri": "tos-alisg-i-aphluv4xwc-sg/07f7dfcd04a9c0ecc4d5fa0efd9df984",
+          "url_list": [
+           "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/07f7dfcd04a9c0ecc4d5fa0efd9df984~tplv-aphluv4xwc-crop-webp:500:500.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839",
+           "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/07f7dfcd04a9c0ecc4d5fa0efd9df984~tplv-aphluv4xwc-crop-webp:500:500.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839"
+          ]
+         }
+        },
+        {
+         "product_id": "1738664048577709265",
+         "title": "Perlindungan jatuh, tahan hentakan dan pencegahan calar untuk bank kuasa Anker 25000mAh 165W",
+         "image": {
+          "height": 1001,
+          "width": 1001,
+          "uri": "tos-alisg-i-aphluv4xwc-sg/2dc2e09d59b948f199ff2d8e1d54edac",
+          "url_list": [
+           "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/2dc2e09d59b948f199ff2d8e1d54edac~tplv-aphluv4xwc-crop-webp:1001:1001.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839",
+           "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/2dc2e09d59b948f199ff2d8e1d54edac~tplv-aphluv4xwc-crop-webp:1001:1001.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839"
+          ]
+         },
+         "product_price_info": {
+          "sku_id": "1738664037015913681",
+          "symbol_position": 1,
+          "show_currency_space": false,
+          "currency_show_mode": 1,
+          "currency_name": "MYR",
+          "currency_symbol": "RM",
+          "sale_price_decimal": "3.08",
+          "origin_price_decimal": "26.83",
+          "sale_price_format": "3.08",
+          "origin_price_format": "26.83",
+          "discount_format": "89%",
+          "discount_decimal": "0.89",
+          "reduce_price_format": "Saving RM23.75",
+          "single_product_price_format": "18.78",
+          "single_product_price_decimal": "18.78",
+          "sale_price_integer_part_format": "3",
+          "sale_price_decimal_part_format": "08",
+          "decimal_point_symbol": ".",
+          "promotion_deduction_details": {
+           "seller_subtotal_deduction": "23.75",
+           "seller_subtotal_deduction_decimal": "23.75"
+          },
+          "raw_origin_price_decimal": "26.83",
+          "raw_origin_price_format": "26.83"
+         },
+         "rate_info": {
+          "score": 0,
+          "review_count": "0"
+         },
+         "sold_info": {
+          "sold_count": 0
+         },
+         "seller_info": {
+          "seller_id": "7495775761350822097",
+          "shop_name": "Smart Devices Corner",
+          "shop_logo": {
+           "height": 300,
+           "width": 300,
+           "uri": "tos-alisg-i-aphluv4xwc-sg/b58b57a261d54cb5baff6bc7ace849dd",
+           "url_list": [
+            "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/b58b57a261d54cb5baff6bc7ace849dd~tplv-aphluv4xwc-resize-png:300:300.png?dr=15580&t=555f072d&ps=933b5bde&shp=905da467&shcp=d9d491bf&idc=my2&from=2422056039",
+            "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/b58b57a261d54cb5baff6bc7ace849dd~tplv-aphluv4xwc-resize-png:300:300.png?dr=15580&t=555f072d&ps=933b5bde&shp=905da467&shcp=d9d491bf&idc=my2&from=2422056039"
+           ]
+          }
+         },
+         "seo_url": {
+          "updated_at": "0",
+          "canonical_url": "https://shop.tiktok.com/my/pdp/1738664048577709265",
+          "slug": "",
+          "type": 1,
+          "version": 2
+         },
+         "product_marketing_info": {
+          "placement_labels": {
+           "3": [
+            {
+             "id": "8",
+             "default_style": 10,
+             "is_show_icon": true,
+             "type": 8,
+             "text": "Free shipping",
+             "icon": {
+              "light_icon": {
+               "height": 800,
+               "width": 800,
+               "minetype": "",
+               "uri": "tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light.png",
+               "url_list": [
+                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                "https://p21-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+               ]
+              },
+              "dark_icon": {
+               "height": 800,
+               "width": 800,
+               "minetype": "",
+               "uri": "tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light_dark.png",
+               "url_list": [
+                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light_dark.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                "https://p19-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light_dark.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+               ]
+              }
+             },
+             "da_info": "{\"promotion_id\":\"-999\",\"is_overseas\":\"IS_NOT_OVERSEAS_SHIPPING\",\"is_free_shipping\":\"1\",\"delivery_tag\":\"free_shipping\",\"placement\":\"FREE_SHIPPING\",\"ranking\":\"1\",\"label_type\":\"PRODUCT_FREE_SHIPPING\",\"is_fbt\":\"0\",\"activity_name\":\"8\",\"has_icon\":\"true\"}",
+             "feature": [
+              {
+               "property_name": "shipping_fee",
+               "property_value": "0"
+              }
+             ]
+            }
+           ],
+           "10": [
+            {
+             "id": "8",
+             "default_style": 10,
+             "is_show_icon": true,
+             "type": 8,
+             "text": "Free shipping",
+             "icon": {
+              "light_icon": {
+               "height": 800,
+               "width": 800,
+               "minetype": "",
+               "uri": "tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light.png",
+               "url_list": [
+                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                "https://p21-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+               ]
+              },
+              "dark_icon": {
+               "height": 800,
+               "width": 800,
+               "minetype": "",
+               "uri": "tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light_dark.png",
+               "url_list": [
+                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light_dark.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                "https://p19-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light_dark.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+               ]
+              }
+             },
+             "da_info": "{\"delivery_tag\":\"free_shipping\",\"placement\":\"DEFAULT_SPLIT_ONE\",\"promotion_id\":\"-999\",\"activity_name\":\"8\",\"has_icon\":\"true\",\"is_free_shipping\":\"1\",\"is_fbt\":\"0\",\"is_overseas\":\"IS_NOT_OVERSEAS_SHIPPING\",\"ranking\":\"1\",\"label_type\":\"PRODUCT_FREE_SHIPPING\"}",
+             "feature": [
+              {
+               "property_name": "shipping_fee",
+               "property_value": "0"
+              }
+             ]
+            }
+           ]
+          },
+          "placement_labels_ui": {
+           "ui_list": [
+            {
+             "placement": 3,
+             "labels": [
+              {
+               "meta": {
+                "label_type": "8",
+                "da_info": "{\"promotion_id\":\"-999\",\"is_overseas\":\"IS_NOT_OVERSEAS_SHIPPING\",\"is_free_shipping\":\"1\",\"delivery_tag\":\"free_shipping\",\"placement\":\"FREE_SHIPPING\",\"ranking\":\"1\",\"label_type\":\"PRODUCT_FREE_SHIPPING\",\"is_fbt\":\"0\",\"activity_name\":\"8\",\"has_icon\":\"true\"}",
+                "label_style_id": "199"
+               },
+               "lom": {
+                "hidden": false,
+                "type": "View",
+                "value": "",
+                "styles": "padding:0rpx 4rpx 2rpx 4rpx;background-color:#007B7B;border-radius:4rpx;",
+                "click_event": {
+                 "type": "",
+                 "arguments": {
+                  "schema": ""
+                 }
+                },
+                "extra": "",
+                "strictMode": "",
+                "visibilityScript": "",
+                "children": [
+                 {
+                  "hidden": false,
+                  "type": "Text",
+                  "value": "Free shipping",
+                  "styles": "color:#fff;font-family:TikTokFont;font-size:11rpx;white-space:nowrap;text-overflow: ellipsis;line-height:1",
+                  "click_event": {
+                   "type": "",
+                   "arguments": {
+                    "schema": ""
+                   }
+                  },
+                  "extra": "",
+                  "strictMode": "",
+                  "visibilityScript": "",
+                  "children": []
+                 }
+                ]
+               }
+              }
+             ],
+             "divider": {
+              "value": "",
+              "styles": "width:2rpx;height:16rpx;background:rgba(0,0,0,0.12);margin-left:8rpx;margin-right:8rpx;"
+             }
+            },
+            {
+             "placement": 10,
+             "labels": [
+              {
+               "meta": {
+                "label_type": "8",
+                "da_info": "{\"delivery_tag\":\"free_shipping\",\"placement\":\"DEFAULT_SPLIT_ONE\",\"promotion_id\":\"-999\",\"activity_name\":\"8\",\"has_icon\":\"true\",\"is_free_shipping\":\"1\",\"is_fbt\":\"0\",\"is_overseas\":\"IS_NOT_OVERSEAS_SHIPPING\",\"ranking\":\"1\",\"label_type\":\"PRODUCT_FREE_SHIPPING\"}",
+                "label_style_id": "194"
+               },
+               "lom": {
+                "hidden": false,
+                "type": "Text",
+                "value": "Free shipping",
+                "styles": "line-height:1;color:{{theme({ \"light\": \"#007b7b\", \"dark\": \"#00b8b9\" })}};font-family:TikTokFont;font-size:12rpx;white-space:nowrap;text-overflow:ellipsis;",
+                "click_event": {
+                 "type": "",
+                 "arguments": {
+                  "schema": ""
+                 }
+                },
+                "extra": "",
+                "strictMode": "",
+                "visibilityScript": "",
+                "children": []
+               }
+              }
+             ],
+             "divider": {
+              "value": "",
+              "styles": "width:2rpx;height:16rpx;background:rgba(0,0,0,0.12);margin-left:8rpx;margin-right:8rpx;"
+             }
+            }
+           ]
+          }
+         },
+         "sku_info": [
+          {
+           "SkuId": "1738664037015913681",
+           "PriceInfo": {
+            "sku_id": "1738664037015913681",
+            "symbol_position": 1,
+            "show_currency_space": false,
+            "currency_show_mode": 1,
+            "currency_name": "MYR",
+            "currency_symbol": "RM",
+            "sale_price_decimal": "3.08",
+            "origin_price_decimal": "26.83",
+            "sale_price_format": "3.08",
+            "origin_price_format": "26.83",
+            "discount_format": "89%",
+            "discount_decimal": "0.89",
+            "reduce_price_format": "Saving RM23.75",
+            "single_product_price_format": "18.78",
+            "single_product_price_decimal": "18.78",
+            "sale_price_integer_part_format": "3",
+            "sale_price_decimal_part_format": "08",
+            "decimal_point_symbol": ".",
+            "promotion_deduction_details": {
+             "seller_subtotal_deduction": "23.75",
+             "seller_subtotal_deduction_decimal": "23.75"
+            },
+            "raw_origin_price_decimal": "26.83",
+            "raw_origin_price_format": "26.83"
+           }
+          }
+         ]
+        },
+        {
+         "product_id": "1736412424979973982",
+         "title": "【Selesai ujian CCC】Anker Zolo Power Bank 5000mAh, pengecas mudah alih dengan pengecasan pantas 15W, port USB-C berganda, paparan digital A110K",
+         "image": {
+          "height": 800,
+          "width": 800,
+          "uri": "tos-alisg-i-aphluv4xwc-sg/f3aca58f61374e2180461ce3013b4d05",
+          "url_list": [
+           "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/f3aca58f61374e2180461ce3013b4d05~tplv-aphluv4xwc-crop-webp:800:800.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839",
+           "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/f3aca58f61374e2180461ce3013b4d05~tplv-aphluv4xwc-crop-webp:800:800.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839"
+          ]
+         },
+         "product_price_info": {
+          "sku_id": "1736412429339821918",
+          "symbol_position": 1,
+          "show_currency_space": false,
+          "currency_show_mode": 1,
+          "currency_name": "MYR",
+          "currency_symbol": "RM",
+          "sale_price_decimal": "78.94",
+          "origin_price_decimal": "178",
+          "sale_price_format": "78.94",
+          "origin_price_format": "178.00",
+          "discount_format": "56%",
+          "discount_decimal": "0.56",
+          "reduce_price_format": "Saving RM99.06",
+          "single_product_price_format": "84.55",
+          "single_product_price_decimal": "84.55",
+          "sale_price_integer_part_format": "78",
+          "sale_price_decimal_part_format": "94",
+          "decimal_point_symbol": ".",
+          "promotion_deduction_details": {
+           "seller_subtotal_deduction": "99.06",
+           "seller_subtotal_deduction_decimal": "99.06"
+          },
+          "raw_origin_price_decimal": "178",
+          "raw_origin_price_format": "178.00"
+         },
+         "rate_info": {
+          "score": 0,
+          "review_count": "0"
+         },
+         "sold_info": {
+          "sold_count": 1
+         },
+         "seller_info": {
+          "seller_id": "7495845424636791646",
+          "shop_name": "AnkerOfficial",
+          "shop_logo": {
+           "height": 300,
+           "width": 300,
+           "uri": "tos-alisg-i-aphluv4xwc-sg/0906425925fe4efebc5e39c58a165594",
+           "url_list": [
+            "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/0906425925fe4efebc5e39c58a165594~tplv-aphluv4xwc-resize-png:300:300.png?dr=15580&t=555f072d&ps=933b5bde&shp=905da467&shcp=d9d491bf&idc=my2&from=2422056039",
+            "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/0906425925fe4efebc5e39c58a165594~tplv-aphluv4xwc-resize-png:300:300.png?dr=15580&t=555f072d&ps=933b5bde&shp=905da467&shcp=d9d491bf&idc=my2&from=2422056039"
+           ]
+          }
+         },
+         "seo_url": {
+          "updated_at": "1794637398723",
+          "canonical_url": "https://shop.tiktok.com/my/pdp/power-bank-anker-zolo-5000mah-pengecas-pantas-15w-usb-c/1736412424979973982",
+          "slug": "power-bank-anker-zolo-5000mah-pengecas-pantas-15w-usb-c",
+          "type": 2,
+          "version": 2
+         },
+         "product_marketing_info": {
+          "placement_labels": {
+           "1": [
+            {
+             "id": "7711302086092719873",
+             "default_style": 7,
+             "type": 1,
+             "text": "Deal",
+             "icon": {
+              "light_icon": {
+               "height": 800,
+               "width": 800,
+               "minetype": "",
+               "uri": "tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png",
+               "url_list": [
+                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                "https://p19-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+               ]
+              },
+              "dark_icon": {
+               "height": 800,
+               "width": 800,
+               "minetype": "",
+               "uri": "tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png",
+               "url_list": [
+                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                "https://p19-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+               ]
+              }
+             },
+             "da_info": "{\"has_icon\":\"true\",\"promotion_id\":\"7711302086092719873\",\"placement\":\"DEFAULT\",\"ranking\":\"1\",\"label_type\":\"PRODUCT_DIRECT_SUBSIDY\",\"activity_name\":\"1\"}"
+            }
+           ],
+           "3": [
+            {
+             "id": "8",
+             "default_style": 10,
+             "is_show_icon": true,
+             "type": 8,
+             "text": "Free shipping",
+             "icon": {
+              "light_icon": {
+               "height": 800,
+               "width": 800,
+               "minetype": "",
+               "uri": "tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light.png",
+               "url_list": [
+                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                "https://p21-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+               ]
+              },
+              "dark_icon": {
+               "height": 800,
+               "width": 800,
+               "minetype": "",
+               "uri": "tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light_dark.png",
+               "url_list": [
+                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light_dark.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                "https://p19-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light_dark.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+               ]
+              }
+             },
+             "da_info": "{\"is_overseas\":\"IS_NOT_OVERSEAS_SHIPPING\",\"ranking\":\"1\",\"has_icon\":\"true\",\"promotion_id\":\"-999\",\"delivery_tag\":\"free_shipping\",\"is_fbt\":\"0\",\"placement\":\"FREE_SHIPPING\",\"label_type\":\"PRODUCT_FREE_SHIPPING\",\"activity_name\":\"8\",\"is_free_shipping\":\"1\"}",
+             "feature": [
+              {
+               "property_name": "shipping_fee",
+               "property_value": "0"
+              }
+             ]
+            }
+           ],
+           "10": [
+            {
+             "id": "8",
+             "default_style": 10,
+             "is_show_icon": true,
+             "type": 8,
+             "text": "Free shipping",
+             "icon": {
+              "light_icon": {
+               "height": 800,
+               "width": 800,
+               "minetype": "",
+               "uri": "tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light.png",
+               "url_list": [
+                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                "https://p21-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+               ]
+              },
+              "dark_icon": {
+               "height": 800,
+               "width": 800,
+               "minetype": "",
+               "uri": "tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light_dark.png",
+               "url_list": [
+                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light_dark.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                "https://p19-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light_dark.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+               ]
+              }
+             },
+             "da_info": "{\"is_fbt\":\"0\",\"is_free_shipping\":\"1\",\"ranking\":\"1\",\"label_type\":\"PRODUCT_FREE_SHIPPING\",\"has_icon\":\"true\",\"promotion_id\":\"-999\",\"is_overseas\":\"IS_NOT_OVERSEAS_SHIPPING\",\"delivery_tag\":\"free_shipping\",\"placement\":\"DEFAULT_SPLIT_ONE\",\"activity_name\":\"8\"}",
+             "feature": [
+              {
+               "property_name": "shipping_fee",
+               "property_value": "0"
+              }
+             ]
+            },
+            {
+             "id": "7711302086092719873",
+             "default_style": 7,
+             "type": 1,
+             "text": "Deal",
+             "icon": {
+              "light_icon": {
+               "height": 800,
+               "width": 800,
+               "minetype": "",
+               "uri": "tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png",
+               "url_list": [
+                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                "https://p19-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+               ]
+              },
+              "dark_icon": {
+               "height": 800,
+               "width": 800,
+               "minetype": "",
+               "uri": "tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png",
+               "url_list": [
+                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                "https://p19-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+               ]
+              }
+             },
+             "da_info": "{\"promotion_id\":\"7711302086092719873\",\"placement\":\"DEFAULT_SPLIT_ONE\",\"ranking\":\"2\",\"label_type\":\"PRODUCT_DIRECT_SUBSIDY\",\"activity_name\":\"1\",\"has_icon\":\"true\"}"
+            }
+           ]
+          },
+          "placement_labels_ui": {
+           "ui_list": [
+            {
+             "placement": 10,
+             "labels": [
+              {
+               "meta": {
+                "label_type": "8",
+                "da_info": "{\"is_fbt\":\"0\",\"is_free_shipping\":\"1\",\"ranking\":\"1\",\"label_type\":\"PRODUCT_FREE_SHIPPING\",\"has_icon\":\"true\",\"promotion_id\":\"-999\",\"is_overseas\":\"IS_NOT_OVERSEAS_SHIPPING\",\"delivery_tag\":\"free_shipping\",\"placement\":\"DEFAULT_SPLIT_ONE\",\"activity_name\":\"8\"}",
+                "label_style_id": "194"
+               },
+               "lom": {
+                "hidden": false,
+                "type": "Text",
+                "value": "Free shipping",
+                "styles": "line-height:1;color:{{theme({ \"light\": \"#007b7b\", \"dark\": \"#00b8b9\" })}};font-family:TikTokFont;font-size:12rpx;white-space:nowrap;text-overflow:ellipsis;",
+                "click_event": {
+                 "type": "",
+                 "arguments": {
+                  "schema": ""
+                 }
+                },
+                "extra": "",
+                "strictMode": "",
+                "visibilityScript": "",
+                "children": []
+               }
+              },
+              {
+               "meta": {
+                "label_type": "1",
+                "da_info": "{\"promotion_id\":\"7711302086092719873\",\"placement\":\"DEFAULT_SPLIT_ONE\",\"ranking\":\"2\",\"label_type\":\"PRODUCT_DIRECT_SUBSIDY\",\"activity_name\":\"1\",\"has_icon\":\"true\"}",
+                "label_style_id": "195"
+               },
+               "lom": {
+                "hidden": false,
+                "type": "View",
+                "value": "",
+                "styles": "display:flex;flex-direction:row;align-items:center;justify-content:flex-start;padding:0;flex-wrap:nowrap;gap:2rpx;",
+                "click_event": {
+                 "type": "",
+                 "arguments": {
+                  "schema": ""
+                 }
+                },
+                "extra": "",
+                "strictMode": "",
+                "visibilityScript": "",
+                "children": [
+                 {
+                  "hidden": false,
+                  "type": "Image",
+                  "value": "{{ theme({ \"light\": \"https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299\", \"dark\": \"https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299\" }) }}",
+                  "styles": "height:12rpx;width:12rpx;flex-shrink:0;flex-grow:0;",
+                  "click_event": {
+                   "type": "",
+                   "arguments": {
+                    "schema": ""
+                   }
+                  },
+                  "extra": "",
+                  "strictMode": "",
+                  "visibilityScript": "",
+                  "children": []
+                 },
+                 {
+                  "hidden": false,
+                  "type": "Text",
+                  "value": "Deal",
+                  "styles": "color:{{ theme({ \"light\": \"#E10543\", \"dark\": \"#FF576F\" }) }};font-family:TikTokFont;font-size:12rpx;text-overflow:ellipsis;",
+                  "click_event": {
+                   "type": "",
+                   "arguments": {
+                    "schema": ""
+                   }
+                  },
+                  "extra": "",
+                  "strictMode": "",
+                  "visibilityScript": "",
+                  "children": []
+                 }
+                ]
+               }
+              }
+             ],
+             "divider": {
+              "value": "",
+              "styles": "width:2rpx;height:16rpx;background:rgba(0,0,0,0.12);margin-left:8rpx;margin-right:8rpx;"
+             }
+            },
+            {
+             "placement": 1,
+             "labels": [
+              {
+               "meta": {
+                "label_type": "1",
+                "da_info": "{\"has_icon\":\"true\",\"promotion_id\":\"7711302086092719873\",\"placement\":\"DEFAULT\",\"ranking\":\"1\",\"label_type\":\"PRODUCT_DIRECT_SUBSIDY\",\"activity_name\":\"1\"}",
+                "label_style_id": "195"
+               },
+               "lom": {
+                "hidden": false,
+                "type": "View",
+                "value": "",
+                "styles": "display:flex;flex-direction:row;align-items:center;justify-content:flex-start;padding:0;flex-wrap:nowrap;gap:2rpx;",
+                "click_event": {
+                 "type": "",
+                 "arguments": {
+                  "schema": ""
+                 }
+                },
+                "extra": "",
+                "strictMode": "",
+                "visibilityScript": "",
+                "children": [
+                 {
+                  "hidden": false,
+                  "type": "Image",
+                  "value": "{{ theme({ \"light\": \"https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299\", \"dark\": \"https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299\" }) }}",
+                  "styles": "height:12rpx;width:12rpx;flex-shrink:0;flex-grow:0;",
+                  "click_event": {
+                   "type": "",
+                   "arguments": {
+                    "schema": ""
+                   }
+                  },
+                  "extra": "",
+                  "strictMode": "",
+                  "visibilityScript": "",
+                  "children": []
+                 },
+                 {
+                  "hidden": false,
+                  "type": "Text",
+                  "value": "Deal",
+                  "styles": "color:{{ theme({ \"light\": \"#E10543\", \"dark\": \"#FF576F\" }) }};font-family:TikTokFont;font-size:12rpx;text-overflow:ellipsis;",
+                  "click_event": {
+                   "type": "",
+                   "arguments": {
+                    "schema": ""
+                   }
+                  },
+                  "extra": "",
+                  "strictMode": "",
+                  "visibilityScript": "",
+                  "children": []
+                 }
+                ]
+               }
+              }
+             ],
+             "divider": {
+              "value": "",
+              "styles": "width:2rpx;height:16rpx;background:rgba(0,0,0,0.12);margin-left:8rpx;margin-right:8rpx;"
+             }
+            },
+            {
+             "placement": 3,
+             "labels": [
+              {
+               "meta": {
+                "label_type": "8",
+                "da_info": "{\"is_overseas\":\"IS_NOT_OVERSEAS_SHIPPING\",\"ranking\":\"1\",\"has_icon\":\"true\",\"promotion_id\":\"-999\",\"delivery_tag\":\"free_shipping\",\"is_fbt\":\"0\",\"placement\":\"FREE_SHIPPING\",\"label_type\":\"PRODUCT_FREE_SHIPPING\",\"activity_name\":\"8\",\"is_free_shipping\":\"1\"}",
+                "label_style_id": "199"
+               },
+               "lom": {
+                "hidden": false,
+                "type": "View",
+                "value": "",
+                "styles": "padding:0rpx 4rpx 2rpx 4rpx;background-color:#007B7B;border-radius:4rpx;",
+                "click_event": {
+                 "type": "",
+                 "arguments": {
+                  "schema": ""
+                 }
+                },
+                "extra": "",
+                "strictMode": "",
+                "visibilityScript": "",
+                "children": [
+                 {
+                  "hidden": false,
+                  "type": "Text",
+                  "value": "Free shipping",
+                  "styles": "color:#fff;font-family:TikTokFont;font-size:11rpx;white-space:nowrap;text-overflow: ellipsis;line-height:1",
+                  "click_event": {
+                   "type": "",
+                   "arguments": {
+                    "schema": ""
+                   }
+                  },
+                  "extra": "",
+                  "strictMode": "",
+                  "visibilityScript": "",
+                  "children": []
+                 }
+                ]
+               }
+              }
+             ],
+             "divider": {
+              "value": "",
+              "styles": "width:2rpx;height:16rpx;background:rgba(0,0,0,0.12);margin-left:8rpx;margin-right:8rpx;"
+             }
+            }
+           ]
+          }
+         },
+         "brand_info": {
+          "brand_name": "ANKER"
+         },
+         "sku_info": [
+          {
+           "SkuId": "1736412429339821918",
+           "PriceInfo": {
+            "sku_id": "1736412429339821918",
+            "symbol_position": 1,
+            "show_currency_space": false,
+            "currency_show_mode": 1,
+            "currency_name": "MYR",
+            "currency_symbol": "RM",
+            "sale_price_decimal": "78.94",
+            "origin_price_decimal": "178",
+            "sale_price_format": "78.94",
+            "origin_price_format": "178.00",
+            "discount_format": "56%",
+            "discount_decimal": "0.56",
+            "reduce_price_format": "Saving RM99.06",
+            "single_product_price_format": "84.55",
+            "single_product_price_decimal": "84.55",
+            "sale_price_integer_part_format": "78",
+            "sale_price_decimal_part_format": "94",
+            "decimal_point_symbol": ".",
+            "promotion_deduction_details": {
+             "seller_subtotal_deduction": "99.06",
+             "seller_subtotal_deduction_decimal": "99.06"
+            },
+            "raw_origin_price_decimal": "178",
+            "raw_origin_price_format": "178.00"
+           }
+          }
+         ],
+         "transparent_image": {
+          "height": 500,
+          "width": 500,
+          "uri": "tos-alisg-i-aphluv4xwc-sg/b7997f1500e696e43637269c4b1e7ef5",
+          "url_list": [
+           "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/b7997f1500e696e43637269c4b1e7ef5~tplv-aphluv4xwc-crop-webp:500:500.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839",
+           "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/b7997f1500e696e43637269c4b1e7ef5~tplv-aphluv4xwc-crop-webp:500:500.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839"
+          ]
+         }
+        },
+        {
+         "product_id": "1732827322444646238",
+         "title": "Bank Kuasa Nano Anker, Ultra-Slim, Kapasiti 5,000mAh, Pek Bateri Magnetik, Qi2 Diperakui, Pengecas Mudah Alih Serasi MagSafe-Tinggi, Reka Bentuk Ergonomik, Untuk iPhone 16 / 15 / 14 / 13 / 12 Siri Sahaja - A1665",
+         "image": {
+          "height": 800,
+          "width": 800,
+          "uri": "tos-alisg-i-aphluv4xwc-sg/b5c46aae1b6d49d2b69140b34b5e9f11",
+          "url_list": [
+           "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/b5c46aae1b6d49d2b69140b34b5e9f11~tplv-aphluv4xwc-crop-webp:800:800.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839",
+           "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/b5c46aae1b6d49d2b69140b34b5e9f11~tplv-aphluv4xwc-crop-webp:800:800.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839"
+          ]
+         },
+         "product_price_info": {
+          "sku_id": "1732827322444711774",
+          "symbol_position": 1,
+          "show_currency_space": false,
+          "currency_show_mode": 1,
+          "currency_name": "MYR",
+          "currency_symbol": "RM",
+          "sale_price_decimal": "221.95",
+          "origin_price_decimal": "302",
+          "sale_price_format": "221.95",
+          "origin_price_format": "302.00",
+          "discount_format": "27%",
+          "discount_decimal": "0.27",
+          "reduce_price_format": "Saving RM80.05",
+          "single_product_price_format": "267.91",
+          "single_product_price_decimal": "267.91",
+          "sale_price_integer_part_format": "221",
+          "sale_price_decimal_part_format": "95",
+          "decimal_point_symbol": ".",
+          "promotion_deduction_details": {
+           "seller_subtotal_deduction": "80.05",
+           "seller_subtotal_deduction_decimal": "80.05"
+          },
+          "raw_origin_price_decimal": "302",
+          "raw_origin_price_format": "302.00"
+         },
+         "rate_info": {
+          "score": 4.7,
+          "review_count": "47"
+         },
+         "sold_info": {
+          "sold_count": 204
+         },
+         "seller_info": {
+          "seller_id": "7495845424636791646",
+          "shop_name": "AnkerOfficial",
+          "shop_logo": {
+           "height": 300,
+           "width": 300,
+           "uri": "tos-alisg-i-aphluv4xwc-sg/0906425925fe4efebc5e39c58a165594",
+           "url_list": [
+            "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/0906425925fe4efebc5e39c58a165594~tplv-aphluv4xwc-resize-png:300:300.png?dr=15580&t=555f072d&ps=933b5bde&shp=905da467&shcp=d9d491bf&idc=my2&from=2422056039",
+            "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/0906425925fe4efebc5e39c58a165594~tplv-aphluv4xwc-resize-png:300:300.png?dr=15580&t=555f072d&ps=933b5bde&shp=905da467&shcp=d9d491bf&idc=my2&from=2422056039"
+           ]
+          }
+         },
+         "seo_url": {
+          "updated_at": "1760720382692",
+          "canonical_url": "https://shop.tiktok.com/my/pdp/anker-nano-power-bank-5k-magnetic-charging-fast-charge/1732827322444646238",
+          "slug": "anker-nano-power-bank-5k-magnetic-charging-fast-charge",
+          "type": 2,
+          "version": 2
+         },
+         "product_marketing_info": {
+          "placement_labels": {
+           "1": [
+            {
+             "id": "7711302086092719873",
+             "default_style": 7,
+             "type": 1,
+             "text": "Deal",
+             "icon": {
+              "light_icon": {
+               "height": 800,
+               "width": 800,
+               "minetype": "",
+               "uri": "tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png",
+               "url_list": [
+                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                "https://p19-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+               ]
+              },
+              "dark_icon": {
+               "height": 800,
+               "width": 800,
+               "minetype": "",
+               "uri": "tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png",
+               "url_list": [
+                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                "https://p19-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+               ]
+              }
+             },
+             "da_info": "{\"promotion_id\":\"7711302086092719873\",\"placement\":\"DEFAULT\",\"ranking\":\"1\",\"label_type\":\"PRODUCT_DIRECT_SUBSIDY\",\"activity_name\":\"1\",\"has_icon\":\"true\"}"
+            }
+           ],
+           "3": [
+            {
+             "id": "8",
+             "default_style": 10,
+             "is_show_icon": true,
+             "type": 8,
+             "text": "Free shipping",
+             "icon": {
+              "light_icon": {
+               "height": 800,
+               "width": 800,
+               "minetype": "",
+               "uri": "tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light.png",
+               "url_list": [
+                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                "https://p21-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+               ]
+              },
+              "dark_icon": {
+               "height": 800,
+               "width": 800,
+               "minetype": "",
+               "uri": "tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light_dark.png",
+               "url_list": [
+                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light_dark.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                "https://p19-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light_dark.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+               ]
+              }
+             },
+             "da_info": "{\"promotion_id\":\"-999\",\"is_free_shipping\":\"1\",\"delivery_tag\":\"free_shipping\",\"is_fbt\":\"0\",\"is_overseas\":\"IS_NOT_OVERSEAS_SHIPPING\",\"placement\":\"FREE_SHIPPING\",\"label_type\":\"PRODUCT_FREE_SHIPPING\",\"activity_name\":\"8\",\"ranking\":\"1\",\"has_icon\":\"true\"}",
+             "feature": [
+              {
+               "property_name": "shipping_fee",
+               "property_value": "0"
+              }
+             ]
+            }
+           ],
+           "10": [
+            {
+             "id": "8",
+             "default_style": 10,
+             "is_show_icon": true,
+             "type": 8,
+             "text": "Free shipping",
+             "icon": {
+              "light_icon": {
+               "height": 800,
+               "width": 800,
+               "minetype": "",
+               "uri": "tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light.png",
+               "url_list": [
+                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                "https://p21-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+               ]
+              },
+              "dark_icon": {
+               "height": 800,
+               "width": 800,
+               "minetype": "",
+               "uri": "tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light_dark.png",
+               "url_list": [
+                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light_dark.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                "https://p19-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light_dark.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+               ]
+              }
+             },
+             "da_info": "{\"promotion_id\":\"-999\",\"is_overseas\":\"IS_NOT_OVERSEAS_SHIPPING\",\"is_free_shipping\":\"1\",\"delivery_tag\":\"free_shipping\",\"placement\":\"DEFAULT_SPLIT_ONE\",\"label_type\":\"PRODUCT_FREE_SHIPPING\",\"activity_name\":\"8\",\"has_icon\":\"true\",\"is_fbt\":\"0\",\"ranking\":\"1\"}",
+             "feature": [
+              {
+               "property_name": "shipping_fee",
+               "property_value": "0"
+              }
+             ]
+            },
+            {
+             "id": "7711302086092719873",
+             "default_style": 7,
+             "type": 1,
+             "text": "Deal",
+             "icon": {
+              "light_icon": {
+               "height": 800,
+               "width": 800,
+               "minetype": "",
+               "uri": "tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png",
+               "url_list": [
+                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                "https://p19-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+               ]
+              },
+              "dark_icon": {
+               "height": 800,
+               "width": 800,
+               "minetype": "",
+               "uri": "tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png",
+               "url_list": [
+                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                "https://p19-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+               ]
+              }
+             },
+             "da_info": "{\"promotion_id\":\"7711302086092719873\",\"placement\":\"DEFAULT_SPLIT_ONE\",\"ranking\":\"2\",\"label_type\":\"PRODUCT_DIRECT_SUBSIDY\",\"activity_name\":\"1\",\"has_icon\":\"true\"}"
+            }
+           ]
+          },
+          "placement_labels_ui": {
+           "ui_list": [
+            {
+             "placement": 1,
+             "labels": [
+              {
+               "meta": {
+                "label_type": "1",
+                "da_info": "{\"promotion_id\":\"7711302086092719873\",\"placement\":\"DEFAULT\",\"ranking\":\"1\",\"label_type\":\"PRODUCT_DIRECT_SUBSIDY\",\"activity_name\":\"1\",\"has_icon\":\"true\"}",
+                "label_style_id": "195"
+               },
+               "lom": {
+                "hidden": false,
+                "type": "View",
+                "value": "",
+                "styles": "display:flex;flex-direction:row;align-items:center;justify-content:flex-start;padding:0;flex-wrap:nowrap;gap:2rpx;",
+                "click_event": {
+                 "type": "",
+                 "arguments": {
+                  "schema": ""
+                 }
+                },
+                "extra": "",
+                "strictMode": "",
+                "visibilityScript": "",
+                "children": [
+                 {
+                  "hidden": false,
+                  "type": "Image",
+                  "value": "{{ theme({ \"light\": \"https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299\", \"dark\": \"https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299\" }) }}",
+                  "styles": "height:12rpx;width:12rpx;flex-shrink:0;flex-grow:0;",
+                  "click_event": {
+                   "type": "",
+                   "arguments": {
+                    "schema": ""
+                   }
+                  },
+                  "extra": "",
+                  "strictMode": "",
+                  "visibilityScript": "",
+                  "children": []
+                 },
+                 {
+                  "hidden": false,
+                  "type": "Text",
+                  "value": "Deal",
+                  "styles": "color:{{ theme({ \"light\": \"#E10543\", \"dark\": \"#FF576F\" }) }};font-family:TikTokFont;font-size:12rpx;text-overflow:ellipsis;",
+                  "click_event": {
+                   "type": "",
+                   "arguments": {
+                    "schema": ""
+                   }
+                  },
+                  "extra": "",
+                  "strictMode": "",
+                  "visibilityScript": "",
+                  "children": []
+                 }
+                ]
+               }
+              }
+             ],
+             "divider": {
+              "value": "",
+              "styles": "width:2rpx;height:16rpx;background:rgba(0,0,0,0.12);margin-left:8rpx;margin-right:8rpx;"
+             }
+            },
+            {
+             "placement": 3,
+             "labels": [
+              {
+               "meta": {
+                "label_type": "8",
+                "da_info": "{\"promotion_id\":\"-999\",\"is_free_shipping\":\"1\",\"delivery_tag\":\"free_shipping\",\"is_fbt\":\"0\",\"is_overseas\":\"IS_NOT_OVERSEAS_SHIPPING\",\"placement\":\"FREE_SHIPPING\",\"label_type\":\"PRODUCT_FREE_SHIPPING\",\"activity_name\":\"8\",\"ranking\":\"1\",\"has_icon\":\"true\"}",
+                "label_style_id": "199"
+               },
+               "lom": {
+                "hidden": false,
+                "type": "View",
+                "value": "",
+                "styles": "padding:0rpx 4rpx 2rpx 4rpx;background-color:#007B7B;border-radius:4rpx;",
+                "click_event": {
+                 "type": "",
+                 "arguments": {
+                  "schema": ""
+                 }
+                },
+                "extra": "",
+                "strictMode": "",
+                "visibilityScript": "",
+                "children": [
+                 {
+                  "hidden": false,
+                  "type": "Text",
+                  "value": "Free shipping",
+                  "styles": "color:#fff;font-family:TikTokFont;font-size:11rpx;white-space:nowrap;text-overflow: ellipsis;line-height:1",
+                  "click_event": {
+                   "type": "",
+                   "arguments": {
+                    "schema": ""
+                   }
+                  },
+                  "extra": "",
+                  "strictMode": "",
+                  "visibilityScript": "",
+                  "children": []
+                 }
+                ]
+               }
+              }
+             ],
+             "divider": {
+              "value": "",
+              "styles": "width:2rpx;height:16rpx;background:rgba(0,0,0,0.12);margin-left:8rpx;margin-right:8rpx;"
+             }
+            },
+            {
+             "placement": 10,
+             "labels": [
+              {
+               "meta": {
+                "label_type": "8",
+                "da_info": "{\"promotion_id\":\"-999\",\"is_overseas\":\"IS_NOT_OVERSEAS_SHIPPING\",\"is_free_shipping\":\"1\",\"delivery_tag\":\"free_shipping\",\"placement\":\"DEFAULT_SPLIT_ONE\",\"label_type\":\"PRODUCT_FREE_SHIPPING\",\"activity_name\":\"8\",\"has_icon\":\"true\",\"is_fbt\":\"0\",\"ranking\":\"1\"}",
+                "label_style_id": "194"
+               },
+               "lom": {
+                "hidden": false,
+                "type": "Text",
+                "value": "Free shipping",
+                "styles": "line-height:1;color:{{theme({ \"light\": \"#007b7b\", \"dark\": \"#00b8b9\" })}};font-family:TikTokFont;font-size:12rpx;white-space:nowrap;text-overflow:ellipsis;",
+                "click_event": {
+                 "type": "",
+                 "arguments": {
+                  "schema": ""
+                 }
+                },
+                "extra": "",
+                "strictMode": "",
+                "visibilityScript": "",
+                "children": []
+               }
+              },
+              {
+               "meta": {
+                "label_type": "1",
+                "da_info": "{\"promotion_id\":\"7711302086092719873\",\"placement\":\"DEFAULT_SPLIT_ONE\",\"ranking\":\"2\",\"label_type\":\"PRODUCT_DIRECT_SUBSIDY\",\"activity_name\":\"1\",\"has_icon\":\"true\"}",
+                "label_style_id": "195"
+               },
+               "lom": {
+                "hidden": false,
+                "type": "View",
+                "value": "",
+                "styles": "display:flex;flex-direction:row;align-items:center;justify-content:flex-start;padding:0;flex-wrap:nowrap;gap:2rpx;",
+                "click_event": {
+                 "type": "",
+                 "arguments": {
+                  "schema": ""
+                 }
+                },
+                "extra": "",
+                "strictMode": "",
+                "visibilityScript": "",
+                "children": [
+                 {
+                  "hidden": false,
+                  "type": "Image",
+                  "value": "{{ theme({ \"light\": \"https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299\", \"dark\": \"https://p16-oec-va.ibyteimg.com/tos-maliva-i-acgf4d7es9-us/75e63dca73d7219a6884b757dd05c9ba.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299\" }) }}",
+                  "styles": "height:12rpx;width:12rpx;flex-shrink:0;flex-grow:0;",
+                  "click_event": {
+                   "type": "",
+                   "arguments": {
+                    "schema": ""
+                   }
+                  },
+                  "extra": "",
+                  "strictMode": "",
+                  "visibilityScript": "",
+                  "children": []
+                 },
+                 {
+                  "hidden": false,
+                  "type": "Text",
+                  "value": "Deal",
+                  "styles": "color:{{ theme({ \"light\": \"#E10543\", \"dark\": \"#FF576F\" }) }};font-family:TikTokFont;font-size:12rpx;text-overflow:ellipsis;",
+                  "click_event": {
+                   "type": "",
+                   "arguments": {
+                    "schema": ""
+                   }
+                  },
+                  "extra": "",
+                  "strictMode": "",
+                  "visibilityScript": "",
+                  "children": []
+                 }
+                ]
+               }
+              }
+             ],
+             "divider": {
+              "value": "",
+              "styles": "width:2rpx;height:16rpx;background:rgba(0,0,0,0.12);margin-left:8rpx;margin-right:8rpx;"
+             }
+            }
+           ]
+          }
+         },
+         "brand_info": {
+          "brand_name": "ANKER"
+         },
+         "sku_info": [
+          {
+           "SkuId": "1732827322444711774",
+           "PriceInfo": {
+            "sku_id": "1732827322444711774",
+            "symbol_position": 1,
+            "show_currency_space": false,
+            "currency_show_mode": 1,
+            "currency_name": "MYR",
+            "currency_symbol": "RM",
+            "sale_price_decimal": "221.95",
+            "origin_price_decimal": "302",
+            "sale_price_format": "221.95",
+            "origin_price_format": "302.00",
+            "discount_format": "27%",
+            "discount_decimal": "0.27",
+            "reduce_price_format": "Saving RM80.05",
+            "single_product_price_format": "267.91",
+            "single_product_price_decimal": "267.91",
+            "sale_price_integer_part_format": "221",
+            "sale_price_decimal_part_format": "95",
+            "decimal_point_symbol": ".",
+            "promotion_deduction_details": {
+             "seller_subtotal_deduction": "80.05",
+             "seller_subtotal_deduction_decimal": "80.05"
+            },
+            "raw_origin_price_decimal": "302",
+            "raw_origin_price_format": "302.00"
+           }
+          },
+          {
+           "SkuId": "1732827322444777310",
+           "PriceInfo": {
+            "sku_id": "1732827322444777310",
+            "symbol_position": 1,
+            "show_currency_space": false,
+            "currency_show_mode": 1,
+            "currency_name": "MYR",
+            "currency_symbol": "RM",
+            "sale_price_decimal": "221.95",
+            "origin_price_decimal": "302",
+            "sale_price_format": "221.95",
+            "origin_price_format": "302.00",
+            "discount_format": "27%",
+            "discount_decimal": "0.27",
+            "reduce_price_format": "Saving RM80.05",
+            "single_product_price_format": "267.91",
+            "single_product_price_decimal": "267.91",
+            "sale_price_integer_part_format": "221",
+            "sale_price_decimal_part_format": "95",
+            "decimal_point_symbol": ".",
+            "promotion_deduction_details": {
+             "seller_subtotal_deduction": "80.05",
+             "seller_subtotal_deduction_decimal": "80.05"
+            },
+            "raw_origin_price_decimal": "302",
+            "raw_origin_price_format": "302.00"
+           }
+          },
+          {
+           "SkuId": "1732827322444842846",
+           "PriceInfo": {
+            "sku_id": "1732827322444842846",
+            "symbol_position": 1,
+            "show_currency_space": false,
+            "currency_show_mode": 1,
+            "currency_name": "MYR",
+            "currency_symbol": "RM",
+            "sale_price_decimal": "221.95",
+            "origin_price_decimal": "302",
+            "sale_price_format": "221.95",
+            "origin_price_format": "302.00",
+            "discount_format": "27%",
+            "discount_decimal": "0.27",
+            "reduce_price_format": "Saving RM80.05",
+            "single_product_price_format": "267.91",
+            "single_product_price_decimal": "267.91",
+            "sale_price_integer_part_format": "221",
+            "sale_price_decimal_part_format": "95",
+            "decimal_point_symbol": ".",
+            "promotion_deduction_details": {
+             "seller_subtotal_deduction": "80.05",
+             "seller_subtotal_deduction_decimal": "80.05"
+            },
+            "raw_origin_price_decimal": "302",
+            "raw_origin_price_format": "302.00"
+           }
+          }
+         ],
+         "transparent_image": {
+          "height": 500,
+          "width": 500,
+          "uri": "tos-alisg-i-aphluv4xwc-sg/8efb5f07f8ad9f01eb7cebb5bcd86df0",
+          "url_list": [
+           "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/8efb5f07f8ad9f01eb7cebb5bcd86df0~tplv-aphluv4xwc-crop-webp:500:500.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839",
+           "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/8efb5f07f8ad9f01eb7cebb5bcd86df0~tplv-aphluv4xwc-crop-webp:500:500.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839"
+          ]
+         }
+        },
+        {
+         "product_id": "1734485771000907038",
+         "title": "Anker Laptop Power Bank 25000mAh 165W Fast Charging Portable Charger for USB-C Devices",
+         "image": {
+          "height": 1200,
+          "width": 1200,
+          "uri": "tos-alisg-i-aphluv4xwc-sg/367c63a153364d4b96ee1b6d93462edc",
+          "url_list": [
+           "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/367c63a153364d4b96ee1b6d93462edc~tplv-aphluv4xwc-crop-webp:1200:1200.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839",
+           "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/367c63a153364d4b96ee1b6d93462edc~tplv-aphluv4xwc-crop-webp:1200:1200.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839"
+          ]
+         },
+         "product_price_info": {
+          "sku_id": "1734485821893805342",
+          "symbol_position": 1,
+          "show_currency_space": false,
+          "currency_show_mode": 1,
+          "currency_name": "MYR",
+          "currency_symbol": "RM",
+          "sale_price_decimal": "323",
+          "origin_price_decimal": "559",
+          "sale_price_format": "323.00",
+          "origin_price_format": "559.00",
+          "discount_format": "42%",
+          "discount_decimal": "0.42",
+          "reduce_price_format": "Saving RM236.00",
+          "single_product_price_format": "373.00",
+          "single_product_price_decimal": "373",
+          "sale_price_integer_part_format": "323",
+          "sale_price_decimal_part_format": "00",
+          "decimal_point_symbol": ".",
+          "promotion_deduction_details": {
+           "seller_subtotal_deduction": "236.00",
+           "seller_subtotal_deduction_decimal": "236"
+          },
+          "raw_origin_price_decimal": "559",
+          "raw_origin_price_format": "559.00"
+         },
+         "rate_info": {
+          "score": 5,
+          "review_count": "20"
+         },
+         "sold_info": {
+          "sold_count": 88
+         },
+         "seller_info": {
+          "seller_id": "7494586117760911646",
+          "shop_name": "ALL IT Hypermarket Official",
+          "shop_logo": {
+           "height": 300,
+           "width": 300,
+           "uri": "tos-maliva-i-o3syd03w52-us/28462ae5eeac42a09889563018e11e0b",
+           "url_list": [
+            "https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/28462ae5eeac42a09889563018e11e0b~tplv-o3syd03w52-resize-png:300:300.png?dr=15580&t=555f072d&ps=933b5bde&shp=905da467&shcp=d9d491bf&idc=my2&from=2422056039",
+            "https://p19-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/28462ae5eeac42a09889563018e11e0b~tplv-o3syd03w52-resize-png:300:300.png?dr=15580&t=555f072d&ps=933b5bde&shp=905da467&shcp=d9d491bf&idc=my2&from=2422056039"
+           ]
+          }
+         },
+         "seo_url": {
+          "updated_at": "0",
+          "canonical_url": "https://shop.tiktok.com/my/pdp/1734485771000907038",
+          "slug": "",
+          "type": 1,
+          "version": 2
+         },
+         "product_marketing_info": {
+          "placement_labels": {
+           "2": [
+            {
+             "id": "40",
+             "type": 40,
+             "text": "",
+             "icon": {
+              "light_icon": {
+               "height": 39,
+               "width": 195,
+               "url_list": [
+                "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/6ef269f61f674e01b5f300b0b4d506b8~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299",
+                "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/6ef269f61f674e01b5f300b0b4d506b8~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299"
+               ]
+              },
+              "dark_icon": {
+               "height": 39,
+               "width": 195,
+               "url_list": [
+                "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/5712212629584926a647193b1987f779~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299",
+                "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/5712212629584926a647193b1987f779~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299"
+               ]
+              }
+             },
+             "background": {
+              "bundle_img": {
+               "light_icon": {
+                "height": 39,
+                "width": 195,
+                "url_list": [
+                 "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/6ef269f61f674e01b5f300b0b4d506b8~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299",
+                 "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/6ef269f61f674e01b5f300b0b4d506b8~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299"
+                ]
+               },
+               "dark_icon": {
+                "height": 39,
+                "width": 195,
+                "url_list": [
+                 "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/5712212629584926a647193b1987f779~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299",
+                 "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/5712212629584926a647193b1987f779~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299"
+                ]
+               }
+              }
+             },
+             "da_info": "{\"placement\":\"BEFORE_NAME\",\"ranking\":\"1\",\"label_type\":\"BIG_SALE\",\"activity_name\":\"40\",\"has_icon\":\"true\",\"is_big_sale_label\":\"1\",\"promotion_id\":\"7709431485736288513\"}",
+             "feature": [
+              {
+               "property_name": "promotion_id",
+               "property_value": "NOV PDS Product tag",
+               "property_type": 1
+              },
+              {
+               "property_name": "task_id",
+               "property_value": "7709431485736288513",
+               "property_type": 1
+              },
+              {
+               "property_name": "task_priority_level_one",
+               "property_value": "104",
+               "property_type": 1
+              },
+              {
+               "property_name": "task_priority_level_two",
+               "property_value": "10",
+               "property_type": 1
+              },
+              {
+               "property_name": "ndid",
+               "property_value": "nd202611271752365786000000000021345337570113796",
+               "property_type": 1
+              }
+             ]
+            }
+           ],
+           "3": [
+            {
+             "id": "8",
+             "default_style": 10,
+             "is_show_icon": true,
+             "type": 8,
+             "text": "Free shipping",
+             "icon": {
+              "light_icon": {
+               "height": 800,
+               "width": 800,
+               "minetype": "",
+               "uri": "tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light.png",
+               "url_list": [
+                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                "https://p21-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+               ]
+              },
+              "dark_icon": {
+               "height": 800,
+               "width": 800,
+               "minetype": "",
+               "uri": "tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light_dark.png",
+               "url_list": [
+                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light_dark.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                "https://p19-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light_dark.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+               ]
+              }
+             },
+             "da_info": "{\"activity_name\":\"8\",\"has_icon\":\"true\",\"promotion_id\":\"-999\",\"is_overseas\":\"IS_NOT_OVERSEAS_SHIPPING\",\"is_fbt\":\"0\",\"is_free_shipping\":\"1\",\"placement\":\"FREE_SHIPPING\",\"ranking\":\"1\",\"label_type\":\"PRODUCT_FREE_SHIPPING\",\"delivery_tag\":\"free_shipping\"}",
+             "feature": [
+              {
+               "property_name": "shipping_fee",
+               "property_value": "0"
+              }
+             ]
+            }
+           ],
+           "10": [
+            {
+             "id": "8",
+             "default_style": 10,
+             "is_show_icon": true,
+             "type": 8,
+             "text": "Free shipping",
+             "icon": {
+              "light_icon": {
+               "height": 800,
+               "width": 800,
+               "minetype": "",
+               "uri": "tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light.png",
+               "url_list": [
+                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                "https://p21-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+               ]
+              },
+              "dark_icon": {
+               "height": 800,
+               "width": 800,
+               "minetype": "",
+               "uri": "tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light_dark.png",
+               "url_list": [
+                "https://p16-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light_dark.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299",
+                "https://p19-oec-va.ibyteimg.com/tos-maliva-i-5i1jvf5urr-us/free_shipping_medium_light_dark.png~tplv-o3syd03w52-resize-png:800:800.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=d9d491bf&idc=my2&from=3454340299"
+               ]
+              }
+             },
+             "da_info": "{\"is_free_shipping\":\"1\",\"delivery_tag\":\"free_shipping\",\"is_overseas\":\"IS_NOT_OVERSEAS_SHIPPING\",\"placement\":\"DEFAULT_SPLIT_ONE\",\"activity_name\":\"8\",\"is_fbt\":\"0\",\"ranking\":\"1\",\"label_type\":\"PRODUCT_FREE_SHIPPING\",\"has_icon\":\"true\",\"promotion_id\":\"-999\"}",
+             "feature": [
+              {
+               "property_name": "shipping_fee",
+               "property_value": "0"
+              }
+             ]
+            }
+           ]
+          },
+          "placement_labels_ui": {
+           "ui_list": [
+            {
+             "placement": 3,
+             "labels": [
+              {
+               "meta": {
+                "label_type": "8",
+                "da_info": "{\"activity_name\":\"8\",\"has_icon\":\"true\",\"promotion_id\":\"-999\",\"is_overseas\":\"IS_NOT_OVERSEAS_SHIPPING\",\"is_fbt\":\"0\",\"is_free_shipping\":\"1\",\"placement\":\"FREE_SHIPPING\",\"ranking\":\"1\",\"label_type\":\"PRODUCT_FREE_SHIPPING\",\"delivery_tag\":\"free_shipping\"}",
+                "label_style_id": "199"
+               },
+               "lom": {
+                "hidden": false,
+                "type": "View",
+                "value": "",
+                "styles": "padding:0rpx 4rpx 2rpx 4rpx;background-color:#007B7B;border-radius:4rpx;",
+                "click_event": {
+                 "type": "",
+                 "arguments": {
+                  "schema": ""
+                 }
+                },
+                "extra": "",
+                "strictMode": "",
+                "visibilityScript": "",
+                "children": [
+                 {
+                  "hidden": false,
+                  "type": "Text",
+                  "value": "Free shipping",
+                  "styles": "color:#fff;font-family:TikTokFont;font-size:11rpx;white-space:nowrap;text-overflow: ellipsis;line-height:1",
+                  "click_event": {
+                   "type": "",
+                   "arguments": {
+                    "schema": ""
+                   }
+                  },
+                  "extra": "",
+                  "strictMode": "",
+                  "visibilityScript": "",
+                  "children": []
+                 }
+                ]
+               }
+              }
+             ],
+             "divider": {
+              "value": "",
+              "styles": "width:2rpx;height:16rpx;background:rgba(0,0,0,0.12);margin-left:8rpx;margin-right:8rpx;"
+             }
+            },
+            {
+             "placement": 10,
+             "labels": [
+              {
+               "meta": {
+                "label_type": "8",
+                "da_info": "{\"is_free_shipping\":\"1\",\"delivery_tag\":\"free_shipping\",\"is_overseas\":\"IS_NOT_OVERSEAS_SHIPPING\",\"placement\":\"DEFAULT_SPLIT_ONE\",\"activity_name\":\"8\",\"is_fbt\":\"0\",\"ranking\":\"1\",\"label_type\":\"PRODUCT_FREE_SHIPPING\",\"has_icon\":\"true\",\"promotion_id\":\"-999\"}",
+                "label_style_id": "194"
+               },
+               "lom": {
+                "hidden": false,
+                "type": "Text",
+                "value": "Free shipping",
+                "styles": "line-height:1;color:{{theme({ \"light\": \"#007b7b\", \"dark\": \"#00b8b9\" })}};font-family:TikTokFont;font-size:12rpx;white-space:nowrap;text-overflow:ellipsis;",
+                "click_event": {
+                 "type": "",
+                 "arguments": {
+                  "schema": ""
+                 }
+                },
+                "extra": "",
+                "strictMode": "",
+                "visibilityScript": "",
+                "children": []
+               }
+              }
+             ],
+             "divider": {
+              "value": "",
+              "styles": "width:2rpx;height:16rpx;background:rgba(0,0,0,0.12);margin-left:8rpx;margin-right:8rpx;"
+             }
+            },
+            {
+             "placement": 2,
+             "labels": [
+              {
+               "meta": {
+                "label_type": "40",
+                "da_info": "{\"placement\":\"BEFORE_NAME\",\"ranking\":\"1\",\"label_type\":\"BIG_SALE\",\"activity_name\":\"40\",\"has_icon\":\"true\",\"is_big_sale_label\":\"1\",\"promotion_id\":\"7709431485736288513\"}",
+                "label_style_id": "185"
+               },
+               "lom": {
+                "hidden": false,
+                "type": "Image",
+                "value": "{{theme({\"light\":\"https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/6ef269f61f674e01b5f300b0b4d506b8~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299\",\"dark\":\"https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/5712212629584926a647193b1987f779~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299\"})}}",
+                "styles": "height: 12rpx;max-width: max-content",
+                "click_event": {
+                 "type": "",
+                 "arguments": {
+                  "schema": ""
+                 }
+                },
+                "extra": "",
+                "strictMode": "",
+                "visibilityScript": "",
+                "children": []
+               }
+              }
+             ],
+             "divider": {
+              "value": "",
+              "styles": "width:2rpx;height:16rpx;background:rgba(0,0,0,0.12);margin-left:8rpx;margin-right:8rpx;"
+             }
+            }
+           ]
+          }
+         },
+         "sku_info": [
+          {
+           "SkuId": "1734485821893805342",
+           "PriceInfo": {
+            "sku_id": "1734485821893805342",
+            "symbol_position": 1,
+            "show_currency_space": false,
+            "currency_show_mode": 1,
+            "currency_name": "MYR",
+            "currency_symbol": "RM",
+            "sale_price_decimal": "323",
+            "origin_price_decimal": "559",
+            "sale_price_format": "323.00",
+            "origin_price_format": "559.00",
+            "discount_format": "42%",
+            "discount_decimal": "0.42",
+            "reduce_price_format": "Saving RM236.00",
+            "single_product_price_format": "373.00",
+            "single_product_price_decimal": "373",
+            "sale_price_integer_part_format": "323",
+            "sale_price_decimal_part_format": "00",
+            "decimal_point_symbol": ".",
+            "promotion_deduction_details": {
+             "seller_subtotal_deduction": "236.00",
+             "seller_subtotal_deduction_decimal": "236"
+            },
+            "raw_origin_price_decimal": "559",
+            "raw_origin_price_format": "559.00"
+           }
+          }
+         ],
+         "transparent_image": {
+          "height": 500,
+          "width": 500,
+          "uri": "tos-maliva-i-o3syd03w52-us/b8e49d241f9eed6477c11a8b31dae652",
+          "url_list": [
+           "https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/b8e49d241f9eed6477c11a8b31dae652~tplv-o3syd03w52-crop-webp:500:500.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839",
+           "https://p21-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/b8e49d241f9eed6477c11a8b31dae652~tplv-o3syd03w52-crop-webp:500:500.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839"
+          ]
+         }
+        }
+       ],
+       "has_more": true,
+       "load_more_params": {
+        "offset": 30,
+        "page_token": "20261128015235C888273FF4ABBF122F59",
+        "api_source": 2
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}

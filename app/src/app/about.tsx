@@ -18,6 +18,8 @@ const SOURCES: Record<PlatformInfo['id'], string> = {
   lazada: 'Links and search. Read live from Lazada\'s catalogue and product pages.',
   taobao: 'Search. Prices in yuan, converted live; shipping via a forwarder is estimated.',
   aliexpress: 'Search. Malaysia prices in ringgit; "Free shipping" listings counted as RM0.',
+  tiktok: 'Links and search. Read live from the TikTok Shop Malaysia storefront (shop.tiktok.com), through Pricee\'s '
+    + 'signed-in browser.',
 };
 
 const WORKED: [string, string, boolean?][] = [
@@ -47,8 +49,8 @@ export default function AboutScreen() {
 
       <Grid minItemWidth={220} maxColumns={4}>
         <StepCard step={1} icon="link" title="Start with a link or photo"
-          text="A product name, a Shopee or Lazada product link, or a photo. Photos are identified for you." />
-        <StepCard step={2} icon="globe-outline" title="Search four marketplaces"
+          text="A product name, a Shopee, Lazada or TikTok Shop link, or a photo. Photos are identified for you." />
+        <StepCard step={2} icon="globe-outline" title="Search five marketplaces"
           text="Live prices from every platform at once; results appear as each one answers." />
         <StepCard step={3} icon="sparkles" title="Match the same product"
           text="AI compares photos, titles, specifications and model codes." />
@@ -115,7 +117,6 @@ export default function AboutScreen() {
 
       <Section icon="alert-circle-outline" title="Limitations">
         {[
-          'TikTok Shop is not supported: it has no product search on the web in Malaysia.',
           'Marketplaces sometimes ask for a verification check; that platform is then skipped and the others still compared.',
           'Vouchers in your own account are not visible to Pricee; add them under "My vouchers".',
           'Prices and delivery fees change often. Always check the seller\'s page before you buy.',

@@ -16,6 +16,7 @@ from app.adapters.governor import GovernedAdapter, PlatformGovernor, Politeness
 from app.adapters.lazada import LazadaAdapter
 from app.adapters.shopee import ShopeeAdapter
 from app.adapters.taobao import TaobaoAdapter
+from app.adapters.tiktok import TikTokAdapter
 from app.config import Settings
 from app.cost.fx import FxService
 from app.cost.landed import LandedCostEngine
@@ -66,12 +67,12 @@ def live_adapters(settings: Settings, browser: BrowserPool, cache: diskcache.Cac
                   ) -> tuple[dict[Platform, PlatformAdapter], dict[Platform, GovernedAdapter]]:
     """Public-page connectors: cache (fresh 1 h, fallback 24 h) → governor (politeness, checks) → connector.
 
-    Shopee and Taobao need a logged-in session, so they're only enabled when the backend is attached to the
+    Shopee, Taobao and TikTok Shop need a logged-in session, so they're only enabled when the backend is attached to the
     Chrome started by scripts/start_chrome.py (PRICEE_BROWSER_CDP_URL).
     """
     connectors: list[PlatformAdapter] = [LazadaAdapter(browser), AliExpressAdapter(browser)]
     if settings.browser_cdp_url:
-        connectors += [ShopeeAdapter(browser), TaobaoAdapter(browser)]
+        connectors += [ShopeeAdapter(browser), TaobaoAdapter(browser), TikTokAdapter(browser)]
     governed = {a.platform: GovernedAdapter(a, PlatformGovernor(a.platform, politeness(settings, a.platform)))
                 for a in connectors}
     deadline = max(settings.adapter_timeout_seconds - 3, 5)  # leave time to fall back to saved results

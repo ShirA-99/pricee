@@ -55,7 +55,9 @@
             "com.shopee.my",
             "com.lazada.android",
             "com.taobao.taobao",
-            "com.alibaba.aliexpresshd"
+            "com.alibaba.aliexpresshd",
+            "com.ss.android.ugc.trill",
+            "com.zhiliaoapp.musically"
           ]
         }
       ]

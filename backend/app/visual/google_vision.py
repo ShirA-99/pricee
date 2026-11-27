@@ -23,12 +23,12 @@ import httpx
 log = logging.getLogger(__name__)
 
 ENDPOINT = "https://vision.googleapis.com/v1/images:annotate"
-SHOP_DOMAINS = ("shopee.", "lazada.", "aliexpress.", "taobao.", "tmall.", "amazon.", "ebay.", "temu.", "walmart.",
-                "bestbuy.", "jd.com", "zalora.", "carousell.")
+SHOP_DOMAINS = ("shopee.", "lazada.", "aliexpress.", "tiktok.", "taobao.", "tmall.", "amazon.", "ebay.", "temu.",
+                "walmart.", "bestbuy.", "jd.com", "zalora.", "carousell.")
 # Separators sites put between the product name and their own name.
 _SPLIT = re.compile(r"\s+[|\-–—:]\s+")
-_SITE_WORDS = re.compile(r"(?i)\b(shopee|lazada|aliexpress|taobao|tmall|amazon|ebay|temu|walmart|best buy|malaysia|"
-                         r"official store|online|shop now|buy|price|free shipping|deals?)\b")
+_SITE_WORDS = re.compile(r"(?i)\b(shopee|lazada|aliexpress|tiktok shop|tiktok|taobao|tmall|amazon|ebay|temu|walmart|"
+                         r"best buy|malaysia|official store|online|shop now|buy|price|free shipping|deals?)\b")
 _TAGS = re.compile(r"<[^>]+>")
 
 

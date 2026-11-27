@@ -21,6 +21,7 @@ from app.config import settings
 START_PAGES = [
     "https://shopee.com.my/buyer/login",
     "https://login.taobao.com/",
+    "https://www.tiktok.com/login",
 ]
 
 CANDIDATES = [

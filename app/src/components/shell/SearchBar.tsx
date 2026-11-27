@@ -52,7 +52,7 @@ export function SearchBar({ size = 'md', autoFocus = false }: { size?: 'md' | 'l
     setError(null);
     const text = url.trim();
     if (!photo && text.length < 2) {
-      setError('Type a product name, paste a Shopee or Lazada link, or tap the camera to search by photo.');
+      setError('Type a product name, paste a Shopee, Lazada or TikTok Shop link, or tap the camera to search by photo.');
       return;
     }
     setBusy(true);
@@ -99,7 +99,7 @@ export function SearchBar({ size = 'md', autoFocus = false }: { size?: 'md' | 'l
             onFocus={() => setFocused(true)}
             onBlur={() => setFocused(false)}
             autoFocus={autoFocus}
-            placeholder={iconOnly ? 'Product name or link…' : 'Type a product name or paste a Shopee / Lazada link…'}
+            placeholder={iconOnly ? 'Product name or link…' : 'Type a product name or paste a Shopee / Lazada / TikTok link…'}
             placeholderTextColor={c.textMuted}
             autoCapitalize="none"
             autoCorrect={false}

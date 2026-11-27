@@ -1,0 +1,1503 @@
+{
+ "loaderData": {
+  "(region)/pdp/(product_name_slug$)/(product_id)/page": {
+   "page_config": {
+    "components_map": [
+     {
+      "component_type": "product_info",
+      "component_name": "product_info",
+      "fe_config": {
+       "data_source": {
+        "need_fetch_at_first_screen": true
+       }
+      },
+      "component_data": {
+       "error_code": 0,
+       "error_message": "success",
+       "categories": [
+        {
+         "category_id": "602118",
+         "level": 1,
+         "is_leaf": false,
+         "parent_id": "0",
+         "category_name": "Pet Supplies",
+         "name_key": "magellan_602118"
+        },
+        {
+         "category_id": "812168",
+         "level": 2,
+         "is_leaf": false,
+         "parent_id": "602118",
+         "category_name": "Dog & Cat Food",
+         "name_key": "magellan_812168"
+        },
+        {
+         "category_id": "812552",
+         "level": 3,
+         "is_leaf": true,
+         "parent_id": "812168",
+         "category_name": "Cat Food",
+         "name_key": "magellan_812552"
+        }
+       ],
+       "promotion_tag": {
+        "placement_labels": {
+         "2": [
+          {
+           "id": "40",
+           "type": 40,
+           "text": "",
+           "icon": {
+            "light_icon": {
+             "height": 39,
+             "width": 195,
+             "url_list": [
+              "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/6ef269f61f674e01b5f300b0b4d506b8~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299",
+              "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/6ef269f61f674e01b5f300b0b4d506b8~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299"
+             ]
+            },
+            "dark_icon": {
+             "height": 39,
+             "width": 195,
+             "url_list": [
+              "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/5712212629584926a647193b1987f779~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299",
+              "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/5712212629584926a647193b1987f779~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299"
+             ]
+            }
+           },
+           "background": {
+            "bundle_img": {
+             "light_icon": {
+              "height": 39,
+              "width": 195,
+              "url_list": [
+               "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/6ef269f61f674e01b5f300b0b4d506b8~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299",
+               "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/6ef269f61f674e01b5f300b0b4d506b8~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299"
+              ]
+             },
+             "dark_icon": {
+              "height": 39,
+              "width": 195,
+              "url_list": [
+               "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/5712212629584926a647193b1987f779~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299",
+               "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/5712212629584926a647193b1987f779~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299"
+              ]
+             }
+            }
+           },
+           "da_info": "{\"is_big_sale_label\":\"1\",\"task_id\":\"7709431485736288513\",\"ranking\":\"1\",\"has_icon\":\"true\",\"placement\":\"BEFORE_NAME\",\"label_type\":\"BIG_SALE\",\"activity_name\":\"40\",\"promotion_id\":\"-999\"}",
+           "feature": [
+            {
+             "property_name": "promotion_id",
+             "property_value": "NOV PDS Product tag",
+             "property_type": 1
+            },
+            {
+             "property_name": "task_id",
+             "property_value": "7709431485736288513",
+             "property_type": 1
+            },
+            {
+             "property_name": "task_priority_level_one",
+             "property_value": "104",
+             "property_type": 1
+            },
+            {
+             "property_name": "task_priority_level_two",
+             "property_value": "10",
+             "property_type": 1
+            },
+            {
+             "property_name": "ndid",
+             "property_value": "nd202611271752032351000000000021349942486404612",
+             "property_type": 1
+            }
+           ]
+          }
+         ]
+        },
+        "placement_labels_ui": {
+         "ui_list": [
+          {
+           "placement": 2,
+           "labels": [
+            {
+             "meta": {
+              "label_type": "40",
+              "da_info": "{\"is_big_sale_label\":\"1\",\"task_id\":\"7709431485736288513\",\"ranking\":\"1\",\"has_icon\":\"true\",\"placement\":\"BEFORE_NAME\",\"label_type\":\"BIG_SALE\",\"activity_name\":\"40\",\"promotion_id\":\"-999\"}",
+              "label_style_id": "185"
+             },
+             "lom": {
+              "hidden": false,
+              "type": "Image",
+              "value": "{{theme({\"light\":\"https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/6ef269f61f674e01b5f300b0b4d506b8~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299\",\"dark\":\"https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/5712212629584926a647193b1987f779~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299\"})}}",
+              "styles": "height: 12rpx;max-width: max-content",
+              "click_event": {
+               "type": "",
+               "arguments": {
+                "schema": ""
+               }
+              },
+              "extra": "",
+              "strictMode": "",
+              "visibilityScript": "",
+              "children": []
+             }
+            }
+           ],
+           "divider": {
+            "value": "",
+            "styles": "width:2rpx;height:16rpx;background:rgba(0,0,0,0.12);margin-left:8rpx;margin-right:8rpx;"
+           }
+          }
+         ]
+        }
+       },
+       "product_info": {
+        "status": 1,
+        "biz_code": 0,
+        "biz_type": 0,
+        "sold_count": "150067",
+        "product_id": "1729776931811526101",
+        "seller_id": "7494676768665733589",
+        "title": "ProDiet 8kg 30% Protein Dry Kibbles (8kg/500g x 16 Packs) Adult Dry Cat Food",
+        "sold_count_note": {
+         "title": "About this data",
+         "text": "The figure represents the sum of this seller's sales for this product (i) across all e-commerce platforms in Malaysia as of 2026-11-20, and (ii) on TikTok Shop.\n\nWhile TikTok Shop has used reasonable efforts to verify sales figures across all e-commerce platforms in Malaysia are accurate as of 2026-11-20, TikTok Shop does not make any express or implied warranty or representation concerning the figure displayed."
+        },
+        "images": [
+         {
+          "width": 800,
+          "height": 800,
+          "uri": "tos-alisg-i-aphluv4xwc-sg/5ba603d90d9044debe66e6f329505e74",
+          "url_list": [
+           "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/5ba603d90d9044debe66e6f329505e74~tplv-aphluv4xwc-resize-webp:800:800.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192",
+           "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/5ba603d90d9044debe66e6f329505e74~tplv-aphluv4xwc-resize-webp:800:800.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192"
+          ],
+          "thumb_uri": "tos-alisg-i-aphluv4xwc-sg/5ba603d90d9044debe66e6f329505e74",
+          "thumb_url_list": [
+           "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/5ba603d90d9044debe66e6f329505e74~tplv-aphluv4xwc-resize-webp:200:200.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192",
+           "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/5ba603d90d9044debe66e6f329505e74~tplv-aphluv4xwc-resize-webp:200:200.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192"
+          ]
+         },
+         {
+          "width": 800,
+          "height": 800,
+          "uri": "tos-alisg-i-aphluv4xwc-sg/62d9cf59f3b14acc93b112c3d6ac8c75",
+          "url_list": [
+           "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/62d9cf59f3b14acc93b112c3d6ac8c75~tplv-aphluv4xwc-resize-webp:800:800.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192",
+           "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/62d9cf59f3b14acc93b112c3d6ac8c75~tplv-aphluv4xwc-resize-webp:800:800.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192"
+          ],
+          "thumb_uri": "tos-alisg-i-aphluv4xwc-sg/62d9cf59f3b14acc93b112c3d6ac8c75",
+          "thumb_url_list": [
+           "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/62d9cf59f3b14acc93b112c3d6ac8c75~tplv-aphluv4xwc-resize-webp:200:200.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192",
+           "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/62d9cf59f3b14acc93b112c3d6ac8c75~tplv-aphluv4xwc-resize-webp:200:200.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192"
+          ]
+         },
+         {
+          "width": 800,
+          "height": 800,
+          "uri": "tos-alisg-i-aphluv4xwc-sg/b9b2aa2ba00d4058a0aa9b1af45a93bd",
+          "url_list": [
+           "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/b9b2aa2ba00d4058a0aa9b1af45a93bd~tplv-aphluv4xwc-resize-webp:800:800.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192",
+           "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/b9b2aa2ba00d4058a0aa9b1af45a93bd~tplv-aphluv4xwc-resize-webp:800:800.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192"
+          ],
+          "thumb_uri": "tos-alisg-i-aphluv4xwc-sg/b9b2aa2ba00d4058a0aa9b1af45a93bd",
+          "thumb_url_list": [
+           "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/b9b2aa2ba00d4058a0aa9b1af45a93bd~tplv-aphluv4xwc-resize-webp:200:200.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192",
+           "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/b9b2aa2ba00d4058a0aa9b1af45a93bd~tplv-aphluv4xwc-resize-webp:200:200.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192"
+          ]
+         },
+         {
+          "width": 800,
+          "height": 800,
+          "uri": "tos-alisg-i-aphluv4xwc-sg/0b5c37b47ff84dc2b4586e7519154afc",
+          "url_list": [
+           "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/0b5c37b47ff84dc2b4586e7519154afc~tplv-aphluv4xwc-resize-webp:800:800.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192",
+           "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/0b5c37b47ff84dc2b4586e7519154afc~tplv-aphluv4xwc-resize-webp:800:800.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192"
+          ],
+          "thumb_uri": "tos-alisg-i-aphluv4xwc-sg/0b5c37b47ff84dc2b4586e7519154afc",
+          "thumb_url_list": [
+           "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/0b5c37b47ff84dc2b4586e7519154afc~tplv-aphluv4xwc-resize-webp:200:200.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192",
+           "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/0b5c37b47ff84dc2b4586e7519154afc~tplv-aphluv4xwc-resize-webp:200:200.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192"
+          ]
+         },
+         {
+          "width": 800,
+          "height": 800,
+          "uri": "tos-alisg-i-aphluv4xwc-sg/7dc6920413fe45db8fba34e2eedcac25",
+          "url_list": [
+           "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/7dc6920413fe45db8fba34e2eedcac25~tplv-aphluv4xwc-resize-webp:800:800.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192",
+           "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/7dc6920413fe45db8fba34e2eedcac25~tplv-aphluv4xwc-resize-webp:800:800.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192"
+          ],
+          "thumb_uri": "tos-alisg-i-aphluv4xwc-sg/7dc6920413fe45db8fba34e2eedcac25",
+          "thumb_url_list": [
+           "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/7dc6920413fe45db8fba34e2eedcac25~tplv-aphluv4xwc-resize-webp:200:200.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192",
+           "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/7dc6920413fe45db8fba34e2eedcac25~tplv-aphluv4xwc-resize-webp:200:200.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192"
+          ]
+         },
+         {
+          "width": 800,
+          "height": 800,
+          "uri": "tos-alisg-i-aphluv4xwc-sg/662180c699a04a91ab757350a37e55e4",
+          "url_list": [
+           "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/662180c699a04a91ab757350a37e55e4~tplv-aphluv4xwc-resize-webp:800:800.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192",
+           "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/662180c699a04a91ab757350a37e55e4~tplv-aphluv4xwc-resize-webp:800:800.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192"
+          ],
+          "thumb_uri": "tos-alisg-i-aphluv4xwc-sg/662180c699a04a91ab757350a37e55e4",
+          "thumb_url_list": [
+           "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/662180c699a04a91ab757350a37e55e4~tplv-aphluv4xwc-resize-webp:200:200.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192",
+           "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/662180c699a04a91ab757350a37e55e4~tplv-aphluv4xwc-resize-webp:200:200.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192"
+          ]
+         }
+        ],
+        "specifications": [
+         {
+          "name": "Bentuk Makanan Haiwan Kesayangan",
+          "value": "Makanan Kering"
+         },
+         {
+          "name": "Peringkat Kehidupan Haiwan Kesayangan",
+          "value": "Dewasa"
+         },
+         {
+          "name": "Diet Khusus",
+          "value": "Bukan GMO,Tiada Bahan Pengawet"
+         },
+         {
+          "name": "Jangka Hayat",
+          "value": "24 Bulan"
+         },
+         {
+          "name": "Brand",
+          "value": "ProDiet"
+         }
+        ],
+        "header_video": {
+         "duration": 35.009,
+         "id": "v10c21g50000cr3eikvog65pv5qo7htg",
+         "post_url": "https://p16-oec-sg.ibyteimg.com/tos-alisg-v-f466fc-sg/o4ECGFmeuBzxBWDCIfiYJQAgEz6X7xzTDXlDFW~tplv-aphluv4xwc-resize-jpeg:300:300.jpeg?dr=15584&t=555f072d&ps=933b5bde&shp=6ce186a1&shcp=c940a200&idc=my2&from=1826719393",
+         "media_type": "video",
+         "video_infos": [
+          {
+           "width": 1024,
+           "height": 576,
+           "url_expire": "1795888357",
+           "size": "1907530",
+           "main_url": "https://v77.tiktokcdn.com/59e1187aaa0522ab9a726c0fd9e99c7f/6b0b14e5/video/tos/alisg/tos-alisg-v-f466fc-sg/oUlzxFeCEEaIgCxDuvfl7BTDF0XsmDQWBQK8Bq/?a=1180&bti=PDM8QDI2M2A%3D&&bt=425&ft=.NpOcInz7ThheZ6VXq8Zmo&mime_type=video_mp4&rc=OzU1PGlnNGk5ZmVlOjQ6PEBpamtyOHM5cm5odTMzODRmNEAvYS9eLjVeXzMxXy8tNC8tYSNxNG5zMmRzZjBgLS1kLy1zcw%3D%3D&vvpl=1&l=2026112801520137F536FBFA5C8210823E&btag=e00088000",
+           "backup_url": "https://v58.tiktokcdn.com/video/tos/alisg/tos-alisg-v-f466fc-sg/oUlzxFeCEEaIgCxDuvfl7BTDF0XsmDQWBQK8Bq/?a=1180&bti=PDM8QDI2M2A%3D&&bt=425&ft=.NpOcInz7ThheZ6VXq8Zmo&mime_type=video_mp4&rc=OzU1PGlnNGk5ZmVlOjQ6PEBpamtyOHM5cm5odTMzODRmNEAvYS9eLjVeXzMxXy8tNC8tYSNxNG5zMmRzZjBgLS1kLy1zcw%3D%3D&vvpl=1&l=2026112801520137F536FBFA5C8210823E&VExpiration=1795888357&VSignature=111SAw7rXerbXCih3xr-bA&btag=e00088000",
+           "format": "mp4"
+          },
+          {
+           "width": 1280,
+           "height": 720,
+           "url_expire": "1795888357",
+           "size": "2413922",
+           "main_url": "https://v77.tiktokcdn.com/4b1b8c8eac00a21bc5628897ce4071ad/6b0b14e5/video/tos/alisg/tos-alisg-v-f466fc-sg/oUzXBWfDQIzyFDmCelP7WxxuvB8DJElTFQCTEg/?a=1180&bti=PDM8QDI2M2A%3D&&bt=538&ft=.NpOcInz7ThheZ6VXq8Zmo&mime_type=video_mp4&rc=NTc3aWZmZWRoNWk3OTMzNEBpamtyOHM5cm5odTMzODRmNEAxMmIyLl5eXjUxXjM0YDRhYSNxNG5zMmRzZjBgLS1kLy1zcw%3D%3D&vvpl=1&l=2026112801520137F536FBFA5C8210823E&btag=e00088000",
+           "backup_url": "https://v58.tiktokcdn.com/video/tos/alisg/tos-alisg-v-f466fc-sg/oUzXBWfDQIzyFDmCelP7WxxuvB8DJElTFQCTEg/?a=1180&bti=PDM8QDI2M2A%3D&&bt=538&ft=.NpOcInz7ThheZ6VXq8Zmo&mime_type=video_mp4&rc=NTc3aWZmZWRoNWk3OTMzNEBpamtyOHM5cm5odTMzODRmNEAxMmIyLl5eXjUxXjM0YDRhYSNxNG5zMmRzZjBgLS1kLy1zcw%3D%3D&vvpl=1&l=2026112801520137F536FBFA5C8210823E&VExpiration=1795888357&VSignature=Y4GwrR-0u_Cd8L6-sLlnpw&btag=e00088000",
+           "format": "mp4"
+          }
+         ]
+        },
+        "desc_video": {
+         "duration": 35.009,
+         "id": "v10c21g50000cr3eikvog65pv5qo7htg",
+         "post_url": "https://p16-oec-sg.ibyteimg.com/tos-alisg-v-f466fc-sg/o4ECGFmeuBzxBWDCIfiYJQAgEz6X7xzTDXlDFW~tplv-aphluv4xwc-resize-jpeg:300:300.jpeg?dr=15584&t=555f072d&ps=933b5bde&shp=6ce186a1&shcp=c940a200&idc=my2&from=1826719393",
+         "media_type": "video",
+         "video_infos": [
+          {
+           "width": 1024,
+           "height": 576,
+           "url_expire": "1795888357",
+           "size": "1907530",
+           "main_url": "https://v77.tiktokcdn.com/59e1187aaa0522ab9a726c0fd9e99c7f/6b0b14e5/video/tos/alisg/tos-alisg-v-f466fc-sg/oUlzxFeCEEaIgCxDuvfl7BTDF0XsmDQWBQK8Bq/?a=1180&bti=PDM8QDI2M2A%3D&&bt=425&ft=.NpOcInz7ThheZ6VXq8Zmo&mime_type=video_mp4&rc=OzU1PGlnNGk5ZmVlOjQ6PEBpamtyOHM5cm5odTMzODRmNEAvYS9eLjVeXzMxXy8tNC8tYSNxNG5zMmRzZjBgLS1kLy1zcw%3D%3D&vvpl=1&l=2026112801520137F536FBFA5C8210823E&btag=e00088000",
+           "backup_url": "https://v58.tiktokcdn.com/video/tos/alisg/tos-alisg-v-f466fc-sg/oUlzxFeCEEaIgCxDuvfl7BTDF0XsmDQWBQK8Bq/?a=1180&bti=PDM8QDI2M2A%3D&&bt=425&ft=.NpOcInz7ThheZ6VXq8Zmo&mime_type=video_mp4&rc=OzU1PGlnNGk5ZmVlOjQ6PEBpamtyOHM5cm5odTMzODRmNEAvYS9eLjVeXzMxXy8tNC8tYSNxNG5zMmRzZjBgLS1kLy1zcw%3D%3D&vvpl=1&l=2026112801520137F536FBFA5C8210823E&VExpiration=1795888357&VSignature=111SAw7rXerbXCih3xr-bA&btag=e00088000",
+           "format": "mp4"
+          },
+          {
+           "width": 1280,
+           "height": 720,
+           "url_expire": "1795888357",
+           "size": "2413922",
+           "main_url": "https://v77.tiktokcdn.com/4b1b8c8eac00a21bc5628897ce4071ad/6b0b14e5/video/tos/alisg/tos-alisg-v-f466fc-sg/oUzXBWfDQIzyFDmCelP7WxxuvB8DJElTFQCTEg/?a=1180&bti=PDM8QDI2M2A%3D&&bt=538&ft=.NpOcInz7ThheZ6VXq8Zmo&mime_type=video_mp4&rc=NTc3aWZmZWRoNWk3OTMzNEBpamtyOHM5cm5odTMzODRmNEAxMmIyLl5eXjUxXjM0YDRhYSNxNG5zMmRzZjBgLS1kLy1zcw%3D%3D&vvpl=1&l=2026112801520137F536FBFA5C8210823E&btag=e00088000",
+           "backup_url": "https://v58.tiktokcdn.com/video/tos/alisg/tos-alisg-v-f466fc-sg/oUzXBWfDQIzyFDmCelP7WxxuvB8DJElTFQCTEg/?a=1180&bti=PDM8QDI2M2A%3D&&bt=538&ft=.NpOcInz7ThheZ6VXq8Zmo&mime_type=video_mp4&rc=NTc3aWZmZWRoNWk3OTMzNEBpamtyOHM5cm5odTMzODRmNEAxMmIyLl5eXjUxXjM0YDRhYSNxNG5zMmRzZjBgLS1kLy1zcw%3D%3D&vvpl=1&l=2026112801520137F536FBFA5C8210823E&VExpiration=1795888357&VSignature=Y4GwrR-0u_Cd8L6-sLlnpw&btag=e00088000",
+           "format": "mp4"
+          }
+         ]
+        },
+        "desc_blocks": [
+         {
+          "type": "text",
+          "text": "ProDiet Dry Food offers your adult cat valuable protein with selection of fish. It contains nutrients to support on hairball control, reduces odour, and helps maintain your feline’s dental hygiene.",
+          "rich_text": {
+           "text_alignment": 1,
+           "template": "{{UHJvR_0}}",
+           "arguments": {
+            "{{UHJvR_0}}": {
+             "text_attribute": {
+              "text": "ProDiet Dry Food offers your adult cat valuable protein with selection of fish. It contains nutrients to support on hairball control, reduces odour, and helps maintain your feline’s dental hygiene.",
+              "font": {
+               "font_weight": 1,
+               "font_class": 5
+              }
+             }
+            }
+           },
+           "text_attribute": {
+            "font": {
+             "font_weight": 1,
+             "font_class": 4
+            },
+            "font_color": {
+             "color": "#FF202020"
+            }
+           }
+          }
+         },
+         {
+          "type": "text",
+          "text": "ProDiet Dry Food",
+          "rich_text": {
+           "text_alignment": 1,
+           "template": "{{UHJvR_0}}",
+           "arguments": {
+            "{{UHJvR_0}}": {
+             "text_attribute": {
+              "text": "ProDiet Dry Food",
+              "font": {
+               "font_weight": 1,
+               "font_class": 5
+              }
+             }
+            }
+           },
+           "text_attribute": {
+            "font": {
+             "font_weight": 1,
+             "font_class": 4
+            },
+            "font_color": {
+             "color": "#FF202020"
+            }
+           }
+          }
+         },
+         {
+          "type": "text",
+          "text": "Flavour : Ocean Fish/Mackerel/Chicken & Tuna/ Classic Tuna",
+          "rich_text": {
+           "text_alignment": 1,
+           "template": "{{Rmxhd_0}}",
+           "arguments": {
+            "{{Rmxhd_0}}": {
+             "text_attribute": {
+              "text": "Flavour : Ocean Fish/Mackerel/Chicken & Tuna/ Classic Tuna",
+              "font": {
+               "font_weight": 1,
+               "font_class": 5
+              }
+             }
+            }
+           },
+           "text_attribute": {
+            "font": {
+             "font_weight": 1,
+             "font_class": 4
+            },
+            "font_color": {
+             "color": "#FF202020"
+            }
+           }
+          }
+         },
+         {
+          "type": "text",
+          "text": "Pack Size : 8KG ( 500G x 16 Inner Packs)",
+          "rich_text": {
+           "text_alignment": 1,
+           "template": "{{UGFja_0}}",
+           "arguments": {
+            "{{UGFja_0}}": {
+             "text_attribute": {
+              "text": "Pack Size : 8KG ( 500G x 16 Inner Packs)",
+              "font": {
+               "font_weight": 1,
+               "font_class": 5
+              }
+             }
+            }
+           },
+           "text_attribute": {
+            "font": {
+             "font_weight": 1,
+             "font_class": 4
+            },
+            "font_color": {
+             "color": "#FF202020"
+            }
+           }
+          }
+         },
+         {
+          "type": "text",
+          "text": "Age : Suitable for 1+ Year",
+          "rich_text": {
+           "text_alignment": 1,
+           "template": "{{QWdlI_0}}",
+           "arguments": {
+            "{{QWdlI_0}}": {
+             "text_attribute": {
+              "text": "Age : Suitable for 1+ Year",
+              "font": {
+               "font_weight": 1,
+               "font_class": 5
+              }
+             }
+            }
+           },
+           "text_attribute": {
+            "font": {
+             "font_weight": 1,
+             "font_class": 4
+            },
+            "font_color": {
+             "color": "#FF202020"
+            }
+           }
+          }
+         },
+         {
+          "type": "text",
+          "text": "Benefits :",
+          "rich_text": {
+           "text_alignment": 1,
+           "template": "{{QmVuZ_0}}",
+           "arguments": {
+            "{{QmVuZ_0}}": {
+             "text_attribute": {
+              "text": "Benefits :",
+              "font": {
+               "font_weight": 1,
+               "font_class": 5
+              }
+             }
+            }
+           },
+           "text_attribute": {
+            "font": {
+             "font_weight": 1,
+             "font_class": 4
+            },
+            "font_color": {
+             "color": "#FF202020"
+            }
+           }
+          }
+         },
+         {
+          "type": "text",
+          "text": "● Good for dental care",
+          "rich_text": {
+           "text_alignment": 1,
+           "template": "{{4pePI_0}}",
+           "arguments": {
+            "{{4pePI_0}}": {
+             "text_attribute": {
+              "text": "● Good for dental care",
+              "font": {
+               "font_weight": 1,
+               "font_class": 5
+              }
+             }
+            }
+           },
+           "text_attribute": {
+            "font": {
+             "font_weight": 1,
+             "font_class": 4
+            },
+            "font_color": {
+             "color": "#FF202020"
+            }
+           }
+          }
+         },
+         {
+          "type": "text",
+          "text": "●Hairball elimination",
+          "rich_text": {
+           "text_alignment": 1,
+           "template": "{{4pePS_0}}",
+           "arguments": {
+            "{{4pePS_0}}": {
+             "text_attribute": {
+              "text": "●Hairball elimination",
+              "font": {
+               "font_weight": 1,
+               "font_class": 5
+              }
+             }
+            }
+           },
+           "text_attribute": {
+            "font": {
+             "font_weight": 1,
+             "font_class": 4
+            },
+            "font_color": {
+             "color": "#FF202020"
+            }
+           }
+          }
+         },
+         {
+          "type": "text",
+          "text": "●Digestion health",
+          "rich_text": {
+           "text_alignment": 1,
+           "template": "{{4pePR_0}}",
+           "arguments": {
+            "{{4pePR_0}}": {
+             "text_attribute": {
+              "text": "●Digestion health",
+              "font": {
+               "font_weight": 1,
+               "font_class": 5
+              }
+             }
+            }
+           },
+           "text_attribute": {
+            "font": {
+             "font_weight": 1,
+             "font_class": 4
+            },
+            "font_color": {
+             "color": "#FF202020"
+            }
+           }
+          }
+         },
+         {
+          "type": "text",
+          "text": "●Complete Balance for daily diet",
+          "rich_text": {
+           "text_alignment": 1,
+           "template": "{{4pePQ_0}}",
+           "arguments": {
+            "{{4pePQ_0}}": {
+             "text_attribute": {
+              "text": "●Complete Balance for daily diet",
+              "font": {
+               "font_weight": 1,
+               "font_class": 5
+              }
+             }
+            }
+           },
+           "text_attribute": {
+            "font": {
+             "font_weight": 1,
+             "font_class": 4
+            },
+            "font_color": {
+             "color": "#FF202020"
+            }
+           }
+          }
+         },
+         {
+          "type": "text",
+          "text": "Feeding Guidelines:",
+          "rich_text": {
+           "text_alignment": 1,
+           "template": "{{RmVlZ_0}}",
+           "arguments": {
+            "{{RmVlZ_0}}": {
+             "text_attribute": {
+              "text": "Feeding Guidelines:",
+              "font": {
+               "font_weight": 1,
+               "font_class": 5
+              }
+             }
+            }
+           },
+           "text_attribute": {
+            "font": {
+             "font_weight": 1,
+             "font_class": 4
+            },
+            "font_color": {
+             "color": "#FF202020"
+            }
+           }
+          }
+         },
+         {
+          "type": "text",
+          "text": "● Store in a cool and dry place",
+          "rich_text": {
+           "text_alignment": 1,
+           "template": "{{4pePI_0}}",
+           "arguments": {
+            "{{4pePI_0}}": {
+             "text_attribute": {
+              "text": "● Store in a cool and dry place",
+              "font": {
+               "font_weight": 1,
+               "font_class": 5
+              }
+             }
+            }
+           },
+           "text_attribute": {
+            "font": {
+             "font_weight": 1,
+             "font_class": 4
+            },
+            "font_color": {
+             "color": "#FF202020"
+            }
+           }
+          }
+         },
+         {
+          "type": "text",
+          "text": "●Keep remaining food re-sealed or closed in a container after use.",
+          "rich_text": {
+           "text_alignment": 1,
+           "template": "{{4pePS_0}}",
+           "arguments": {
+            "{{4pePS_0}}": {
+             "text_attribute": {
+              "text": "●Keep remaining food re-sealed or closed in a container after use.",
+              "font": {
+               "font_weight": 1,
+               "font_class": 5
+              }
+             }
+            }
+           },
+           "text_attribute": {
+            "font": {
+             "font_weight": 1,
+             "font_class": 4
+            },
+            "font_color": {
+             "color": "#FF202020"
+            }
+           }
+          }
+         },
+         {
+          "type": "text",
+          "text": "●You can choose to serve your cat once or twice in a day according to the recommended daily feeding amount.",
+          "rich_text": {
+           "text_alignment": 1,
+           "template": "{{4pePW_0}}",
+           "arguments": {
+            "{{4pePW_0}}": {
+             "text_attribute": {
+              "text": "●You can choose to serve your cat once or twice in a day according to the recommended daily feeding amount.",
+              "font": {
+               "font_weight": 1,
+               "font_class": 5
+              }
+             }
+            }
+           },
+           "text_attribute": {
+            "font": {
+             "font_weight": 1,
+             "font_class": 4
+            },
+            "font_color": {
+             "color": "#FF202020"
+            }
+           }
+          }
+         },
+         {
+          "type": "text",
+          "text": "● Make sure your cat’s feeding and water dishes are always clean.",
+          "rich_text": {
+           "text_alignment": 1,
+           "template": "{{4pePI_0}}",
+           "arguments": {
+            "{{4pePI_0}}": {
+             "text_attribute": {
+              "text": "● Make sure your cat’s feeding and water dishes are always clean.",
+              "font": {
+               "font_weight": 1,
+               "font_class": 5
+              }
+             }
+            }
+           },
+           "text_attribute": {
+            "font": {
+             "font_weight": 1,
+             "font_class": 4
+            },
+            "font_color": {
+             "color": "#FF202020"
+            }
+           }
+          }
+         },
+         {
+          "type": "text",
+          "text": "Ingredient List for Chicken & Tuna:",
+          "rich_text": {
+           "text_alignment": 1,
+           "template": "{{SW5nc_0}}",
+           "arguments": {
+            "{{SW5nc_0}}": {
+             "text_attribute": {
+              "text": "Ingredient List for Chicken & Tuna:",
+              "font": {
+               "font_weight": 1,
+               "font_class": 5
+              }
+             }
+            }
+           },
+           "text_attribute": {
+            "font": {
+             "font_weight": 1,
+             "font_class": 4
+            },
+            "font_color": {
+             "color": "#FF202020"
+            }
+           }
+          }
+         },
+         {
+          "type": "text",
+          "text": "Corn, Corn Gluten Meal, Soybean Meal, Fish Meal Tuna, Poultry Meal, Wheat Bran, Chicken Fat, Vitamins, Minerals, Fish Oil, Meat and Bone Meal (Bovine), Taurine, Fructo Oligo-saccharide, Yucca.",
+          "rich_text": {
+           "text_alignment": 1,
+           "template": "{{Q29yb_0}}",
+           "arguments": {
+            "{{Q29yb_0}}": {
+             "text_attribute": {
+              "text": "Corn, Corn Gluten Meal, Soybean Meal, Fish Meal Tuna, Poultry Meal, Wheat Bran, Chicken Fat, Vitamins, Minerals, Fish Oil, Meat and Bone Meal (Bovine), Taurine, Fructo Oligo-saccharide, Yucca.",
+              "font": {
+               "font_weight": 1,
+               "font_class": 5
+              }
+             }
+            }
+           },
+           "text_attribute": {
+            "font": {
+             "font_weight": 1,
+             "font_class": 4
+            },
+            "font_color": {
+             "color": "#FF202020"
+            }
+           }
+          }
+         },
+         {
+          "type": "text",
+          "text": "Ingredient List for Mackerel :",
+          "rich_text": {
+           "text_alignment": 1,
+           "template": "{{SW5nc_0}}",
+           "arguments": {
+            "{{SW5nc_0}}": {
+             "text_attribute": {
+              "text": "Ingredient List for Mackerel :",
+              "font": {
+               "font_weight": 1,
+               "font_class": 5
+              }
+             }
+            }
+           },
+           "text_attribute": {
+            "font": {
+             "font_weight": 1,
+             "font_class": 4
+            },
+            "font_color": {
+             "color": "#FF202020"
+            }
+           }
+          }
+         },
+         {
+          "type": "text",
+          "text": "Mackerel, Corn, Soybean Meal, Rice, Poultry Meal, Corn Gluten Meal, Poultry Fat, Tuna Oil, Vegetable Oil, Taurine, Yucca, Essential Vitamins & Minerals, Vitamin E, Vitamin C, Choline Chloride, Oligo Saccharid Enzyme and Food Grade Colour.",
+          "rich_text": {
+           "text_alignment": 1,
+           "template": "{{TWFja_0}}",
+           "arguments": {
+            "{{TWFja_0}}": {
+             "text_attribute": {
+              "text": "Mackerel, Corn, Soybean Meal, Rice, Poultry Meal, Corn Gluten Meal, Poultry Fat, Tuna Oil, Vegetable Oil, Taurine, Yucca, Essential Vitamins & Minerals, Vitamin E, Vitamin C, Choline Chloride, Oligo Saccharid Enzyme and Food Grade Colour.",
+              "font": {
+               "font_weight": 1,
+               "font_class": 5
+              }
+             }
+            }
+           },
+           "text_attribute": {
+            "font": {
+             "font_weight": 1,
+             "font_class": 4
+            },
+            "font_color": {
+             "color": "#FF202020"
+            }
+           }
+          }
+         },
+         {
+          "type": "text",
+          "text": "Ingredient List for Ocean Fish:",
+          "rich_text": {
+           "text_alignment": 1,
+           "template": "{{SW5nc_0}}",
+           "arguments": {
+            "{{SW5nc_0}}": {
+             "text_attribute": {
+              "text": "Ingredient List for Ocean Fish:",
+              "font": {
+               "font_weight": 1,
+               "font_class": 5
+              }
+             }
+            }
+           },
+           "text_attribute": {
+            "font": {
+             "font_weight": 1,
+             "font_class": 4
+            },
+            "font_color": {
+             "color": "#FF202020"
+            }
+           }
+          }
+         },
+         {
+          "type": "text",
+          "text": "Fish Meal (Ocean Fish), Corn, Soybean Meal, Rice, Poultry Meal, Corn Gluten Meal, Poultry Fat, Tuna Oil, Vegetable Oil, Taurine, Yucca, Essential Vitamins & Minerals, Vitamin E, Vitamin C, Choline Chloride, Oligo Saccharid Enzyme and Food Grade Colour.",
+          "rich_text": {
+           "text_alignment": 1,
+           "template": "{{Rmlza_0}}",
+           "arguments": {
+            "{{Rmlza_0}}": {
+             "text_attribute": {
+              "text": "Fish Meal (Ocean Fish), Corn, Soybean Meal, Rice, Poultry Meal, Corn Gluten Meal, Poultry Fat, Tuna Oil, Vegetable Oil, Taurine, Yucca, Essential Vitamins & Minerals, Vitamin E, Vitamin C, Choline Chloride, Oligo Saccharid Enzyme and Food Grade Colour.",
+              "font": {
+               "font_weight": 1,
+               "font_class": 5
+              }
+             }
+            }
+           },
+           "text_attribute": {
+            "font": {
+             "font_weight": 1,
+             "font_class": 4
+            },
+            "font_color": {
+             "color": "#FF202020"
+            }
+           }
+          }
+         },
+         {
+          "type": "text",
+          "text": "#cat #catfood #prodiet #drycatfood #prodietcatfood #mackerel #1.5kg #petfood #prodiet #petsupplies #1pack #freshtuna #oceanfish #gourmetseafood #seafood",
+          "rich_text": {
+           "text_alignment": 1,
+           "template": "{{I2Nhd_0}}",
+           "arguments": {
+            "{{I2Nhd_0}}": {
+             "text_attribute": {
+              "text": "#cat #catfood #prodiet #drycatfood #prodietcatfood #mackerel #1.5kg #petfood #prodiet #petsupplies #1pack #freshtuna #oceanfish #gourmetseafood #seafood",
+              "font": {
+               "font_weight": 1,
+               "font_class": 5
+              }
+             }
+            }
+           },
+           "text_attribute": {
+            "font": {
+             "font_weight": 1,
+             "font_class": 4
+            },
+            "font_color": {
+             "color": "#FF202020"
+            }
+           }
+          }
+         }
+        ],
+        "price": {
+         "symbol_position": 1,
+         "is_interval_price": false,
+         "real_price": "RM57.93",
+         "original_price": "RM100.30",
+         "discount": "-42%",
+         "currency": "MYR",
+         "currency_symbol": "RM",
+         "min_sku_price": "57.93",
+         "min_sku_original_price": "100.30"
+        },
+        "sale_props": [
+         {
+          "has_image": true,
+          "has_extended_images": false,
+          "prop_id": "100092",
+          "prop_name": "Perisa",
+          "sale_prop_values": [
+           {
+            "prop_value_id": "6973926952986183425",
+            "prop_value": "Ocean Fish",
+            "image": {
+             "width": 800,
+             "height": 800,
+             "uri": "tos-alisg-i-aphluv4xwc-sg/38952feadddc4553bc0eabbf7d7c49f6",
+             "url_list": [
+              "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/38952feadddc4553bc0eabbf7d7c49f6~tplv-aphluv4xwc-resize-webp:800:800.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192",
+              "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/38952feadddc4553bc0eabbf7d7c49f6~tplv-aphluv4xwc-resize-webp:800:800.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192"
+             ],
+             "thumb_uri": "tos-alisg-i-aphluv4xwc-sg/38952feadddc4553bc0eabbf7d7c49f6",
+             "thumb_url_list": [
+              "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/38952feadddc4553bc0eabbf7d7c49f6~tplv-aphluv4xwc-resize-webp:200:200.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192",
+              "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/38952feadddc4553bc0eabbf7d7c49f6~tplv-aphluv4xwc-resize-webp:200:200.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192"
+             ]
+            }
+           },
+           {
+            "prop_value_id": "6973926952986199809",
+            "prop_value": "Mackerel",
+            "image": {
+             "width": 800,
+             "height": 800,
+             "uri": "tos-alisg-i-aphluv4xwc-sg/a218ad56e52b44bfbc715f55665740c2",
+             "url_list": [
+              "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/a218ad56e52b44bfbc715f55665740c2~tplv-aphluv4xwc-resize-webp:800:800.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192",
+              "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/a218ad56e52b44bfbc715f55665740c2~tplv-aphluv4xwc-resize-webp:800:800.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192"
+             ],
+             "thumb_uri": "tos-alisg-i-aphluv4xwc-sg/a218ad56e52b44bfbc715f55665740c2",
+             "thumb_url_list": [
+              "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/a218ad56e52b44bfbc715f55665740c2~tplv-aphluv4xwc-resize-webp:200:200.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192",
+              "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/a218ad56e52b44bfbc715f55665740c2~tplv-aphluv4xwc-resize-webp:200:200.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192"
+             ]
+            }
+           },
+           {
+            "prop_value_id": "6974288638515447554",
+            "prop_value": "Chicken & Tuna",
+            "image": {
+             "width": 800,
+             "height": 800,
+             "uri": "tos-alisg-i-aphluv4xwc-sg/fcf558394df0491ba0802dfd2e52c156",
+             "url_list": [
+              "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/fcf558394df0491ba0802dfd2e52c156~tplv-aphluv4xwc-resize-webp:800:800.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192",
+              "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/fcf558394df0491ba0802dfd2e52c156~tplv-aphluv4xwc-resize-webp:800:800.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192"
+             ],
+             "thumb_uri": "tos-alisg-i-aphluv4xwc-sg/fcf558394df0491ba0802dfd2e52c156",
+             "thumb_url_list": [
+              "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/fcf558394df0491ba0802dfd2e52c156~tplv-aphluv4xwc-resize-webp:200:200.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192",
+              "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/fcf558394df0491ba0802dfd2e52c156~tplv-aphluv4xwc-resize-webp:200:200.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192"
+             ]
+            }
+           },
+           {
+            "prop_value_id": "7127170434210039554",
+            "prop_value": "Classic Tuna",
+            "image": {
+             "width": 800,
+             "height": 800,
+             "uri": "tos-alisg-i-aphluv4xwc-sg/adfdba7e3762480c97af6533205fcbc0",
+             "url_list": [
+              "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/adfdba7e3762480c97af6533205fcbc0~tplv-aphluv4xwc-resize-webp:800:800.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192",
+              "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/adfdba7e3762480c97af6533205fcbc0~tplv-aphluv4xwc-resize-webp:800:800.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192"
+             ],
+             "thumb_uri": "tos-alisg-i-aphluv4xwc-sg/adfdba7e3762480c97af6533205fcbc0",
+             "thumb_url_list": [
+              "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/adfdba7e3762480c97af6533205fcbc0~tplv-aphluv4xwc-resize-webp:200:200.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192",
+              "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/adfdba7e3762480c97af6533205fcbc0~tplv-aphluv4xwc-resize-webp:200:200.webp?dr=15582&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192"
+             ]
+            }
+           }
+          ]
+         }
+        ],
+        "skus": [
+         {
+          "status": 1,
+          "stock": 1153,
+          "purchase_limit": 20,
+          "sku_id": "1729776932073407957",
+          "sale_prop_value_ids": "6973926952986183425",
+          "sku_sale_props": [
+           {
+            "prop_id": "100092",
+            "prop_name": "Perisa",
+            "prop_value_id": "6973926952986183425",
+            "prop_value": "Ocean Fish"
+           }
+          ],
+          "price": {
+           "symbol_position": 1,
+           "price_type": 0,
+           "show_currency_space": false,
+           "sale_price_format": "57.93",
+           "origin_price_format": "100.30",
+           "discount_format": "42%",
+           "currency_symbol": "RM",
+           "sale_price_decimal": "57.93",
+           "origin_price_decimal": "100.3",
+           "discount_decimal": "0.42",
+           "currency_name": "MYR"
+          },
+          "pdp_button_area_id": "default",
+          "warehouse_id": "7114570528173704965"
+         },
+         {
+          "status": 0,
+          "stock": 739,
+          "purchase_limit": 20,
+          "sku_id": "1729776932073473493",
+          "sale_prop_value_ids": "6973926952986199809",
+          "sku_sale_props": [
+           {
+            "prop_id": "100092",
+            "prop_name": "Perisa",
+            "prop_value_id": "6973926952986199809",
+            "prop_value": "Mackerel"
+           }
+          ],
+          "price": {
+           "symbol_position": 1,
+           "price_type": 0,
+           "show_currency_space": false,
+           "sale_price_format": "57.93",
+           "origin_price_format": "100.30",
+           "discount_format": "42%",
+           "currency_symbol": "RM",
+           "sale_price_decimal": "57.93",
+           "origin_price_decimal": "100.3",
+           "discount_decimal": "0.42",
+           "currency_name": "MYR"
+          },
+          "pdp_button_area_id": "default",
+          "warehouse_id": "7114570528173704965"
+         },
+         {
+          "status": 0,
+          "stock": 2617,
+          "purchase_limit": 20,
+          "sku_id": "1729776932073539029",
+          "sale_prop_value_ids": "6974288638515447554",
+          "sku_sale_props": [
+           {
+            "prop_id": "100092",
+            "prop_name": "Perisa",
+            "prop_value_id": "6974288638515447554",
+            "prop_value": "Chicken & Tuna"
+           }
+          ],
+          "price": {
+           "symbol_position": 1,
+           "price_type": 0,
+           "show_currency_space": false,
+           "sale_price_format": "57.93",
+           "origin_price_format": "100.30",
+           "discount_format": "42%",
+           "currency_symbol": "RM",
+           "sale_price_decimal": "57.93",
+           "origin_price_decimal": "100.3",
+           "discount_decimal": "0.42",
+           "currency_name": "MYR"
+          },
+          "pdp_button_area_id": "default",
+          "warehouse_id": "7114570528173704965"
+         },
+         {
+          "status": 0,
+          "stock": 975,
+          "purchase_limit": 20,
+          "sku_id": "1729776932073604565",
+          "sale_prop_value_ids": "7127170434210039554",
+          "sku_sale_props": [
+           {
+            "prop_id": "100092",
+            "prop_name": "Perisa",
+            "prop_value_id": "7127170434210039554",
+            "prop_value": "Classic Tuna"
+           }
+          ],
+          "price": {
+           "symbol_position": 1,
+           "price_type": 0,
+           "show_currency_space": false,
+           "sale_price_format": "57.93",
+           "origin_price_format": "100.30",
+           "discount_format": "42%",
+           "currency_symbol": "RM",
+           "sale_price_decimal": "57.93",
+           "origin_price_decimal": "100.3",
+           "discount_decimal": "0.42",
+           "currency_name": "MYR"
+          },
+          "pdp_button_area_id": "default",
+          "warehouse_id": "7114570528173704965"
+         }
+        ],
+        "default_sku_id": "1729776932073407957",
+        "logistic": {
+         "delivery_option": 1,
+         "is_default": true,
+         "free_shipping": false,
+         "reachable": true,
+         "delivery_min_days": 1,
+         "delivery_max_days": 3,
+         "delivery_name": "Self-collection",
+         "lead_time": "Nov 29 - Dec 1",
+         "shipping_fee": {
+          "price_str": "From RM4.40",
+          "price_val": "4.4",
+          "currency": "MYR"
+         },
+         "original_shipping_val": "10.4",
+         "logistics_service_id": "7573539349606696705",
+         "event_tracking": {
+          "est_delivery_day_max": "3",
+          "is_display_fastest": "0",
+          "ship_from": "local",
+          "shipping_currency": "MYR",
+          "shipping_type": "standard",
+          "est_delivery_bday_min": "0",
+          "est_delivery_day_expected": "0",
+          "is_1_day_shipping": "0",
+          "is_instant_tag": "0",
+          "ship_in_cd": "null",
+          "is_next_day_delivery": "0",
+          "is_plus_effective": "0",
+          "logistics_test_info_v2": "{\"edt_metrics\":\"{\\\"base_info\\\":{\\\"time_zone\\\":\\\"Asia/Kuala_Lumpur\\\",\\\"fulfill_solution\\\":1},\\\"exp_out\\\":{\\\"algo_edt\\\":\\\"1-3\\\",\\\"exp_edt\\\":\\\"1_3\\\",\\\"before_xdd_flatten\\\":\\\"1_3\\\",\\\"algo_xdd_prob\\\":[{\\\"leadtime_tag\\\":1,\\\"compliance_rate\\\":1}]}}\"}",
+          "delivery_type": "4pl",
+          "est_delivery_day_min": "1",
+          "global_shipping": "0",
+          "holiday_flag": "0",
+          "is_late_guarantee": "0",
+          "shipping_price": "4.4",
+          "shipping_price_after_coupon": "4.4",
+          "shipping_price_origin": "10.4",
+          "est_logistic_delivery_day_max": "0",
+          "est_logistic_delivery_day_min": "0",
+          "is_ontime_compensation_show": "0",
+          "select_service_id": "7573539349606696705",
+          "ship_in_bd": "null"
+         }
+        },
+        "seller": {
+         "rating_value": 4.7,
+         "product_count": "100",
+         "seller_id": "7494676768665733589",
+         "name": "ProDiet Malaysia",
+         "avatar": {
+          "width": 300,
+          "height": 300,
+          "uri": "tos-alisg-i-aphluv4xwc-sg/c38f6ea9ff7641d8af44c141d73f70f1",
+          "url_list": [
+           "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/c38f6ea9ff7641d8af44c141d73f70f1~tplv-aphluv4xwc-resize-png:300:300.png?dr=15580&t=555f072d&ps=933b5bde&shp=905da467&shcp=6ce186a1&idc=my2&from=2422056039",
+           "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/c38f6ea9ff7641d8af44c141d73f70f1~tplv-aphluv4xwc-resize-png:300:300.png?dr=15580&t=555f072d&ps=933b5bde&shp=905da467&shcp=6ce186a1&idc=my2&from=2422056039"
+          ]
+         },
+         "shop_link": "aweme://ec/store?custom_params=%7B%22custom_id_type%22%3A0%2C%22decorate_insert_items%22%3A%5B1729776931811526101%5D%7D&sellerId=7494676768665733589&store_page_version=3&url_maker=shop_schema_sdk",
+         "rating": "4.7"
+        },
+        "review": {
+         "product_rating": 4.9,
+         "review_count": "7658",
+         "product_rating_str": "4.9",
+         "review_count_str": "7,658"
+        },
+        "legit_warnings": [],
+        "button_area_id": "default",
+        "page_sections": [
+         "header_image",
+         "waist_banner",
+         "lock_up",
+         "user_right",
+         "sku_selection_top_divider",
+         "sku_selection",
+         "first_screen_bottom_divider",
+         "deals",
+         "deals_bottom_divider",
+         "logistic",
+         "return_policy_top_line",
+         "return_policy",
+         "return_policy_bottom_divider",
+         "sea_creator_video",
+         "sea_creator_video_bottom_divider",
+         "review_group",
+         "shop_group",
+         "about_this_product",
+         "about_this_product_bottom_divider",
+         "recommendation_ymal"
+        ],
+        "promotion_logos": [
+         {
+          "width": 195,
+          "height": 39,
+          "url_list": [
+           "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/6ef269f61f674e01b5f300b0b4d506b8~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299",
+           "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/6ef269f61f674e01b5f300b0b4d506b8~tplv-aphluv4xwc-origin-image.image?dr=15570&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=9b759fb9&idc=my2&from=3454340299"
+          ]
+         },
+         {
+          "width": 96,
+          "height": 48,
+          "uri": "tos-alisg-i-aphluv4xwc-sg/dc0d4018a2434e9e974c51070177cd13",
+          "url_list": [
+           "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/dc0d4018a2434e9e974c51070177cd13~tplv-aphluv4xwc-resize-png:96:48.png?dr=15580&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192",
+           "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/dc0d4018a2434e9e974c51070177cd13~tplv-aphluv4xwc-resize-png:96:48.png?dr=15580&t=555f072d&ps=933b5bde&shp=c940a200&shcp=9b759fb9&idc=my2&from=3376456192"
+          ]
+         }
+        ],
+        "waist_banner": {
+         "background": {
+          "width": 1920,
+          "height": 200,
+          "uri": "tos-alisg-i-aphluv4xwc-sg/121d57bf0a9745a08672edc70b6ff442",
+          "url_list": [
+           "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/121d57bf0a9745a08672edc70b6ff442~tplv-aphluv4xwc-resize-png:1920:200.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=6ce186a1&idc=my2&from=3454340299",
+           "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/121d57bf0a9745a08672edc70b6ff442~tplv-aphluv4xwc-resize-png:1920:200.png?dr=15580&t=555f072d&ps=933b5bde&shp=cde50ccb&shcp=6ce186a1&idc=my2&from=3454340299"
+          ]
+         }
+        }
+       },
+       "aigc_info": {},
+       "review_info": {
+        "has_more": true,
+        "total_reviews": "7658",
+        "product_reviews": [
+         {
+          "review_id": "7711226121056487188",
+          "product_id": "1729776931811526101",
+          "sku_id": "1729776932073539029",
+          "review_rating": 5,
+          "review_time": "1795409742063",
+          "is_verified_purchase": true,
+          "is_incentivized_review": true,
+          "product_name": "ProDiet 8kg 30% Protein Dry Kibbles (8kg/500g x 16 Packs) Adult Dry Cat Food",
+          "reviewer_name": "M**n",
+          "review_text": "Freshness: Good\nIngredient quality: Quality and fresh\nFlavor: Nice\nPantas penghantaran.harga murah.berbaloi beli.kucing suka flavour ini.terimakasih",
+          "display_image_url": "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/66c1992af1654790bbf280f8f3ca376b~tplv-aphluv4xwc-crop-webp:300:300.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=607f11de&idc=my2&from=2378011839",
+          "review_images": [
+           "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/66c1992af1654790bbf280f8f3ca376b~tplv-aphluv4xwc-crop-webp:300:300.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=607f11de&idc=my2&from=2378011839",
+           "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/00ede7df91cb41faaeea482b498382d3~tplv-aphluv4xwc-crop-webp:300:300.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=607f11de&idc=my2&from=2378011839",
+           "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/c0a4640a09b84a44a498ff401b596607~tplv-aphluv4xwc-crop-webp:300:300.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=607f11de&idc=my2&from=2378011839",
+           "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/7cca049b21be41238ca2570c6239a17c~tplv-aphluv4xwc-crop-webp:300:300.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=607f11de&idc=my2&from=2378011839"
+          ],
+          "sku_specification": "Chicken & Tuna",
+          "review_country": "MY"
+         },
+         {
+          "review_id": "7710533001688991494",
+          "product_id": "1729776931811526101",
+          "sku_id": "1729776932073539029",
+          "review_rating": 5,
+          "review_time": "1795248362302",
+          "is_verified_purchase": true,
+          "is_incentivized_review": true,
+          "product_name": "ProDiet 8kg 30% Protein Dry Kibbles (8kg/500g x 16 Packs) Adult Dry Cat Food",
+          "reviewer_name": "H**h",
+          "reviewer_avatar_url": "https://p16-common-sign.tiktokcdn.com/musically-maliva-obj/1594805258216454~tplv-tiktokx-cropcenter:100:100.jpg?dr=14579&refresh_token=572103f9&x-expires=1795971600&x-signature=dI1J7M4y28hcM%2FFaVt17IosyHhA%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=5f8d3399&idc=my3",
+          "review_text": "good....penghantaran yang cepat.... terima kasih seller .. sentiasa repeat order",
+          "display_image_url": "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/5381788ef998457db76d611df5742d0f~tplv-aphluv4xwc-crop-webp:300:300.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=607f11de&idc=my2&from=2378011839",
+          "review_images": [
+           "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/5381788ef998457db76d611df5742d0f~tplv-aphluv4xwc-crop-webp:300:300.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=607f11de&idc=my2&from=2378011839",
+           "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/e441a2048db34c84a71a586ffe29eee7~tplv-aphluv4xwc-crop-webp:300:300.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=607f11de&idc=my2&from=2378011839",
+           "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/76d1359367f34fd7b8813d407a6d4a8f~tplv-aphluv4xwc-crop-webp:300:300.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=607f11de&idc=my2&from=2378011839",
+           "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/697261d2cc6f402aaeb445c04f22f77b~tplv-aphluv4xwc-crop-webp:300:300.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=607f11de&idc=my2&from=2378011839",
+           "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/803af40a4b1745eb85f71a76a3e0042a~tplv-aphluv4xwc-crop-webp:300:300.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=607f11de&idc=my2&from=2378011839"
+          ],
+          "sku_specification": "Chicken & Tuna",
+          "review_country": "MY"
+         },
+         {
+          "review_id": "7702765170610784021",
+          "product_id": "1729776931811526101",
+          "sku_id": "1729776932073473493",
+          "review_rating": 5,
+          "review_time": "1793439773921",
+          "is_verified_purchase": true,
+          "is_incentivized_review": true,
+          "product_name": "ProDiet 8kg 30% Protein Dry Kibbles (8kg/500g x 16 Packs) Adult Dry Cat Food",
+          "reviewer_name": "M**z",
+          "reviewer_avatar_url": "https://p16-common-sign.tiktokcdn.com/tos-alisg-avt-0068/9a8f513e591f01deea9910e0c7e96c68~tplv-tiktokx-cropcenter:100:100.jpg?dr=14579&refresh_token=3d15b63d&x-expires=1795971600&x-signature=ycajANpeT1D5eT%2BAAP6mNZGeadE%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=5f8d3399&idc=my3",
+          "review_text": "Penghantaran sgt pantas 🌸🩷\nDapat gift Cute sangat 🩷🌸\nSemoga dapat bg stray cat makan selalu 🌸🩷",
+          "display_image_url": "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/29214c3abdd041b7a20ff7dd2f474602~tplv-aphluv4xwc-crop-webp:300:300.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=607f11de&idc=my2&from=2378011839",
+          "review_images": [
+           "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/29214c3abdd041b7a20ff7dd2f474602~tplv-aphluv4xwc-crop-webp:300:300.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=607f11de&idc=my2&from=2378011839",
+           "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/91edb4f0e2aa4f4ba32ea40228f4aa0d~tplv-aphluv4xwc-crop-webp:300:300.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=607f11de&idc=my2&from=2378011839",
+           "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/83757b349c914356b050e1a3baf29f0b~tplv-aphluv4xwc-crop-webp:300:300.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=607f11de&idc=my2&from=2378011839",
+           "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/5c66b58cd1184d77aefe013b26778578~tplv-aphluv4xwc-crop-webp:300:300.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=607f11de&idc=my2&from=2378011839"
+          ],
+          "sku_specification": "Mackerel",
+          "review_country": "MY"
+         },
+         {
+          "review_id": "7683150020125689621",
+          "product_id": "1729776931811526101",
+          "sku_id": "1729776932073473493",
+          "review_rating": 5,
+          "review_time": "1788872765314",
+          "is_verified_purchase": true,
+          "is_incentivized_review": true,
+          "product_name": "ProDiet 8kg 30% Protein Dry Kibbles (8kg/500g x 16 Packs) Adult Dry Cat Food",
+          "reviewer_name": "M**",
+          "reviewer_avatar_url": "https://p16-common-sign.tiktokcdn.com/musically-maliva-obj/1594805258216454~tplv-tiktokx-cropcenter:100:100.jpg?dr=14579&refresh_token=572103f9&x-expires=1795971600&x-signature=dI1J7M4y28hcM%2FFaVt17IosyHhA%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=5f8d3399&idc=my3",
+          "review_text": "Freshness: Good\nIngredient quality: Nice\nFlavor: Nice smell\nCheap sale..value buy..fast delivery.\nCat like it..tq boss",
+          "display_image_url": "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/cf7cdb01911e40c9b9ccdb5c31161d4c~tplv-aphluv4xwc-crop-webp:300:300.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=607f11de&idc=my2&from=2378011839",
+          "review_images": [
+           "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/cf7cdb01911e40c9b9ccdb5c31161d4c~tplv-aphluv4xwc-crop-webp:300:300.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=607f11de&idc=my2&from=2378011839",
+           "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/e3c4bd10f80642a9b0fc2d9f5f30ebb4~tplv-aphluv4xwc-crop-webp:300:300.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=607f11de&idc=my2&from=2378011839",
+           "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/655117eb941e45928fc5e6e37ddfcfc0~tplv-aphluv4xwc-crop-webp:300:300.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=607f11de&idc=my2&from=2378011839",
+           "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/93250742787c44519f4c840ecd7a5b4d~tplv-aphluv4xwc-crop-webp:300:300.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=607f11de&idc=my2&from=2378011839"
+          ],
+          "sku_specification": "Mackerel",
+          "review_country": "MY"
+         },
+         {
+          "review_id": "7681671177877866247",
+          "product_id": "1729776931811526101",
+          "sku_id": "1729776932073604565",
+          "review_rating": 5,
+          "review_time": "1788528445839",
+          "is_verified_purchase": true,
+          "is_incentivized_review": true,
+          "product_name": "ProDiet 8kg 30% Protein Dry Kibbles (8kg/500g x 16 Packs) Adult Dry Cat Food",
+          "reviewer_name": "S**n",
+          "review_text": "Makanan kucing sudah selamat sampai tanpa kerosakan & Penghantaran juga cukup cepat. Semua kucing saya amat mengemari nya. Terima kasih pada semua.",
+          "display_image_url": "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/183676c6e6ef4fcf92a5d19791123b48~tplv-aphluv4xwc-crop-webp:300:300.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=607f11de&idc=my2&from=2378011839",
+          "review_images": [
+           "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/183676c6e6ef4fcf92a5d19791123b48~tplv-aphluv4xwc-crop-webp:300:300.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=607f11de&idc=my2&from=2378011839",
+           "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/47e3fec4d07b4ba18cf83cd51eb5ae55~tplv-aphluv4xwc-crop-webp:300:300.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=607f11de&idc=my2&from=2378011839",
+           "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/ff46d5bf63a543eba1c2d1e215f4f72c~tplv-aphluv4xwc-crop-webp:300:300.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=607f11de&idc=my2&from=2378011839",
+           "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/3e07692388e949c7a12a40b3aec37019~tplv-aphluv4xwc-crop-webp:300:300.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=607f11de&idc=my2&from=2378011839",
+           "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/d299cfcb397a4c7db588e40b4b003241~tplv-aphluv4xwc-crop-webp:300:300.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=607f11de&idc=my2&from=2378011839"
+          ],
+          "sku_specification": "Classic Tuna",
+          "review_country": "MY"
+         }
+        ],
+        "review_ratings": {
+         "review_count": "7658",
+         "overall_score": 4.9,
+         "rating_result": {
+          "1": "30",
+          "2": "13",
+          "3": "66",
+          "4": "400",
+          "5": "7149"
+         }
+        }
+       },
+       "benefit_info": [],
+       "shop_info": {
+        "seller_id": "7494676768665733589",
+        "sold_count": 269494,
+        "on_sell_product_count": 100,
+        "review_count": 52424,
+        "global_seller_id": "7494676768665733589",
+        "rate_display_style": 2,
+        "global_sold_count": "269494",
+        "followers_count": "23999",
+        "video_count": "672",
+        "enable_follow": true,
+        "shop_name": "ProDiet Malaysia",
+        "shop_logo": {
+         "height": 300,
+         "width": 300,
+         "uri": "tos-alisg-i-aphluv4xwc-sg/c38f6ea9ff7641d8af44c141d73f70f1",
+         "url_list": [
+          "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/c38f6ea9ff7641d8af44c141d73f70f1~tplv-aphluv4xwc-resize-webp:300:300.webp?dr=15582&t=555f072d&ps=933b5bde&shp=905da467&shcp=607f11de&idc=my2&from=2422056039",
+          "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/c38f6ea9ff7641d8af44c141d73f70f1~tplv-aphluv4xwc-resize-webp:300:300.webp?dr=15582&t=555f072d&ps=933b5bde&shp=905da467&shcp=607f11de&idc=my2&from=2422056039"
+         ]
+        },
+        "shop_rating": "4.7",
+        "shop_link": "https://shop.tiktok.com/my/store/prodiet-malaysia/7494676768665733589",
+        "background": {
+         "is_default": true,
+         "image": {
+          "height": 300,
+          "width": 300,
+          "uri": "tos-alisg-i-aphluv4xwc-sg/c38f6ea9ff7641d8af44c141d73f70f1",
+          "url_list": [
+           "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/c38f6ea9ff7641d8af44c141d73f70f1~tplv-aphluv4xwc-resize-webp:300:300.webp?dr=15582&t=555f072d&ps=933b5bde&shp=905da467&shcp=607f11de&idc=my2&from=2422056039",
+           "https://p19-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/c38f6ea9ff7641d8af44c141d73f70f1~tplv-aphluv4xwc-resize-webp:300:300.webp?dr=15582&t=555f072d&ps=933b5bde&shp=905da467&shcp=607f11de&idc=my2&from=2422056039"
+          ]
+         },
+         "shop_background_type": 3
+        },
+        "format_sold_count": "269.5K",
+        "region": "MY",
+        "display_on_sell_product_count": "100",
+        "format_global_sold_count": "269.5K",
+        "format_followers_count": "23.9K+",
+        "format_video_count": "672",
+        "store_sub_score": [
+         {
+          "score": 0.8878,
+          "type": 1,
+          "score_percentage": "89",
+          "high_light_tag": 0,
+          "platform_rate_type": 0
+         },
+         {
+          "score": 0.927000575705239,
+          "type": 2,
+          "score_percentage": "93",
+          "high_light_tag": 1,
+          "platform_rate_type": 1
+         }
+        ],
+        "worst_rating": "0",
+        "best_rating": "5",
+        "creator_name": "ProDiet",
+        "desc": "Shop ProDiet Malaysia on TikTok Shop! 269.5K sold, 23.9K+ followers. 93+% Ships in 48h, 89+% replies in 24h. Join the trend!",
+        "shop_exp_scores": [
+         {
+          "shop_sub_score_type": 3,
+          "format_score": "-",
+          "score_description": "Positive feedback",
+          "platform_rate_type": 0
+         },
+         {
+          "shop_sub_score_type": 2,
+          "format_score": "93%",
+          "score_description": "Ships within 48h",
+          "platform_rate_type": 1
+         },
+         {
+          "shop_sub_score_type": 1,
+          "format_score": "89%",
+          "score_description": "24h response rate",
+          "platform_rate_type": 0
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}

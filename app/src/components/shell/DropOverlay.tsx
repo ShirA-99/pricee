@@ -41,7 +41,7 @@ export function DropOverlay() {
               <Ionicons name="images-outline" size={40} color="#FFFFFF" />
             </View>
             <Text style={styles.title}>Drop to find it cheaper</Text>
-            <Text style={styles.text}>A product photo, a Shopee or Lazada link, or an image from another site</Text>
+            <Text style={styles.text}>A product photo, a Shopee, Lazada or TikTok Shop link, or an image from another site</Text>
           </Animated.View>
         </View>
       )}

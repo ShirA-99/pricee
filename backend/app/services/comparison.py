@@ -43,12 +43,14 @@ PLATFORM_NAMES = {
     Platform.LAZADA: "Lazada",
     Platform.TAOBAO: "Taobao",
     Platform.ALIEXPRESS: "AliExpress",
+    Platform.TIKTOK: "TikTok Shop",
 }
 
 # Why a platform without an adapter is missing, shown to the shopper.
 UNAVAILABLE_REASONS = {
     Platform.SHOPEE: "Needs Pricee's Chrome",
     Platform.TAOBAO: "Needs Pricee's Chrome",
+    Platform.TIKTOK: "Needs Pricee's Chrome",
 }
 
 EXACT_MATCH =MatchScore(title=1.0, image=1.0, specification=1.0, brand_model=1.0, confidence=1.0,
@@ -107,7 +109,7 @@ class ComparisonService:
         return self._visual is not None
 
     def reads_links(self, platform: Platform) -> bool:
-        return platform in (Platform.SHOPEE, Platform.LAZADA) and platform in self._adapters
+        return platform in (Platform.SHOPEE, Platform.LAZADA, Platform.TIKTOK) and platform in self._adapters
 
     def platform_health(self) -> dict[str, dict]:
         health = {}

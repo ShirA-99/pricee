@@ -29,7 +29,7 @@ class ShippingRules:
         weight = self.weight_kg(category)
         extra_kg = max(0, math.ceil(weight) - 1)
 
-        if platform in (Platform.SHOPEE, Platform.LAZADA):
+        if platform in (Platform.SHOPEE, Platform.LAZADA, Platform.TIKTOK):
             rule = self._rules["domestic"][platform.value]
             return _money(rule["first_kg"]) + extra_kg * _money(rule["additional_kg"])
 

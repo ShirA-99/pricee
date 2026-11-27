@@ -62,7 +62,8 @@ class Settings(BaseSettings):
     stale_cache_seconds: int = 86400
 
     # Politeness (app/adapters/governor.py): one request at a time per marketplace, this many seconds apart.
-    politeness_gap_seconds: dict[str, float] = {"shopee": 6.0, "taobao": 4.0, "lazada": 3.0, "aliexpress": 2.0}
+    politeness_gap_seconds: dict[str, float] = {"shopee": 6.0, "taobao": 4.0, "lazada": 3.0, "aliexpress": 2.0,
+                                                 "tiktok": 5.0}
     # Each gap is lengthened by a random 0-this fraction, so requests don't arrive on a machine-like beat.
     politeness_gap_jitter: float = 0.5
     hourly_request_budget: int = 90  # live requests per marketplace per hour
@@ -91,6 +92,10 @@ class Settings(BaseSettings):
         "shp.ee",
         "lazada.com.my",
         "s.lazada.com.my",
+        "shop.tiktok.com",
+        "www.tiktok.com",
+        "vt.tiktok.com",
+        "vm.tiktok.com",
     ]
 
     # Uploads
