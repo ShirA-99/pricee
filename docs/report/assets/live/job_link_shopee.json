@@ -1,5 +1,5 @@
 {
-  "id": "e235169fe2ae49a18629b320bae36676",
+  "id": "e2fbe813dd724e2b8278465ee76848b7",
   "input_type": "link",
   "state": "completed",
   "source": {
@@ -55,6 +55,13 @@
       "message": null,
       "saved_at": null,
       "needs_check": false
+    },
+    "tiktok": {
+      "state": "done",
+      "result_count": 10,
+      "message": null,
+      "saved_at": null,
+      "needs_check": false
     }
   },
   "results": [
@@ -86,7 +93,7 @@
         "ships_locally": false,
         "delivery_min_days": 7,
         "delivery_max_days": 15,
-        "retrieved_at": "2026-11-27T16:40:02.910456Z"
+        "retrieved_at": "2026-11-27T22:20:02.243097Z"
       },
       "match": {
         "title": 0.4183,
@@ -98,7 +105,8 @@
         "strong": true,
         "reasons": [
           "Same model code: A1638"
-        ]
+        ],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -112,66 +120,20 @@
         "shipping_estimated": true,
         "total_myr": "165.10",
         "fx": null
+      },
+      "review_insight": {
+        "source": "rules",
+        "rating": 5.0,
+        "count": 0,
+        "distribution": {},
+        "summary": "No reviews yet.",
+        "pros": [],
+        "cons": [],
+        "sample_size": 0
       }
     },
     {
       "rank": 2,
-      "is_best_deal": false,
-      "is_source": false,
-      "listing": {
-        "platform": "aliexpress",
-        "product_id": "1005012298310660",
-        "title": "Anker A1638 10000mAh 45W Fast Charging Power Bank Built-in USB-C Cable Lightweight Portable External Battery for Travel",
-        "product_url": "https://www.aliexpress.com/item/1005012298310660.html",
-        "price": "153.29",
-        "currency": "MYR",
-        "original_price": "342.53",
-        "shop_vouchers": [],
-        "shipping_fee": null,
-        "image_url": "https://ae-pic-a1.aliexpress-media.com/kf/Se0e0666a0c1e4e8f8adaf704ae45ea2fc.jpg",
-        "brand_model": null,
-        "specifications": {},
-        "category": "electronics",
-        "seller": null,
-        "has_variants": false,
-        "rating": 4.0,
-        "rating_count": null,
-        "sold_count": 19,
-        "official_store": null,
-        "ships_from": "Overseas",
-        "ships_locally": false,
-        "delivery_min_days": 7,
-        "delivery_max_days": 15,
-        "retrieved_at": "2026-11-27T16:40:02.910380Z"
-      },
-      "match": {
-        "title": 0.4042,
-        "image": 0.5252,
-        "specification": null,
-        "brand_model": 1.0,
-        "confidence": 0.7,
-        "low_confidence": false,
-        "strong": true,
-        "reasons": [
-          "Same model code: A1638"
-        ]
-      },
-      "landed_cost": {
-        "currency_in": "MYR",
-        "item_price_myr": "342.53",
-        "discount_myr": "189.24",
-        "voucher_myr": "0.00",
-        "after_discount_myr": "153.29",
-        "sst_rate": "0.08",
-        "sst_myr": "12.26",
-        "shipping_myr": "8.00",
-        "shipping_estimated": true,
-        "total_myr": "173.55",
-        "fx": null
-      }
-    },
-    {
-      "rank": 3,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -198,7 +160,7 @@
         "ships_locally": false,
         "delivery_min_days": 7,
         "delivery_max_days": 15,
-        "retrieved_at": "2026-11-27T16:40:02.910322Z"
+        "retrieved_at": "2026-11-27T22:20:02.243007Z"
       },
       "match": {
         "title": 0.325,
@@ -210,7 +172,8 @@
         "strong": true,
         "reasons": [
           "Same model code: A1638"
-        ]
+        ],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -224,6 +187,87 @@
         "shipping_estimated": true,
         "total_myr": "183.07",
         "fx": null
+      },
+      "review_insight": {
+        "source": "rules",
+        "rating": null,
+        "count": 0,
+        "distribution": {},
+        "summary": "No reviews yet.",
+        "pros": [],
+        "cons": [],
+        "sample_size": 0
+      }
+    },
+    {
+      "rank": 3,
+      "is_best_deal": false,
+      "is_source": false,
+      "listing": {
+        "platform": "tiktok",
+        "product_id": "1736306053892375838",
+        "title": "Anker A1638 Nano Power Bank (10000mAh 45W with Built-In Retractable USB-C Cable) | BLACK / WHITE",
+        "product_url": "https://shop.tiktok.com/my/pdp/1736306053892375838",
+        "price": "169.00",
+        "currency": "MYR",
+        "original_price": "330.00",
+        "shop_vouchers": [],
+        "shipping_fee": null,
+        "image_url": "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/12d2e0a01e0f4c30926217dd8faa26a1~tplv-aphluv4xwc-crop-webp:1024:1024.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839",
+        "brand_model": null,
+        "specifications": {},
+        "category": "electronics",
+        "seller": "ALL IT Hypermarket Official",
+        "has_variants": false,
+        "rating": 4.2,
+        "rating_count": 6,
+        "sold_count": 36,
+        "official_store": null,
+        "ships_from": "Malaysia",
+        "ships_locally": true,
+        "delivery_min_days": 2,
+        "delivery_max_days": 5,
+        "retrieved_at": "2026-11-27T22:20:03.644665Z"
+      },
+      "match": {
+        "title": 0.9858,
+        "image": 0.49,
+        "specification": null,
+        "brand_model": 1.0,
+        "confidence": 0.7397,
+        "low_confidence": false,
+        "strong": true,
+        "reasons": [
+          "Same model code: A1638"
+        ],
+        "price_warning": null
+      },
+      "landed_cost": {
+        "currency_in": "MYR",
+        "item_price_myr": "330.00",
+        "discount_myr": "161.00",
+        "voucher_myr": "0.00",
+        "after_discount_myr": "169.00",
+        "sst_rate": "0.08",
+        "sst_myr": "13.52",
+        "shipping_myr": "4.90",
+        "shipping_estimated": true,
+        "total_myr": "187.42",
+        "fx": null
+      },
+      "review_insight": {
+        "source": "rules",
+        "rating": 4.2,
+        "count": 6,
+        "distribution": {},
+        "summary": "4.2 stars from 6 reviews; 100% of recent reviews are positive. Shoppers praise: quality, fast delivery, battery and charging.",
+        "pros": [
+          "quality",
+          "fast delivery",
+          "battery and charging"
+        ],
+        "cons": [],
+        "sample_size": 5
       }
     },
     {
@@ -240,7 +284,7 @@
         "original_price": null,
         "shop_vouchers": [],
         "shipping_fee": null,
-        "image_url": "https://g-search3.alicdn.com/img/bao/uploaded/i4/i3/2064962173/O1CN01zHOnXQ1RvHmfTK13j_!!2064962173.jpg",
+        "image_url": "https://g-search1.alicdn.com/img/bao/uploaded/i4/i3/2064962173/O1CN01zHOnXQ1RvHmfTK13j_!!2064962173.jpg",
         "brand_model": null,
         "specifications": {},
         "category": "electronics",
@@ -254,7 +298,7 @@
         "ships_locally": false,
         "delivery_min_days": 10,
         "delivery_max_days": 20,
-        "retrieved_at": "2026-11-27T16:40:03.326208Z"
+        "retrieved_at": "2026-11-27T22:20:02.719036Z"
       },
       "match": {
         "title": 0.9222,
@@ -264,7 +308,8 @@
         "confidence": 0.7753,
         "low_confidence": false,
         "strong": true,
-        "reasons": []
+        "reasons": [],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "CNY",
@@ -284,7 +329,8 @@
           "retrieved_at": "2026-11-27T00:02:31Z",
           "is_stale": false
         }
-      }
+      },
+      "review_insight": null
     },
     {
       "rank": 5,
@@ -331,7 +377,7 @@
         "ships_locally": null,
         "delivery_min_days": null,
         "delivery_max_days": null,
-        "retrieved_at": "2026-11-27T16:39:59.209210Z"
+        "retrieved_at": "2026-11-27T22:20:00.406111Z"
       },
       "match": {
         "title": 1.0,
@@ -341,7 +387,8 @@
         "confidence": 1.0,
         "low_confidence": false,
         "strong": true,
-        "reasons": []
+        "reasons": [],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -355,7 +402,8 @@
         "shipping_estimated": false,
         "total_myr": "209.31",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
       "rank": 6,
@@ -391,7 +439,7 @@
         "ships_locally": true,
         "delivery_min_days": 2,
         "delivery_max_days": 5,
-        "retrieved_at": "2026-11-27T16:40:09.642327Z"
+        "retrieved_at": "2026-11-27T22:20:10.348070Z"
       },
       "match": {
         "title": 0.9858,
@@ -403,7 +451,8 @@
         "strong": true,
         "reasons": [
           "Same model code: A1638"
-        ]
+        ],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -417,70 +466,11 @@
         "shipping_estimated": true,
         "total_myr": "212.91",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
       "rank": 7,
-      "is_best_deal": false,
-      "is_source": false,
-      "listing": {
-        "platform": "shopee",
-        "product_id": "48607077485",
-        "title": "[CCC Certified] Anker Nano Power Bank (10000mAh 45W with Built-In Retractable USB-C Cable)",
-        "product_url": "https://shopee.com.my/product/1092544038/48607077485",
-        "price": "219.00",
-        "currency": "MYR",
-        "original_price": "286.00",
-        "shop_vouchers": [
-          {
-            "amount": "22.00",
-            "min_spend": "150.00",
-            "label": "D16JZ8"
-          }
-        ],
-        "shipping_fee": null,
-        "image_url": "https://down-my.img.susercontent.com/file/my-11134207-820lb-mvqtkxyw1hqbb5",
-        "brand_model": "Anker",
-        "specifications": {},
-        "category": "electronics",
-        "seller": "Anker Authorised Store",
-        "has_variants": false,
-        "rating": 4.96,
-        "rating_count": 184,
-        "sold_count": 613,
-        "official_store": "Shopee Mall",
-        "ships_from": "Selangor",
-        "ships_locally": true,
-        "delivery_min_days": 2,
-        "delivery_max_days": 5,
-        "retrieved_at": "2026-11-27T16:40:09.642475Z"
-      },
-      "match": {
-        "title": 1.0,
-        "image": 0.481,
-        "specification": null,
-        "brand_model": 1.0,
-        "confidence": 0.7405,
-        "low_confidence": false,
-        "strong": true,
-        "reasons": []
-      },
-      "landed_cost": {
-        "currency_in": "MYR",
-        "item_price_myr": "286.00",
-        "discount_myr": "67.00",
-        "voucher_myr": "22.00",
-        "after_discount_myr": "197.00",
-        "sst_rate": "0.08",
-        "sst_myr": "15.76",
-        "shipping_myr": "4.90",
-        "shipping_estimated": true,
-        "total_myr": "217.66",
-        "fx": null
-      }
-    },
-    {
-      "rank": 8,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -507,7 +497,7 @@
         "ships_locally": true,
         "delivery_min_days": 2,
         "delivery_max_days": 5,
-        "retrieved_at": "2026-11-27T16:40:01.499751Z"
+        "retrieved_at": "2026-11-27T22:20:01.304803Z"
       },
       "match": {
         "title": 1.0,
@@ -519,7 +509,8 @@
         "strong": true,
         "reasons": [
           "Same model code: A1638"
-        ]
+        ],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -533,10 +524,11 @@
         "shipping_estimated": true,
         "total_myr": "219.82",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 9,
+      "rank": 8,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -563,7 +555,7 @@
         "ships_locally": true,
         "delivery_min_days": 2,
         "delivery_max_days": 5,
-        "retrieved_at": "2026-11-27T16:40:01.499713Z"
+        "retrieved_at": "2026-11-27T22:20:01.304739Z"
       },
       "match": {
         "title": 0.647,
@@ -575,7 +567,8 @@
         "strong": true,
         "reasons": [
           "Same model code: A1638"
-        ]
+        ],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -589,10 +582,191 @@
         "shipping_estimated": true,
         "total_myr": "219.82",
         "fx": null
-      }
+      },
+      "review_insight": null
+    },
+    {
+      "rank": 9,
+      "is_best_deal": false,
+      "is_source": false,
+      "listing": {
+        "platform": "tiktok",
+        "product_id": "1732634542396835678",
+        "title": "\u3010CCC Certified\u3011Anker Nano Power Bank, 10,000mAh Portable Charger with 2.3 ft InstaCord Retractable Cable, 45W Max Compact Battery Pack, Smart Display, for iPhone 16 Series, iPad, Galaxy, Pixel - A1638",
+        "product_url": "https://shop.tiktok.com/my/pdp/bank-kuasa-anker-nano-10000mah-pengecas-pantas-45w-kabel-boleh-tarik-paparan-pintar/1732634542396835678",
+        "price": "207.27",
+        "currency": "MYR",
+        "original_price": "297.00",
+        "shop_vouchers": [],
+        "shipping_fee": null,
+        "image_url": "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/4332f03b21af43cc863a2bba41b185c6~tplv-aphluv4xwc-crop-webp:800:800.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839",
+        "brand_model": null,
+        "specifications": {},
+        "category": "electronics",
+        "seller": "AnkerOfficial",
+        "has_variants": false,
+        "rating": 4.9,
+        "rating_count": 329,
+        "sold_count": 1318,
+        "official_store": null,
+        "ships_from": "Malaysia",
+        "ships_locally": true,
+        "delivery_min_days": 2,
+        "delivery_max_days": 5,
+        "retrieved_at": "2026-11-27T22:20:03.644591Z"
+      },
+      "match": {
+        "title": 0.5158,
+        "image": 0.7853,
+        "specification": null,
+        "brand_model": 1.0,
+        "confidence": 0.7111,
+        "low_confidence": false,
+        "strong": true,
+        "reasons": [
+          "Same model code: A1638"
+        ],
+        "price_warning": null
+      },
+      "landed_cost": {
+        "currency_in": "MYR",
+        "item_price_myr": "297.00",
+        "discount_myr": "89.73",
+        "voucher_myr": "0.00",
+        "after_discount_myr": "207.27",
+        "sst_rate": "0.08",
+        "sst_myr": "16.58",
+        "shipping_myr": "4.90",
+        "shipping_estimated": true,
+        "total_myr": "228.75",
+        "fx": null
+      },
+      "review_insight": null
     },
     {
       "rank": 10,
+      "is_best_deal": false,
+      "is_source": false,
+      "listing": {
+        "platform": "shopee",
+        "product_id": "22959597649",
+        "title": "Anker A1259/A1638 Nano Power Bank, 10K Portable Charger with Built-in USB-C Cable, PD 30W/45W Max Output",
+        "product_url": "https://shopee.com.my/product/148120148/22959597649",
+        "price": "239.00",
+        "currency": "MYR",
+        "original_price": "349.00",
+        "shop_vouchers": [
+          {
+            "amount": "30.00",
+            "min_spend": "200.00",
+            "label": "MT166273"
+          }
+        ],
+        "shipping_fee": null,
+        "image_url": "https://down-my.img.susercontent.com/file/sg-11134201-8261h-mj55lasnc93a6e",
+        "brand_model": "Anker",
+        "specifications": {},
+        "category": "electronics",
+        "seller": "AM Gadget FlagshipStore",
+        "has_variants": false,
+        "rating": 4.98,
+        "rating_count": 352,
+        "sold_count": 1098,
+        "official_store": null,
+        "ships_from": "W.P. Kuala Lumpur",
+        "ships_locally": true,
+        "delivery_min_days": 2,
+        "delivery_max_days": 5,
+        "retrieved_at": "2026-11-27T22:20:10.348043Z"
+      },
+      "match": {
+        "title": 0.647,
+        "image": 0.6027,
+        "specification": null,
+        "brand_model": 1.0,
+        "confidence": 0.7,
+        "low_confidence": false,
+        "strong": true,
+        "reasons": [
+          "Same model code: A1638"
+        ],
+        "price_warning": null
+      },
+      "landed_cost": {
+        "currency_in": "MYR",
+        "item_price_myr": "349.00",
+        "discount_myr": "110.00",
+        "voucher_myr": "30.00",
+        "after_discount_myr": "209.00",
+        "sst_rate": "0.08",
+        "sst_myr": "16.72",
+        "shipping_myr": "4.90",
+        "shipping_estimated": true,
+        "total_myr": "230.62",
+        "fx": null
+      },
+      "review_insight": null
+    },
+    {
+      "rank": 11,
+      "is_best_deal": false,
+      "is_source": false,
+      "listing": {
+        "platform": "aliexpress",
+        "product_id": "1005012603549198",
+        "title": "Anker A1638 45W PD Fast Charger 10000mAh Built-in Retractable USB-C Cable Digital Display For iPhone Samsung Laptop",
+        "product_url": "https://www.aliexpress.com/item/1005012603549198.html",
+        "price": "220.30",
+        "currency": "MYR",
+        "original_price": "440.59",
+        "shop_vouchers": [],
+        "shipping_fee": "0",
+        "image_url": "https://ae-pic-a1.aliexpress-media.com/kf/S9a9baa707ded41869a6ebea9dbb9f96en.jpg",
+        "brand_model": null,
+        "specifications": {},
+        "category": "electronics",
+        "seller": null,
+        "has_variants": false,
+        "rating": 5.0,
+        "rating_count": null,
+        "sold_count": 13,
+        "official_store": null,
+        "ships_from": "Overseas",
+        "ships_locally": false,
+        "delivery_min_days": 7,
+        "delivery_max_days": 15,
+        "retrieved_at": "2026-11-27T22:20:02.243166Z"
+      },
+      "match": {
+        "title": 0.176,
+        "image": 0.625,
+        "specification": null,
+        "brand_model": 1.0,
+        "confidence": 0.7,
+        "low_confidence": false,
+        "strong": true,
+        "reasons": [
+          "Same model code: A1638"
+        ],
+        "price_warning": null
+      },
+      "landed_cost": {
+        "currency_in": "MYR",
+        "item_price_myr": "440.59",
+        "discount_myr": "220.29",
+        "voucher_myr": "0.00",
+        "after_discount_myr": "220.30",
+        "sst_rate": "0.08",
+        "sst_myr": "17.62",
+        "shipping_myr": "0.00",
+        "shipping_estimated": false,
+        "total_myr": "237.92",
+        "fx": null
+      },
+      "review_insight": null
+    },
+    {
+      "rank": 12,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -619,7 +793,7 @@
         "ships_locally": true,
         "delivery_min_days": 2,
         "delivery_max_days": 5,
-        "retrieved_at": "2026-11-27T16:40:01.499782Z"
+        "retrieved_at": "2026-11-27T22:20:01.304832Z"
       },
       "match": {
         "title": 0.6335,
@@ -631,7 +805,8 @@
         "strong": true,
         "reasons": [
           "Same model code: A1638"
-        ]
+        ],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -645,10 +820,69 @@
         "shipping_estimated": true,
         "total_myr": "273.82",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 11,
+      "rank": 13,
+      "is_best_deal": false,
+      "is_source": false,
+      "listing": {
+        "platform": "tiktok",
+        "product_id": "1738244242771772987",
+        "title": "[JUALAN BESAR] Anker A1638 Nano Power Bank (10000mAh 45W dengan Kabel USB-C yang Boleh Ditarik Masuk) |   HITAM / PUTIH",
+        "product_url": "https://shop.tiktok.com/my/pdp/1738244242771772987",
+        "price": "359.44",
+        "currency": "MYR",
+        "original_price": "483.83",
+        "shop_vouchers": [],
+        "shipping_fee": null,
+        "image_url": "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/2db0595c87564b52b5ac2b4a93cf3cd1~tplv-aphluv4xwc-crop-webp:1024:1024.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839",
+        "brand_model": null,
+        "specifications": {},
+        "category": "electronics",
+        "seller": "Ednaang TKSHOP",
+        "has_variants": false,
+        "rating": null,
+        "rating_count": null,
+        "sold_count": null,
+        "official_store": null,
+        "ships_from": "Malaysia",
+        "ships_locally": true,
+        "delivery_min_days": 2,
+        "delivery_max_days": 5,
+        "retrieved_at": "2026-11-27T22:20:03.644819Z"
+      },
+      "match": {
+        "title": 0.9922,
+        "image": 0.49,
+        "specification": null,
+        "brand_model": 1.0,
+        "confidence": 0.7421,
+        "low_confidence": false,
+        "strong": true,
+        "reasons": [
+          "Same model code: A1638"
+        ],
+        "price_warning": null
+      },
+      "landed_cost": {
+        "currency_in": "MYR",
+        "item_price_myr": "483.83",
+        "discount_myr": "124.39",
+        "voucher_myr": "0.00",
+        "after_discount_myr": "359.44",
+        "sst_rate": "0.08",
+        "sst_myr": "28.76",
+        "shipping_myr": "4.90",
+        "shipping_estimated": true,
+        "total_myr": "393.10",
+        "fx": null
+      },
+      "review_insight": null
+    },
+    {
+      "rank": 14,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -661,7 +895,7 @@
         "original_price": null,
         "shop_vouchers": [],
         "shipping_fee": null,
-        "image_url": "https://g-search1.alicdn.com/img/bao/uploaded/i4/i1/2469186353/O1CN01MNChwT1wnjKlhqSVR_!!2469186353.jpg",
+        "image_url": "https://g-search3.alicdn.com/img/bao/uploaded/i4/i1/2469186353/O1CN01MNChwT1wnjKlhqSVR_!!2469186353.jpg",
         "brand_model": null,
         "specifications": {},
         "category": "electronics",
@@ -675,7 +909,7 @@
         "ships_locally": false,
         "delivery_min_days": 10,
         "delivery_max_days": 20,
-        "retrieved_at": "2026-11-27T16:40:03.326093Z"
+        "retrieved_at": "2026-11-27T22:20:02.718976Z"
       },
       "match": {
         "title": 0.7028,
@@ -685,7 +919,8 @@
         "confidence": 0.667,
         "low_confidence": false,
         "strong": false,
-        "reasons": []
+        "reasons": [],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "CNY",
@@ -705,10 +940,11 @@
           "retrieved_at": "2026-11-27T00:02:31Z",
           "is_stale": false
         }
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 12,
+      "rank": 15,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -729,13 +965,13 @@
         "has_variants": false,
         "rating": null,
         "rating_count": null,
-        "sold_count": 14,
+        "sold_count": 15,
         "official_store": null,
         "ships_from": "China",
         "ships_locally": false,
         "delivery_min_days": 10,
         "delivery_max_days": 20,
-        "retrieved_at": "2026-11-27T16:40:03.325933Z"
+        "retrieved_at": "2026-11-27T22:20:02.718948Z"
       },
       "match": {
         "title": 0.65,
@@ -745,7 +981,8 @@
         "confidence": 0.6067,
         "low_confidence": false,
         "strong": false,
-        "reasons": []
+        "reasons": [],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "CNY",
@@ -765,11 +1002,25 @@
           "retrieved_at": "2026-11-27T00:02:31Z",
           "is_stale": false
         }
-      }
+      },
+      "review_insight": null
     }
   ],
   "warnings": [],
   "error": null,
-  "created_at": "2026-11-27T16:39:56.598764Z",
-  "completed_at": "2026-11-27T16:40:10.357470Z"
+  "language": "en",
+  "enrichment": "done",
+  "advice": {
+    "source": "rules",
+    "headline": "Buy from AliExpress: RM165.10 is the lowest true total among strong matches.",
+    "points": [
+      "That is RM44.21 less than your link on Shopee.",
+      "Need it sooner? TikTok Shop delivers in 2\u20135 days for RM22.32 more.",
+      "Best rated strong match: Shopee, 5.0 stars from 79 reviews.",
+      "Shipping for AliExpress is an estimate; check it on the seller's page."
+    ],
+    "pick_rank": 1
+  },
+  "created_at": "2026-11-27T22:19:58.017230Z",
+  "completed_at": "2026-11-27T22:20:10.928941Z"
 }

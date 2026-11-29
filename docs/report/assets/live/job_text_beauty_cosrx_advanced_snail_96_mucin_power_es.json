@@ -1,5 +1,5 @@
 {
-  "id": "ff62348e5a8647efaceab07875cff716",
+  "id": "ad7444899d4940deb540d98f875f8d50",
   "input_type": "text",
   "state": "completed",
   "source": {
@@ -44,12 +44,157 @@
       "message": null,
       "saved_at": null,
       "needs_check": false
+    },
+    "tiktok": {
+      "state": "done",
+      "result_count": 10,
+      "message": null,
+      "saved_at": null,
+      "needs_check": false
     }
   },
   "results": [
     {
       "rank": 1,
       "is_best_deal": true,
+      "is_source": false,
+      "listing": {
+        "platform": "tiktok",
+        "product_id": "1729422839288858917",
+        "title": "Cosrx Advanced Snail 96 Mucin Power Essence 30ml/100ml",
+        "product_url": "https://shop.tiktok.com/my/pdp/essence-kulit-kosmetik-dengan-ekstrak-siput-mucin-100ml/1729422839288858917",
+        "price": "8.35",
+        "currency": "MYR",
+        "original_price": "30.00",
+        "shop_vouchers": [],
+        "shipping_fee": null,
+        "image_url": "https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/e09861fb02634716aa4f1e15c5e173d9~tplv-o3syd03w52-crop-webp:1080:1080.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839",
+        "brand_model": "COSRX",
+        "specifications": {},
+        "category": null,
+        "seller": "Tree Skin Beauty",
+        "has_variants": false,
+        "rating": 4.9,
+        "rating_count": 3022,
+        "sold_count": 15959,
+        "official_store": null,
+        "ships_from": "Malaysia",
+        "ships_locally": true,
+        "delivery_min_days": 2,
+        "delivery_max_days": 5,
+        "retrieved_at": "2026-11-27T22:16:26.658189Z"
+      },
+      "match": {
+        "title": 1.0,
+        "image": null,
+        "specification": null,
+        "brand_model": null,
+        "confidence": 1.0,
+        "low_confidence": false,
+        "strong": true,
+        "reasons": [
+          "Same volume: 100 ml"
+        ],
+        "price_warning": null
+      },
+      "landed_cost": {
+        "currency_in": "MYR",
+        "item_price_myr": "30.00",
+        "discount_myr": "21.65",
+        "voucher_myr": "0.00",
+        "after_discount_myr": "8.35",
+        "sst_rate": "0.08",
+        "sst_myr": "0.67",
+        "shipping_myr": "4.90",
+        "shipping_estimated": true,
+        "total_myr": "13.92",
+        "fx": null
+      },
+      "review_insight": {
+        "source": "local",
+        "rating": 4.9,
+        "count": 3022,
+        "distribution": {},
+        "summary": "Positive reviews mention fast delivery, good packaging, and accurate description.",
+        "pros": [
+          "fast delivery",
+          "packaging",
+          "works as described"
+        ],
+        "cons": [],
+        "sample_size": 5
+      }
+    },
+    {
+      "rank": 2,
+      "is_best_deal": false,
+      "is_source": false,
+      "listing": {
+        "platform": "lazada",
+        "product_id": "15017918656",
+        "title": "\u2705COD\u2705Cosrx Advanced Snail 96 Mucin Power Essence 30ml / 100ml",
+        "product_url": "https://www.lazada.com.my/products/pdp-i15017918656-s128728697913.html",
+        "price": "12.00",
+        "currency": "MYR",
+        "original_price": null,
+        "shop_vouchers": [],
+        "shipping_fee": null,
+        "image_url": "https://my-live-01.slatic.net/p/6abce733556ee412841d39cc286b1e4d.jpg_webp",
+        "brand_model": null,
+        "specifications": {},
+        "category": null,
+        "seller": "abpQkyPd",
+        "has_variants": false,
+        "rating": null,
+        "rating_count": null,
+        "sold_count": null,
+        "official_store": null,
+        "ships_from": "Selangor",
+        "ships_locally": true,
+        "delivery_min_days": 2,
+        "delivery_max_days": 5,
+        "retrieved_at": "2026-11-27T22:16:23.139193Z"
+      },
+      "match": {
+        "title": 1.0,
+        "image": null,
+        "specification": null,
+        "brand_model": null,
+        "confidence": 1.0,
+        "low_confidence": false,
+        "strong": true,
+        "reasons": [
+          "Same volume: 100 ml"
+        ],
+        "price_warning": "Price far below the other matches (RM17.86 vs typical RM47.99): it could be fake, used or a different variant"
+      },
+      "landed_cost": {
+        "currency_in": "MYR",
+        "item_price_myr": "12.00",
+        "discount_myr": "0.00",
+        "voucher_myr": "0.00",
+        "after_discount_myr": "12.00",
+        "sst_rate": "0.08",
+        "sst_myr": "0.96",
+        "shipping_myr": "4.90",
+        "shipping_estimated": true,
+        "total_myr": "17.86",
+        "fx": null
+      },
+      "review_insight": {
+        "source": "rules",
+        "rating": null,
+        "count": 0,
+        "distribution": {},
+        "summary": "No reviews yet.",
+        "pros": [],
+        "cons": [],
+        "sample_size": 0
+      }
+    },
+    {
+      "rank": 3,
+      "is_best_deal": false,
       "is_source": false,
       "listing": {
         "platform": "shopee",
@@ -81,7 +226,7 @@
         "ships_locally": true,
         "delivery_min_days": 2,
         "delivery_max_days": 5,
-        "retrieved_at": "2026-11-27T16:38:25.778014Z"
+        "retrieved_at": "2026-11-27T22:16:27.014131Z"
       },
       "match": {
         "title": 1.0,
@@ -93,7 +238,8 @@
         "strong": true,
         "reasons": [
           "Same volume: 100 ml"
-        ]
+        ],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -107,43 +253,53 @@
         "shipping_estimated": true,
         "total_myr": "37.17",
         "fx": null
+      },
+      "review_insight": {
+        "source": "rules",
+        "rating": null,
+        "count": 0,
+        "distribution": {
+          "5": 0,
+          "4": 0,
+          "3": 0,
+          "2": 0,
+          "1": 0
+        },
+        "summary": "No reviews yet.",
+        "pros": [],
+        "cons": [],
+        "sample_size": 0
       }
     },
     {
-      "rank": 2,
+      "rank": 4,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
-        "platform": "shopee",
-        "product_id": "54072217952",
-        "title": "KONNY COSRX Advanced Snail 96 Mucin Power Essence 100ml",
-        "product_url": "https://shopee.com.my/product/1917227198/54072217952",
-        "price": "46.99",
+        "platform": "tiktok",
+        "product_id": "1729507513172592218",
+        "title": "COSRX Advanced Snail 96 Mucin Power Essence 100ml",
+        "product_url": "https://shop.tiktok.com/my/pdp/cosrx-advanced-snail-96-mucin-power-essence-100ml-melembap-menenangkan-kulit-sensitif/1729507513172592218",
+        "price": "35.50",
         "currency": "MYR",
-        "original_price": "90.31",
-        "shop_vouchers": [
-          {
-            "amount": "8.00",
-            "min_spend": "20.00",
-            "label": "HUAI1C2D5"
-          }
-        ],
+        "original_price": "93.00",
+        "shop_vouchers": [],
         "shipping_fee": null,
-        "image_url": "https://down-my.img.susercontent.com/file/cn-11134207-820l4-mvy9t8hok2yq2d",
-        "brand_model": "Cosrx",
+        "image_url": "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/913973be54c44bff8a2dea31e2c67124~tplv-aphluv4xwc-crop-webp:1080:1080.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839",
+        "brand_model": "COSRX",
         "specifications": {},
         "category": null,
-        "seller": "KONNY OS.",
+        "seller": "COSRX Malaysia - GLAMPICK",
         "has_variants": false,
-        "rating": null,
-        "rating_count": null,
-        "sold_count": 0,
+        "rating": 4.9,
+        "rating_count": 49,
+        "sold_count": 302,
         "official_store": null,
-        "ships_from": "Pulau Pinang",
+        "ships_from": "Malaysia",
         "ships_locally": true,
         "delivery_min_days": 2,
         "delivery_max_days": 5,
-        "retrieved_at": "2026-11-27T16:38:25.778242Z"
+        "retrieved_at": "2026-11-27T22:16:26.658252Z"
       },
       "match": {
         "title": 1.0,
@@ -155,24 +311,90 @@
         "strong": true,
         "reasons": [
           "Same volume: 100 ml"
-        ]
+        ],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
-        "item_price_myr": "90.31",
-        "discount_myr": "43.32",
-        "voucher_myr": "8.00",
-        "after_discount_myr": "38.99",
+        "item_price_myr": "93.00",
+        "discount_myr": "57.50",
+        "voucher_myr": "0.00",
+        "after_discount_myr": "35.50",
         "sst_rate": "0.08",
-        "sst_myr": "3.12",
+        "sst_myr": "2.84",
         "shipping_myr": "4.90",
         "shipping_estimated": true,
-        "total_myr": "47.01",
+        "total_myr": "43.24",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 3,
+      "rank": 5,
+      "is_best_deal": false,
+      "is_source": false,
+      "listing": {
+        "platform": "shopee",
+        "product_id": "48270810374",
+        "title": "[COSRX OFFICIAL]  Advanced Snail 92 All in one Cream 100ml ,Advanced Snail 96 Mucin Power Essence 100ml",
+        "product_url": "https://shopee.com.my/product/1937337850/48270810374",
+        "price": "44.00",
+        "currency": "MYR",
+        "original_price": "173.28",
+        "shop_vouchers": [
+          {
+            "amount": "8.00",
+            "min_spend": "20.00",
+            "label": "ZHIJXM8"
+          }
+        ],
+        "shipping_fee": null,
+        "image_url": "https://down-my.img.susercontent.com/file/cn-11134207-820l4-muwyof3mwqh200",
+        "brand_model": "Cosrx",
+        "specifications": {},
+        "category": "beauty",
+        "seller": "C\u043esrx \u041efficial Stor\u0435",
+        "has_variants": false,
+        "rating": 5.0,
+        "rating_count": 4,
+        "sold_count": 10,
+        "official_store": null,
+        "ships_from": "Pulau Pinang",
+        "ships_locally": true,
+        "delivery_min_days": 2,
+        "delivery_max_days": 5,
+        "retrieved_at": "2026-11-27T22:16:27.014311Z"
+      },
+      "match": {
+        "title": 0.8457,
+        "image": null,
+        "specification": null,
+        "brand_model": null,
+        "confidence": 0.8457,
+        "low_confidence": false,
+        "strong": true,
+        "reasons": [
+          "Same volume: 100 ml"
+        ],
+        "price_warning": null
+      },
+      "landed_cost": {
+        "currency_in": "MYR",
+        "item_price_myr": "173.28",
+        "discount_myr": "129.28",
+        "voucher_myr": "8.00",
+        "after_discount_myr": "36.00",
+        "sst_rate": "0.08",
+        "sst_myr": "2.88",
+        "shipping_myr": "4.90",
+        "shipping_estimated": true,
+        "total_myr": "43.78",
+        "fx": null
+      },
+      "review_insight": null
+    },
+    {
+      "rank": 6,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -199,7 +421,7 @@
         "ships_locally": true,
         "delivery_min_days": 2,
         "delivery_max_days": 5,
-        "retrieved_at": "2026-11-27T16:38:20.557137Z"
+        "retrieved_at": "2026-11-27T22:16:23.139148Z"
       },
       "match": {
         "title": 1.0,
@@ -211,7 +433,8 @@
         "strong": true,
         "reasons": [
           "Same volume: 100 ml"
-        ]
+        ],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -225,66 +448,75 @@
         "shipping_estimated": true,
         "total_myr": "47.99",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 4,
+      "rank": 7,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
-        "platform": "lazada",
-        "product_id": "2050582999",
-        "title": "\u00a0COSRX Advance Snail 96 Mucin Power Essence 20ml / 100ml [ARIUM]",
-        "product_url": "https://www.lazada.com.my/products/pdp-i2050582999-s8180953166.html",
-        "price": "43.00",
-        "currency": "MYR",
-        "original_price": "49.00",
+        "platform": "taobao",
+        "product_id": "1081370959090",
+        "title": "COSRX Advanced Snail 96 Mucin Power Essence 100ml Face Anti-",
+        "product_url": "https://item.taobao.com/item.htm?id=1081370959090",
+        "price": "53.67",
+        "currency": "CNY",
+        "original_price": null,
         "shop_vouchers": [],
         "shipping_fee": null,
-        "image_url": "https://my-live-01.slatic.net/p/f16f8c71801602ccfec92a399cfbecc0.png",
-        "brand_model": "COSRX",
+        "image_url": "https://g-search3.alicdn.com/img/bao/uploaded/i4/i3/2221375118511/O1CN01LM7HTu1v2j3H0Tisd_!!4611686018427385523-0-item_pic.jpg",
+        "brand_model": null,
         "specifications": {},
         "category": null,
-        "seller": "Arium",
+        "seller": "\u8015\u7530\u82d1\u5546\u57ce",
         "has_variants": false,
-        "rating": 4.98,
-        "rating_count": 618,
-        "sold_count": 2900,
+        "rating": null,
+        "rating_count": null,
+        "sold_count": 1,
         "official_store": null,
-        "ships_from": "Wp Kuala Lumpur",
-        "ships_locally": true,
-        "delivery_min_days": 2,
-        "delivery_max_days": 5,
-        "retrieved_at": "2026-11-27T16:38:20.557321Z"
+        "ships_from": "China",
+        "ships_locally": false,
+        "delivery_min_days": 10,
+        "delivery_max_days": 20,
+        "retrieved_at": "2026-11-27T22:16:24.747100Z"
       },
       "match": {
-        "title": 1.0,
+        "title": 0.9763,
         "image": null,
         "specification": null,
         "brand_model": null,
-        "confidence": 1.0,
+        "confidence": 0.9763,
         "low_confidence": false,
         "strong": true,
         "reasons": [
           "Same volume: 100 ml"
-        ]
+        ],
+        "price_warning": null
       },
       "landed_cost": {
-        "currency_in": "MYR",
-        "item_price_myr": "49.00",
-        "discount_myr": "6.00",
+        "currency_in": "CNY",
+        "item_price_myr": "33.02",
+        "discount_myr": "0.00",
         "voucher_myr": "0.00",
-        "after_discount_myr": "43.00",
+        "after_discount_myr": "33.02",
         "sst_rate": "0.08",
-        "sst_myr": "3.44",
-        "shipping_myr": "4.90",
+        "sst_myr": "2.64",
+        "shipping_myr": "15.69",
         "shipping_estimated": true,
-        "total_myr": "51.34",
-        "fx": null
-      }
+        "total_myr": "51.35",
+        "fx": {
+          "from_currency": "CNY",
+          "to_currency": "MYR",
+          "rate": "0.615195",
+          "retrieved_at": "2026-11-27T00:02:31Z",
+          "is_stale": false
+        }
+      },
+      "review_insight": null
     },
     {
-      "rank": 5,
+      "rank": 8,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -317,7 +549,7 @@
         "ships_locally": true,
         "delivery_min_days": 2,
         "delivery_max_days": 5,
-        "retrieved_at": "2026-11-27T16:38:25.778102Z"
+        "retrieved_at": "2026-11-27T22:16:27.014172Z"
       },
       "match": {
         "title": 1.0,
@@ -329,7 +561,8 @@
         "strong": true,
         "reasons": [
           "Same volume: 100 ml"
-        ]
+        ],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -343,10 +576,11 @@
         "shipping_estimated": true,
         "total_myr": "56.80",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 6,
+      "rank": 9,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -373,7 +607,7 @@
         "ships_locally": true,
         "delivery_min_days": 2,
         "delivery_max_days": 5,
-        "retrieved_at": "2026-11-27T16:38:20.556653Z"
+        "retrieved_at": "2026-11-27T22:16:23.138980Z"
       },
       "match": {
         "title": 1.0,
@@ -385,7 +619,8 @@
         "strong": true,
         "reasons": [
           "Same volume: 100 ml"
-        ]
+        ],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -399,10 +634,11 @@
         "shipping_estimated": true,
         "total_myr": "62.14",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 7,
+      "rank": 10,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -415,7 +651,7 @@
         "original_price": null,
         "shop_vouchers": [],
         "shipping_fee": null,
-        "image_url": "https://g-search3.alicdn.com/img/bao/uploaded/i4/i3/2207973390303/O1CN01JaVwaZ1E6p49gEYVx_!!2207973390303.jpg",
+        "image_url": "https://g-search2.alicdn.com/img/bao/uploaded/i4/i3/2207973390303/O1CN01JaVwaZ1E6p49gEYVx_!!2207973390303.jpg",
         "brand_model": null,
         "specifications": {},
         "category": null,
@@ -429,7 +665,7 @@
         "ships_locally": false,
         "delivery_min_days": 10,
         "delivery_max_days": 20,
-        "retrieved_at": "2026-11-27T16:38:25.271435Z"
+        "retrieved_at": "2026-11-27T22:16:24.747055Z"
       },
       "match": {
         "title": 0.9763,
@@ -441,7 +677,8 @@
         "strong": true,
         "reasons": [
           "Same volume: 100 ml"
-        ]
+        ],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "CNY",
@@ -461,72 +698,11 @@
           "retrieved_at": "2026-11-27T00:02:31Z",
           "is_stale": false
         }
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 8,
-      "is_best_deal": false,
-      "is_source": false,
-      "listing": {
-        "platform": "taobao",
-        "product_id": "831930772460",
-        "title": "COSRX Advanced Snail 96 Mucin Power Essence 100ml Face Anti-",
-        "product_url": "https://item.taobao.com/item.htm?id=831930772460",
-        "price": "124.60",
-        "currency": "CNY",
-        "original_price": null,
-        "shop_vouchers": [],
-        "shipping_fee": null,
-        "image_url": "https://g-search3.alicdn.com/img/bao/uploaded/i4/i3/411718246/O1CN01aoELCM2AmiwbQD71T_!!411718246.jpg",
-        "brand_model": null,
-        "specifications": {},
-        "category": null,
-        "seller": "\u5355\u53ea\u978baa",
-        "has_variants": false,
-        "rating": null,
-        "rating_count": null,
-        "sold_count": 2,
-        "official_store": null,
-        "ships_from": "China",
-        "ships_locally": false,
-        "delivery_min_days": 10,
-        "delivery_max_days": 20,
-        "retrieved_at": "2026-11-27T16:38:25.271476Z"
-      },
-      "match": {
-        "title": 0.9763,
-        "image": null,
-        "specification": null,
-        "brand_model": null,
-        "confidence": 0.9763,
-        "low_confidence": false,
-        "strong": true,
-        "reasons": [
-          "Same volume: 100 ml"
-        ]
-      },
-      "landed_cost": {
-        "currency_in": "CNY",
-        "item_price_myr": "76.65",
-        "discount_myr": "0.00",
-        "voucher_myr": "0.00",
-        "after_discount_myr": "76.65",
-        "sst_rate": "0.08",
-        "sst_myr": "6.13",
-        "shipping_myr": "15.69",
-        "shipping_estimated": true,
-        "total_myr": "98.47",
-        "fx": {
-          "from_currency": "CNY",
-          "to_currency": "MYR",
-          "rate": "0.615195",
-          "retrieved_at": "2026-11-27T00:02:31Z",
-          "is_stale": false
-        }
-      }
-    },
-    {
-      "rank": 9,
+      "rank": 11,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -553,7 +729,7 @@
         "ships_locally": false,
         "delivery_min_days": 10,
         "delivery_max_days": 20,
-        "retrieved_at": "2026-11-27T16:38:25.271578Z"
+        "retrieved_at": "2026-11-27T22:16:24.747137Z"
       },
       "match": {
         "title": 1.0,
@@ -565,7 +741,8 @@
         "strong": true,
         "reasons": [
           "Same volume: 100 ml"
-        ]
+        ],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "CNY",
@@ -585,10 +762,11 @@
           "retrieved_at": "2026-11-27T00:02:31Z",
           "is_stale": false
         }
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 10,
+      "rank": 12,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -615,7 +793,7 @@
         "ships_locally": false,
         "delivery_min_days": 5,
         "delivery_max_days": 10,
-        "retrieved_at": "2026-11-27T16:38:21.174579Z"
+        "retrieved_at": "2026-11-27T22:16:24.113950Z"
       },
       "match": {
         "title": 0.5253,
@@ -625,7 +803,8 @@
         "confidence": 0.5253,
         "low_confidence": false,
         "strong": false,
-        "reasons": []
+        "reasons": [],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -639,10 +818,11 @@
         "shipping_estimated": false,
         "total_myr": "8.66",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 11,
+      "rank": 13,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -669,7 +849,7 @@
         "ships_locally": false,
         "delivery_min_days": 5,
         "delivery_max_days": 10,
-        "retrieved_at": "2026-11-27T16:38:21.175180Z"
+        "retrieved_at": "2026-11-27T22:16:24.114836Z"
       },
       "match": {
         "title": 0.5627,
@@ -679,7 +859,8 @@
         "confidence": 0.5627,
         "low_confidence": false,
         "strong": false,
-        "reasons": []
+        "reasons": [],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -693,10 +874,11 @@
         "shipping_estimated": false,
         "total_myr": "17.07",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 12,
+      "rank": 14,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -723,7 +905,7 @@
         "ships_locally": false,
         "delivery_min_days": 7,
         "delivery_max_days": 15,
-        "retrieved_at": "2026-11-27T16:38:21.175114Z"
+        "retrieved_at": "2026-11-27T22:16:24.114754Z"
       },
       "match": {
         "title": 0.5735,
@@ -733,7 +915,8 @@
         "confidence": 0.5735,
         "low_confidence": false,
         "strong": false,
-        "reasons": []
+        "reasons": [],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -747,11 +930,82 @@
         "shipping_estimated": false,
         "total_myr": "20.88",
         "fx": null
-      }
+      },
+      "review_insight": null
+    },
+    {
+      "rank": 15,
+      "is_best_deal": false,
+      "is_source": false,
+      "listing": {
+        "platform": "tiktok",
+        "product_id": "1729605783960980328",
+        "title": "COSRX Advanced Snail Mucin Gel Cleanser 150ML",
+        "product_url": "https://shop.tiktok.com/my/pdp/cleanser-gel-lendir-siput-lembut-hidrat-untuk-kulit-sensitif/1729605783960980328",
+        "price": "43.50",
+        "currency": "MYR",
+        "original_price": "93.00",
+        "shop_vouchers": [],
+        "shipping_fee": null,
+        "image_url": "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/ed3d058eebe141079fc1fb11b4e74939~tplv-aphluv4xwc-crop-webp:1000:1000.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839",
+        "brand_model": "COSRX",
+        "specifications": {},
+        "category": "beauty",
+        "seller": "COSRX Malaysia Official",
+        "has_variants": false,
+        "rating": 4.9,
+        "rating_count": 2321,
+        "sold_count": 11528,
+        "official_store": null,
+        "ships_from": "Malaysia",
+        "ships_locally": true,
+        "delivery_min_days": 2,
+        "delivery_max_days": 5,
+        "retrieved_at": "2026-11-27T22:16:26.658273Z"
+      },
+      "match": {
+        "title": 0.7948,
+        "image": null,
+        "specification": null,
+        "brand_model": null,
+        "confidence": 0.45,
+        "low_confidence": true,
+        "strong": false,
+        "reasons": [
+          "Different volume: 100 ml vs 150 ml"
+        ],
+        "price_warning": null
+      },
+      "landed_cost": {
+        "currency_in": "MYR",
+        "item_price_myr": "93.00",
+        "discount_myr": "49.50",
+        "voucher_myr": "0.00",
+        "after_discount_myr": "43.50",
+        "sst_rate": "0.08",
+        "sst_myr": "3.48",
+        "shipping_myr": "4.90",
+        "shipping_estimated": true,
+        "total_myr": "51.88",
+        "fx": null
+      },
+      "review_insight": null
     }
   ],
   "warnings": [],
   "error": null,
-  "created_at": "2026-11-27T16:38:19.509707Z",
-  "completed_at": "2026-11-27T16:38:26.958227Z"
+  "language": "en",
+  "enrichment": "done",
+  "advice": {
+    "source": "rules",
+    "headline": "Buy from TikTok Shop: RM13.92 is the lowest true total among strong matches.",
+    "points": [
+      "Best rated strong match: Lazada, 5.0 stars from 3511 reviews.",
+      "Shipping for TikTok Shop is an estimate; check it on the seller's page.",
+      "1 listing(s) look too cheap compared with the rest and were left out of the recommendation."
+    ],
+    "pick_rank": 1
+  },
+  "created_at": "2026-11-27T22:16:22.322397Z",
+  "completed_at": "2026-11-27T22:16:30.385199Z"
 }

@@ -1,5 +1,5 @@
 {
-  "id": "7edf2c2b38b64f6fb4dd98a7b2a03eb5",
+  "id": "51bef8e093e64b07a8a7cb30f0059156",
   "input_type": "text",
   "state": "completed",
   "source": {
@@ -44,12 +44,152 @@
       "message": null,
       "saved_at": null,
       "needs_check": false
+    },
+    "tiktok": {
+      "state": "done",
+      "result_count": 10,
+      "message": null,
+      "saved_at": null,
+      "needs_check": false
     }
   },
   "results": [
     {
       "rank": 1,
       "is_best_deal": true,
+      "is_source": false,
+      "listing": {
+        "platform": "tiktok",
+        "product_id": "1729628016201401559",
+        "title": "MOUSE LOGITECH WIRELESS BT MX ANYWHERE 3S (GRAPHITE/PALE GREY/ROSE)",
+        "product_url": "https://shop.tiktok.com/my/pdp/tikus-tanpa-wayar-logitech-mx-anywhere-3s-grafit-pale-greja-rose/1729628016201401559",
+        "price": "260.00",
+        "currency": "MYR",
+        "original_price": "309.00",
+        "shop_vouchers": [],
+        "shipping_fee": null,
+        "image_url": "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/3a4f3ef460fe48bab85484d91553009c~tplv-aphluv4xwc-crop-webp:1280:1280.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839",
+        "brand_model": null,
+        "specifications": {},
+        "category": "electronics",
+        "seller": "Viewnet IT Hyperstore",
+        "has_variants": false,
+        "rating": null,
+        "rating_count": null,
+        "sold_count": 2,
+        "official_store": null,
+        "ships_from": "Malaysia",
+        "ships_locally": true,
+        "delivery_min_days": 2,
+        "delivery_max_days": 5,
+        "retrieved_at": "2026-11-27T22:04:51.309449Z"
+      },
+      "match": {
+        "title": 0.7925,
+        "image": null,
+        "specification": null,
+        "brand_model": null,
+        "confidence": 0.7925,
+        "low_confidence": false,
+        "strong": true,
+        "reasons": [],
+        "price_warning": null
+      },
+      "landed_cost": {
+        "currency_in": "MYR",
+        "item_price_myr": "309.00",
+        "discount_myr": "49.00",
+        "voucher_myr": "0.00",
+        "after_discount_myr": "260.00",
+        "sst_rate": "0.08",
+        "sst_myr": "20.80",
+        "shipping_myr": "4.90",
+        "shipping_estimated": true,
+        "total_myr": "285.70",
+        "fx": null
+      },
+      "review_insight": {
+        "source": "rules",
+        "rating": null,
+        "count": 0,
+        "distribution": {},
+        "summary": "No reviews yet.",
+        "pros": [],
+        "cons": [],
+        "sample_size": 0
+      }
+    },
+    {
+      "rank": 2,
+      "is_best_deal": false,
+      "is_source": false,
+      "listing": {
+        "platform": "tiktok",
+        "product_id": "1729506507631461662",
+        "title": "Logitech MX Anywhere 3S Performance Wireless Mouse with 8K DPI Track-on-Glass Sensor & Quiet Clicks",
+        "product_url": "https://shop.tiktok.com/my/pdp/tetikus-wayarles-logitech-mx-anywhere-3s-8k-dpi-usb-c-bluetooth/1729506507631461662",
+        "price": "292.00",
+        "currency": "MYR",
+        "original_price": "433.00",
+        "shop_vouchers": [],
+        "shipping_fee": null,
+        "image_url": "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/85f4514054fc4dc285162deacb467f46~tplv-aphluv4xwc-crop-webp:1200:1200.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839",
+        "brand_model": "Logitech",
+        "specifications": {},
+        "category": "electronics",
+        "seller": "ALL IT Hypermarket Official",
+        "has_variants": false,
+        "rating": 4.7,
+        "rating_count": 6,
+        "sold_count": 36,
+        "official_store": null,
+        "ships_from": "Malaysia",
+        "ships_locally": true,
+        "delivery_min_days": 2,
+        "delivery_max_days": 5,
+        "retrieved_at": "2026-11-27T22:04:51.309719Z"
+      },
+      "match": {
+        "title": 0.7153,
+        "image": null,
+        "specification": null,
+        "brand_model": null,
+        "confidence": 0.7153,
+        "low_confidence": false,
+        "strong": true,
+        "reasons": [],
+        "price_warning": null
+      },
+      "landed_cost": {
+        "currency_in": "MYR",
+        "item_price_myr": "433.00",
+        "discount_myr": "141.00",
+        "voucher_myr": "0.00",
+        "after_discount_myr": "292.00",
+        "sst_rate": "0.08",
+        "sst_myr": "23.36",
+        "shipping_myr": "4.90",
+        "shipping_estimated": true,
+        "total_myr": "320.26",
+        "fx": null
+      },
+      "review_insight": {
+        "source": "local",
+        "rating": 4.7,
+        "count": 6,
+        "distribution": {},
+        "summary": "4.7 stars from 6 reviews; all are positive. Shoppers praise: quality, size.",
+        "pros": [
+          "quality",
+          "size"
+        ],
+        "cons": [],
+        "sample_size": 5
+      }
+    },
+    {
+      "rank": 3,
+      "is_best_deal": false,
       "is_source": false,
       "listing": {
         "platform": "aliexpress",
@@ -75,7 +215,7 @@
         "ships_locally": false,
         "delivery_min_days": 7,
         "delivery_max_days": 15,
-        "retrieved_at": "2026-11-27T16:33:35.896973Z"
+        "retrieved_at": "2026-11-27T22:04:44.581727Z"
       },
       "match": {
         "title": 0.7905,
@@ -85,7 +225,8 @@
         "confidence": 0.7905,
         "low_confidence": false,
         "strong": true,
-        "reasons": []
+        "reasons": [],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -99,10 +240,76 @@
         "shipping_estimated": false,
         "total_myr": "353.97",
         "fx": null
+      },
+      "review_insight": {
+        "source": "rules",
+        "rating": null,
+        "count": 0,
+        "distribution": {},
+        "summary": "No reviews yet.",
+        "pros": [],
+        "cons": [],
+        "sample_size": 0
       }
     },
     {
-      "rank": 2,
+      "rank": 4,
+      "is_best_deal": false,
+      "is_source": false,
+      "listing": {
+        "platform": "aliexpress",
+        "product_id": "1005012129989904",
+        "title": "Logitech MX Master 3S Laptop Mouse Logitech MX Master 3S FOR BUSINESS Wireless Mouse, Ergonomic, 8K DPI, High-Performance Long Battery Life, for Laptop PC",
+        "product_url": "https://www.aliexpress.com/item/1005012129989904.html",
+        "price": "338.14",
+        "currency": "MYR",
+        "original_price": "799.37",
+        "shop_vouchers": [],
+        "shipping_fee": "0",
+        "image_url": "https://ae-pic-a1.aliexpress-media.com/kf/S31d35eac23944fa9a38d0f789103766a0.jpg",
+        "brand_model": null,
+        "specifications": {},
+        "category": "electronics",
+        "seller": null,
+        "has_variants": false,
+        "rating": 4.8,
+        "rating_count": null,
+        "sold_count": 67,
+        "official_store": "Choice",
+        "ships_from": "Overseas",
+        "ships_locally": false,
+        "delivery_min_days": 5,
+        "delivery_max_days": 10,
+        "retrieved_at": "2026-11-27T22:04:44.581603Z"
+      },
+      "match": {
+        "title": 0.797,
+        "image": null,
+        "specification": null,
+        "brand_model": null,
+        "confidence": 0.797,
+        "low_confidence": false,
+        "strong": true,
+        "reasons": [],
+        "price_warning": null
+      },
+      "landed_cost": {
+        "currency_in": "MYR",
+        "item_price_myr": "799.37",
+        "discount_myr": "461.23",
+        "voucher_myr": "0.00",
+        "after_discount_myr": "338.14",
+        "sst_rate": "0.08",
+        "sst_myr": "27.05",
+        "shipping_myr": "0.00",
+        "shipping_estimated": false,
+        "total_myr": "365.19",
+        "fx": null
+      },
+      "review_insight": null
+    },
+    {
+      "rank": 5,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -129,7 +336,7 @@
         "ships_locally": false,
         "delivery_min_days": 5,
         "delivery_max_days": 10,
-        "retrieved_at": "2026-11-27T16:33:35.897132Z"
+        "retrieved_at": "2026-11-27T22:04:44.581951Z"
       },
       "match": {
         "title": 0.7468,
@@ -139,7 +346,8 @@
         "confidence": 0.7468,
         "low_confidence": false,
         "strong": true,
-        "reasons": []
+        "reasons": [],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -153,10 +361,11 @@
         "shipping_estimated": false,
         "total_myr": "394.17",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 3,
+      "rank": 6,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -189,7 +398,7 @@
         "ships_locally": true,
         "delivery_min_days": 2,
         "delivery_max_days": 5,
-        "retrieved_at": "2026-11-27T16:33:37.682437Z"
+        "retrieved_at": "2026-11-27T22:04:50.696882Z"
       },
       "match": {
         "title": 0.8942,
@@ -199,7 +408,8 @@
         "confidence": 0.8942,
         "low_confidence": false,
         "strong": true,
-        "reasons": []
+        "reasons": [],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -213,10 +423,11 @@
         "shipping_estimated": true,
         "total_myr": "412.06",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 4,
+      "rank": 7,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -249,7 +460,7 @@
         "ships_locally": true,
         "delivery_min_days": 2,
         "delivery_max_days": 5,
-        "retrieved_at": "2026-11-27T16:33:37.682288Z"
+        "retrieved_at": "2026-11-27T22:04:50.696754Z"
       },
       "match": {
         "title": 0.9107,
@@ -259,7 +470,8 @@
         "confidence": 0.9107,
         "low_confidence": false,
         "strong": true,
-        "reasons": []
+        "reasons": [],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -273,10 +485,11 @@
         "shipping_estimated": true,
         "total_myr": "427.08",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 5,
+      "rank": 8,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -303,7 +516,7 @@
         "ships_locally": true,
         "delivery_min_days": 2,
         "delivery_max_days": 5,
-        "retrieved_at": "2026-11-27T16:33:33.224015Z"
+        "retrieved_at": "2026-11-27T22:04:48.787921Z"
       },
       "match": {
         "title": 0.9958,
@@ -313,7 +526,8 @@
         "confidence": 0.9958,
         "low_confidence": false,
         "strong": true,
-        "reasons": []
+        "reasons": [],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -327,10 +541,11 @@
         "shipping_estimated": true,
         "total_myr": "457.42",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 6,
+      "rank": 9,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -357,7 +572,7 @@
         "ships_locally": true,
         "delivery_min_days": 2,
         "delivery_max_days": 5,
-        "retrieved_at": "2026-11-27T16:33:33.223900Z"
+        "retrieved_at": "2026-11-27T22:04:48.787783Z"
       },
       "match": {
         "title": 0.9247,
@@ -367,7 +582,8 @@
         "confidence": 0.9247,
         "low_confidence": false,
         "strong": true,
-        "reasons": []
+        "reasons": [],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -381,10 +597,11 @@
         "shipping_estimated": true,
         "total_myr": "466.06",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 7,
+      "rank": 10,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -411,7 +628,7 @@
         "ships_locally": true,
         "delivery_min_days": 2,
         "delivery_max_days": 5,
-        "retrieved_at": "2026-11-27T16:33:33.223959Z"
+        "retrieved_at": "2026-11-27T22:04:48.787895Z"
       },
       "match": {
         "title": 0.9467,
@@ -421,7 +638,8 @@
         "confidence": 0.9467,
         "low_confidence": false,
         "strong": true,
-        "reasons": []
+        "reasons": [],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -435,124 +653,67 @@
         "shipping_estimated": true,
         "total_myr": "473.62",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 8,
+      "rank": 11,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
-        "platform": "taobao",
-        "product_id": "948604107786",
-        "title": "Logitech MX Master 3S Bluetooth Wireless Mouse Bluetooth",
-        "product_url": "https://item.taobao.com/item.htm?id=948604107786",
-        "price": "690.00",
-        "currency": "CNY",
-        "original_price": null,
+        "platform": "tiktok",
+        "product_id": "1732900175059191587",
+        "title": "LOGITECH MX MASTER 3S PERFORMANCE WIRELESS MOUSE (Black / White)",
+        "product_url": "https://shop.tiktok.com/my/pdp/logitech-mx-master-3s-mouse-nirkabel-performa-tinggi/1732900175059191587",
+        "price": "516.00",
+        "currency": "MYR",
+        "original_price": "565.00",
         "shop_vouchers": [],
         "shipping_fee": null,
-        "image_url": "https://g-search3.alicdn.com/img/bao/uploaded/i4/i4/2214152032732/O1CN01m5p6By1W3J7hqZCSt_!!2214152032732.jpg",
-        "brand_model": null,
+        "image_url": "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/253f6cc68df94c3b89341c243bd65743~tplv-aphluv4xwc-crop-webp:542:543.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839",
+        "brand_model": "Logitech",
         "specifications": {},
         "category": "electronics",
-        "seller": "\u5916\u8d38\u667a\u80fd\u6570\u7801\u914d\u4ef6",
+        "seller": "GO IT STORE PC",
         "has_variants": false,
         "rating": null,
         "rating_count": null,
-        "sold_count": 2,
+        "sold_count": null,
         "official_store": null,
-        "ships_from": "China",
-        "ships_locally": false,
-        "delivery_min_days": 10,
-        "delivery_max_days": 20,
-        "retrieved_at": "2026-11-27T16:33:34.742908Z"
+        "ships_from": "Malaysia",
+        "ships_locally": true,
+        "delivery_min_days": 2,
+        "delivery_max_days": 5,
+        "retrieved_at": "2026-11-27T22:04:51.309358Z"
       },
       "match": {
-        "title": 0.8887,
+        "title": 0.8942,
         "image": null,
         "specification": null,
         "brand_model": null,
-        "confidence": 0.8887,
+        "confidence": 0.8942,
         "low_confidence": false,
         "strong": true,
-        "reasons": []
-      },
-      "landed_cost": {
-        "currency_in": "CNY",
-        "item_price_myr": "424.48",
-        "discount_myr": "0.00",
-        "voucher_myr": "0.00",
-        "after_discount_myr": "424.48",
-        "sst_rate": "0.08",
-        "sst_myr": "33.96",
-        "shipping_myr": "15.69",
-        "shipping_estimated": true,
-        "total_myr": "474.13",
-        "fx": {
-          "from_currency": "CNY",
-          "to_currency": "MYR",
-          "rate": "0.615195",
-          "retrieved_at": "2026-11-27T00:02:31Z",
-          "is_stale": false
-        }
-      }
-    },
-    {
-      "rank": 9,
-      "is_best_deal": false,
-      "is_source": false,
-      "listing": {
-        "platform": "aliexpress",
-        "product_id": "1005005513973554",
-        "title": "New Logitech MX Master 3S Mouse/MX Mechanical Keyboard Set Upgrade Wireless Bluetooth Office Mice Multi-device Connection",
-        "product_url": "https://www.aliexpress.com/item/1005005513973554.html",
-        "price": "551.17",
-        "currency": "MYR",
-        "original_price": "1102.33",
-        "shop_vouchers": [],
-        "shipping_fee": "0",
-        "image_url": "https://ae-pic-a1.aliexpress-media.com/kf/S9782b8d786504432bffcf0a9b10ddb3dg.jpg",
-        "brand_model": null,
-        "specifications": {},
-        "category": "electronics",
-        "seller": null,
-        "has_variants": false,
-        "rating": 5.0,
-        "rating_count": null,
-        "sold_count": 24,
-        "official_store": null,
-        "ships_from": "Overseas",
-        "ships_locally": false,
-        "delivery_min_days": 7,
-        "delivery_max_days": 15,
-        "retrieved_at": "2026-11-27T16:33:35.897014Z"
-      },
-      "match": {
-        "title": 0.7465,
-        "image": null,
-        "specification": null,
-        "brand_model": null,
-        "confidence": 0.7465,
-        "low_confidence": false,
-        "strong": true,
-        "reasons": []
+        "reasons": [],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
-        "item_price_myr": "1102.33",
-        "discount_myr": "551.16",
+        "item_price_myr": "565.00",
+        "discount_myr": "49.00",
         "voucher_myr": "0.00",
-        "after_discount_myr": "551.17",
+        "after_discount_myr": "516.00",
         "sst_rate": "0.08",
-        "sst_myr": "44.09",
-        "shipping_myr": "0.00",
-        "shipping_estimated": false,
-        "total_myr": "595.26",
+        "sst_myr": "41.28",
+        "shipping_myr": "4.90",
+        "shipping_estimated": true,
+        "total_myr": "562.18",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 10,
+      "rank": 12,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -585,7 +746,7 @@
         "ships_locally": true,
         "delivery_min_days": 2,
         "delivery_max_days": 5,
-        "retrieved_at": "2026-11-27T16:33:37.682404Z"
+        "retrieved_at": "2026-11-27T22:04:50.696859Z"
       },
       "match": {
         "title": 1.0,
@@ -595,7 +756,8 @@
         "confidence": 1.0,
         "low_confidence": false,
         "strong": true,
-        "reasons": []
+        "reasons": [],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -609,10 +771,11 @@
         "shipping_estimated": true,
         "total_myr": "600.07",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 11,
+      "rank": 13,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -625,7 +788,7 @@
         "original_price": null,
         "shop_vouchers": [],
         "shipping_fee": null,
-        "image_url": "https://g-search1.alicdn.com/img/bao/uploaded/i4/i1/883510951/O1CN01R7unAZZOtRC6UpeK_!!883510951.jpg",
+        "image_url": "https://g-search2.alicdn.com/img/bao/uploaded/i4/i1/883510951/O1CN01R7unAZZOtRC6UpeK_!!883510951.jpg",
         "brand_model": null,
         "specifications": {},
         "category": "electronics",
@@ -633,13 +796,13 @@
         "has_variants": false,
         "rating": null,
         "rating_count": null,
-        "sold_count": 95,
+        "sold_count": 97,
         "official_store": null,
         "ships_from": "China",
         "ships_locally": false,
         "delivery_min_days": 10,
         "delivery_max_days": 20,
-        "retrieved_at": "2026-11-27T16:33:34.742820Z"
+        "retrieved_at": "2026-11-27T22:04:49.891131Z"
       },
       "match": {
         "title": 0.2988,
@@ -649,7 +812,8 @@
         "confidence": 0.2988,
         "low_confidence": true,
         "strong": false,
-        "reasons": []
+        "reasons": [],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "CNY",
@@ -669,59 +833,61 @@
           "retrieved_at": "2026-11-27T00:02:31Z",
           "is_stale": false
         }
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 12,
+      "rank": 14,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
         "platform": "taobao",
-        "product_id": "986239757474",
-        "title": "\u7f57\u6280 MX Master 3S \u65e0\u7ebf\u9f20\u6807lite\u83c1\u82f1\u7248\u9759\u97f3\u84dd\u7259AI\u529e\u516c\u7b14\u8bb0\u672c\u7535\u8111",
-        "product_url": "https://item.taobao.com/item.htm?id=986239757474",
-        "price": "449.00",
+        "product_id": "676913251279",
+        "title": "\u7f57\u6280\u5927\u5e08MX master3s\u65e0\u7ebf\u84dd\u7259\u9f20\u6807\u53cc\u6a21\u5145\u7535\u529e\u516c\u9759\u97f3mac\u7b14\u8bb0\u672c\u7535\u8111",
+        "product_url": "https://item.taobao.com/item.htm?id=676913251279",
+        "price": "898.00",
         "currency": "CNY",
         "original_price": null,
         "shop_vouchers": [],
         "shipping_fee": null,
-        "image_url": "https://g-search3.alicdn.com/img/bao/uploaded/i4/i2/3839769035/O1CN01e5u3vSk6hyF49oPo_!!4611686018427386315-0-item_pic.jpg",
+        "image_url": "https://g-search1.alicdn.com/img/bao/uploaded/i4/i4/52170568/O1CN01FSxCRb1G4C7HbICQi_!!52170568.jpg",
         "brand_model": null,
         "specifications": {},
         "category": "electronics",
-        "seller": "\u7f57\u6280\u6797\u4e30\u4e13\u5356\u5e97",
+        "seller": "xiaoyelang88",
         "has_variants": false,
         "rating": null,
         "rating_count": null,
-        "sold_count": 0,
-        "official_store": "Tmall",
+        "sold_count": 800,
+        "official_store": null,
         "ships_from": "China",
         "ships_locally": false,
         "delivery_min_days": 10,
         "delivery_max_days": 20,
-        "retrieved_at": "2026-11-27T16:33:34.742954Z"
+        "retrieved_at": "2026-11-27T22:04:49.891279Z"
       },
       "match": {
-        "title": 0.4763,
+        "title": 0.075,
         "image": null,
         "specification": null,
         "brand_model": null,
-        "confidence": 0.4763,
+        "confidence": 0.075,
         "low_confidence": true,
         "strong": false,
-        "reasons": []
+        "reasons": [],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "CNY",
-        "item_price_myr": "276.22",
+        "item_price_myr": "552.45",
         "discount_myr": "0.00",
         "voucher_myr": "0.00",
-        "after_discount_myr": "276.22",
+        "after_discount_myr": "552.45",
         "sst_rate": "0.08",
-        "sst_myr": "22.10",
+        "sst_myr": "44.20",
         "shipping_myr": "15.69",
         "shipping_estimated": true,
-        "total_myr": "314.01",
+        "total_myr": "612.34",
         "fx": {
           "from_currency": "CNY",
           "to_currency": "MYR",
@@ -729,11 +895,85 @@
           "retrieved_at": "2026-11-27T00:02:31Z",
           "is_stale": false
         }
-      }
+      },
+      "review_insight": null
+    },
+    {
+      "rank": 15,
+      "is_best_deal": false,
+      "is_source": false,
+      "listing": {
+        "platform": "taobao",
+        "product_id": "674434245019",
+        "title": "\u7f57\u6280\u5927\u5e08\u7cfb\u5217MX Master3S\u65e0\u7ebf\u84dd\u7259\u9f20\u6807\u4eba\u4f53\u5de5\u5b66\u529e\u516c\u7535\u8111mac\u5546\u52a1",
+        "product_url": "https://item.taobao.com/item.htm?id=674434245019",
+        "price": "1899.00",
+        "currency": "CNY",
+        "original_price": null,
+        "shop_vouchers": [],
+        "shipping_fee": null,
+        "image_url": "https://gw.alicdn.com/imgextra/O1CN01H1ERqXx3jvC1chua_!!428722076-0-picasso.jpg",
+        "brand_model": null,
+        "specifications": {},
+        "category": "electronics",
+        "seller": "\u7f57\u6280\u5b98\u65b9\u65d7\u8230\u5e97",
+        "has_variants": false,
+        "rating": null,
+        "rating_count": null,
+        "sold_count": 6000,
+        "official_store": "Tmall",
+        "ships_from": "China",
+        "ships_locally": false,
+        "delivery_min_days": 10,
+        "delivery_max_days": 20,
+        "retrieved_at": "2026-11-27T22:04:49.891254Z"
+      },
+      "match": {
+        "title": 0.1637,
+        "image": null,
+        "specification": null,
+        "brand_model": null,
+        "confidence": 0.1637,
+        "low_confidence": true,
+        "strong": false,
+        "reasons": [],
+        "price_warning": null
+      },
+      "landed_cost": {
+        "currency_in": "CNY",
+        "item_price_myr": "1168.26",
+        "discount_myr": "0.00",
+        "voucher_myr": "0.00",
+        "after_discount_myr": "1168.26",
+        "sst_rate": "0.08",
+        "sst_myr": "93.46",
+        "shipping_myr": "15.69",
+        "shipping_estimated": true,
+        "total_myr": "1277.41",
+        "fx": {
+          "from_currency": "CNY",
+          "to_currency": "MYR",
+          "rate": "0.615195",
+          "retrieved_at": "2026-11-27T00:02:31Z",
+          "is_stale": false
+        }
+      },
+      "review_insight": null
     }
   ],
   "warnings": [],
   "error": null,
-  "created_at": "2026-11-27T16:33:32.261261Z",
-  "completed_at": "2026-11-27T16:33:38.777644Z"
+  "language": "en",
+  "enrichment": "done",
+  "advice": {
+    "source": "rules",
+    "headline": "Buy from TikTok Shop: RM285.70 is the lowest true total among strong matches.",
+    "points": [
+      "Best rated strong match: Shopee, 5.0 stars from 186 reviews.",
+      "Shipping for TikTok Shop is an estimate; check it on the seller's page."
+    ],
+    "pick_rank": 1
+  },
+  "created_at": "2026-11-27T22:04:42.978814Z",
+  "completed_at": "2026-11-27T22:04:53.411095Z"
 }

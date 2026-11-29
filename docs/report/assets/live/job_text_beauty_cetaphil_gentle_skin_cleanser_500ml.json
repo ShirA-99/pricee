@@ -1,5 +1,5 @@
 {
-  "id": "3410487159cc4464a4a94091b667483d",
+  "id": "2a99fb5295a142abb5e93af2169eea53",
   "input_type": "text",
   "state": "completed",
   "source": {
@@ -44,6 +44,13 @@
       "message": null,
       "saved_at": null,
       "needs_check": false
+    },
+    "tiktok": {
+      "state": "done",
+      "result_count": 10,
+      "message": null,
+      "saved_at": null,
+      "needs_check": false
     }
   },
   "results": [
@@ -56,7 +63,7 @@
         "product_id": "42822499691",
         "title": "Cetaphil Gentle Skin Cleanser 125ml/250ml/500ml",
         "product_url": "https://shopee.com.my/product/1432004273/42822499691",
-        "price": "18.90",
+        "price": "16.90",
         "currency": "MYR",
         "original_price": "194.56",
         "shop_vouchers": [],
@@ -65,7 +72,7 @@
         "brand_model": null,
         "specifications": {},
         "category": "beauty",
-        "seller": "Miracle Glow",
+        "seller": "Rose Aura",
         "has_variants": false,
         "rating": 4.84,
         "rating_count": 971,
@@ -75,7 +82,7 @@
         "ships_locally": true,
         "delivery_min_days": 2,
         "delivery_max_days": 5,
-        "retrieved_at": "2026-11-27T16:39:15.066550Z"
+        "retrieved_at": "2026-11-27T22:18:18.753297Z"
       },
       "match": {
         "title": 1.0,
@@ -87,20 +94,31 @@
         "strong": true,
         "reasons": [
           "Same volume: 500 ml"
-        ]
+        ],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
         "item_price_myr": "194.56",
-        "discount_myr": "175.66",
+        "discount_myr": "177.66",
         "voucher_myr": "0.00",
-        "after_discount_myr": "18.90",
+        "after_discount_myr": "16.90",
         "sst_rate": "0.08",
-        "sst_myr": "1.51",
+        "sst_myr": "1.35",
         "shipping_myr": "4.90",
         "shipping_estimated": true,
-        "total_myr": "25.31",
+        "total_myr": "23.15",
         "fx": null
+      },
+      "review_insight": {
+        "source": "rules",
+        "rating": 4.84,
+        "count": 971,
+        "distribution": {},
+        "summary": "4.8 stars from 971 reviews (review texts not available).",
+        "pros": [],
+        "cons": [],
+        "sample_size": 0
       }
     },
     {
@@ -131,7 +149,7 @@
         "ships_locally": true,
         "delivery_min_days": 2,
         "delivery_max_days": 5,
-        "retrieved_at": "2026-11-27T16:39:08.170057Z"
+        "retrieved_at": "2026-11-27T22:18:14.397742Z"
       },
       "match": {
         "title": 1.0,
@@ -143,7 +161,8 @@
         "strong": true,
         "reasons": [
           "Same volume: 500 ml"
-        ]
+        ],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -157,6 +176,18 @@
         "shipping_estimated": true,
         "total_myr": "27.47",
         "fx": null
+      },
+      "review_insight": {
+        "source": "rules",
+        "rating": 5.0,
+        "count": 3,
+        "distribution": {},
+        "summary": "5.0 stars from 3 reviews; 100% of recent reviews are positive. Shoppers praise: packaging.",
+        "pros": [
+          "packaging"
+        ],
+        "cons": [],
+        "sample_size": 1
       }
     },
     {
@@ -164,55 +195,66 @@
       "is_best_deal": false,
       "is_source": false,
       "listing": {
-        "platform": "lazada",
-        "product_id": "14943244217",
-        "title": "CETAPHIL GENTLE  SKIN CLEANSER 500ML",
-        "product_url": "https://www.lazada.com.my/products/pdp-i14943244217-s128393493674.html",
-        "price": "21.90",
+        "platform": "tiktok",
+        "product_id": "1738440611899016450",
+        "title": "\u3010Buy 1 Take 1\u3011 Cetaphil Gentle Skin Cleanser Dermatologist\u2011Tested hydrating complex softly washes away residue protects skin natural moisture with Glycerin Pro\u2011Vitamin B5 for combination skin 500ml",
+        "product_url": "https://shop.tiktok.com/my/pdp/1738440611899016450",
+        "price": "23.00",
         "currency": "MYR",
-        "original_price": null,
+        "original_price": "99.00",
         "shop_vouchers": [],
         "shipping_fee": null,
-        "image_url": "https://my-live-01.slatic.net/p/feee7ed9055b6d7396f4e273e6cbe303.jpg",
-        "brand_model": "Cetaphil",
+        "image_url": "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/0bc10cc5fd694ac7af94e7d8f761fd0b~tplv-aphluv4xwc-crop-webp:909:904.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839",
+        "brand_model": null,
         "specifications": {},
         "category": "beauty",
-        "seller": "WELLOGY STORE",
+        "seller": "d'Alba Malaysia. store",
         "has_variants": false,
-        "rating": 4.94,
-        "rating_count": 16,
-        "sold_count": 67,
+        "rating": null,
+        "rating_count": null,
+        "sold_count": null,
         "official_store": null,
-        "ships_from": "Perak",
+        "ships_from": "Malaysia",
         "ships_locally": true,
         "delivery_min_days": 2,
         "delivery_max_days": 5,
-        "retrieved_at": "2026-11-27T16:39:08.170146Z"
+        "retrieved_at": "2026-11-27T22:18:19.245061Z"
       },
       "match": {
-        "title": 1.0,
+        "title": 0.8618,
         "image": null,
         "specification": null,
         "brand_model": null,
-        "confidence": 1.0,
+        "confidence": 0.8618,
         "low_confidence": false,
         "strong": true,
         "reasons": [
           "Same volume: 500 ml"
-        ]
+        ],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
-        "item_price_myr": "21.90",
-        "discount_myr": "0.00",
+        "item_price_myr": "99.00",
+        "discount_myr": "76.00",
         "voucher_myr": "0.00",
-        "after_discount_myr": "21.90",
+        "after_discount_myr": "23.00",
         "sst_rate": "0.08",
-        "sst_myr": "1.75",
+        "sst_myr": "1.84",
         "shipping_myr": "4.90",
         "shipping_estimated": true,
-        "total_myr": "28.55",
+        "total_myr": "29.74",
         "fx": null
+      },
+      "review_insight": {
+        "source": "rules",
+        "rating": null,
+        "count": 0,
+        "distribution": {},
+        "summary": "No reviews yet.",
+        "pros": [],
+        "cons": [],
+        "sample_size": 0
       }
     },
     {
@@ -237,13 +279,13 @@
         "has_variants": false,
         "rating": 5.0,
         "rating_count": 12,
-        "sold_count": 26,
+        "sold_count": 29,
         "official_store": null,
         "ships_from": "Wp Kuala Lumpur",
         "ships_locally": true,
         "delivery_min_days": 2,
         "delivery_max_days": 5,
-        "retrieved_at": "2026-11-27T16:39:08.169972Z"
+        "retrieved_at": "2026-11-27T22:18:14.397506Z"
       },
       "match": {
         "title": 1.0,
@@ -255,7 +297,8 @@
         "strong": true,
         "reasons": [
           "Same volume: 500 ml"
-        ]
+        ],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -269,7 +312,8 @@
         "shipping_estimated": true,
         "total_myr": "32.82",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
       "rank": 5,
@@ -299,7 +343,7 @@
         "ships_locally": true,
         "delivery_min_days": 2,
         "delivery_max_days": 5,
-        "retrieved_at": "2026-11-27T16:39:15.066493Z"
+        "retrieved_at": "2026-11-27T22:18:18.753271Z"
       },
       "match": {
         "title": 1.0,
@@ -311,7 +355,8 @@
         "strong": true,
         "reasons": [
           "Same volume: 500 ml"
-        ]
+        ],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -325,10 +370,125 @@
         "shipping_estimated": true,
         "total_myr": "37.30",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
       "rank": 6,
+      "is_best_deal": false,
+      "is_source": false,
+      "listing": {
+        "platform": "lazada",
+        "product_id": "14926758812",
+        "title": "Cetaphil 100% Original Gentle Skin Cleanser 500ml | Hydrating Face & Body Wash for Sensitive Skin Care",
+        "product_url": "https://www.lazada.com.my/products/pdp-i14926758812-s128316121729.html",
+        "price": "30.69",
+        "currency": "MYR",
+        "original_price": "40.00",
+        "shop_vouchers": [],
+        "shipping_fee": null,
+        "image_url": "https://my-live-01.slatic.net/p/ae56b3e30cab97c45a85ff532944a5cd.jpg",
+        "brand_model": null,
+        "specifications": {},
+        "category": "beauty",
+        "seller": "LushAura",
+        "has_variants": false,
+        "rating": 4.88,
+        "rating_count": 8,
+        "sold_count": 19,
+        "official_store": null,
+        "ships_from": "Wp Kuala Lumpur",
+        "ships_locally": true,
+        "delivery_min_days": 2,
+        "delivery_max_days": 5,
+        "retrieved_at": "2026-11-27T22:18:14.397654Z"
+      },
+      "match": {
+        "title": 1.0,
+        "image": null,
+        "specification": null,
+        "brand_model": null,
+        "confidence": 1.0,
+        "low_confidence": false,
+        "strong": true,
+        "reasons": [
+          "Same volume: 500 ml"
+        ],
+        "price_warning": null
+      },
+      "landed_cost": {
+        "currency_in": "MYR",
+        "item_price_myr": "40.00",
+        "discount_myr": "9.31",
+        "voucher_myr": "0.00",
+        "after_discount_myr": "30.69",
+        "sst_rate": "0.08",
+        "sst_myr": "2.46",
+        "shipping_myr": "4.90",
+        "shipping_estimated": true,
+        "total_myr": "38.05",
+        "fx": null
+      },
+      "review_insight": null
+    },
+    {
+      "rank": 7,
+      "is_best_deal": false,
+      "is_source": false,
+      "listing": {
+        "platform": "tiktok",
+        "product_id": "1730250701691324223",
+        "title": "Cetaphil Gentle Skin Cleanser (473ml)",
+        "product_url": "https://shop.tiktok.com/my/pdp/cetaphil-mild-pembersih-kulit-wajah-badan-500ml-bebas-paraben/1730250701691324223",
+        "price": "53.30",
+        "currency": "MYR",
+        "original_price": "73.40",
+        "shop_vouchers": [],
+        "shipping_fee": null,
+        "image_url": "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/a9715018e5a24e3aac3d3ebb30387245~tplv-aphluv4xwc-crop-webp:3780:3780.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839",
+        "brand_model": "Cetaphil",
+        "specifications": {},
+        "category": "beauty",
+        "seller": "AA Pharmacy",
+        "has_variants": false,
+        "rating": 5.0,
+        "rating_count": 2,
+        "sold_count": 23,
+        "official_store": null,
+        "ships_from": "Malaysia",
+        "ships_locally": true,
+        "delivery_min_days": 2,
+        "delivery_max_days": 5,
+        "retrieved_at": "2026-11-27T22:18:19.244829Z"
+      },
+      "match": {
+        "title": 1.0,
+        "image": null,
+        "specification": null,
+        "brand_model": null,
+        "confidence": 1.0,
+        "low_confidence": false,
+        "strong": true,
+        "reasons": [],
+        "price_warning": null
+      },
+      "landed_cost": {
+        "currency_in": "MYR",
+        "item_price_myr": "73.40",
+        "discount_myr": "20.10",
+        "voucher_myr": "0.00",
+        "after_discount_myr": "53.30",
+        "sst_rate": "0.08",
+        "sst_myr": "4.26",
+        "shipping_myr": "4.90",
+        "shipping_estimated": true,
+        "total_myr": "62.46",
+        "fx": null
+      },
+      "review_insight": null
+    },
+    {
+      "rank": 8,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -361,7 +521,7 @@
         "ships_locally": true,
         "delivery_min_days": 2,
         "delivery_max_days": 5,
-        "retrieved_at": "2026-11-27T16:39:15.066658Z"
+        "retrieved_at": "2026-11-27T22:18:18.753441Z"
       },
       "match": {
         "title": 1.0,
@@ -373,7 +533,8 @@
         "strong": true,
         "reasons": [
           "Same volume: 500 ml"
-        ]
+        ],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -387,10 +548,69 @@
         "shipping_estimated": true,
         "total_myr": "74.12",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 7,
+      "rank": 9,
+      "is_best_deal": false,
+      "is_source": false,
+      "listing": {
+        "platform": "tiktok",
+        "product_id": "1731903446221293148",
+        "title": "CETAPHIL GENTLE SKIN CLEANSER 500ML 2S",
+        "product_url": "https://shop.tiktok.com/my/pdp/cetaphil-gentle-skin-cleanser-500ml-x2-untuk-kulit-sensitif/1731903446221293148",
+        "price": "91.19",
+        "currency": "MYR",
+        "original_price": "156.50",
+        "shop_vouchers": [],
+        "shipping_fee": null,
+        "image_url": "https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/823d6293e9534c8983d9c785e4f35470~tplv-o3syd03w52-crop-webp:800:800.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839",
+        "brand_model": "Cetaphil",
+        "specifications": {},
+        "category": "beauty",
+        "seller": "BIG Pharmacy",
+        "has_variants": false,
+        "rating": 4.8,
+        "rating_count": 5,
+        "sold_count": 41,
+        "official_store": null,
+        "ships_from": "Malaysia",
+        "ships_locally": true,
+        "delivery_min_days": 2,
+        "delivery_max_days": 5,
+        "retrieved_at": "2026-11-27T22:18:19.244799Z"
+      },
+      "match": {
+        "title": 1.0,
+        "image": null,
+        "specification": null,
+        "brand_model": null,
+        "confidence": 1.0,
+        "low_confidence": false,
+        "strong": true,
+        "reasons": [
+          "Same volume: 500 ml"
+        ],
+        "price_warning": null
+      },
+      "landed_cost": {
+        "currency_in": "MYR",
+        "item_price_myr": "156.50",
+        "discount_myr": "65.31",
+        "voucher_myr": "0.00",
+        "after_discount_myr": "91.19",
+        "sst_rate": "0.08",
+        "sst_myr": "7.30",
+        "shipping_myr": "4.90",
+        "shipping_estimated": true,
+        "total_myr": "103.39",
+        "fx": null
+      },
+      "review_insight": null
+    },
+    {
+      "rank": 10,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -417,7 +637,7 @@
         "ships_locally": false,
         "delivery_min_days": 10,
         "delivery_max_days": 20,
-        "retrieved_at": "2026-11-27T16:39:09.978132Z"
+        "retrieved_at": "2026-11-27T22:18:16.530969Z"
       },
       "match": {
         "title": 0.5002,
@@ -427,7 +647,8 @@
         "confidence": 0.5002,
         "low_confidence": false,
         "strong": false,
-        "reasons": []
+        "reasons": [],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "CNY",
@@ -447,10 +668,11 @@
           "retrieved_at": "2026-11-27T00:02:31Z",
           "is_stale": false
         }
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 8,
+      "rank": 11,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -463,7 +685,7 @@
         "original_price": null,
         "shop_vouchers": [],
         "shipping_fee": null,
-        "image_url": "https://g-search2.alicdn.com/img/bao/uploaded/i4/i2/2219570623245/O1CN01ZN7VCu1ZqGO3D5V9k_!!2219570623245.jpg",
+        "image_url": "https://g-search3.alicdn.com/img/bao/uploaded/i4/i2/2219570623245/O1CN01ZN7VCu1ZqGO3D5V9k_!!2219570623245.jpg",
         "brand_model": null,
         "specifications": {},
         "category": null,
@@ -477,7 +699,7 @@
         "ships_locally": false,
         "delivery_min_days": 10,
         "delivery_max_days": 20,
-        "retrieved_at": "2026-11-27T16:39:09.978315Z"
+        "retrieved_at": "2026-11-27T22:18:16.531150Z"
       },
       "match": {
         "title": 0.6057,
@@ -489,7 +711,8 @@
         "strong": false,
         "reasons": [
           "Different volume: 500 ml vs 295 ml"
-        ]
+        ],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "CNY",
@@ -509,10 +732,11 @@
           "retrieved_at": "2026-11-27T00:02:31Z",
           "is_stale": false
         }
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 9,
+      "rank": 12,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -533,13 +757,13 @@
         "has_variants": false,
         "rating": null,
         "rating_count": null,
-        "sold_count": 78,
+        "sold_count": 77,
         "official_store": "Tmall",
         "ships_from": "China",
         "ships_locally": false,
         "delivery_min_days": 10,
         "delivery_max_days": 20,
-        "retrieved_at": "2026-11-27T16:39:09.978091Z"
+        "retrieved_at": "2026-11-27T22:18:16.530900Z"
       },
       "match": {
         "title": 0.512,
@@ -549,7 +773,8 @@
         "confidence": 0.512,
         "low_confidence": false,
         "strong": false,
-        "reasons": []
+        "reasons": [],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "CNY",
@@ -569,10 +794,11 @@
           "retrieved_at": "2026-11-27T00:02:31Z",
           "is_stale": false
         }
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 10,
+      "rank": 13,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -599,7 +825,7 @@
         "ships_locally": false,
         "delivery_min_days": 5,
         "delivery_max_days": 10,
-        "retrieved_at": "2026-11-27T16:39:12.574573Z"
+        "retrieved_at": "2026-11-27T22:18:17.788570Z"
       },
       "match": {
         "title": 0.4973,
@@ -609,7 +835,8 @@
         "confidence": 0.4973,
         "low_confidence": true,
         "strong": false,
-        "reasons": []
+        "reasons": [],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -623,10 +850,11 @@
         "shipping_estimated": false,
         "total_myr": "5.00",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 11,
+      "rank": 14,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -634,7 +862,7 @@
         "product_id": "1005012084261874",
         "title": "Gentle Cleanser Centella Asiatica Cleansing Oil Makeup Remover Refreshing Clean Pores Oil Control Hydration Gentle Soothing Cleanser Facial Care",
         "product_url": "https://www.aliexpress.com/item/1005012084261874.html",
-        "price": "9.46",
+        "price": "8.68",
         "currency": "MYR",
         "original_price": "22.72",
         "shop_vouchers": [],
@@ -653,7 +881,7 @@
         "ships_locally": false,
         "delivery_min_days": 5,
         "delivery_max_days": 10,
-        "retrieved_at": "2026-11-27T16:39:12.574906Z"
+        "retrieved_at": "2026-11-27T22:18:17.788275Z"
       },
       "match": {
         "title": 0.3763,
@@ -663,81 +891,94 @@
         "confidence": 0.3763,
         "low_confidence": true,
         "strong": false,
-        "reasons": []
+        "reasons": [],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
         "item_price_myr": "22.72",
-        "discount_myr": "13.26",
+        "discount_myr": "14.04",
         "voucher_myr": "0.00",
-        "after_discount_myr": "9.46",
+        "after_discount_myr": "8.68",
         "sst_rate": "0.08",
-        "sst_myr": "0.76",
+        "sst_myr": "0.69",
         "shipping_myr": "0.00",
         "shipping_estimated": false,
-        "total_myr": "10.22",
+        "total_myr": "9.37",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 12,
+      "rank": 15,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
         "platform": "aliexpress",
-        "product_id": "1005013059609647",
-        "title": "SKIN1004 Skincare Angel Facial Cleanser Madagascar Snow Grass Oil Control Acne Removal Cleansing Milk 125ML For Sensitive Skin",
-        "product_url": "https://www.aliexpress.com/item/1005013059609647.html",
-        "price": "14.52",
+        "product_id": "1005010545262630",
+        "title": "Honey Peach Body Scrub Cream Deeply Cleansing Exfoliating Scrub for Smooth & Glowing Skin Dead Skin Removal Moisturizing",
+        "product_url": "https://www.aliexpress.com/item/1005010545262630.html",
+        "price": "9.20",
         "currency": "MYR",
-        "original_price": "36.49",
+        "original_price": "21.74",
         "shop_vouchers": [],
         "shipping_fee": "0",
-        "image_url": "https://ae-pic-a1.aliexpress-media.com/kf/Sa960e10822264d0da0d5db2940e81cfc5.jpg",
+        "image_url": "https://ae-pic-a1.aliexpress-media.com/kf/Sbd6f09592ea041ccabf79d95a09e2bdey.jpg",
         "brand_model": null,
         "specifications": {},
         "category": "beauty",
         "seller": null,
         "has_variants": false,
-        "rating": 4.8,
+        "rating": 4.6,
         "rating_count": null,
-        "sold_count": 118,
+        "sold_count": 220,
         "official_store": "Choice",
         "ships_from": "Overseas",
         "ships_locally": false,
         "delivery_min_days": 5,
         "delivery_max_days": 10,
-        "retrieved_at": "2026-11-27T16:39:12.575153Z"
+        "retrieved_at": "2026-11-27T22:18:17.788480Z"
       },
       "match": {
-        "title": 0.5895,
+        "title": 0.3518,
         "image": null,
         "specification": null,
         "brand_model": null,
-        "confidence": 0.45,
+        "confidence": 0.3518,
         "low_confidence": true,
         "strong": false,
-        "reasons": [
-          "Different volume: 500 ml vs 125 ml"
-        ]
+        "reasons": [],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
-        "item_price_myr": "36.49",
-        "discount_myr": "21.97",
+        "item_price_myr": "21.74",
+        "discount_myr": "12.54",
         "voucher_myr": "0.00",
-        "after_discount_myr": "14.52",
+        "after_discount_myr": "9.20",
         "sst_rate": "0.08",
-        "sst_myr": "1.16",
+        "sst_myr": "0.74",
         "shipping_myr": "0.00",
         "shipping_estimated": false,
-        "total_myr": "15.68",
+        "total_myr": "9.94",
         "fx": null
-      }
+      },
+      "review_insight": null
     }
   ],
   "warnings": [],
   "error": null,
-  "created_at": "2026-11-27T16:39:06.967768Z",
-  "completed_at": "2026-11-27T16:39:16.571907Z"
+  "language": "en",
+  "enrichment": "done",
+  "advice": {
+    "source": "rules",
+    "headline": "Buy from Shopee: RM23.15 is the lowest true total among strong matches.",
+    "points": [
+      "Best rated strong match: Shopee, 4.9 stars from 544 reviews.",
+      "Shipping for Shopee is an estimate; check it on the seller's page."
+    ],
+    "pick_rank": 1
+  },
+  "created_at": "2026-11-27T22:18:13.620855Z",
+  "completed_at": "2026-11-27T22:18:21.621482Z"
 }

@@ -1,10 +1,10 @@
 {
-  "run_at": "2026-11-27T17:04:26.759209+00:00",
+  "run_at": "2026-11-27T22:56:40.577619+00:00",
   "api": [
     {
       "case": "link from an unsupported site",
       "status": 400,
-      "detail": "Only Shopee Malaysia (shopee.com.my) and Lazada Malaysia (lazada.com.my) links are supported."
+      "detail": "Only Shopee Malaysia (shopee.com.my), Lazada Malaysia (lazada.com.my) and TikTok Shop (shop.tiktok.com) product links are supported."
     },
     {
       "case": "Shopee link that is not a product page",
@@ -12,9 +12,14 @@
       "detail": "This Shopee link isn't a product page. Open the product and copy its link."
     },
     {
+      "case": "TikTok Shop link that is not a product page",
+      "status": 400,
+      "detail": "This TikTok link isn't a TikTok Shop product. Open the product and share its link."
+    },
+    {
       "case": "empty link",
       "status": 400,
-      "detail": "Paste a Shopee or Lazada product link."
+      "detail": "Paste a Shopee, Lazada or TikTok Shop product link."
     },
     {
       "case": "image over 5 MB",
@@ -50,13 +55,19 @@
       "detail": "Comparison not found or expired."
     },
     {
+      "case": "Accept-Language ms",
+      "status": 202,
+      "detail": "ms"
+    },
+    {
       "case": "health",
       "status": 200,
       "detail": {
         "shopee": true,
         "lazada": true,
         "taobao": true,
-        "aliexpress": true
+        "aliexpress": true,
+        "tiktok": true
       },
       "photo_identifier": "google"
     }
@@ -70,23 +81,42 @@
     },
     {
       "case": "Buy opens the listing",
-      "opened_url": "https://shopee.com.my/product/578438934/49359687710"
+      "opened_url": "https://shop.tiktok.com/my/pdp/anker-zolo-power-bank-10000mah-pengecas-pantas-usb-c-sesuai-untuk-iphone-ipad/1733507775420335966"
     },
     {
       "case": "own voucher re-ranks",
       "voucher": "Lazada RM60",
       "before": [
-        "Rank 1, Shopee, true total RM209.02",
-        "Rank 2, Shopee, true total RM217.66",
-        "Rank 3, Lazada, true total RM239.39",
-        "Rank 4, Shopee, true total RM106.96"
+        "Rank 1, TikTok Shop, true total RM83.74",
+        "Rank 2, Shopee, true total RM209.02",
+        "Rank 3, Shopee, true total RM217.66",
+        "Rank 4, TikTok Shop, true total RM79.41"
       ],
       "after": [
-        "Rank 1, Lazada, true total RM174.59",
+        "Rank 1, TikTok Shop, true total RM83.74",
         "Rank 2, Shopee, true total RM209.02",
         "Rank 3, Shopee, true total RM217.66",
         "Rank 4, Lazada, true total RM60.52"
       ]
+    },
+    {
+      "case": "language switch without reload",
+      "shows": [
+        true,
+        true
+      ],
+      "url": "http://127.0.0.1:8000/settings",
+      "pass": true
+    },
+    {
+      "case": "360 px layout in Bahasa Melayu",
+      "scroll_widths": {
+        "/": 360,
+        "/basket": 360,
+        "/settings": 360,
+        "/about": 360
+      },
+      "pass": true
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "id": "3a670469e8244b31973688fb8052d5b6",
+  "id": "01295d8f97f749a7a846816a0f26b9fe",
   "input_type": "text",
   "state": "completed",
   "source": {
@@ -44,6 +44,13 @@
       "message": null,
       "saved_at": null,
       "needs_check": false
+    },
+    "tiktok": {
+      "state": "done",
+      "result_count": 10,
+      "message": null,
+      "saved_at": null,
+      "needs_check": false
     }
   },
   "results": [
@@ -75,7 +82,7 @@
         "ships_locally": false,
         "delivery_min_days": 7,
         "delivery_max_days": 14,
-        "retrieved_at": "2026-11-27T16:37:36.384479Z"
+        "retrieved_at": "2026-11-27T22:14:18.133136Z"
       },
       "match": {
         "title": 0.9635,
@@ -87,7 +94,8 @@
         "strong": true,
         "reasons": [
           "Same volume: 1000 ml"
-        ]
+        ],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -101,6 +109,16 @@
         "shipping_estimated": true,
         "total_myr": "12.28",
         "fx": null
+      },
+      "review_insight": {
+        "source": "rules",
+        "rating": 4.86,
+        "count": 4429,
+        "distribution": {},
+        "summary": "4.9 stars from 4429 reviews (review texts not available).",
+        "pros": [],
+        "cons": [],
+        "sample_size": 0
       }
     },
     {
@@ -131,7 +149,7 @@
         "ships_locally": true,
         "delivery_min_days": 2,
         "delivery_max_days": 5,
-        "retrieved_at": "2026-11-27T16:37:33.325973Z"
+        "retrieved_at": "2026-11-27T22:14:14.137585Z"
       },
       "match": {
         "title": 0.7787,
@@ -143,7 +161,8 @@
         "strong": true,
         "reasons": [
           "Same volume: 1000 ml"
-        ]
+        ],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -157,6 +176,19 @@
         "shipping_estimated": true,
         "total_myr": "38.27",
         "fx": null
+      },
+      "review_insight": {
+        "source": "rules",
+        "rating": 4.9,
+        "count": 219,
+        "distribution": {},
+        "summary": "4.9 stars from 219 reviews; 100% of recent reviews are positive. Shoppers praise: quality, fast delivery.",
+        "pros": [
+          "quality",
+          "fast delivery"
+        ],
+        "cons": [],
+        "sample_size": 5
       }
     },
     {
@@ -187,7 +219,7 @@
         "ships_locally": true,
         "delivery_min_days": 2,
         "delivery_max_days": 5,
-        "retrieved_at": "2026-11-27T16:37:36.384371Z"
+        "retrieved_at": "2026-11-27T22:14:18.133001Z"
       },
       "match": {
         "title": 0.8703,
@@ -197,7 +229,8 @@
         "confidence": 0.8703,
         "low_confidence": false,
         "strong": true,
-        "reasons": []
+        "reasons": [],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -211,6 +244,24 @@
         "shipping_estimated": true,
         "total_myr": "53.50",
         "fx": null
+      },
+      "review_insight": {
+        "source": "rules",
+        "rating": 5.0,
+        "count": 6,
+        "distribution": {
+          "5": 6,
+          "4": 0,
+          "3": 0,
+          "2": 0,
+          "1": 0
+        },
+        "summary": "5.0 stars from 6 reviews; 100% of recent reviews are positive. Shoppers praise: quality.",
+        "pros": [
+          "quality"
+        ],
+        "cons": [],
+        "sample_size": 1
       }
     },
     {
@@ -241,7 +292,7 @@
         "ships_locally": true,
         "delivery_min_days": 2,
         "delivery_max_days": 5,
-        "retrieved_at": "2026-11-27T16:37:33.325820Z"
+        "retrieved_at": "2026-11-27T22:14:14.137404Z"
       },
       "match": {
         "title": 0.8028,
@@ -253,7 +304,8 @@
         "strong": true,
         "reasons": [
           "Same volume: 1000 ml"
-        ]
+        ],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -267,10 +319,127 @@
         "shipping_estimated": true,
         "total_myr": "58.90",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
       "rank": 5,
+      "is_best_deal": false,
+      "is_source": false,
+      "listing": {
+        "platform": "tiktok",
+        "product_id": "1735028133431641157",
+        "title": "LocknLock Active Water Bottle 1.0L",
+        "product_url": "https://shop.tiktok.com/my/pdp/botol-air-aktif-locknlock-1-0l-bpa-free-mudah-dibawa/1735028133431641157",
+        "price": "53.00",
+        "currency": "MYR",
+        "original_price": "73.00",
+        "shop_vouchers": [],
+        "shipping_fee": null,
+        "image_url": "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/3e2d3231bf104361bd4d53aac68c4aab~tplv-aphluv4xwc-crop-webp:448:447.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839",
+        "brand_model": null,
+        "specifications": {},
+        "category": "household",
+        "seller": "LocknLock MY",
+        "has_variants": false,
+        "rating": null,
+        "rating_count": null,
+        "sold_count": null,
+        "official_store": null,
+        "ships_from": "Malaysia",
+        "ships_locally": true,
+        "delivery_min_days": 2,
+        "delivery_max_days": 5,
+        "retrieved_at": "2026-11-27T22:14:17.658284Z"
+      },
+      "match": {
+        "title": 0.8798,
+        "image": null,
+        "specification": null,
+        "brand_model": null,
+        "confidence": 0.8798,
+        "low_confidence": false,
+        "strong": true,
+        "reasons": [
+          "Same volume: 1000 ml"
+        ],
+        "price_warning": null
+      },
+      "landed_cost": {
+        "currency_in": "MYR",
+        "item_price_myr": "73.00",
+        "discount_myr": "20.00",
+        "voucher_myr": "0.00",
+        "after_discount_myr": "53.00",
+        "sst_rate": "0.08",
+        "sst_myr": "4.24",
+        "shipping_myr": "4.90",
+        "shipping_estimated": true,
+        "total_myr": "62.14",
+        "fx": null
+      },
+      "review_insight": null
+    },
+    {
+      "rank": 6,
+      "is_best_deal": false,
+      "is_source": false,
+      "listing": {
+        "platform": "tiktok",
+        "product_id": "1733063925600453765",
+        "title": "1L Brown Color Water Bottle with Stopper Airtight Seal Lock",
+        "product_url": "https://shop.tiktok.com/my/pdp/botol-air-1l-warna-coklat-dengan-penutup-kedap-udara/1733063925600453765",
+        "price": "56.00",
+        "currency": "MYR",
+        "original_price": null,
+        "shop_vouchers": [],
+        "shipping_fee": null,
+        "image_url": "https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/d61e3ab7114e47a0879f6ca64ccc7ba9~tplv-o3syd03w52-crop-webp:1024:1024.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839",
+        "brand_model": null,
+        "specifications": {},
+        "category": "household",
+        "seller": "Retro Remedies",
+        "has_variants": false,
+        "rating": null,
+        "rating_count": null,
+        "sold_count": null,
+        "official_store": null,
+        "ships_from": "Malaysia",
+        "ships_locally": true,
+        "delivery_min_days": 2,
+        "delivery_max_days": 5,
+        "retrieved_at": "2026-11-27T22:14:17.658706Z"
+      },
+      "match": {
+        "title": 0.8028,
+        "image": null,
+        "specification": null,
+        "brand_model": null,
+        "confidence": 0.8028,
+        "low_confidence": false,
+        "strong": true,
+        "reasons": [
+          "Same volume: 1000 ml"
+        ],
+        "price_warning": null
+      },
+      "landed_cost": {
+        "currency_in": "MYR",
+        "item_price_myr": "56.00",
+        "discount_myr": "0.00",
+        "voucher_myr": "0.00",
+        "after_discount_myr": "56.00",
+        "sst_rate": "0.08",
+        "sst_myr": "4.48",
+        "shipping_myr": "4.90",
+        "shipping_estimated": true,
+        "total_myr": "65.38",
+        "fx": null
+      },
+      "review_insight": null
+    },
+    {
+      "rank": 7,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -297,7 +466,7 @@
         "ships_locally": false,
         "delivery_min_days": 7,
         "delivery_max_days": 14,
-        "retrieved_at": "2026-11-27T16:37:36.384448Z"
+        "retrieved_at": "2026-11-27T22:14:18.133078Z"
       },
       "match": {
         "title": 0.795,
@@ -309,7 +478,8 @@
         "strong": true,
         "reasons": [
           "Same volume: 1000 ml"
-        ]
+        ],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -323,10 +493,11 @@
         "shipping_estimated": true,
         "total_myr": "113.01",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 6,
+      "rank": 8,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -353,7 +524,7 @@
         "ships_locally": true,
         "delivery_min_days": 2,
         "delivery_max_days": 5,
-        "retrieved_at": "2026-11-27T16:37:33.325894Z"
+        "retrieved_at": "2026-11-27T22:14:14.137501Z"
       },
       "match": {
         "title": 0.5728,
@@ -363,7 +534,8 @@
         "confidence": 0.5728,
         "low_confidence": false,
         "strong": false,
-        "reasons": []
+        "reasons": [],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -377,10 +549,11 @@
         "shipping_estimated": true,
         "total_myr": "9.28",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 7,
+      "rank": 9,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -407,7 +580,7 @@
         "ships_locally": false,
         "delivery_min_days": 5,
         "delivery_max_days": 10,
-        "retrieved_at": "2026-11-27T16:37:32.856641Z"
+        "retrieved_at": "2026-11-27T22:14:16.076946Z"
       },
       "match": {
         "title": 0.641,
@@ -417,7 +590,8 @@
         "confidence": 0.641,
         "low_confidence": false,
         "strong": false,
-        "reasons": []
+        "reasons": [],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -431,10 +605,127 @@
         "shipping_estimated": true,
         "total_myr": "13.46",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 8,
+      "rank": 10,
+      "is_best_deal": false,
+      "is_source": false,
+      "listing": {
+        "platform": "aliexpress",
+        "product_id": "1005008113083718",
+        "title": "1 Liter Large Capacity Sports Water Bottle with Time-Tracking Straw Leak Proof Locking Flip Cover for Outdoor Fitness",
+        "product_url": "https://www.aliexpress.com/item/1005008113083718.html",
+        "price": "8.47",
+        "currency": "MYR",
+        "original_price": "41.40",
+        "shop_vouchers": [],
+        "shipping_fee": null,
+        "image_url": "https://ae-pic-a1.aliexpress-media.com/kf/S7cb7cf0733fb4fb49bf368da186f4109J.jpg",
+        "brand_model": null,
+        "specifications": {},
+        "category": "fashion",
+        "seller": null,
+        "has_variants": false,
+        "rating": 4.8,
+        "rating_count": null,
+        "sold_count": 163,
+        "official_store": "Choice",
+        "ships_from": "Overseas",
+        "ships_locally": false,
+        "delivery_min_days": 5,
+        "delivery_max_days": 10,
+        "retrieved_at": "2026-11-27T22:14:16.076529Z"
+      },
+      "match": {
+        "title": 0.6197,
+        "image": null,
+        "specification": null,
+        "brand_model": null,
+        "confidence": 0.6197,
+        "low_confidence": false,
+        "strong": false,
+        "reasons": [
+          "Same volume: 1000 ml"
+        ],
+        "price_warning": null
+      },
+      "landed_cost": {
+        "currency_in": "MYR",
+        "item_price_myr": "41.40",
+        "discount_myr": "32.93",
+        "voucher_myr": "0.00",
+        "after_discount_myr": "8.47",
+        "sst_rate": "0.08",
+        "sst_myr": "0.68",
+        "shipping_myr": "8.00",
+        "shipping_estimated": true,
+        "total_myr": "17.15",
+        "fx": null
+      },
+      "review_insight": null
+    },
+    {
+      "rank": 11,
+      "is_best_deal": false,
+      "is_source": false,
+      "listing": {
+        "platform": "tiktok",
+        "product_id": "1729493955122333615",
+        "title": "Casno Original Premium Quality Sport Drinking Water Bottle Detachable Straw & Cap Safety Lock 800/1000ml",
+        "product_url": "https://shop.tiktok.com/my/pdp/botol-air-sukan-kasino-dengan-penutup-kunci-keselamatan/1729493955122333615",
+        "price": "20.31",
+        "currency": "MYR",
+        "original_price": "20.32",
+        "shop_vouchers": [],
+        "shipping_fee": null,
+        "image_url": "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/f9b3009b054c4aca8830d6c93bb28591~tplv-aphluv4xwc-crop-webp:800:800.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839",
+        "brand_model": null,
+        "specifications": {},
+        "category": "fashion",
+        "seller": "Harga Lori Terbalik",
+        "has_variants": false,
+        "rating": 5.0,
+        "rating_count": 1,
+        "sold_count": 2,
+        "official_store": null,
+        "ships_from": "Malaysia",
+        "ships_locally": true,
+        "delivery_min_days": 2,
+        "delivery_max_days": 5,
+        "retrieved_at": "2026-11-27T22:14:17.658370Z"
+      },
+      "match": {
+        "title": 0.5882,
+        "image": null,
+        "specification": null,
+        "brand_model": null,
+        "confidence": 0.5882,
+        "low_confidence": false,
+        "strong": false,
+        "reasons": [
+          "Same volume: 1000 ml"
+        ],
+        "price_warning": null
+      },
+      "landed_cost": {
+        "currency_in": "MYR",
+        "item_price_myr": "20.32",
+        "discount_myr": "0.01",
+        "voucher_myr": "0.00",
+        "after_discount_myr": "20.31",
+        "sst_rate": "0.08",
+        "sst_myr": "1.62",
+        "shipping_myr": "4.90",
+        "shipping_estimated": true,
+        "total_myr": "26.83",
+        "fx": null
+      },
+      "review_insight": null
+    },
+    {
+      "rank": 12,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -461,7 +752,7 @@
         "ships_locally": false,
         "delivery_min_days": 5,
         "delivery_max_days": 10,
-        "retrieved_at": "2026-11-27T16:37:32.856578Z"
+        "retrieved_at": "2026-11-27T22:14:16.076749Z"
       },
       "match": {
         "title": 0.4985,
@@ -473,7 +764,8 @@
         "strong": false,
         "reasons": [
           "Same volume: 1000 ml"
-        ]
+        ],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -487,10 +779,11 @@
         "shipping_estimated": true,
         "total_myr": "17.15",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 9,
+      "rank": 13,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -503,7 +796,7 @@
         "original_price": null,
         "shop_vouchers": [],
         "shipping_fee": null,
-        "image_url": "https://g-search3.alicdn.com/img/bao/uploaded/i4/i3/2209080549871/O1CN01j8ZgLP2MmyYKhA4fS_!!2209080549871.jpg",
+        "image_url": "https://g-search2.alicdn.com/img/bao/uploaded/i4/i3/2209080549871/O1CN01j8ZgLP2MmyYKhA4fS_!!2209080549871.jpg",
         "brand_model": null,
         "specifications": {},
         "category": "household",
@@ -517,7 +810,7 @@
         "ships_locally": false,
         "delivery_min_days": 10,
         "delivery_max_days": 20,
-        "retrieved_at": "2026-11-27T16:37:35.190746Z"
+        "retrieved_at": "2026-11-27T22:14:16.493859Z"
       },
       "match": {
         "title": 0.687,
@@ -529,7 +822,8 @@
         "strong": false,
         "reasons": [
           "Different volume: 1000 ml vs 600 ml"
-        ]
+        ],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "CNY",
@@ -549,179 +843,61 @@
           "retrieved_at": "2026-11-27T00:02:31Z",
           "is_stale": false
         }
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 10,
-      "is_best_deal": false,
-      "is_source": false,
-      "listing": {
-        "platform": "aliexpress",
-        "product_id": "1005013065027436",
-        "title": "1L Glass Tea Tumbler with Infuser  Large Glass Water Bottle with Sleeve  Lock Lid Reusable Sports Water Bottle for Gym Home",
-        "product_url": "https://www.aliexpress.com/item/1005013065027436.html",
-        "price": "43.18",
-        "currency": "MYR",
-        "original_price": "93.88",
-        "shop_vouchers": [],
-        "shipping_fee": "0",
-        "image_url": "https://ae-pic-a1.aliexpress-media.com/kf/Sc63a3fc9f1d54941934dd268a726e2faz.jpg",
-        "brand_model": null,
-        "specifications": {},
-        "category": "household",
-        "seller": null,
-        "has_variants": false,
-        "rating": 5.0,
-        "rating_count": null,
-        "sold_count": 6,
-        "official_store": "Choice",
-        "ships_from": "Overseas",
-        "ships_locally": false,
-        "delivery_min_days": 5,
-        "delivery_max_days": 10,
-        "retrieved_at": "2026-11-27T16:37:32.856340Z"
-      },
-      "match": {
-        "title": 0.4022,
-        "image": null,
-        "specification": null,
-        "brand_model": null,
-        "confidence": 0.4022,
-        "low_confidence": true,
-        "strong": false,
-        "reasons": [
-          "Same volume: 1000 ml"
-        ]
-      },
-      "landed_cost": {
-        "currency_in": "MYR",
-        "item_price_myr": "93.88",
-        "discount_myr": "50.70",
-        "voucher_myr": "0.00",
-        "after_discount_myr": "43.18",
-        "sst_rate": "0.08",
-        "sst_myr": "3.45",
-        "shipping_myr": "0.00",
-        "shipping_estimated": false,
-        "total_myr": "46.63",
-        "fx": null
-      }
-    },
-    {
-      "rank": 11,
+      "rank": 14,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
         "platform": "taobao",
-        "product_id": "1087022260468",
-        "title": "Ayurveda Hammer Point Copper plated Water Bottle 800ml",
-        "product_url": "https://item.taobao.com/item.htm?id=1087022260468",
-        "price": "82.58",
+        "product_id": "702792907182",
+        "title": "\u4e50\u6263\u4e50\u6263\u6709\u6c27\u676f\u5927\u5bb9\u91cf\u592a\u7a7a\u676f\u5428Tritan\u5851\u6599\u6c34\u676f\u6876\u5428\u5065\u8eab\u8fd0\u52a8\u6c34\u58f6\u7537",
+        "product_url": "https://item.taobao.com/item.htm?id=702792907182",
+        "price": "138.00",
         "currency": "CNY",
         "original_price": null,
         "shop_vouchers": [],
         "shipping_fee": null,
-        "image_url": "https://g-search2.alicdn.com/img/bao/uploaded/i4/i4/O1CN01971m92hlwdF21stE_!!2216865603176-0-scmitem176000.jpg",
+        "image_url": "https://gw.alicdn.com/imgextra/O1CN01fQhvuT9fBQD1chua_!!91978383-0-picasso.jpg",
         "brand_model": null,
         "specifications": {},
         "category": "household",
-        "seller": "\u5b89\u8da3\u7cbe\u54c1\u5e97",
+        "seller": "\u4e50\u6263\u4e50\u6263\u65d7\u8230\u5e97",
         "has_variants": false,
         "rating": null,
         "rating_count": null,
-        "sold_count": 4,
-        "official_store": null,
-        "ships_from": "China",
-        "ships_locally": false,
-        "delivery_min_days": 10,
-        "delivery_max_days": 20,
-        "retrieved_at": "2026-11-27T16:37:35.190926Z"
-      },
-      "match": {
-        "title": 0.2205,
-        "image": null,
-        "specification": null,
-        "brand_model": null,
-        "confidence": 0.2205,
-        "low_confidence": true,
-        "strong": false,
-        "reasons": [
-          "Different volume: 1000 ml vs 800 ml"
-        ]
-      },
-      "landed_cost": {
-        "currency_in": "CNY",
-        "item_price_myr": "50.80",
-        "discount_myr": "0.00",
-        "voucher_myr": "0.00",
-        "after_discount_myr": "50.80",
-        "sst_rate": "0.08",
-        "sst_myr": "4.06",
-        "shipping_myr": "15.69",
-        "shipping_estimated": true,
-        "total_myr": "70.55",
-        "fx": {
-          "from_currency": "CNY",
-          "to_currency": "MYR",
-          "rate": "0.615195",
-          "retrieved_at": "2026-11-27T00:02:31Z",
-          "is_stale": false
-        }
-      }
-    },
-    {
-      "rank": 12,
-      "is_best_deal": false,
-      "is_source": false,
-      "listing": {
-        "platform": "taobao",
-        "product_id": "1096962904191",
-        "title": "\u4e50\u6263\u4e50\u6263\u4fdd\u6e29\u676f\u5973\u6b3e316L\u4e0d\u9508\u94a2\u98df\u54c1\u7ea7\u5927\u5bb9\u91cf\u5438\u7ba1\u676f\u5b66\u751f\u8fd0\u52a8\u6c34\u58f6",
-        "product_url": "https://item.taobao.com/item.htm?id=1096962904191",
-        "price": "102.00",
-        "currency": "CNY",
-        "original_price": null,
-        "shop_vouchers": [],
-        "shipping_fee": null,
-        "image_url": "https://g-search1.alicdn.com/img/bao/uploaded/i4/i3/2695167503/O1CN01urlHlMNPIYC2vH2e_!!4611686018427387407-0-item_pic.jpg",
-        "brand_model": null,
-        "specifications": {},
-        "category": null,
-        "seller": "\u4e50\u6263\u4e50\u6263\u4ef2\u52e4\u4e13\u5356\u5e97",
-        "has_variants": false,
-        "rating": null,
-        "rating_count": null,
-        "sold_count": 14,
+        "sold_count": 8000,
         "official_store": "Tmall",
         "ships_from": "China",
         "ships_locally": false,
         "delivery_min_days": 10,
         "delivery_max_days": 20,
-        "retrieved_at": "2026-11-27T16:37:35.191053Z"
+        "retrieved_at": "2026-11-27T22:14:16.493923Z"
       },
       "match": {
-        "title": 0.202,
+        "title": 0.1193,
         "image": null,
         "specification": null,
         "brand_model": null,
-        "confidence": 0.202,
+        "confidence": 0.1193,
         "low_confidence": true,
         "strong": false,
-        "reasons": [
-          "Different volume: 1000 ml vs 316000 ml"
-        ]
+        "reasons": [],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "CNY",
-        "item_price_myr": "62.75",
+        "item_price_myr": "84.90",
         "discount_myr": "0.00",
         "voucher_myr": "0.00",
-        "after_discount_myr": "62.75",
+        "after_discount_myr": "84.90",
         "sst_rate": "0.08",
-        "sst_myr": "5.02",
+        "sst_myr": "6.79",
         "shipping_myr": "15.69",
         "shipping_estimated": true,
-        "total_myr": "83.46",
+        "total_myr": "107.38",
         "fx": {
           "from_currency": "CNY",
           "to_currency": "MYR",
@@ -729,11 +905,88 @@
           "retrieved_at": "2026-11-27T00:02:31Z",
           "is_stale": false
         }
-      }
+      },
+      "review_insight": null
+    },
+    {
+      "rank": 15,
+      "is_best_deal": false,
+      "is_source": false,
+      "listing": {
+        "platform": "taobao",
+        "product_id": "963874892592",
+        "title": "\u4e50\u6263\u4e50\u6263\u4fdd\u6e29\u58f6\u5927\u5bb9\u91cf\u5927\u53f7\u6c34\u58f6\u6237\u5916\u5916\u51fa\u4fbf\u643a\u8f66\u8f7d316L\u4e0d\u9508\u94a2\u5185\u80c6",
+        "product_url": "https://item.taobao.com/item.htm?id=963874892592",
+        "price": "228.00",
+        "currency": "CNY",
+        "original_price": null,
+        "shop_vouchers": [],
+        "shipping_fee": null,
+        "image_url": "https://gw.alicdn.com/imgextra/O1CN01lEXifgBN7eG1chua_!!91978383-0-picasso.jpg",
+        "brand_model": null,
+        "specifications": {},
+        "category": null,
+        "seller": "\u4e50\u6263\u4e50\u6263\u65d7\u8230\u5e97",
+        "has_variants": false,
+        "rating": null,
+        "rating_count": null,
+        "sold_count": 4000,
+        "official_store": "Tmall",
+        "ships_from": "China",
+        "ships_locally": false,
+        "delivery_min_days": 10,
+        "delivery_max_days": 20,
+        "retrieved_at": "2026-11-27T22:14:16.494073Z"
+      },
+      "match": {
+        "title": 0.2508,
+        "image": null,
+        "specification": null,
+        "brand_model": null,
+        "confidence": 0.2508,
+        "low_confidence": true,
+        "strong": false,
+        "reasons": [
+          "Different volume: 1000 ml vs 316000 ml"
+        ],
+        "price_warning": null
+      },
+      "landed_cost": {
+        "currency_in": "CNY",
+        "item_price_myr": "140.26",
+        "discount_myr": "0.00",
+        "voucher_myr": "0.00",
+        "after_discount_myr": "140.26",
+        "sst_rate": "0.08",
+        "sst_myr": "11.22",
+        "shipping_myr": "15.69",
+        "shipping_estimated": true,
+        "total_myr": "167.17",
+        "fx": {
+          "from_currency": "CNY",
+          "to_currency": "MYR",
+          "rate": "0.615195",
+          "retrieved_at": "2026-11-27T00:02:31Z",
+          "is_stale": false
+        }
+      },
+      "review_insight": null
     }
   ],
   "warnings": [],
   "error": null,
-  "created_at": "2026-11-27T16:37:30.658509Z",
-  "completed_at": "2026-11-27T16:37:39.279710Z"
+  "language": "en",
+  "enrichment": "done",
+  "advice": {
+    "source": "rules",
+    "headline": "Buy from Shopee: RM12.28 is the lowest true total among strong matches.",
+    "points": [
+      "Need it sooner? Lazada delivers in 2\u20135 days for RM25.99 more.",
+      "Best rated strong match: Shopee, 5.0 stars from 47 reviews.",
+      "Shipping for Shopee is an estimate; check it on the seller's page."
+    ],
+    "pick_rank": 1
+  },
+  "created_at": "2026-11-27T22:14:13.153441Z",
+  "completed_at": "2026-11-27T22:14:19.896372Z"
 }

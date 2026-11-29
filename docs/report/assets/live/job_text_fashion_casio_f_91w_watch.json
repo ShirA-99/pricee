@@ -1,5 +1,5 @@
 {
-  "id": "62f0065fb8564b0e9661b96564236b73",
+  "id": "24194980770c48929c69c78a4d177353",
   "input_type": "text",
   "state": "completed",
   "source": {
@@ -44,12 +44,160 @@
       "message": null,
       "saved_at": null,
       "needs_check": false
+    },
+    "tiktok": {
+      "state": "done",
+      "result_count": 10,
+      "message": null,
+      "saved_at": null,
+      "needs_check": false
     }
   },
   "results": [
     {
       "rank": 1,
       "is_best_deal": true,
+      "is_source": false,
+      "listing": {
+        "platform": "tiktok",
+        "product_id": "1735214935178708060",
+        "title": "[100 Original] Casio F-91W-1HDG Men & Kids Black Watch Blue Line Stripe Black Watch Blue Line Stripe Black Band Watch",
+        "product_url": "https://shop.tiktok.com/my/pdp/1735214935178708060",
+        "price": "37.00",
+        "currency": "MYR",
+        "original_price": "85.00",
+        "shop_vouchers": [],
+        "shipping_fee": null,
+        "image_url": "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/550d3f0cd658421bac0d3618b1066648~tplv-aphluv4xwc-crop-webp:1024:1024.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839",
+        "brand_model": "ABSOLUTE TIME",
+        "specifications": {},
+        "category": "electronics",
+        "seller": "egate store",
+        "has_variants": false,
+        "rating": 5.0,
+        "rating_count": 5,
+        "sold_count": 34,
+        "official_store": null,
+        "ships_from": "Malaysia",
+        "ships_locally": true,
+        "delivery_min_days": 2,
+        "delivery_max_days": 5,
+        "retrieved_at": "2026-11-27T22:10:21.914380Z"
+      },
+      "match": {
+        "title": 0.7588,
+        "image": null,
+        "specification": null,
+        "brand_model": null,
+        "confidence": 0.7588,
+        "low_confidence": false,
+        "strong": true,
+        "reasons": [
+          "Same power: 91 W"
+        ],
+        "price_warning": null
+      },
+      "landed_cost": {
+        "currency_in": "MYR",
+        "item_price_myr": "85.00",
+        "discount_myr": "48.00",
+        "voucher_myr": "0.00",
+        "after_discount_myr": "37.00",
+        "sst_rate": "0.08",
+        "sst_myr": "2.96",
+        "shipping_myr": "4.90",
+        "shipping_estimated": true,
+        "total_myr": "44.86",
+        "fx": null
+      },
+      "review_insight": {
+        "source": "local",
+        "rating": 5.0,
+        "count": 5,
+        "distribution": {},
+        "summary": "All reviewers give positive feedback, praising the product's quality and working well.",
+        "pros": [
+          "works as described"
+        ],
+        "cons": [],
+        "sample_size": 5
+      }
+    },
+    {
+      "rank": 2,
+      "is_best_deal": false,
+      "is_source": false,
+      "listing": {
+        "platform": "tiktok",
+        "product_id": "1729634888551924885",
+        "title": "100% ORIGINAL CASIO UNISEX DIGITAL F-91W-1D / F-91W-3D / F-91WG-9Q / F-91W-1 / F-91W-3 / F-91WG-9 / F-91W / F-91WG UNISEX DIGITAL WATCH",
+        "product_url": "https://shop.tiktok.com/my/pdp/jam-digital-unisex-casio-f-91w-tahan-air-stopwatch-led-light/1729634888551924885",
+        "price": "58.00",
+        "currency": "MYR",
+        "original_price": "107.00",
+        "shop_vouchers": [],
+        "shipping_fee": null,
+        "image_url": "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/e2282dfd436a4b70b3bdbda5a6247eb9~tplv-aphluv4xwc-crop-webp:1200:1200.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839",
+        "brand_model": "CASIO",
+        "specifications": {},
+        "category": "electronics",
+        "seller": "EVTIME ONLINE",
+        "has_variants": false,
+        "rating": 4.9,
+        "rating_count": 66,
+        "sold_count": 184,
+        "official_store": null,
+        "ships_from": "Malaysia",
+        "ships_locally": true,
+        "delivery_min_days": 2,
+        "delivery_max_days": 5,
+        "retrieved_at": "2026-11-27T22:10:21.914528Z"
+      },
+      "match": {
+        "title": 0.7745,
+        "image": null,
+        "specification": null,
+        "brand_model": null,
+        "confidence": 0.7745,
+        "low_confidence": false,
+        "strong": true,
+        "reasons": [
+          "Same power: 91 W"
+        ],
+        "price_warning": null
+      },
+      "landed_cost": {
+        "currency_in": "MYR",
+        "item_price_myr": "107.00",
+        "discount_myr": "49.00",
+        "voucher_myr": "0.00",
+        "after_discount_myr": "58.00",
+        "sst_rate": "0.08",
+        "sst_myr": "4.64",
+        "shipping_myr": "4.90",
+        "shipping_estimated": true,
+        "total_myr": "67.54",
+        "fx": null
+      },
+      "review_insight": {
+        "source": "local",
+        "rating": 4.9,
+        "count": 66,
+        "distribution": {},
+        "summary": "Most reviewers also praise the product's quality, working well, and being original.",
+        "pros": [
+          "quality",
+          "works as described",
+          "battery and charging",
+          "size"
+        ],
+        "cons": [],
+        "sample_size": 5
+      }
+    },
+    {
+      "rank": 3,
+      "is_best_deal": false,
       "is_source": false,
       "listing": {
         "platform": "lazada",
@@ -75,7 +223,7 @@
         "ships_locally": true,
         "delivery_min_days": 2,
         "delivery_max_days": 5,
-        "retrieved_at": "2026-11-27T16:35:56.287027Z"
+        "retrieved_at": "2026-11-27T22:10:17.253439Z"
       },
       "match": {
         "title": 1.0,
@@ -87,7 +235,8 @@
         "strong": true,
         "reasons": [
           "Same power: 91 W"
-        ]
+        ],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -101,10 +250,20 @@
         "shipping_estimated": true,
         "total_myr": "72.94",
         "fx": null
+      },
+      "review_insight": {
+        "source": "rules",
+        "rating": 5.0,
+        "count": 2,
+        "distribution": {},
+        "summary": "5.0 stars from 2 reviews (review texts not available).",
+        "pros": [],
+        "cons": [],
+        "sample_size": 0
       }
     },
     {
-      "rank": 2,
+      "rank": 4,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -131,7 +290,7 @@
         "ships_locally": false,
         "delivery_min_days": 5,
         "delivery_max_days": 10,
-        "retrieved_at": "2026-11-27T16:35:56.943870Z"
+        "retrieved_at": "2026-11-27T22:10:18.484155Z"
       },
       "match": {
         "title": 0.774,
@@ -143,7 +302,8 @@
         "strong": true,
         "reasons": [
           "Same power: 91 W"
-        ]
+        ],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -157,10 +317,75 @@
         "shipping_estimated": false,
         "total_myr": "80.97",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 3,
+      "rank": 5,
+      "is_best_deal": false,
+      "is_source": false,
+      "listing": {
+        "platform": "shopee",
+        "product_id": "43803423154",
+        "title": "[100% Original] Casio F-91W F-94WA Square Face Unisex Digital Watch",
+        "product_url": "https://shopee.com.my/product/27999143/43803423154",
+        "price": "77.00",
+        "currency": "MYR",
+        "original_price": "81.00",
+        "shop_vouchers": [
+          {
+            "amount": "3.00",
+            "min_spend": "40.00",
+            "label": "SEIN26E01"
+          }
+        ],
+        "shipping_fee": null,
+        "image_url": "https://down-my.img.susercontent.com/file/my-11134207-7rasf-manq9yvv7gkqf7",
+        "brand_model": "Casio",
+        "specifications": {},
+        "category": "electronics",
+        "seller": "SN Watch\ud83e\udd47\ud83e\udd47\ud83e\udd47",
+        "has_variants": false,
+        "rating": 4.92,
+        "rating_count": 154,
+        "sold_count": 418,
+        "official_store": null,
+        "ships_from": "Perlis",
+        "ships_locally": true,
+        "delivery_min_days": 2,
+        "delivery_max_days": 5,
+        "retrieved_at": "2026-11-27T22:10:21.422082Z"
+      },
+      "match": {
+        "title": 0.8765,
+        "image": null,
+        "specification": null,
+        "brand_model": null,
+        "confidence": 0.8765,
+        "low_confidence": false,
+        "strong": true,
+        "reasons": [
+          "Same power: 91 W"
+        ],
+        "price_warning": null
+      },
+      "landed_cost": {
+        "currency_in": "MYR",
+        "item_price_myr": "81.00",
+        "discount_myr": "4.00",
+        "voucher_myr": "3.00",
+        "after_discount_myr": "74.00",
+        "sst_rate": "0.08",
+        "sst_myr": "5.92",
+        "shipping_myr": "4.90",
+        "shipping_estimated": true,
+        "total_myr": "84.82",
+        "fx": null
+      },
+      "review_insight": null
+    },
+    {
+      "rank": 6,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -187,7 +412,7 @@
         "ships_locally": true,
         "delivery_min_days": 2,
         "delivery_max_days": 5,
-        "retrieved_at": "2026-11-27T16:35:56.286809Z"
+        "retrieved_at": "2026-11-27T22:10:17.253286Z"
       },
       "match": {
         "title": 0.9037,
@@ -199,7 +424,8 @@
         "strong": true,
         "reasons": [
           "Same power: 91 W"
-        ]
+        ],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -213,10 +439,69 @@
         "shipping_estimated": true,
         "total_myr": "85.09",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 4,
+      "rank": 7,
+      "is_best_deal": false,
+      "is_source": false,
+      "listing": {
+        "platform": "tiktok",
+        "product_id": "1737883988628702648",
+        "title": "CASIO-F-91W-1 Large Dial Fashion Sports Watch with Analog-Digital Display  Water-Resistant Luxury Casual Wristwatch for Men and Women CASIO MUSIC SPACE",
+        "product_url": "https://shop.tiktok.com/my/pdp/jam-tangan-sporty-casio-f-91w-tahan-air-uniseks-retro/1737883988628702648",
+        "price": "75.30",
+        "currency": "MYR",
+        "original_price": "362.31",
+        "shop_vouchers": [],
+        "shipping_fee": null,
+        "image_url": "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/0d5cf68a81a84a778a0e051da419b85c~tplv-aphluv4xwc-crop-webp:5120:5116.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839",
+        "brand_model": "CASIO MUSIC SPACE",
+        "specifications": {},
+        "category": "electronics",
+        "seller": "Jam tangan fesyen Casio G-SHOCK dibuat untuk klasik",
+        "has_variants": false,
+        "rating": null,
+        "rating_count": null,
+        "sold_count": 1,
+        "official_store": null,
+        "ships_from": "Malaysia",
+        "ships_locally": true,
+        "delivery_min_days": 2,
+        "delivery_max_days": 5,
+        "retrieved_at": "2026-11-27T22:10:21.914555Z"
+      },
+      "match": {
+        "title": 0.711,
+        "image": null,
+        "specification": null,
+        "brand_model": null,
+        "confidence": 0.711,
+        "low_confidence": false,
+        "strong": true,
+        "reasons": [
+          "Same power: 91 W"
+        ],
+        "price_warning": null
+      },
+      "landed_cost": {
+        "currency_in": "MYR",
+        "item_price_myr": "362.31",
+        "discount_myr": "287.01",
+        "voucher_myr": "0.00",
+        "after_discount_myr": "75.30",
+        "sst_rate": "0.08",
+        "sst_myr": "6.02",
+        "shipping_myr": "4.90",
+        "shipping_estimated": true,
+        "total_myr": "86.22",
+        "fx": null
+      },
+      "review_insight": null
+    },
+    {
+      "rank": 8,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -243,7 +528,7 @@
         "ships_locally": true,
         "delivery_min_days": 2,
         "delivery_max_days": 5,
-        "retrieved_at": "2026-11-27T16:36:01.029342Z"
+        "retrieved_at": "2026-11-27T22:10:21.421988Z"
       },
       "match": {
         "title": 1.0,
@@ -255,7 +540,8 @@
         "strong": true,
         "reasons": [
           "Same power: 91 W"
-        ]
+        ],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -269,10 +555,11 @@
         "shipping_estimated": true,
         "total_myr": "86.74",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 5,
+      "rank": 9,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -299,7 +586,7 @@
         "ships_locally": false,
         "delivery_min_days": 5,
         "delivery_max_days": 10,
-        "retrieved_at": "2026-11-27T16:35:56.944382Z"
+        "retrieved_at": "2026-11-27T22:10:18.484276Z"
       },
       "match": {
         "title": 0.8203,
@@ -311,7 +598,8 @@
         "strong": true,
         "reasons": [
           "Same power: 91 W"
-        ]
+        ],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -325,85 +613,24 @@
         "shipping_estimated": false,
         "total_myr": "87.53",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 6,
-      "is_best_deal": false,
-      "is_source": false,
-      "listing": {
-        "platform": "taobao",
-        "product_id": "1061904408457",
-        "title": "\u5361\u897f\u6b27(CASIO)\u624b\u8868 \u7537\u5973\u7f51\u7ea2\u5c0f\u65b9\u5757\u590d\u53e4\u8003\u8bd5\u624b\u8868 \u60c5\u4fa3\u624b\u8868F-91W-1",
-        "product_url": "https://item.taobao.com/item.htm?id=1061904408457",
-        "price": "116.00",
-        "currency": "CNY",
-        "original_price": null,
-        "shop_vouchers": [],
-        "shipping_fee": null,
-        "image_url": "https://g-search3.alicdn.com/img/bao/uploaded/i4/i3/770153463/O1CN01ohUBT11bS6j7LzwtB_!!770153463.png",
-        "brand_model": null,
-        "specifications": {},
-        "category": null,
-        "seller": "aspt204",
-        "has_variants": false,
-        "rating": null,
-        "rating_count": null,
-        "sold_count": 48,
-        "official_store": null,
-        "ships_from": "China",
-        "ships_locally": false,
-        "delivery_min_days": 10,
-        "delivery_max_days": 20,
-        "retrieved_at": "2026-11-27T16:36:00.548425Z"
-      },
-      "match": {
-        "title": 0.7198,
-        "image": null,
-        "specification": null,
-        "brand_model": null,
-        "confidence": 0.7198,
-        "low_confidence": false,
-        "strong": true,
-        "reasons": [
-          "Same power: 91 W"
-        ]
-      },
-      "landed_cost": {
-        "currency_in": "CNY",
-        "item_price_myr": "71.36",
-        "discount_myr": "0.00",
-        "voucher_myr": "0.00",
-        "after_discount_myr": "71.36",
-        "sst_rate": "0.08",
-        "sst_myr": "5.71",
-        "shipping_myr": "15.69",
-        "shipping_estimated": true,
-        "total_myr": "92.76",
-        "fx": {
-          "from_currency": "CNY",
-          "to_currency": "MYR",
-          "rate": "0.615195",
-          "retrieved_at": "2026-11-27T00:02:31Z",
-          "is_stale": false
-        }
-      }
-    },
-    {
-      "rank": 7,
+      "rank": 10,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
         "platform": "aliexpress",
-        "product_id": "1005013687281961",
-        "title": "Casio F-91W-1 All Match Daily Casual Watch Retro Small Square LCD Display Waterproof Fashion Trendy Outdoor Wristwatch",
-        "product_url": "https://www.aliexpress.com/item/1005013687281961.html",
+        "product_id": "1005013699898294",
+        "title": "Casio F91W Series Fashionable Simple Retro Small Square LCD Display Waterproof Quartz Watch Trendy Versatile Electronic Watch",
+        "product_url": "https://www.aliexpress.com/item/1005013699898294.html",
         "price": "82.41",
         "currency": "MYR",
         "original_price": "137.36",
         "shop_vouchers": [],
         "shipping_fee": null,
-        "image_url": "https://ae-pic-a1.aliexpress-media.com/kf/Sae489213ca6c4be4af073731bdb448d63.jpg",
+        "image_url": "https://ae-pic-a1.aliexpress-media.com/kf/Sb1579c2cfb7a4a23a7f94dedd4d0b603m.jpg",
         "brand_model": null,
         "specifications": {},
         "category": "electronics",
@@ -417,19 +644,20 @@
         "ships_locally": false,
         "delivery_min_days": 7,
         "delivery_max_days": 15,
-        "retrieved_at": "2026-11-27T16:35:56.947319Z"
+        "retrieved_at": "2026-11-27T22:10:18.484497Z"
       },
       "match": {
-        "title": 0.779,
+        "title": 0.7292,
         "image": null,
         "specification": null,
         "brand_model": null,
-        "confidence": 0.779,
+        "confidence": 0.7292,
         "low_confidence": false,
         "strong": true,
         "reasons": [
           "Same power: 91 W"
-        ]
+        ],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -443,10 +671,11 @@
         "shipping_estimated": true,
         "total_myr": "97.00",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 8,
+      "rank": 11,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -479,7 +708,7 @@
         "ships_locally": true,
         "delivery_min_days": 2,
         "delivery_max_days": 5,
-        "retrieved_at": "2026-11-27T16:36:01.029518Z"
+        "retrieved_at": "2026-11-27T22:10:21.422053Z"
       },
       "match": {
         "title": 1.0,
@@ -491,7 +720,8 @@
         "strong": true,
         "reasons": [
           "Same power: 91 W"
-        ]
+        ],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -505,128 +735,69 @@
         "shipping_estimated": true,
         "total_myr": "97.78",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 9,
-      "is_best_deal": false,
-      "is_source": false,
-      "listing": {
-        "platform": "shopee",
-        "product_id": "28676796668",
-        "title": "(JDM) Casio Collection F-91W-1JH Men's Black Watch - F-91W - ..",
-        "product_url": "https://shopee.com.my/product/22035903/28676796668",
-        "price": "93.79",
-        "currency": "MYR",
-        "original_price": "93.89",
-        "shop_vouchers": [
-          {
-            "amount": "2.00",
-            "min_spend": "80.00",
-            "label": "NISHWEL03"
-          }
-        ],
-        "shipping_fee": null,
-        "image_url": "https://down-my.img.susercontent.com/file/my-11134207-7rasd-m6gm9e5a3ejda8",
-        "brand_model": "Casio",
-        "specifications": {},
-        "category": "electronics",
-        "seller": "Best Watch",
-        "has_variants": false,
-        "rating": 4.95,
-        "rating_count": 56,
-        "sold_count": 148,
-        "official_store": "Preferred",
-        "ships_from": "W.P. Kuala Lumpur",
-        "ships_locally": true,
-        "delivery_min_days": 2,
-        "delivery_max_days": 5,
-        "retrieved_at": "2026-11-27T16:36:01.029486Z"
-      },
-      "match": {
-        "title": 0.9192,
-        "image": null,
-        "specification": null,
-        "brand_model": null,
-        "confidence": 0.9192,
-        "low_confidence": false,
-        "strong": true,
-        "reasons": [
-          "Same power: 91 W"
-        ]
-      },
-      "landed_cost": {
-        "currency_in": "MYR",
-        "item_price_myr": "93.89",
-        "discount_myr": "0.10",
-        "voucher_myr": "2.00",
-        "after_discount_myr": "91.79",
-        "sst_rate": "0.08",
-        "sst_myr": "7.34",
-        "shipping_myr": "4.90",
-        "shipping_estimated": true,
-        "total_myr": "104.03",
-        "fx": null
-      }
-    },
-    {
-      "rank": 10,
+      "rank": 12,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
         "platform": "lazada",
-        "product_id": "4228491791",
-        "title": "Casio F-91WB VINTAGE SERIES Digital Resin Watch - F-91W",
-        "product_url": "https://www.lazada.com.my/products/pdp-i4228491791-s23955326977.html",
-        "price": "130.63",
+        "product_id": "4302298100",
+        "title": "CASIO F-91W-1SDG 100% Original Watch 1 Year Warranty",
+        "product_url": "https://www.lazada.com.my/products/pdp-i4302298100-s24260171744.html",
+        "price": "90.61",
         "currency": "MYR",
-        "original_price": null,
+        "original_price": "105.00",
         "shop_vouchers": [],
         "shipping_fee": null,
-        "image_url": "https://my-live-01.slatic.net/p/c830beb371def52f145cab3ca7b08fb6.jpg",
+        "image_url": "https://my-live-01.slatic.net/p/6da19e2ef49a5b68a4c3562355dd9bd1.jpg",
         "brand_model": "Casio",
         "specifications": {},
         "category": "electronics",
-        "seller": "nisha791022",
+        "seller": "Time Galerie",
         "has_variants": false,
         "rating": 5.0,
-        "rating_count": 7,
-        "sold_count": 17,
+        "rating_count": 5,
+        "sold_count": 21,
         "official_store": null,
         "ships_from": "Wp Kuala Lumpur",
         "ships_locally": true,
         "delivery_min_days": 2,
         "delivery_max_days": 5,
-        "retrieved_at": "2026-11-27T16:35:56.286989Z"
+        "retrieved_at": "2026-11-27T22:10:17.253495Z"
       },
       "match": {
-        "title": 0.8982,
+        "title": 0.8298,
         "image": null,
         "specification": null,
         "brand_model": null,
-        "confidence": 0.8982,
+        "confidence": 0.8298,
         "low_confidence": false,
         "strong": true,
         "reasons": [
           "Same power: 91 W"
-        ]
+        ],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
-        "item_price_myr": "130.63",
-        "discount_myr": "0.00",
+        "item_price_myr": "105.00",
+        "discount_myr": "14.39",
         "voucher_myr": "0.00",
-        "after_discount_myr": "130.63",
+        "after_discount_myr": "90.61",
         "sst_rate": "0.08",
-        "sst_myr": "10.45",
+        "sst_myr": "7.25",
         "shipping_myr": "4.90",
         "shipping_estimated": true,
-        "total_myr": "145.98",
+        "total_myr": "102.76",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 11,
+      "rank": 13,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -653,7 +824,7 @@
         "ships_locally": false,
         "delivery_min_days": 10,
         "delivery_max_days": 20,
-        "retrieved_at": "2026-11-27T16:36:00.548192Z"
+        "retrieved_at": "2026-11-27T22:10:18.918434Z"
       },
       "match": {
         "title": 0.7198,
@@ -665,7 +836,8 @@
         "strong": true,
         "reasons": [
           "Same power: 91 W"
-        ]
+        ],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "CNY",
@@ -685,10 +857,75 @@
           "retrieved_at": "2026-11-27T00:02:31Z",
           "is_stale": false
         }
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 12,
+      "rank": 14,
+      "is_best_deal": false,
+      "is_source": false,
+      "listing": {
+        "platform": "taobao",
+        "product_id": "607394196281",
+        "title": "\u5361\u897f\u6b27\u590d\u53e4\u7535\u5b50\u624b\u8868\u7537\u5973\u60c5\u4fa3\u5c0f\u65b9\u8868F-91W-1DG/3D F-91WG-9Q WG7/8",
+        "product_url": "https://item.taobao.com/item.htm?id=607394196281",
+        "price": "196.00",
+        "currency": "CNY",
+        "original_price": null,
+        "shop_vouchers": [],
+        "shipping_fee": null,
+        "image_url": "https://g-search3.alicdn.com/img/bao/uploaded/i4/i3/128334655/O1CN01KkNh6D1kG2HkAWB1n_!!128334655.jpg",
+        "brand_model": null,
+        "specifications": {},
+        "category": null,
+        "seller": "swatch_\u65af\u6c83\u742a",
+        "has_variants": false,
+        "rating": null,
+        "rating_count": null,
+        "sold_count": 2000,
+        "official_store": null,
+        "ships_from": "China",
+        "ships_locally": false,
+        "delivery_min_days": 10,
+        "delivery_max_days": 20,
+        "retrieved_at": "2026-11-27T22:10:18.918592Z"
+      },
+      "match": {
+        "title": 0.6112,
+        "image": null,
+        "specification": null,
+        "brand_model": null,
+        "confidence": 0.6112,
+        "low_confidence": false,
+        "strong": false,
+        "reasons": [
+          "Same power: 91 W"
+        ],
+        "price_warning": null
+      },
+      "landed_cost": {
+        "currency_in": "CNY",
+        "item_price_myr": "120.58",
+        "discount_myr": "0.00",
+        "voucher_myr": "0.00",
+        "after_discount_myr": "120.58",
+        "sst_rate": "0.08",
+        "sst_myr": "9.65",
+        "shipping_myr": "15.69",
+        "shipping_estimated": true,
+        "total_myr": "145.92",
+        "fx": {
+          "from_currency": "CNY",
+          "to_currency": "MYR",
+          "rate": "0.615195",
+          "retrieved_at": "2026-11-27T00:02:31Z",
+          "is_stale": false
+        }
+      },
+      "review_insight": null
+    },
+    {
+      "rank": 15,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -701,7 +938,7 @@
         "original_price": null,
         "shop_vouchers": [],
         "shipping_fee": null,
-        "image_url": "https://g-search2.alicdn.com/img/bao/uploaded/i4/i4/2207598575514/O1CN01uJK56W9MvoB1chua_!!4611686018427387802-0-item_pic.jpg",
+        "image_url": "https://g-search3.alicdn.com/img/bao/uploaded/i4/i4/2207598575514/O1CN01uJK56W9MvoB1chua_!!4611686018427387802-0-item_pic.jpg",
         "brand_model": null,
         "specifications": {},
         "category": null,
@@ -715,7 +952,7 @@
         "ships_locally": false,
         "delivery_min_days": 10,
         "delivery_max_days": 20,
-        "retrieved_at": "2026-11-27T16:36:00.548372Z"
+        "retrieved_at": "2026-11-27T22:10:18.918736Z"
       },
       "match": {
         "title": 0.6985,
@@ -727,7 +964,8 @@
         "strong": false,
         "reasons": [
           "Same power: 91 W"
-        ]
+        ],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "CNY",
@@ -747,11 +985,23 @@
           "retrieved_at": "2026-11-27T00:02:31Z",
           "is_stale": false
         }
-      }
+      },
+      "review_insight": null
     }
   ],
   "warnings": [],
   "error": null,
-  "created_at": "2026-11-27T16:35:55.122843Z",
-  "completed_at": "2026-11-27T16:36:02.823149Z"
+  "language": "en",
+  "enrichment": "done",
+  "advice": {
+    "source": "local",
+    "headline": "Buy from TikTok Shop: RM44.86 is the lowest true total among strong matches.",
+    "points": [
+      "The best-rated strong match is Lazada with 5.0 stars from 25 reviews.",
+      "Shoppers praise: works as described."
+    ],
+    "pick_rank": 1
+  },
+  "created_at": "2026-11-27T22:10:16.278802Z",
+  "completed_at": "2026-11-27T22:10:25.871583Z"
 }

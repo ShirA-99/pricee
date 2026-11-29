@@ -6,6 +6,8 @@ AliExpress Open Platform (2026a). aliexpress.affiliate.product.query: product qu
 
 AliExpress Open Platform (2026b). aliexpress.ds.image.search: image search API. [online] Available at: https://open.alitrip.com/docs/api.htm?apiId=60453 [Accessed 15 July 2026].
 
+Anthropic (2026). Claude Developer Platform documentation: structured outputs. [online] Available at: https://platform.claude.com/docs [Accessed 28 November 2026].
+
 Baye, M.R., Morgan, J. and Scholten, P. (2016). Information, search, and price dispersion. In: T. Hendershott, ed. Handbook on Economics and Information Systems. Amsterdam: Elsevier, pp.323–375.
 
 Brynjolfsson, E. and Smith, M.D. (2000). Frictionless commerce? A comparison of Internet and conventional retailers. Management Science, 46(4), pp.563–585.
@@ -52,6 +54,8 @@ Powers, D.M.W. (2011). Evaluation: from precision, recall and F-measure to ROC, 
 
 Pricee Project (2026). Pricee User Survey (Responses). Unpublished questionnaire dataset, 47 responses.
 
+Qwen Team (2024). Qwen2.5 technical report. arXiv preprint arXiv:2412.15115. [online] Available at: https://arxiv.org/abs/2412.15115 [Accessed 28 November 2026].
+
 Radford, A., Kim, J.W., Hallacy, C., Ramesh, A., Goh, G., Agarwal, S., Sastry, G., Askell, A., Mishkin, P., Clark, J. and Krueger, G. (2021). Learning transferable visual models from natural language supervision. In: Proceedings of the 38th International Conference on Machine Learning. PMLR, pp.8748–8763.
 
 Ramírez, S. (2024). FastAPI documentation. [online] Available at: https://fastapi.tiangolo.com [Accessed 1 June 2025].
@@ -79,6 +83,8 @@ Tiedemann, J. and Thottingal, S. (2020). OPUS-MT: building open translation serv
 TikTok Shop (2026a). Search Products API, version 202502. TikTok Shop Partner Center. [online] Available at: https://partner.tiktokshop.com/docv2/page/search-products-202502 [Accessed 15 July 2026].
 
 TikTok Shop (2026b). Affiliate integration. TikTok Shop Partner Center. [online] Available at: https://partner.tiktokshop.com/docv2/page/affiliate-integration [Accessed 15 July 2026].
+
+TikTok Shop (2026c). TikTok Shop Malaysia storefront. [online] Available at: https://shop.tiktok.com/my [Accessed 28 November 2026].
 
 Turban, E., Outland, J., King, D., Lee, J.K., Liang, T.P. and Turban, D.C. (2018). Electronic Commerce 2018: A Managerial and Social Networks Perspective. 9th ed. Cham: Springer.
 

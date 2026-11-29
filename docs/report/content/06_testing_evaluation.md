@@ -2,7 +2,7 @@
 
 ## 6.1 OVERVIEW
 
-This chapter proves that Pricee works and measures how well. Section 6.2 evaluates the methods at the heart of the system: the accuracy of the AI product matcher on hand-labelled product pairs, the correctness of the landed-cost engine, and the speed and scalability of a live comparison. Section 6.3 tests the system as a whole: a test plan that covers every functional and non-functional requirement, test design specifications that record the steps and actual results, the automated integration test suite, and the user acceptance test. The evidence files referred to here are kept in the project repository (`backend/eval/` and `docs/report/assets/live/`), so every figure can be reproduced.
+This chapter proves that Pricee works and measures how well. Section 6.2 evaluates the methods at the heart of the system: the accuracy of the AI product matcher on hand-labelled product pairs, the correctness of the landed-cost engine, the speed and scalability of a live comparison across the five marketplaces of version 2.0, and the review insights, buying advice and "too cheap" rule added in that version. Section 6.3 tests the system as a whole: a test plan that covers every functional and non-functional requirement, test design specifications that record the steps and actual results, the automated integration test suite, and the user acceptance test. The evidence files referred to here are kept in the project repository (`backend/eval/` and `docs/report/assets/live/`), so every figure can be reproduced.
 
 ## 6.2 TESTING AND EVALUATION OF THE METHODS
 
@@ -101,22 +101,25 @@ NFR-13 requires the landed cost to agree with a manual calculation to RM0.01. Th
 
 **Benchmark tests.** The automated tests compute fixed cases by hand and check the engine against them, including the worked example of the UI mock-up (Figure 3.37): item RM368.12, discount RM19.56, after discount RM348.56, SST RM27.88, shipping RM45.00, true total **RM421.44**; the Shopee row of the mock-up (RM810.12); a voucher whose minimum spend is not met; a voucher larger than the price; conversion before rounding; and a Taobao shipping estimate in CNY (RM15.91). All pass.
 
-**Live recalculation.** Every one of the **132 ranked results** returned by the 11 live comparisons of Section 6.2.3 was recalculated independently from its raw listing fields (price, original price, vouchers and their minimum spend, exchange rate, shipping) with the formula of Section 5.4.1. **All 132 agreed with the system to the cent.** Table 6.5 shows a sample of three listings from each marketplace, chosen to cover vouchers, large discounts, CNY conversion and both observed and estimated shipping.
+**Live recalculation.** Every one of the **177 ranked results** returned by the 12 live comparisons of Section 6.2.3 (36 each from Shopee, Lazada, TikTok Shop and Taobao, and 33 from AliExpress) was recalculated independently from its raw listing fields (price, original price, vouchers and their minimum spend, exchange rate, shipping) with the formula of Section 5.4.1, by `docs/report/landed_cost_check.py`, which does not use the backend's code. **All 177 agreed with the system to the cent.** Table 6.5 shows a sample of three listings from each marketplace, chosen to cover vouchers, large discounts, CNY conversion and both observed and estimated shipping.
 
 | Platform | Currency, price (orig.) | Voucher | FX | Discount | After disc. | SST 8% | Shipping | Recalculated | System |
 |---|---|---|---|---|---|---|---|---|---|
+| Shopee | MYR 473.89 (799.00) | 47.39 | 1 | 325.11 | 426.50 | 34.12 | 4.90 est. | 465.52 | 465.52 |
 | Shopee | MYR 219.00 (269.00) | 30.00 | 1 | 50.00 | 189.00 | 15.12 | 5.19 | 209.31 | 209.31 |
-| Shopee | MYR 74.09 (171.67) | 10.00 | 1 | 97.58 | 64.09 | 5.13 | 4.90 est. | 74.12 | 74.12 |
-| Shopee | MYR 31.88 (354.22) | 2.00 | 1 | 322.34 | 29.88 | 2.39 | 4.90 est. | 37.17 | 37.17 |
-| Lazada | MYR 199.00 (299.00) | – | 1 | 100.00 | 199.00 | 15.92 | 4.90 est. | 219.82 | 219.82 |
-| Lazada | MYR 3,199.00 (5,879.00) | – | 1 | 2,680.00 | 3,199.00 | 255.92 | 4.90 est. | 3,459.82 | 3,459.82 |
-| Lazada | MYR 25.85 (50.00) | – | 1 | 24.15 | 25.85 | 2.07 | 4.90 est. | 32.82 | 32.82 |
+| Shopee | MYR 330.90 (661.80) | – | 1 | 330.90 | 330.90 | 26.47 | 4.90 est. | 362.27 | 362.27 |
+| Lazada | MYR 215.25 (430.50) | – | 1 | 215.25 | 215.25 | 17.22 | 4.90 est. | 237.37 | 237.37 |
+| Lazada | MYR 4,699.00 (4,899.00) | – | 1 | 200.00 | 4,699.00 | 375.92 | 4.90 est. | 5,079.82 | 5,079.82 |
+| Lazada | MYR 434.00 (609.00) | – | 1 | 175.00 | 434.00 | 34.72 | 4.90 est. | 473.62 | 473.62 |
+| TikTok Shop | MYR 101.51 (161.00) | – | 1 | 59.49 | 101.51 | 8.12 | 0.00 | 109.63 | 109.63 |
+| TikTok Shop | MYR 337.05 (775.46) | – | 1 | 438.41 | 337.05 | 26.96 | 4.90 est. | 368.91 | 368.91 |
+| TikTok Shop | MYR 639.00 (1,054.00) | – | 1 | 415.00 | 639.00 | 51.12 | 4.90 est. | 695.02 | 695.02 |
 | Taobao | CNY 279.00 | – | 0.615195 | 0.00 | 171.64 | 13.73 | 15.69 est. | 201.06 | 201.06 |
-| Taobao | CNY 35.00 | – | 0.615195 | 0.00 | 21.53 | 1.72 | 15.69 est. | 38.94 | 38.94 |
-| Taobao | CNY 62.00 | – | 0.615195 | 0.00 | 38.14 | 3.05 | 15.69 est. | 56.88 | 56.88 |
-| AliExpress | MYR 145.46 (342.27) | – | 1 | 196.81 | 145.46 | 11.64 | 8.00 est. | 165.10 | 165.10 |
-| AliExpress | MYR 253.78 (407.11) | – | 1 | 153.33 | 253.78 | 20.30 | 0.00 | 274.08 | 274.08 |
-| AliExpress | MYR 4.63 (5.30) | – | 1 | 0.67 | 4.63 | 0.37 | 0.00 | 5.00 | 5.00 |
+| Taobao | CNY 329.00 | – | 0.615195 | 0.00 | 202.40 | 16.19 | 15.69 est. | 234.28 | 234.28 |
+| Taobao | CNY 289.00 | – | 0.615195 | 0.00 | 177.79 | 14.22 | 15.69 est. | 207.70 | 207.70 |
+| AliExpress | MYR 1,362.53 (3,356.62) | – | 1 | 1,994.09 | 1,362.53 | 109.00 | 0.00 | 1,471.53 | 1,471.53 |
+| AliExpress | MYR 462.13 (757.59) | – | 1 | 295.46 | 462.13 | 36.97 | 8.00 est. | 507.10 | 507.10 |
+| AliExpress | MYR 954.49 (1,908.98) | – | 1 | 954.49 | 954.49 | 76.36 | 0.00 | 1,030.85 | 1,030.85 |
 {widths=0.75,1.15,0.5,0.6,0.6,0.65,0.55,0.65,0.6,0.55}
 Table: Table 6.5: Landed-cost recalculation for a sample of live listings (amounts in RM unless stated)
 
@@ -124,28 +127,39 @@ The Taobao shipping of RM15.69 illustrates the estimate: a forwarder's first kil
 
 ### 6.2.3 PERFORMANCE AND SCALABILITY
 
-NFR-03 requires full or partial results within 30 seconds and visible progress within two. Performance was measured end to end through the API by `docs/report/live_session.py`, with the backend attached to the logged-in Chrome on the development PC (home broadband) on 28 November 2026. It ran 11 comparisons one after another, 40 seconds apart, **bypassing the cache** so that every marketplace was searched live: nine name searches covering the four categories, one Shopee link and one photo.
+NFR-03 requires full or partial results within 30 seconds and visible progress within two. Performance was measured end to end through the API by `docs/report/live_session.py`, with the backend attached to the logged-in Chrome on the development PC (home broadband) on 28 November 2026, after TikTok Shop and the enrichment step were added. It ran 12 comparisons one after another, 40 seconds apart, **bypassing the cache** so that every marketplace was searched live: nine name searches covering the four categories, one Shopee link, one TikTok Shop link and one photo. For each it recorded when the first ranked result appeared, when the comparison completed, and when the review insights and buying advice were final (Section 5.8).
 
-| Comparison | First result (s) | Completed (s) | Marketplaces answering | Best deal |
-|---|---|---|---|---|
-| Name: anker power bank 10000mah | 8.67 | 13.05 | 4 of 4 | Shopee RM209.02 (71%) |
-| Name: logitech mx master 3s mouse | 2.98 | 6.56 | 4 of 4 | AliExpress RM353.97 (79%) |
-| Name: baseus 65w gan charger | 2.77 | 6.55 | 4 of 4 | Shopee RM86.60 (72%) |
-| Name: crocs classic clog | 3.54 | 9.74 | 4 of 4 | Lazada RM202.54 (75%) |
-| Name: casio f-91w watch | 5.15 | 7.88 | 4 of 4 | Lazada RM72.94 (100%) |
-| Name: philips air fryer | 2.45 | 7.65 | 4 of 4 | Shopee RM261.63 (82%) |
-| Name: lock&lock water bottle 1l | 5.18 | 8.85 | 4 of 4 | Shopee RM12.28 (96%) |
-| Name: cosrx snail 96 mucin essence 100ml | 5.44 | 7.46 | 4 of 4 | Shopee RM37.17 (100%) |
-| Name: cetaphil gentle skin cleanser 500ml | 2.97 | 9.63 | 4 of 4 | Shopee RM25.31 (100%) |
-| Shopee link (Anker Nano A1638) | 2.79 | 13.90 | 4 of 4 | AliExpress RM165.10 (70%) |
-| Photo (Anker 25,000 mAh) | 4.46 | 12.16 | 4 of 4 | none: no strong match (Section 4.5) |
-| **Median** | **3.54** | **8.85** | **44 of 44** | |
-{widths=2.3,0.9,0.9,1.1,1.6}
+| Comparison | First result (s) | Completed (s) | Advice final (s) | Marketplaces answering | Best deal |
+|---|---|---|---|---|---|
+| Name: anker power bank 10000mah | 8.75 | 13.56 | 95.85 | 5 of 5 | TikTok Shop RM83.74 (72%) |
+| Name: logitech mx master 3s mouse | 5.63 | 10.49 | 66.68 | 5 of 5 | TikTok Shop RM285.70 (79%) |
+| Name: baseus 65w gan charger | 4.04 | 6.99 | 71.16 | 5 of 5 | Shopee RM86.60 (72%) |
+| Name: crocs classic clog | 2.84 | 10.28 | 75.46 | 5 of 5 | Lazada RM217.77 (89%) |
+| Name: casio f-91w watch | 4.37 | 9.84 | 72.01 | 5 of 5 | TikTok Shop RM44.86 (76%) |
+| Name: philips air fryer | 1.86 | 6.62 | 84.85 | 5 of 5 | TikTok Shop RM237.10 (83%) |
+| Name: lock&lock water bottle 1l | 2.35 | 6.95 | 89.17 | 5 of 5 | Shopee RM12.28 (96%) |
+| Name: cosrx snail 96 mucin essence 100ml | 3.14 | 8.13 | 71.30 | 5 of 5 | TikTok Shop RM13.92 (100%)*; Shopee RM37.17 after the fix |
+| Name: cetaphil gentle skin cleanser 500ml | 2.50 | 8.23 | 64.39 | 5 of 5 | Shopee RM23.15 (100%) |
+| Shopee link (Anker Nano A1638) | 2.53 | 13.09 | 71.25 | 5 of 5 | AliExpress RM165.10 (70%) |
+| TikTok Shop link (Anker Zolo 10,000 mAh) | 1.26 | 18.61 | 97.29 | 4 of 5 (AliExpress check) | Shopee RM106.96 (90%) |
+| Photo (Anker 25,000 mAh) | 4.56 | 10.26 | 45.35 | 5 of 5 | none: no strong match (Section 4.5) |
+| **Median** | **2.99** | **10.05** | **71.66** | **59 of 60** | |
+{widths=1.9,0.7,0.75,0.7,1.0,1.65}
 Table: Table 6.6: Live end-to-end comparison times
 
-All 11 comparisons completed, and all four marketplaces answered every time, with no verification check and no saved-results fallback. The median comparison took **8.85 seconds** (range 6.55–13.90 s), well inside the 30-second requirement, and the first ranked results appeared after a median of 3.54 seconds. The progress bars update from the first poll, one second after the request, so the "progress within two seconds" part of NFR-03 is met. A first result after 3.5 seconds is slower than the two-second progress target, because the first marketplace's answer must still be matched and costed, but the shopper sees each marketplace's bar move while waiting. The link and photo comparisons were the slowest (about 13 seconds) because they first read the source product or identify the photo. Repeated searches within an hour are answered from the cache in about half a second.
+All 12 comparisons completed. The five marketplaces answered 59 of 60 searches; the exception was AliExpress, which asked for a verification check on the long Malay title of the TikTok Shop product. That comparison still completed with the other four marketplaces, labelled the AliExpress bar "Needs a check" and listed a warning (Figure 4.5), which is the partial-results behaviour required by NFR-04, and AliExpress answered normally again for other searches. The median comparison took **10.05 seconds** (range 6.62–18.61 s), well inside the 30-second requirement, and the first ranked results appeared after a median of 2.99 seconds. Adding TikTok Shop as a fifth marketplace raised the median by about a second compared with the four-marketplace session of version 1.0 (8.85 s), because its search page is read in the shared browser. The progress bars update from the first poll, one second after the request, so the "progress within two seconds" part of NFR-03 is met; a first result after about three seconds is slower than that target because the first marketplace's answer must still be matched and costed. The link comparisons were the slowest because they first read the source product. Repeated searches within an hour are answered from the cache in about half a second.
+
+TikTok Shop returned ten listings for every search (120 in total) and was the Best Deal in 5 of the 12 comparisons, against 4 for Shopee and one each for Lazada and AliExpress, so the fifth marketplace changes the recommendation often.
 
 Scalability (NFR-12) was tested by `tests/test_concurrency.py`, which runs **20 comparison sessions concurrently** through the real ASGI application and checks that each session receives only its own results (the source plus three platforms each), with no mixing of request state. It passes. The governor deliberately serialises requests to each marketplace, so twenty real shoppers at once would queue for the marketplaces; this is a property of a single-PC prototype and is discussed in Section 7.4.
+
+### 6.2.4 REVIEW INSIGHTS, BUYING ADVICE AND THE "TOO CHEAP" RULE
+
+**Timing.** The enrichment step starts when the ranking is complete and never delays it. In the live session the rule-based advice was shown about six seconds after completion, and the final wording (after the local model had been tried) a median of 71.7 seconds after the request (Table 6.6). Reviews were read for the top three results of each comparison, one marketplace page at a time at the lowest priority, with no verification check.
+
+**Grounding.** The automated tests check that a reworded headline, point or review summary containing a number not present in the facts is rejected and the rule text kept, that refusals, timeouts and malformed replies leave the rule text in place, that review summaries are not reworded with fewer than three review texts, and that the advice and insights are written in Malay and Chinese when asked (`test_insights`, 11 tests). In the live session no reworded text containing an unsupported number was shown. The local model's output was usable less often than hoped: in its first runs, Qwen2.5-1.5B usually replied in prose instead of the requested JSON, so the rule text was kept. Starting its reply with the opening of the JSON object (Section 5.8) raised the usable share to two of three replies in a follow-up check. The reworded advice it produced was close to the rule text, so its benefit is mainly as a free, local fallback; Claude could not be evaluated live without an API key.
+
+**"Too cheap" rule.** In the live session the rule fired in two comparisons. For the COSRX essence, the cheapest "strong" listings were 30 ml versions (TikTok Shop RM13.92 and Lazada RM17.86) of a product searched as 100 ml, plus look-alike essences on AliExpress. The session also exposed a defect: because the ranking is republished as each marketplace answers, a flag set on an earlier publish was not cleared, and cheap possible matches were counted against the strong ones, which switched the rule off. The RM13.92 listing was therefore still headlined. After the fix (Section 5.7.8, with a regression test), re-ranking the same listings flagged all five and made the official Shopee listing at RM37.17 the Best Deal (`assets/live/rerank_after_fix.json`). The rule correctly did nothing when cheap listings were typical, for example the RM12.28 water bottle.
 
 ## 6.3 TESTING AND EVALUATION OF THE SYSTEM
 
@@ -174,6 +188,12 @@ Table 6.7 is the test plan. Each test case is traced to the requirements of Tabl
 | TC-17 | One adapter contract for all marketplaces | NFR-07 | Review, automated | All connectors implement PlatformAdapter; matcher and cost engine unchanged by connector changes |
 | TC-18 | Matching accuracy | NFR-14 | Evaluation | Precision, recall and F1 reported on labelled pairs |
 | TC-19 | First-time users find the cheapest option | NFR-01 | User acceptance test | At least 80% complete T1 unaided |
+| TC-20 | Compare from a TikTok Shop link | FR-01, FR-03, FR-05 | Use case testing, automated | Product read from shop.tiktok.com (short links followed); compared across the marketplaces; non-product TikTok links refused |
+| TC-21 | "Too cheap" warning | FR-11 | Automated, live | Strong match below half the median flagged and never the Best Deal; no flag with fewer than three strong matches or when cheap listings are typical |
+| TC-22 | Review insights and grounded buying advice | FR-12 | Automated, live measurement | Insights on the top three results; facts from rules; reworded text with an unsupported number rejected; author of the wording shown |
+| TC-23 | Basket plans | FR-11 | Use case testing, hand check | Cheapest-overall and one-marketplace plans; totals agree with a hand calculation |
+| TC-24 | Interface languages | NFR-01, NFR-02 | Use case testing | English, Malay and Chinese; switching applies in place; Malay fits at 360 px; advice in the chosen language |
+| TC-25 | Share to Pricee (Android) | FR-01, FR-02 | Use case testing | A product shared from the Shopee or TikTok app starts a comparison; a shared photo starts a photo search |
 {widths=0.55,1.75,1.05,1.05,1.9}
 Table: Table 6.7: Pricee test plan
 
@@ -186,16 +206,17 @@ The use case tests were run on the live system on 28 November 2026 (web applicat
 | Created by | D. Voo | Reviewed by | [TO FILL] |
 | Version | 1.0 | Tester | D. Voo |
 | Date tested | 28/11/2026 | Result | Pass |
-| Prerequisites | Backend running and attached to the logged-in Pricee Chrome; all four marketplaces "Ready" | Test data | "anker power bank 10000mah" |
+| Prerequisites | Backend running and attached to the logged-in Pricee Chrome; all five marketplaces "Ready" | Test data | "anker power bank 10000mah" |
 {widths=1.2,1.9,1.2,1.9}
 
 | Step | Step details | Expected result | Actual result | Pass/Fail |
 |---|---|---|---|---|
 | 1 | Type the name in the search bar and press Enter | Results page opens; source card shows "Matched against the name you typed" | As expected | Pass |
-| 2 | Watch the platform progress | Four bars fill; results appear before all finish | First results after 8.7 s; all four "10 found" at 13.1 s | Pass |
-| 3 | Read the Best deal card | Cheapest strong match with its true total | Shopee, Anker Nano Power Bank 10000mAh 45W, strong 71%, RM209.02 | Pass |
-| 4 | Check the ranking | Strong matches first, cheapest first within each tier | Strong 3, possible 6, low 3; a cheaper possible match (RM106.96) ranked below the strong ones, with a warning on the Best deal card | Pass |
-| 5 | Open "Why this match?" on result 2 | Four component meters and rule outcomes | Photo n/a (name search), title 73%, specs n/a, brand/model n/a, with an explanation | Pass |
+| 2 | Watch the platform progress | Five bars fill; results appear before all finish | First results after 8.8 s; all five "10 found" at 13.6 s | Pass |
+| 3 | Read the Best deal card | Cheapest strong match with its true total | TikTok Shop, Anker Zolo Power Bank 10000 mAh, strong 72%, RM83.74 | Pass |
+| 4 | Check the ranking | Strong matches first, cheapest first within each tier | Strong 3, possible 9, low 3; a cheaper possible match (RM79.41) ranked below the strong ones, with a warning on the Best deal card | Pass |
+| 5 | Open "Why this match?" on result 2 | Four component meters and rule outcomes | Photo n/a (name search), title 71%, specs n/a, brand/model n/a, with an explanation | Pass |
+| 6 | Wait for the buying advice | Advice under the Best deal, with its source | "Buy from TikTok Shop: RM83.74 is the lowest true total among strong matches", best-rated alternative and estimated shipping noted; review insights on the top three (Figures 4.21 and 4.22) | Pass |
 {widths=0.45,1.75,1.6,1.85,0.55}
 Table: Table 6.8: Use case testing: TC-01 compare by product name
 
@@ -204,14 +225,15 @@ Table: Table 6.8: Use case testing: TC-01 compare by product name
 | Created by | D. Voo | Reviewed by | [TO FILL] |
 | Version | 1.0 | Tester | D. Voo |
 | Date tested | 28/11/2026 | Result | Pass |
-| Prerequisites | Backend running | Test data | Three unusable links (below) |
+| Prerequisites | Backend running | Test data | Four unusable links (below) |
 {widths=1.2,1.9,1.2,1.9}
 
 | Step | Step details | Expected result | Actual result | Pass/Fail |
 |---|---|---|---|---|
-| 1 | Submit `https://www.amazon.com/dp/B0C1234` | Refused, naming the supported sites | 400: "Only Shopee Malaysia (shopee.com.my) and Lazada Malaysia (lazada.com.my) links are supported." | Pass |
+| 1 | Submit `https://www.amazon.com/dp/B0C1234` | Refused, naming the supported sites | 400: "Only Shopee Malaysia (shopee.com.my), Lazada Malaysia (lazada.com.my) and TikTok Shop (shop.tiktok.com) product links are supported." | Pass |
 | 2 | Submit `https://shopee.com.my/mall` | Refused, explaining it is not a product page | 400: "This Shopee link isn't a product page. Open the product and copy its link." | Pass |
-| 3 | Submit an empty link | Refused, asking for a link | 400: "Paste a Shopee or Lazada product link." | Pass |
+| 3 | Submit `https://shop.tiktok.com/my` | Refused, explaining it is not a product | 400: "This TikTok link isn't a TikTok Shop product. Open the product and share its link." | Pass |
+| 4 | Submit an empty link | Refused, asking for a link | 400: "Paste a Shopee, Lazada or TikTok Shop product link." | Pass |
 {widths=0.45,1.75,1.6,1.85,0.55}
 Table: Table 6.9: Use case testing: TC-03 reject unusable links
 
@@ -225,9 +247,9 @@ Table: Table 6.9: Use case testing: TC-03 reject unusable links
 
 | Step | Step details | Expected result | Actual result | Pass/Fail |
 |---|---|---|---|---|
-| 1 | Choose the photo with the camera button and press Search photo | Comparison starts; source card says how the photo was identified | "Identified by Google Cloud Vision as 'Best Smartphone 2022'"; completed in 12.2 s | Pass |
+| 1 | Choose the photo with the camera button and press Search photo | Comparison starts; source card says how the photo was identified | "Identified by Google Cloud Vision as 'Best Smartphone 2022'"; completed in 10.3 s | Pass |
 | 2 | Read the Best deal card | No Best Deal unless a strong match exists | "No strong match was found, so nothing is recommended." | Pass |
-| 3 | Choose "NEW Anker 165W Max Power Bank 25000mAh" under "Not right? Try:" | New comparison with that name; candidates still scored against the photo | Strong match 76%, Best Deal AliExpress RM357.81 | Pass |
+| 3 | Choose "NEW Anker 165W Max Power Bank 25000mAh" under "Not right? Try:" | New comparison with that name; candidates still scored against the photo | Strong match 76%, Best Deal AliExpress RM358.05 | Pass |
 {widths=0.45,1.75,1.6,1.85,0.55}
 Table: Table 6.10: Use case testing: TC-04 compare from a photo
 
@@ -238,42 +260,50 @@ Table 6.11 summarises the outcome of every test case in the plan.
 | TC-01 | Pass | Table 6.8; nine name searches in Table 6.6 |
 | TC-02 | Pass | Shopee link in Table 6.6 and Table E.1; Lazada links by automated tests (link parsing, product-page parsing) |
 | TC-03 | Pass | Table 6.9 |
-| TC-04 | Pass | Table 6.10; Figures 4.10 and 4.11 |
+| TC-04 | Pass | Table 6.10; Figures 4.11 and 4.12 |
 | TC-05 | Pass | Table E.2 |
-| TC-06 | Pass | Section 6.2.2: 7 benchmark tests; 132 of 132 live results agree to the cent |
-| TC-07 | Pass | Figures 4.7 to 4.9; Table E.3 |
+| TC-06 | Pass | Section 6.2.2: 7 benchmark tests; 177 of 177 live results agree to the cent |
+| TC-07 | Pass | Figures 4.8 to 4.10; Table E.3 |
 | TC-08 | Pass | Automated tests for slow, failing and checking marketplaces and saved results (`test_comparison`, `test_politeness`, `test_cache`) |
 | TC-09 | Pass | Automated test (`test_comparison`) |
 | TC-10 | Pass (web); Android [TO FILL] | Table E.4 |
 | TC-11 | Pass | Table E.5 |
-| TC-12 | Pass | Table 6.6: median 8.85 s, maximum 13.90 s |
-| TC-13 | Pass | Table E.6; Figures 4.1 to 4.3 |
+| TC-12 | Pass | Table 6.6: median 10.05 s, maximum 18.61 s |
+| TC-13 | Pass | Table E.6; Figures 4.1 to 4.3; a regression found and fixed (Section 6.3.3) |
 | TC-14 | Pass | `test_concurrency` |
 | TC-15 | Pass | `test_access` (6), `test_image_url` (13) |
 | TC-16 | Pass | Review of `services/comparison.py` and the client storage modules |
 | TC-17 | Pass | Review; adapter tests on recorded marketplace responses |
 | TC-18 | Pass | Section 6.2.1 |
 | TC-19 | [TO FILL] | Section 6.3.4 |
+| TC-20 | Pass | TikTok Shop link in Table 6.6 and Table E.7; Figure 4.5; `test_tiktok` (11) |
+| TC-21 | Pass (after a fix) | Section 6.2.4; `test_comparison` (4 tests on the rule) |
+| TC-22 | Pass | Section 6.2.4; Table 6.8 step 6; `test_insights` (11) |
+| TC-23 | Pass | Table E.8 |
+| TC-24 | Pass | Table E.9; Figures 4.24 and 4.25 |
+| TC-25 | [TO FILL] | Table E.10 (needs the version 2.0 APK on a phone) |
 {widths=0.9,1.6,3.8}
 Table: Table 6.11: Summary of test results
 
 ### 6.3.3 INTEGRATION TESTING
 
-The backend has an automated suite of **164 tests in 23 modules** (plus 12 opt-in live tests), written with pytest and run on every push by the continuous-integration workflow. They test the components together through their real interfaces: most comparison and API tests drive the real FastAPI application and ComparisonService with recorded marketplace responses or controllable fake adapters, so a whole pipeline from link to ranked result can be exercised without the internet. Table 6.12 summarises the suite; the final run passed all 164 tests in 32.6 seconds, and the client passed the TypeScript compiler and ESLint.
+The backend has an automated suite of **190 tests in 25 modules** (plus 14 opt-in live tests), written with pytest and run on every push by the continuous-integration workflow. They test the components together through their real interfaces: most comparison and API tests drive the real FastAPI application and ComparisonService with recorded marketplace responses or controllable fake adapters, so a whole pipeline from link to ranked result can be exercised without the internet. Table 6.12 summarises the suite; the final run passed all 190 tests in 13.5 seconds, and the client passed the TypeScript compiler and ESLint. Two defects found by testing version 2.0 were fixed with a regression check: the "too cheap" flag that did not clear between republishes (Section 6.2.4, regression test), and a sticky Buy bar that widened the results page to 429 px on a 360 px phone when the Best Deal was on TikTok Shop, found by `docs/report/system_checks.py` and fixed by shortening its label to "Buy".
 
 | Module | Tests | What is tested |
 |---|---|---|
 | test_api, test_web, test_demo | 13 | Endpoints, link round trip, invalid input, unknown jobs, the served web app, the full pipeline in demo mode |
-| test_comparison | 10 | Ranking by true total, partial results when a platform is slow or fails, low-confidence order, strong-only Best Deal, per-platform cap, source failure, saved results on a check, name search |
+| test_comparison | 14 | Ranking by true total, partial results when a platform is slow or fails, low-confidence order, strong-only Best Deal, per-platform cap, source failure, saved results on a check, name search, the "too cheap" rule (flag, three-match minimum, typical cheap cluster, flags not sticking between republishes) |
 | test_concurrency | 1 | 20 concurrent sessions through the ASGI application |
 | test_landed_cost, test_fx | 11 | Mock-up figures, minimum spend, voucher limits, conversion before rounding, Taobao shipping; FX inversion, unavailable and stale rates |
 | test_matching, test_ml, test_eval | 24 | Title cleaning, search terms, re-weighting, model codes, caps and floors, sizes, calibration, reasons; FAISS and the ML matcher with fake encoders; evaluation metrics |
 | test_adapters, test_adapters_login, test_trust, test_extraction | 26 | Parsing recorded Lazada, AliExpress, Shopee and Taobao responses; check detection; Shopee's pre-voucher price; trust and delivery fields; prices and vouchers in text |
 | test_politeness, test_cache, test_tabs_and_images, test_stealth | 31 | Pacing, hourly budget, cool-down and resume, probes, stale fallback, single flight, check watcher; idle tabs, image relay; browser fingerprint settings |
 | test_url_parser | 14 | Shopee and Lazada link formats, rejections, short links |
+| test_tiktok | 11 | TikTok Shop search and product parsing on recorded pages, the new-customer price rule, review data, link formats, video links refused, share links followed through redirects, domestic shipping estimate |
+| test_insights | 11 | Review parsers for Shopee, Lazada and AliExpress; rule-based advice and insights in English, Malay and Chinese; grounding check; writer failures and malformed replies fall back to the rules |
 | test_access, test_image_url | 19 | Access key for tunnelled requests; server-side request forgery protection |
 | test_google_vision, test_storefront | 15 | Web Detection parsing on real responses, monthly quota; featured products and deals |
-| test_live (opt-in) | 12 | Real searches on each marketplace and product pages, run before demonstrations |
+| test_live (opt-in) | 14 | Real searches on each marketplace and product pages, including TikTok Shop, run before demonstrations |
 {widths=2.0,0.6,3.7}
 Table: Table 6.12: Automated test suite
 
@@ -320,4 +350,4 @@ Table: Table 6.14: UAT questionnaire compared with the pre-development survey
 
 ## 6.4 SUMMARY
 
-The AI matcher was evaluated on 173 hand-labelled pairs with scores hidden from the labeller. The deployed configuration reached F1 0.736, and five-fold cross-validation confirmed 0.739; the model-code and size rules contributed 0.083 of that and gave the best precision of any configuration. The errors concentrate in fashion and in unbranded AliExpress look-alikes. The landed-cost engine agreed with an independent recalculation to the cent on all 132 live results. Live comparisons of all four marketplaces took a median of 8.85 seconds, and 20 concurrent sessions kept their results apart. All 164 automated tests pass, and the test plan's use cases pass on the live web application. The user acceptance test with 15 participants will complete the evaluation of usability [TO FILL: one-sentence UAT conclusion]. Chapter 7 concludes the project.
+The AI matcher was evaluated on 173 hand-labelled pairs with scores hidden from the labeller. The deployed configuration reached F1 0.736, and five-fold cross-validation confirmed 0.739; the model-code and size rules contributed 0.083 of that and gave the best precision of any configuration. The errors concentrate in fashion and in unbranded AliExpress look-alikes. The landed-cost engine agreed with an independent recalculation to the cent on all 177 live results. Live comparisons of the five marketplaces took a median of 10.05 seconds, with buying advice final after a median of 72 seconds, and 20 concurrent sessions kept their results apart. TikTok Shop was the cheapest strong match in 5 of 12 comparisons. Testing version 2.0 found two defects, in the "too cheap" rule and the phone layout, which were fixed and are covered by regression checks. All 190 automated tests pass, and the test plan's use cases pass on the live web application. The user acceptance test with 15 participants will complete the evaluation of usability [TO FILL: one-sentence UAT conclusion]. Chapter 7 concludes the project.

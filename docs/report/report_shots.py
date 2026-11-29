@@ -174,6 +174,22 @@ async def desktop(browser) -> None:
     await ctx.close()
 
 
+def phone_trio() -> None:
+    """Figure 4.3: home, a comparison and the Best Deal side by side, from the three phone shots."""
+    from PIL import Image
+
+    names = ("phone_home", "phone_results_top", "phone_best_deal")
+    shots = [Image.open(OUT / f"{n}.png").convert("RGB") for n in names]
+    width, gap = 770, 45
+    scaled = [im.resize((width, round(im.height * width / im.width))) for im in shots]
+    height = min(im.height for im in scaled)
+    sheet = Image.new("RGB", (3 * width + 2 * gap, height), "white")
+    for i, im in enumerate(scaled):
+        sheet.paste(im.crop((0, 0, width, height)), (i * (width + gap), 0))
+    sheet.save(OUT / "phone_trio.png")
+    print("shot phone_trio", flush=True)
+
+
 async def phone(browser) -> None:
     ctx = await browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2.5,
                                     is_mobile=True, has_touch=True, color_scheme="light")
@@ -189,6 +205,7 @@ async def phone(browser) -> None:
     await scroll_to(page, "All results", 120)
     await shot(page, "phone_cards")
     await ctx.close()
+    phone_trio()
 
 
 async def extras(browser) -> None:
@@ -296,13 +313,22 @@ async def features(browser) -> None:
     await page.wait_for_timeout(1500)
     await scroll_to(page, "Language", 300)
     await shot(page, "settings_language")
-    await page.get_by_role("radio", name="Bahasa Melayu").click()
+    await ctx.close()
+
+    # each language in its own context: the init script would otherwise reset the language on every page load
+    ctx = await browser.new_context(viewport={"width": 1440, "height": 900}, device_scale_factor=1.5,
+                                    color_scheme="light")
+    await ctx.add_init_script(LIGHT + "; localStorage.setItem('pricee.lang.v1', 'ms')")
+    page = await ctx.new_page()
     await page.goto(URL, wait_until="networkidle")
     await page.wait_for_timeout(2500)
     await shot(page, "home_ms")
-    await page.goto(URL + "/settings", wait_until="networkidle")
-    await page.get_by_role("radio", name="中文").click()
-    await page.wait_for_timeout(500)
+    await ctx.close()
+
+    ctx = await browser.new_context(viewport={"width": 1440, "height": 900}, device_scale_factor=1.5,
+                                    color_scheme="light")
+    await ctx.add_init_script(LIGHT + "; localStorage.setItem('pricee.lang.v1', 'zh')")
+    page = await ctx.new_page()
     await page.goto(URL, wait_until="networkidle")
     box = page.get_by_label("商品名称或链接").filter(visible=True)
     await box.fill(QUERY)
@@ -311,7 +337,12 @@ async def features(browser) -> None:
     start = time.perf_counter()
     while "已比较" not in await page.inner_text("body") and time.perf_counter() - start < 90:
         await page.wait_for_timeout(500)
-    await page.wait_for_timeout(3000)
+    while time.perf_counter() - start < 200:  # the advice in Chinese, in its final wording
+        body = await page.inner_text("body")
+        if "购买建议" in body and "即将完成" not in body and "正在阅读评价" not in body:
+            break
+        await page.wait_for_timeout(1000)
+    await page.wait_for_timeout(1500)
     await shot(page, "results_zh")
     await ctx.close()
 

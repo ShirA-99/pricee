@@ -1,5 +1,5 @@
 {
-  "id": "9962997752b84840be81584bfc7587fb",
+  "id": "2b688839b7e8480c91bb47af16c0f2eb",
   "input_type": "text",
   "state": "completed",
   "source": {
@@ -44,12 +44,84 @@
       "message": null,
       "saved_at": null,
       "needs_check": false
+    },
+    "tiktok": {
+      "state": "done",
+      "result_count": 10,
+      "message": null,
+      "saved_at": null,
+      "needs_check": false
     }
   },
   "results": [
     {
       "rank": 1,
       "is_best_deal": true,
+      "is_source": false,
+      "listing": {
+        "platform": "tiktok",
+        "product_id": "1730835510791079476",
+        "title": "PHILIPS 4.2L AIR FRYER 1000 SERIES NA120/09",
+        "product_url": "https://shop.tiktok.com/my/pdp/philips-air-fryer-4-2l-1000-series-na120-09-bpa-free/1730835510791079476",
+        "price": "215.00",
+        "currency": "MYR",
+        "original_price": "263.00",
+        "shop_vouchers": [],
+        "shipping_fee": null,
+        "image_url": "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/d9f0cf40f8dc4048a38a9e3d27ef5d92~tplv-aphluv4xwc-crop-webp:2084:2084.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839",
+        "brand_model": "PHILIPS",
+        "specifications": {},
+        "category": null,
+        "seller": "TBCELEKTRIK",
+        "has_variants": false,
+        "rating": 5.0,
+        "rating_count": 5,
+        "sold_count": 40,
+        "official_store": null,
+        "ships_from": "Malaysia",
+        "ships_locally": true,
+        "delivery_min_days": 2,
+        "delivery_max_days": 5,
+        "retrieved_at": "2026-11-27T22:12:11.980587Z"
+      },
+      "match": {
+        "title": 0.8312,
+        "image": null,
+        "specification": null,
+        "brand_model": null,
+        "confidence": 0.8312,
+        "low_confidence": false,
+        "strong": true,
+        "reasons": [],
+        "price_warning": null
+      },
+      "landed_cost": {
+        "currency_in": "MYR",
+        "item_price_myr": "263.00",
+        "discount_myr": "48.00",
+        "voucher_myr": "0.00",
+        "after_discount_myr": "215.00",
+        "sst_rate": "0.08",
+        "sst_myr": "17.20",
+        "shipping_myr": "4.90",
+        "shipping_estimated": true,
+        "total_myr": "237.10",
+        "fx": null
+      },
+      "review_insight": {
+        "source": "rules",
+        "rating": 5.0,
+        "count": 5,
+        "distribution": {},
+        "summary": "5.0 stars from 5 reviews; 100% of recent reviews are positive.",
+        "pros": [],
+        "cons": [],
+        "sample_size": 5
+      }
+    },
+    {
+      "rank": 2,
+      "is_best_deal": false,
       "is_source": false,
       "listing": {
         "platform": "shopee",
@@ -81,7 +153,7 @@
         "ships_locally": true,
         "delivery_min_days": 2,
         "delivery_max_days": 5,
-        "retrieved_at": "2026-11-27T16:36:49.100997Z"
+        "retrieved_at": "2026-11-27T22:12:12.988522Z"
       },
       "match": {
         "title": 0.8245,
@@ -91,7 +163,8 @@
         "confidence": 0.8245,
         "low_confidence": false,
         "strong": true,
-        "reasons": []
+        "reasons": [],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -105,66 +178,27 @@
         "shipping_estimated": true,
         "total_myr": "261.63",
         "fx": null
-      }
-    },
-    {
-      "rank": 2,
-      "is_best_deal": false,
-      "is_source": false,
-      "listing": {
-        "platform": "shopee",
-        "product_id": "27821229265",
-        "title": "Philips 4.2 Liter Air Fryer 1000 Series NA120/09",
-        "product_url": "https://shopee.com.my/product/287210057/27821229265",
-        "price": "283.00",
-        "currency": "MYR",
-        "original_price": null,
-        "shop_vouchers": [
-          {
-            "amount": "28.30",
-            "min_spend": "50.00",
-            "label": "9MAZ1005"
-          }
+      },
+      "review_insight": {
+        "source": "rules",
+        "rating": 4.94,
+        "count": 312,
+        "distribution": {
+          "5": 300,
+          "4": 7,
+          "3": 4,
+          "2": 0,
+          "1": 1
+        },
+        "summary": "4.9 stars from 312 reviews; 98% of recent reviews are positive. Shoppers praise: quality, fast delivery, packaging.",
+        "pros": [
+          "quality",
+          "fast delivery",
+          "packaging",
+          "size"
         ],
-        "shipping_fee": null,
-        "image_url": "https://down-my.img.susercontent.com/file/my-11134207-7rasa-m40824mw2wop67",
-        "brand_model": "Philips",
-        "specifications": {},
-        "category": null,
-        "seller": "SCOTT ELECTRONICS",
-        "has_variants": false,
-        "rating": 5.0,
-        "rating_count": 1,
-        "sold_count": 4,
-        "official_store": null,
-        "ships_from": "Pulau Pinang",
-        "ships_locally": true,
-        "delivery_min_days": 2,
-        "delivery_max_days": 5,
-        "retrieved_at": "2026-11-27T16:36:49.100901Z"
-      },
-      "match": {
-        "title": 0.8312,
-        "image": null,
-        "specification": null,
-        "brand_model": null,
-        "confidence": 0.8312,
-        "low_confidence": false,
-        "strong": true,
-        "reasons": []
-      },
-      "landed_cost": {
-        "currency_in": "MYR",
-        "item_price_myr": "283.00",
-        "discount_myr": "0.00",
-        "voucher_myr": "28.30",
-        "after_discount_myr": "254.70",
-        "sst_rate": "0.08",
-        "sst_myr": "20.38",
-        "shipping_myr": "4.90",
-        "shipping_estimated": true,
-        "total_myr": "279.98",
-        "fx": null
+        "cons": [],
+        "sample_size": 6
       }
     },
     {
@@ -195,13 +229,13 @@
         "has_variants": false,
         "rating": 4.93,
         "rating_count": 90,
-        "sold_count": 327,
+        "sold_count": 328,
         "official_store": "Shopee Mall",
         "ships_from": "Selangor",
         "ships_locally": true,
         "delivery_min_days": 2,
         "delivery_max_days": 5,
-        "retrieved_at": "2026-11-27T16:36:49.101252Z"
+        "retrieved_at": "2026-11-27T22:12:12.988794Z"
       },
       "match": {
         "title": 0.834,
@@ -211,7 +245,8 @@
         "confidence": 0.834,
         "low_confidence": false,
         "strong": true,
-        "reasons": []
+        "reasons": [],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -225,6 +260,26 @@
         "shipping_estimated": true,
         "total_myr": "465.52",
         "fx": null
+      },
+      "review_insight": {
+        "source": "rules",
+        "rating": 4.93,
+        "count": 90,
+        "distribution": {
+          "5": 87,
+          "4": 2,
+          "3": 0,
+          "2": 0,
+          "1": 1
+        },
+        "summary": "4.9 stars from 90 reviews; 99% of recent reviews are positive. Shoppers praise: fast delivery, packaging, size.",
+        "pros": [
+          "fast delivery",
+          "packaging",
+          "size"
+        ],
+        "cons": [],
+        "sample_size": 6
       }
     },
     {
@@ -232,57 +287,177 @@
       "is_best_deal": false,
       "is_source": false,
       "listing": {
-        "platform": "aliexpress",
-        "product_id": "1005012791399826",
-        "title": "Genuine Air Fryer Accessories for Philips HD9285 \u2013 Replacement Frying Basket and Drip Tray",
-        "product_url": "https://www.aliexpress.com/item/1005012791399826.html",
-        "price": "164.58",
+        "platform": "tiktok",
+        "product_id": "1732164775622444407",
+        "title": "[FREE SHIPPING] Philips 7.1L Compact Digital Air Fryer with Dual Basket (NA150/09) RapidAir NA150 Penggoreng Udara Airfryer",
+        "product_url": "https://shop.tiktok.com/my/pdp/penggoreng-udara-digital-kompak-philips-7-1l-dengan-dua-keranjang/1732164775622444407",
+        "price": "639.00",
         "currency": "MYR",
-        "original_price": "357.78",
+        "original_price": "1054.00",
         "shop_vouchers": [],
         "shipping_fee": null,
-        "image_url": "https://ae-pic-a1.aliexpress-media.com/kf/S69cc4628024448beb7426ff894f97abfT.jpg",
-        "brand_model": null,
+        "image_url": "https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/83f3a5c576974171aa21907bb600d2b7~tplv-o3syd03w52-crop-webp:1000:1000.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839",
+        "brand_model": "PHILIPS",
         "specifications": {},
         "category": null,
-        "seller": null,
+        "seller": "HBS Home Appliances",
         "has_variants": false,
-        "rating": null,
-        "rating_count": null,
-        "sold_count": null,
+        "rating": 5.0,
+        "rating_count": 1,
+        "sold_count": 3,
         "official_store": null,
-        "ships_from": "Overseas",
-        "ships_locally": false,
-        "delivery_min_days": 7,
-        "delivery_max_days": 15,
-        "retrieved_at": "2026-11-27T16:36:48.385944Z"
+        "ships_from": "Malaysia",
+        "ships_locally": true,
+        "delivery_min_days": 2,
+        "delivery_max_days": 5,
+        "retrieved_at": "2026-11-27T22:12:11.980802Z"
       },
       "match": {
-        "title": 0.6638,
+        "title": 0.8578,
         "image": null,
         "specification": null,
         "brand_model": null,
-        "confidence": 0.6638,
+        "confidence": 0.8578,
         "low_confidence": false,
-        "strong": false,
-        "reasons": []
+        "strong": true,
+        "reasons": [],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
-        "item_price_myr": "357.78",
-        "discount_myr": "193.20",
+        "item_price_myr": "1054.00",
+        "discount_myr": "415.00",
         "voucher_myr": "0.00",
-        "after_discount_myr": "164.58",
+        "after_discount_myr": "639.00",
         "sst_rate": "0.08",
-        "sst_myr": "13.17",
-        "shipping_myr": "8.00",
+        "sst_myr": "51.12",
+        "shipping_myr": "4.90",
         "shipping_estimated": true,
-        "total_myr": "185.75",
+        "total_myr": "695.02",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
       "rank": 5,
+      "is_best_deal": false,
+      "is_source": false,
+      "listing": {
+        "platform": "tiktok",
+        "product_id": "1730043930905248803",
+        "title": "(ST) Philips Penggoreng makanan Air Fryer 4.2L 1000 Series NA120/09",
+        "product_url": "https://shop.tiktok.com/my/pdp/philips-air-fryer-4-2l-1000-series-na120-09-hitam/1730043930905248803",
+        "price": "241.50",
+        "currency": "MYR",
+        "original_price": "421.00",
+        "shop_vouchers": [],
+        "shipping_fee": null,
+        "image_url": "https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/63a8381441774bc68a662330e5d8ae33~tplv-o3syd03w52-crop-webp:1024:1024.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839",
+        "brand_model": "PHILIPS",
+        "specifications": {},
+        "category": null,
+        "seller": "savebajet",
+        "has_variants": false,
+        "rating": 4.9,
+        "rating_count": 10,
+        "sold_count": 48,
+        "official_store": null,
+        "ships_from": "Malaysia",
+        "ships_locally": true,
+        "delivery_min_days": 2,
+        "delivery_max_days": 5,
+        "retrieved_at": "2026-11-27T22:12:11.980834Z"
+      },
+      "match": {
+        "title": 0.631,
+        "image": null,
+        "specification": null,
+        "brand_model": null,
+        "confidence": 0.631,
+        "low_confidence": false,
+        "strong": false,
+        "reasons": [],
+        "price_warning": null
+      },
+      "landed_cost": {
+        "currency_in": "MYR",
+        "item_price_myr": "421.00",
+        "discount_myr": "179.50",
+        "voucher_myr": "0.00",
+        "after_discount_myr": "241.50",
+        "sst_rate": "0.08",
+        "sst_myr": "19.32",
+        "shipping_myr": "4.90",
+        "shipping_estimated": true,
+        "total_myr": "265.72",
+        "fx": null
+      },
+      "review_insight": null
+    },
+    {
+      "rank": 6,
+      "is_best_deal": false,
+      "is_source": false,
+      "listing": {
+        "platform": "shopee",
+        "product_id": "3657844783",
+        "title": "Philips 4.2L Air Fryer 1500W 13 Cooking Methods NA221/09",
+        "product_url": "https://shopee.com.my/product/154039251/3657844783",
+        "price": "373.54",
+        "currency": "MYR",
+        "original_price": "599.00",
+        "shop_vouchers": [
+          {
+            "amount": "37.36",
+            "min_spend": "20.00",
+            "label": "9MDZ0380"
+          }
+        ],
+        "shipping_fee": null,
+        "image_url": "https://down-my.img.susercontent.com/file/my-11134207-820la-mr6ztwnb5ssmb0",
+        "brand_model": "Philips",
+        "specifications": {},
+        "category": null,
+        "seller": "Smart Lifestyle Distributor",
+        "has_variants": false,
+        "rating": 4.97,
+        "rating_count": 118,
+        "sold_count": 464,
+        "official_store": "Shopee Mall",
+        "ships_from": "Selangor",
+        "ships_locally": true,
+        "delivery_min_days": 2,
+        "delivery_max_days": 5,
+        "retrieved_at": "2026-11-27T22:12:12.988900Z"
+      },
+      "match": {
+        "title": 0.6483,
+        "image": null,
+        "specification": null,
+        "brand_model": null,
+        "confidence": 0.6483,
+        "low_confidence": false,
+        "strong": false,
+        "reasons": [],
+        "price_warning": null
+      },
+      "landed_cost": {
+        "currency_in": "MYR",
+        "item_price_myr": "599.00",
+        "discount_myr": "225.46",
+        "voucher_myr": "37.36",
+        "after_discount_myr": "336.18",
+        "sst_rate": "0.08",
+        "sst_myr": "26.89",
+        "shipping_myr": "4.90",
+        "shipping_estimated": true,
+        "total_myr": "367.97",
+        "fx": null
+      },
+      "review_insight": null
+    },
+    {
+      "rank": 7,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -309,7 +484,7 @@
         "ships_locally": true,
         "delivery_min_days": 2,
         "delivery_max_days": 5,
-        "retrieved_at": "2026-11-27T16:36:43.850024Z"
+        "retrieved_at": "2026-11-27T22:12:08.946103Z"
       },
       "match": {
         "title": 0.629,
@@ -319,7 +494,8 @@
         "confidence": 0.629,
         "low_confidence": false,
         "strong": false,
-        "reasons": []
+        "reasons": [],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -333,10 +509,11 @@
         "shipping_estimated": true,
         "total_myr": "457.42",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 6,
+      "rank": 8,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -363,7 +540,7 @@
         "ships_locally": true,
         "delivery_min_days": 2,
         "delivery_max_days": 5,
-        "retrieved_at": "2026-11-27T16:36:43.850129Z"
+        "retrieved_at": "2026-11-27T22:12:08.946181Z"
       },
       "match": {
         "title": 0.6218,
@@ -373,7 +550,8 @@
         "confidence": 0.6218,
         "low_confidence": false,
         "strong": false,
-        "reasons": []
+        "reasons": [],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -387,10 +565,11 @@
         "shipping_estimated": true,
         "total_myr": "580.54",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 7,
+      "rank": 9,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -417,7 +596,7 @@
         "ships_locally": true,
         "delivery_min_days": 2,
         "delivery_max_days": 5,
-        "retrieved_at": "2026-11-27T16:36:43.850171Z"
+        "retrieved_at": "2026-11-27T22:12:08.946220Z"
       },
       "match": {
         "title": 0.51,
@@ -427,7 +606,8 @@
         "confidence": 0.51,
         "low_confidence": false,
         "strong": false,
-        "reasons": []
+        "reasons": [],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -441,64 +621,11 @@
         "shipping_estimated": true,
         "total_myr": "807.34",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 8,
-      "is_best_deal": false,
-      "is_source": false,
-      "listing": {
-        "platform": "aliexpress",
-        "product_id": "1005008077393962",
-        "title": "Philips Air Fryer Tray Air Fryer Non-stick Cake Baking Tray Basket for Philips Baking Dish Pan Air Fryer Kitchen Airfryer Accessories Baking Basket",
-        "product_url": "https://www.aliexpress.com/item/1005008077393962.html",
-        "price": "12.73",
-        "currency": "MYR",
-        "original_price": "58.69",
-        "shop_vouchers": [],
-        "shipping_fee": null,
-        "image_url": "https://ae-pic-a1.aliexpress-media.com/kf/Sbcdea24e6b8948e7a8497d0c61beb3d5Y.jpg",
-        "brand_model": null,
-        "specifications": {},
-        "category": "household",
-        "seller": null,
-        "has_variants": false,
-        "rating": 4.6,
-        "rating_count": null,
-        "sold_count": 2000,
-        "official_store": "Choice",
-        "ships_from": "Overseas",
-        "ships_locally": false,
-        "delivery_min_days": 5,
-        "delivery_max_days": 10,
-        "retrieved_at": "2026-11-27T16:36:48.385999Z"
-      },
-      "match": {
-        "title": 0.4662,
-        "image": null,
-        "specification": null,
-        "brand_model": null,
-        "confidence": 0.4662,
-        "low_confidence": true,
-        "strong": false,
-        "reasons": []
-      },
-      "landed_cost": {
-        "currency_in": "MYR",
-        "item_price_myr": "58.69",
-        "discount_myr": "45.96",
-        "voucher_myr": "0.00",
-        "after_discount_myr": "12.73",
-        "sst_rate": "0.08",
-        "sst_myr": "1.02",
-        "shipping_myr": "8.00",
-        "shipping_estimated": true,
-        "total_myr": "21.75",
-        "fx": null
-      }
-    },
-    {
-      "rank": 9,
+      "rank": 10,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -525,7 +652,7 @@
         "ships_locally": false,
         "delivery_min_days": 10,
         "delivery_max_days": 20,
-        "retrieved_at": "2026-11-27T16:36:45.918343Z"
+        "retrieved_at": "2026-11-27T22:12:10.487347Z"
       },
       "match": {
         "title": 0.4787,
@@ -535,7 +662,8 @@
         "confidence": 0.4787,
         "low_confidence": true,
         "strong": false,
-        "reasons": []
+        "reasons": [],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "CNY",
@@ -555,10 +683,11 @@
           "retrieved_at": "2026-11-27T00:02:31Z",
           "is_stale": false
         }
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 10,
+      "rank": 11,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -571,7 +700,7 @@
         "original_price": null,
         "shop_vouchers": [],
         "shipping_fee": null,
-        "image_url": "https://g-search1.alicdn.com/img/bao/uploaded/i4/i4/92686194/O1CN018kJB070LoeL1chua_!!4611686018427381618-2-item_pic.png",
+        "image_url": "https://g-search3.alicdn.com/img/bao/uploaded/i4/i4/92686194/O1CN018kJB070LoeL1chua_!!4611686018427381618-2-item_pic.png",
         "brand_model": null,
         "specifications": {},
         "category": "household",
@@ -585,7 +714,7 @@
         "ships_locally": false,
         "delivery_min_days": 10,
         "delivery_max_days": 20,
-        "retrieved_at": "2026-11-27T16:36:45.918382Z"
+        "retrieved_at": "2026-11-27T22:12:10.487312Z"
       },
       "match": {
         "title": 0.4807,
@@ -595,7 +724,8 @@
         "confidence": 0.4807,
         "low_confidence": true,
         "strong": false,
-        "reasons": []
+        "reasons": [],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "CNY",
@@ -615,10 +745,67 @@
           "retrieved_at": "2026-11-27T00:02:31Z",
           "is_stale": false
         }
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 11,
+      "rank": 12,
+      "is_best_deal": false,
+      "is_source": false,
+      "listing": {
+        "platform": "aliexpress",
+        "product_id": "1005013677548949",
+        "title": "Air Fryer Stainless Steel Air Fryer Household Electric Fryer Oven Visual Large Capacity Integrated",
+        "product_url": "https://www.aliexpress.com/item/1005013677548949.html",
+        "price": "384.24",
+        "currency": "MYR",
+        "original_price": "629.90",
+        "shop_vouchers": [],
+        "shipping_fee": null,
+        "image_url": "https://ae-pic-a1.aliexpress-media.com/kf/Sc3d752d1071046edb4d22c03185fd3dfE.jpg",
+        "brand_model": null,
+        "specifications": {},
+        "category": "fashion",
+        "seller": null,
+        "has_variants": false,
+        "rating": null,
+        "rating_count": null,
+        "sold_count": null,
+        "official_store": null,
+        "ships_from": "Overseas",
+        "ships_locally": false,
+        "delivery_min_days": 7,
+        "delivery_max_days": 15,
+        "retrieved_at": "2026-11-27T22:12:11.081195Z"
+      },
+      "match": {
+        "title": 0.4205,
+        "image": null,
+        "specification": null,
+        "brand_model": null,
+        "confidence": 0.4205,
+        "low_confidence": true,
+        "strong": false,
+        "reasons": [],
+        "price_warning": null
+      },
+      "landed_cost": {
+        "currency_in": "MYR",
+        "item_price_myr": "629.90",
+        "discount_myr": "245.66",
+        "voucher_myr": "0.00",
+        "after_discount_myr": "384.24",
+        "sst_rate": "0.08",
+        "sst_myr": "30.74",
+        "shipping_myr": "8.00",
+        "shipping_estimated": true,
+        "total_myr": "422.98",
+        "fx": null
+      },
+      "review_insight": null
+    },
+    {
+      "rank": 13,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -631,7 +818,7 @@
         "original_price": null,
         "shop_vouchers": [],
         "shipping_fee": null,
-        "image_url": "https://g-search2.alicdn.com/img/bao/uploaded/i4/i1/92686194/O1CN014YoO2ADVzCG1chua_!!92686194.jpg",
+        "image_url": "https://g-search3.alicdn.com/img/bao/uploaded/i4/i1/92686194/O1CN014YoO2ADVzCG1chua_!!92686194.jpg",
         "brand_model": null,
         "specifications": {},
         "category": "household",
@@ -645,7 +832,7 @@
         "ships_locally": false,
         "delivery_min_days": 10,
         "delivery_max_days": 20,
-        "retrieved_at": "2026-11-27T16:36:45.918257Z"
+        "retrieved_at": "2026-11-27T22:12:10.487270Z"
       },
       "match": {
         "title": 0.486,
@@ -655,7 +842,8 @@
         "confidence": 0.486,
         "low_confidence": true,
         "strong": false,
-        "reasons": []
+        "reasons": [],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "CNY",
@@ -675,10 +863,67 @@
           "retrieved_at": "2026-11-27T00:02:31Z",
           "is_stale": false
         }
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 12,
+      "rank": 14,
+      "is_best_deal": false,
+      "is_source": false,
+      "listing": {
+        "platform": "aliexpress",
+        "product_id": "1005013677574722",
+        "title": "Air Fryer Household New 6L Large-capacity Panoramic Glass Liner Visual Electric Oven Frying and Baking Machine",
+        "product_url": "https://www.aliexpress.com/item/1005013677574722.html",
+        "price": "462.13",
+        "currency": "MYR",
+        "original_price": "757.59",
+        "shop_vouchers": [],
+        "shipping_fee": null,
+        "image_url": "https://ae-pic-a1.aliexpress-media.com/kf/Sd96444ee45234f81a6953ae4eaac1590s.jpg",
+        "brand_model": null,
+        "specifications": {},
+        "category": "fashion",
+        "seller": null,
+        "has_variants": false,
+        "rating": null,
+        "rating_count": null,
+        "sold_count": null,
+        "official_store": null,
+        "ships_from": "Overseas",
+        "ships_locally": false,
+        "delivery_min_days": 7,
+        "delivery_max_days": 15,
+        "retrieved_at": "2026-11-27T22:12:11.081362Z"
+      },
+      "match": {
+        "title": 0.3648,
+        "image": null,
+        "specification": null,
+        "brand_model": null,
+        "confidence": 0.3648,
+        "low_confidence": true,
+        "strong": false,
+        "reasons": [],
+        "price_warning": null
+      },
+      "landed_cost": {
+        "currency_in": "MYR",
+        "item_price_myr": "757.59",
+        "discount_myr": "295.46",
+        "voucher_myr": "0.00",
+        "after_discount_myr": "462.13",
+        "sst_rate": "0.08",
+        "sst_myr": "36.97",
+        "shipping_myr": "8.00",
+        "shipping_estimated": true,
+        "total_myr": "507.10",
+        "fx": null
+      },
+      "review_insight": null
+    },
+    {
+      "rank": 15,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -686,7 +931,7 @@
         "product_id": "1005012188907013",
         "title": "Philips NA55500 Air Fryer Double Compartment 9L Large Capacity 19 Modes Integrated Steaming Frying Household Electric Steamer",
         "product_url": "https://www.aliexpress.com/item/1005012188907013.html",
-        "price": "1358.14",
+        "price": "1362.53",
         "currency": "MYR",
         "original_price": "3356.62",
         "shop_vouchers": [],
@@ -705,7 +950,7 @@
         "ships_locally": false,
         "delivery_min_days": 7,
         "delivery_max_days": 15,
-        "retrieved_at": "2026-11-27T16:36:48.385390Z"
+        "retrieved_at": "2026-11-27T22:12:11.081091Z"
       },
       "match": {
         "title": 0.4735,
@@ -715,25 +960,38 @@
         "confidence": 0.4735,
         "low_confidence": true,
         "strong": false,
-        "reasons": []
+        "reasons": [],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
         "item_price_myr": "3356.62",
-        "discount_myr": "1998.48",
+        "discount_myr": "1994.09",
         "voucher_myr": "0.00",
-        "after_discount_myr": "1358.14",
+        "after_discount_myr": "1362.53",
         "sst_rate": "0.08",
-        "sst_myr": "108.65",
+        "sst_myr": "109.00",
         "shipping_myr": "0.00",
         "shipping_estimated": false,
-        "total_myr": "1466.79",
+        "total_myr": "1471.53",
         "fx": null
-      }
+      },
+      "review_insight": null
     }
   ],
   "warnings": [],
   "error": null,
-  "created_at": "2026-11-27T16:36:43.006944Z",
-  "completed_at": "2026-11-27T16:36:50.549307Z"
+  "language": "en",
+  "enrichment": "done",
+  "advice": {
+    "source": "rules",
+    "headline": "Buy from TikTok Shop: RM237.10 is the lowest true total among strong matches.",
+    "points": [
+      "Best rated strong match: Shopee, 4.9 stars from 312 reviews.",
+      "Shipping for TikTok Shop is an estimate; check it on the seller's page."
+    ],
+    "pick_rank": 1
+  },
+  "created_at": "2026-11-27T22:12:08.298051Z",
+  "completed_at": "2026-11-27T22:12:14.880526Z"
 }

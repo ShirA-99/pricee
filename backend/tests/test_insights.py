@@ -141,3 +141,16 @@ async def test_failing_or_malformed_writers_fall_back_to_rules(settings, fx) -> 
 def test_parse_reply_accepts_json_inside_text() -> None:
     assert parse_reply('Sure! {"headline": "Buy it", "points": [], "reviews": []} Thanks')["headline"] == "Buy it"
     assert parse_reply("no json here") is None and parse_reply('{"points": []}') is None
+
+
+async def test_advice_and_insights_in_malay_and_chinese(settings, fx) -> None:
+    job = await comparison(settings, fx, adapters())
+    malay, chinese = rules.advice(job, "ms"), rules.advice(job, "zh")
+    assert malay.headline.startswith("Beli dari Lazada") and "jumlah sebenar" in malay.headline
+    assert chinese.headline.startswith("建议在 Lazada 购买") and "真实总价" in chinese.headline
+    reviews = ReviewSet(platform=Platform.TAOBAO, product_id="1", rating=4.8, count=3,
+                        distribution={5: 3, 4: 0, 3: 0, 2: 0, 1: 0},
+                        reviews=[Review(rating=5, text="质量很好，发货快"), Review(rating=5, text="性价比高"),
+                                 Review(rating=5, text="包装不错")])
+    insight = rules.review_insight(reviews, "zh")
+    assert "条评价" in insight.summary and "买家称赞" in insight.summary

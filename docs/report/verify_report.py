@@ -113,14 +113,7 @@ def main() -> None:
     if odd:
         print("  note: other fonts used in runs:", dict(odd))
 
-    # --- markers and TikTok mentions in the new chapters
-    ch4 = next(i for i, t in enumerate(texts) if t.startswith("CHAPTER 4:") and paras[i].style.name == "Heading 1")
-    section = ""
-    for p, t in zip(paras[ch4:], texts[ch4:], strict=True):
-        if p.style.name.startswith("Heading"):
-            section = t[:60]
-        if "TikTok" in t and t.startswith("|") is False:
-            print(f"  TikTok mention under [{section}]: {t[:90]}")
+    # --- markers left for the student
     todo = [(i, t) for i, t in enumerate(texts) if "[TO FILL" in t]
     print(f"[TO FILL] markers: {len(todo)} paragraphs/cells")
     counts: dict[str, int] = defaultdict(int)

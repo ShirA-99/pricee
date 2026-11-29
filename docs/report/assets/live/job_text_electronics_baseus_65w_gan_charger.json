@@ -1,5 +1,5 @@
 {
-  "id": "1181985355a64548b7b0080595212c07",
+  "id": "f4fdfc1f0a6d472fb284fefd5de0811f",
   "input_type": "text",
   "state": "completed",
   "source": {
@@ -44,6 +44,13 @@
       "message": null,
       "saved_at": null,
       "needs_check": false
+    },
+    "tiktok": {
+      "state": "done",
+      "result_count": 10,
+      "message": null,
+      "saved_at": null,
+      "needs_check": false
     }
   },
   "results": [
@@ -81,7 +88,7 @@
         "ships_locally": true,
         "delivery_min_days": 2,
         "delivery_max_days": 5,
-        "retrieved_at": "2026-11-27T16:34:23.646957Z"
+        "retrieved_at": "2026-11-27T22:06:34.329218Z"
       },
       "match": {
         "title": 0.7247,
@@ -93,7 +100,8 @@
         "strong": true,
         "reasons": [
           "Same power: 65 W"
-        ]
+        ],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -107,6 +115,22 @@
         "shipping_estimated": true,
         "total_myr": "86.60",
         "fx": null
+      },
+      "review_insight": {
+        "source": "rules",
+        "rating": null,
+        "count": 0,
+        "distribution": {
+          "5": 0,
+          "4": 0,
+          "3": 0,
+          "2": 0,
+          "1": 0
+        },
+        "summary": "No reviews yet.",
+        "pros": [],
+        "cons": [],
+        "sample_size": 0
       }
     },
     {
@@ -143,7 +167,7 @@
         "ships_locally": true,
         "delivery_min_days": 2,
         "delivery_max_days": 5,
-        "retrieved_at": "2026-11-27T16:34:23.646905Z"
+        "retrieved_at": "2026-11-27T22:06:34.329193Z"
       },
       "match": {
         "title": 0.79,
@@ -155,7 +179,8 @@
         "strong": true,
         "reasons": [
           "Same power: 65 W"
-        ]
+        ],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -169,10 +194,151 @@
         "shipping_estimated": true,
         "total_myr": "105.34",
         "fx": null
+      },
+      "review_insight": {
+        "source": "rules",
+        "rating": 5.0,
+        "count": 2,
+        "distribution": {
+          "5": 2,
+          "4": 0,
+          "3": 0,
+          "2": 0,
+          "1": 0
+        },
+        "summary": "5.0 stars from 2 reviews; 100% of recent reviews are positive.",
+        "pros": [],
+        "cons": [],
+        "sample_size": 0
       }
     },
     {
       "rank": 3,
+      "is_best_deal": false,
+      "is_source": false,
+      "listing": {
+        "platform": "tiktok",
+        "product_id": "1732866588588344432",
+        "title": "Baseus 65W/100W GaN3 Pro Desktop Charger QC 3.0 PD 4.0 Fast Charger USB Type C Fast Charging",
+        "product_url": "https://shop.tiktok.com/my/pdp/pengecasan-pantas-65w-100w-gan3-pro-untuk-laptop-telefon/1732866588588344432",
+        "price": "337.05",
+        "currency": "MYR",
+        "original_price": "775.46",
+        "shop_vouchers": [],
+        "shipping_fee": null,
+        "image_url": "https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/b92a625c0fbe409ebd9a90d0a7576c3d~tplv-o3syd03w52-crop-webp:1024:1024.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839",
+        "brand_model": null,
+        "specifications": {},
+        "category": "electronics",
+        "seller": "GE XIAOYEWANG2",
+        "has_variants": false,
+        "rating": null,
+        "rating_count": null,
+        "sold_count": null,
+        "official_store": null,
+        "ships_from": "Malaysia",
+        "ships_locally": true,
+        "delivery_min_days": 2,
+        "delivery_max_days": 5,
+        "retrieved_at": "2026-11-27T22:06:34.823524Z"
+      },
+      "match": {
+        "title": 0.7617,
+        "image": null,
+        "specification": null,
+        "brand_model": null,
+        "confidence": 0.7617,
+        "low_confidence": false,
+        "strong": true,
+        "reasons": [
+          "Same power: 65 W"
+        ],
+        "price_warning": null
+      },
+      "landed_cost": {
+        "currency_in": "MYR",
+        "item_price_myr": "775.46",
+        "discount_myr": "438.41",
+        "voucher_myr": "0.00",
+        "after_discount_myr": "337.05",
+        "sst_rate": "0.08",
+        "sst_myr": "26.96",
+        "shipping_myr": "4.90",
+        "shipping_estimated": true,
+        "total_myr": "368.91",
+        "fx": null
+      },
+      "review_insight": {
+        "source": "rules",
+        "rating": null,
+        "count": 0,
+        "distribution": {},
+        "summary": "No reviews yet.",
+        "pros": [],
+        "cons": [],
+        "sample_size": 0
+      }
+    },
+    {
+      "rank": 4,
+      "is_best_deal": false,
+      "is_source": false,
+      "listing": {
+        "platform": "tiktok",
+        "product_id": "1737904401911744509",
+        "title": "\u2728\ud83e\udd47 Baseus 65W/100W GaN3 Pro Desktop Charger QC 3.0 PD 4.0 Fast Charger USB Type C Fast Charging",
+        "product_url": "https://shop.tiktok.com/my/pdp/1737904401911744509",
+        "price": "402.08",
+        "currency": "MYR",
+        "original_price": "453.40",
+        "shop_vouchers": [],
+        "shipping_fee": null,
+        "image_url": "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/2c1a1341c6414e009168eaba4c52d6f0~tplv-aphluv4xwc-crop-webp:1024:1024.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839",
+        "brand_model": null,
+        "specifications": {},
+        "category": "electronics",
+        "seller": "VoltVibe Home",
+        "has_variants": false,
+        "rating": null,
+        "rating_count": null,
+        "sold_count": null,
+        "official_store": null,
+        "ships_from": "Malaysia",
+        "ships_locally": true,
+        "delivery_min_days": 2,
+        "delivery_max_days": 5,
+        "retrieved_at": "2026-11-27T22:06:34.823491Z"
+      },
+      "match": {
+        "title": 0.7617,
+        "image": null,
+        "specification": null,
+        "brand_model": null,
+        "confidence": 0.7617,
+        "low_confidence": false,
+        "strong": true,
+        "reasons": [
+          "Same power: 65 W"
+        ],
+        "price_warning": null
+      },
+      "landed_cost": {
+        "currency_in": "MYR",
+        "item_price_myr": "453.40",
+        "discount_myr": "51.32",
+        "voucher_myr": "0.00",
+        "after_discount_myr": "402.08",
+        "sst_rate": "0.08",
+        "sst_myr": "32.17",
+        "shipping_myr": "4.90",
+        "shipping_estimated": true,
+        "total_myr": "439.15",
+        "fx": null
+      },
+      "review_insight": null
+    },
+    {
+      "rank": 5,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -205,7 +371,7 @@
         "ships_locally": true,
         "delivery_min_days": 2,
         "delivery_max_days": 5,
-        "retrieved_at": "2026-11-27T16:34:23.646879Z"
+        "retrieved_at": "2026-11-27T22:06:34.329243Z"
       },
       "match": {
         "title": 0.5793,
@@ -217,7 +383,8 @@
         "strong": false,
         "reasons": [
           "Same power: 65 W"
-        ]
+        ],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -231,10 +398,11 @@
         "shipping_estimated": true,
         "total_myr": "80.42",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 4,
+      "rank": 6,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -261,7 +429,7 @@
         "ships_locally": false,
         "delivery_min_days": 7,
         "delivery_max_days": 15,
-        "retrieved_at": "2026-11-27T16:34:20.621545Z"
+        "retrieved_at": "2026-11-27T22:06:30.989903Z"
       },
       "match": {
         "title": 0.5987,
@@ -273,7 +441,8 @@
         "strong": false,
         "reasons": [
           "Same power: 65 W"
-        ]
+        ],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -287,10 +456,11 @@
         "shipping_estimated": false,
         "total_myr": "86.38",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 5,
+      "rank": 7,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -317,7 +487,7 @@
         "ships_locally": false,
         "delivery_min_days": 7,
         "delivery_max_days": 15,
-        "retrieved_at": "2026-11-27T16:34:20.621922Z"
+        "retrieved_at": "2026-11-27T22:06:30.990575Z"
       },
       "match": {
         "title": 0.5987,
@@ -329,7 +499,8 @@
         "strong": false,
         "reasons": [
           "Same power: 65 W"
-        ]
+        ],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -343,10 +514,11 @@
         "shipping_estimated": false,
         "total_myr": "90.39",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 6,
+      "rank": 8,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -373,7 +545,7 @@
         "ships_locally": false,
         "delivery_min_days": 7,
         "delivery_max_days": 15,
-        "retrieved_at": "2026-11-27T16:34:20.621821Z"
+        "retrieved_at": "2026-11-27T22:06:30.990266Z"
       },
       "match": {
         "title": 0.608,
@@ -385,7 +557,8 @@
         "strong": false,
         "reasons": [
           "Same power: 65 W"
-        ]
+        ],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -399,10 +572,11 @@
         "shipping_estimated": false,
         "total_myr": "91.89",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 7,
+      "rank": 9,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -415,7 +589,7 @@
         "original_price": null,
         "shop_vouchers": [],
         "shipping_fee": null,
-        "image_url": "https://g-search1.alicdn.com/img/bao/uploaded/i4/i3/1110490961/O1CN01t13hbs1IyBeQyupTk_!!1110490961.jpg",
+        "image_url": "https://g-search3.alicdn.com/img/bao/uploaded/i4/i3/1110490961/O1CN01t13hbs1IyBeQyupTk_!!1110490961.jpg",
         "brand_model": null,
         "specifications": {},
         "category": "electronics",
@@ -429,7 +603,7 @@
         "ships_locally": false,
         "delivery_min_days": 10,
         "delivery_max_days": 20,
-        "retrieved_at": "2026-11-27T16:34:21.146364Z"
+        "retrieved_at": "2026-11-27T22:06:33.776349Z"
       },
       "match": {
         "title": 0.5812,
@@ -441,7 +615,8 @@
         "strong": false,
         "reasons": [
           "Same power: 65 W"
-        ]
+        ],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "CNY",
@@ -461,66 +636,11 @@
           "retrieved_at": "2026-11-27T00:02:31Z",
           "is_stale": false
         }
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 8,
-      "is_best_deal": false,
-      "is_source": false,
-      "listing": {
-        "platform": "lazada",
-        "product_id": "3648921240",
-        "title": "Baseus Original 65W GaN Charger Dual Port QC 3.0 PD3.0 Type C PD USB Charger Fast Charger For iP Xiaomi Samsung Charger",
-        "product_url": "https://www.lazada.com.my/products/pdp-i3648921240-s20668288911.html",
-        "price": "99.90",
-        "currency": "MYR",
-        "original_price": "199.80",
-        "shop_vouchers": [],
-        "shipping_fee": null,
-        "image_url": "https://my-live-01.slatic.net/p/f5bfd79054313e8fde8ff49a01bcedcb.jpg",
-        "brand_model": null,
-        "specifications": {},
-        "category": "electronics",
-        "seller": "Fatcat online shop",
-        "has_variants": false,
-        "rating": null,
-        "rating_count": null,
-        "sold_count": null,
-        "official_store": null,
-        "ships_from": "Wp Kuala Lumpur",
-        "ships_locally": true,
-        "delivery_min_days": 2,
-        "delivery_max_days": 5,
-        "retrieved_at": "2026-11-27T16:34:19.775374Z"
-      },
-      "match": {
-        "title": 0.6522,
-        "image": null,
-        "specification": null,
-        "brand_model": null,
-        "confidence": 0.6522,
-        "low_confidence": false,
-        "strong": false,
-        "reasons": [
-          "Same power: 65 W"
-        ]
-      },
-      "landed_cost": {
-        "currency_in": "MYR",
-        "item_price_myr": "199.80",
-        "discount_myr": "99.90",
-        "voucher_myr": "0.00",
-        "after_discount_myr": "99.90",
-        "sst_rate": "0.08",
-        "sst_myr": "7.99",
-        "shipping_myr": "4.90",
-        "shipping_estimated": true,
-        "total_myr": "112.79",
-        "fx": null
-      }
-    },
-    {
-      "rank": 9,
+      "rank": 10,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -547,7 +667,7 @@
         "ships_locally": false,
         "delivery_min_days": 7,
         "delivery_max_days": 14,
-        "retrieved_at": "2026-11-27T16:34:19.775089Z"
+        "retrieved_at": "2026-11-27T22:06:32.571823Z"
       },
       "match": {
         "title": 0.6253,
@@ -559,7 +679,8 @@
         "strong": false,
         "reasons": [
           "Same power: 65 W"
-        ]
+        ],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -573,10 +694,69 @@
         "shipping_estimated": true,
         "total_myr": "146.38",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 10,
+      "rank": 11,
+      "is_best_deal": false,
+      "is_source": false,
+      "listing": {
+        "platform": "lazada",
+        "product_id": "15015484361",
+        "title": "BASEUS | Baseus 65W GaN Charger Desktop Fast Charger 4 in 1 Laptop Phone Charger Adapter For iPhone 15 14 13 Pro Max Xiaomi Samsung",
+        "product_url": "https://www.lazada.com.my/products/pdp-i15015484361-s128736344481.html",
+        "price": "142.80",
+        "currency": "MYR",
+        "original_price": "214.20",
+        "shop_vouchers": [],
+        "shipping_fee": null,
+        "image_url": "https://filebroker-cdn.lazada.com.my/kf/S5d9b2e249ebc4da2a6bc9c39299fdbb8s.jpg",
+        "brand_model": "BASEUS",
+        "specifications": {},
+        "category": "electronics",
+        "seller": " Prime Supply_Play Life",
+        "has_variants": false,
+        "rating": 5.0,
+        "rating_count": 540,
+        "sold_count": null,
+        "official_store": "LazMall",
+        "ships_from": "China",
+        "ships_locally": false,
+        "delivery_min_days": 7,
+        "delivery_max_days": 14,
+        "retrieved_at": "2026-11-27T22:06:32.571716Z"
+      },
+      "match": {
+        "title": 0.6212,
+        "image": null,
+        "specification": null,
+        "brand_model": null,
+        "confidence": 0.6212,
+        "low_confidence": false,
+        "strong": false,
+        "reasons": [
+          "Same power: 65 W"
+        ],
+        "price_warning": null
+      },
+      "landed_cost": {
+        "currency_in": "MYR",
+        "item_price_myr": "214.20",
+        "discount_myr": "71.40",
+        "voucher_myr": "0.00",
+        "after_discount_myr": "142.80",
+        "sst_rate": "0.08",
+        "sst_myr": "11.42",
+        "shipping_myr": "4.90",
+        "shipping_estimated": true,
+        "total_myr": "159.12",
+        "fx": null
+      },
+      "review_insight": null
+    },
+    {
+      "rank": 12,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -603,7 +783,7 @@
         "ships_locally": false,
         "delivery_min_days": 7,
         "delivery_max_days": 14,
-        "retrieved_at": "2026-11-27T16:34:19.775248Z"
+        "retrieved_at": "2026-11-27T22:06:32.571849Z"
       },
       "match": {
         "title": 0.6327,
@@ -615,7 +795,8 @@
         "strong": false,
         "reasons": [
           "Same power: 65 W"
-        ]
+        ],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -629,123 +810,121 @@
         "shipping_estimated": true,
         "total_myr": "159.29",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 11,
+      "rank": 13,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
-        "platform": "taobao",
-        "product_id": "999736666953",
-        "title": "\u500d\u601d100W\u5feb\u5145EU\u6b27\u89c4\u6c2e\u5316\u9553GaN\u684c\u9762\u63d2\u7ebf\u677f\u5145\u7535\u5668\u9002\u7528\u534e\u4e3a\u4e09\u661f\u82f9\u679c\u624b\u673a\u7b14\u8bb0\u672c65W\u5145\u7535\u5934iPad\u95ea\u5145MacBook\u6392\u63d2",
-        "product_url": "https://item.taobao.com/item.htm?id=999736666953",
-        "price": "199.00",
-        "currency": "CNY",
-        "original_price": null,
+        "platform": "tiktok",
+        "product_id": "1734708508976973064",
+        "title": "Baseus 65W GaN5 Pro Fast Charger 2C+U UK PD3.0 QC4.0 Untuk Semua Telefon dan Laptop (65W)",
+        "product_url": "https://shop.tiktok.com/my/pdp/1734708508976973064",
+        "price": "305.97",
+        "currency": "MYR",
+        "original_price": "339.97",
         "shop_vouchers": [],
         "shipping_fee": null,
-        "image_url": "https://g-search3.alicdn.com/img/bao/uploaded/i4/i4/2040125926/O1CN01T0aIad1teAC91jmzr_!!2040125926.jpg",
+        "image_url": "https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/3d06636e40eb484c8055d6afda2349d0~tplv-o3syd03w52-crop-webp:1024:1024.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839",
         "brand_model": null,
         "specifications": {},
         "category": "electronics",
-        "seller": "\u8c22819845",
+        "seller": "kezongshuma",
         "has_variants": false,
         "rating": null,
         "rating_count": null,
-        "sold_count": 47,
+        "sold_count": null,
         "official_store": null,
-        "ships_from": "China",
-        "ships_locally": false,
-        "delivery_min_days": 10,
-        "delivery_max_days": 20,
-        "retrieved_at": "2026-11-27T16:34:21.146502Z"
+        "ships_from": "Malaysia",
+        "ships_locally": true,
+        "delivery_min_days": 2,
+        "delivery_max_days": 5,
+        "retrieved_at": "2026-11-27T22:06:34.823419Z"
       },
       "match": {
-        "title": 0.4392,
+        "title": 0.668,
         "image": null,
         "specification": null,
         "brand_model": null,
-        "confidence": 0.4392,
-        "low_confidence": true,
+        "confidence": 0.668,
+        "low_confidence": false,
         "strong": false,
         "reasons": [
           "Same power: 65 W"
-        ]
+        ],
+        "price_warning": null
       },
       "landed_cost": {
-        "currency_in": "CNY",
-        "item_price_myr": "122.42",
-        "discount_myr": "0.00",
+        "currency_in": "MYR",
+        "item_price_myr": "339.97",
+        "discount_myr": "34.00",
         "voucher_myr": "0.00",
-        "after_discount_myr": "122.42",
+        "after_discount_myr": "305.97",
         "sst_rate": "0.08",
-        "sst_myr": "9.79",
-        "shipping_myr": "15.69",
+        "sst_myr": "24.48",
+        "shipping_myr": "4.90",
         "shipping_estimated": true,
-        "total_myr": "147.90",
-        "fx": {
-          "from_currency": "CNY",
-          "to_currency": "MYR",
-          "rate": "0.615195",
-          "retrieved_at": "2026-11-27T00:02:31Z",
-          "is_stale": false
-        }
-      }
+        "total_myr": "335.35",
+        "fx": null
+      },
+      "review_insight": null
     },
     {
-      "rank": 12,
+      "rank": 14,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
         "platform": "taobao",
-        "product_id": "606838070129",
-        "title": "\u500d\u601d65W\u6c2e\u5316\u9553\u5145\u7535\u5668\u4e94\u4ee3\u8d85\u7ea7\u5feb\u5145\u5145\u7535\u5934\u5957\u88c5Gan5\u9002\u7528\u4e8e\u82f9\u679c18pd20W\u534e\u4e3a\u5c0f\u7c73Air\u95ea\u5145macbook\u7b14\u8bb0\u672c\u7535\u8111\u7535\u6e90\u7ebf",
-        "product_url": "https://item.taobao.com/item.htm?id=606838070129",
-        "price": "228.00",
+        "product_id": "696768437867",
+        "title": "\u3010\u56fd\u5bb63C\u8ba4\u8bc1\u3011\u500d\u601d65W\u6c2e\u5316\u9553\u5145\u7535\u5668\u9002\u7528\u82f9\u679c18\u534e\u4e3aiPhone17\u591a\u53e3PD\u5feb\u5145typec\u63d2\u5934\u7b14\u8bb0\u672c\u7535\u8111iPad\u5e73\u677f\u624b\u673ausb",
+        "product_url": "https://item.taobao.com/item.htm?id=696768437867",
+        "price": "89.00",
         "currency": "CNY",
         "original_price": null,
         "shop_vouchers": [],
         "shipping_fee": null,
-        "image_url": "https://g-search3.alicdn.com/img/bao/uploaded/i4/i4/653258833/O1CN01vN1F5M2F7ZbgMalHa_!!4611686018427383889-0-item_pic.jpg",
+        "image_url": "https://g-search2.alicdn.com/img/bao/uploaded/i4/i1/3162645913/O1CN01D9qmK91tYD4HXHZZu_!!4611686018427381145-0-item_pic.jpg",
         "brand_model": null,
         "specifications": {},
         "category": "electronics",
-        "seller": "\u5353\u9009\u6570\u7801\u4e13\u8425\u5e97",
+        "seller": "\u500d\u601d\u6570\u7801\u65d7\u8230\u5e97",
         "has_variants": false,
         "rating": null,
         "rating_count": null,
-        "sold_count": 100,
+        "sold_count": 3000,
         "official_store": "Tmall",
         "ships_from": "China",
         "ships_locally": false,
         "delivery_min_days": 10,
         "delivery_max_days": 20,
-        "retrieved_at": "2026-11-27T16:34:21.146561Z"
+        "retrieved_at": "2026-11-27T22:06:33.776238Z"
       },
       "match": {
-        "title": 0.4288,
+        "title": 0.4075,
         "image": null,
         "specification": null,
         "brand_model": null,
-        "confidence": 0.4288,
+        "confidence": 0.4075,
         "low_confidence": true,
         "strong": false,
         "reasons": [
           "Same power: 65 W"
-        ]
+        ],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "CNY",
-        "item_price_myr": "140.26",
+        "item_price_myr": "54.75",
         "discount_myr": "0.00",
         "voucher_myr": "0.00",
-        "after_discount_myr": "140.26",
+        "after_discount_myr": "54.75",
         "sst_rate": "0.08",
-        "sst_myr": "11.22",
+        "sst_myr": "4.38",
         "shipping_myr": "15.69",
         "shipping_estimated": true,
-        "total_myr": "167.17",
+        "total_myr": "74.82",
         "fx": {
           "from_currency": "CNY",
           "to_currency": "MYR",
@@ -753,11 +932,86 @@
           "retrieved_at": "2026-11-27T00:02:31Z",
           "is_stale": false
         }
-      }
+      },
+      "review_insight": null
+    },
+    {
+      "rank": 15,
+      "is_best_deal": false,
+      "is_source": false,
+      "listing": {
+        "platform": "taobao",
+        "product_id": "1087990129708",
+        "title": "Baseus 70W GaN Charger Universal Travel Adapter EU/UK/USA/AUS Built in 70W Retractable Type-C Cable",
+        "product_url": "https://item.taobao.com/item.htm?id=1087990129708",
+        "price": "358.00",
+        "currency": "CNY",
+        "original_price": null,
+        "shop_vouchers": [],
+        "shipping_fee": null,
+        "image_url": "https://g-search2.alicdn.com/img/bao/uploaded/i4/i1/2023156425/O1CN01j0x2sYnc1ND1chua_!!2023156425.jpg",
+        "brand_model": null,
+        "specifications": {},
+        "category": "electronics",
+        "seller": "tb81000589",
+        "has_variants": false,
+        "rating": null,
+        "rating_count": null,
+        "sold_count": 4,
+        "official_store": null,
+        "ships_from": "China",
+        "ships_locally": false,
+        "delivery_min_days": 10,
+        "delivery_max_days": 20,
+        "retrieved_at": "2026-11-27T22:06:33.776444Z"
+      },
+      "match": {
+        "title": 0.5913,
+        "image": null,
+        "specification": null,
+        "brand_model": null,
+        "confidence": 0.45,
+        "low_confidence": true,
+        "strong": false,
+        "reasons": [
+          "Different power: 65 W vs 70 W"
+        ],
+        "price_warning": null
+      },
+      "landed_cost": {
+        "currency_in": "CNY",
+        "item_price_myr": "220.24",
+        "discount_myr": "0.00",
+        "voucher_myr": "0.00",
+        "after_discount_myr": "220.24",
+        "sst_rate": "0.08",
+        "sst_myr": "17.62",
+        "shipping_myr": "15.69",
+        "shipping_estimated": true,
+        "total_myr": "253.55",
+        "fx": {
+          "from_currency": "CNY",
+          "to_currency": "MYR",
+          "rate": "0.615195",
+          "retrieved_at": "2026-11-27T00:02:31Z",
+          "is_stale": false
+        }
+      },
+      "review_insight": null
     }
   ],
   "warnings": [],
   "error": null,
-  "created_at": "2026-11-27T16:34:18.822519Z",
-  "completed_at": "2026-11-27T16:34:25.291921Z"
+  "language": "en",
+  "enrichment": "done",
+  "advice": {
+    "source": "rules",
+    "headline": "Buy from Shopee: RM86.60 is the lowest true total among strong matches.",
+    "points": [
+      "Shipping for Shopee is an estimate; check it on the seller's page."
+    ],
+    "pick_rank": 1
+  },
+  "created_at": "2026-11-27T22:06:29.675442Z",
+  "completed_at": "2026-11-27T22:06:36.602587Z"
 }

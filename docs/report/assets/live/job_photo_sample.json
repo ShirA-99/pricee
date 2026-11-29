@@ -1,5 +1,5 @@
 {
-  "id": "2a0afb13694c4af78682c11a6e740465",
+  "id": "149638a9a4e041ba8b16dfe3428fe2a3",
   "input_type": "image",
   "state": "completed",
   "source": {
@@ -48,6 +48,13 @@
       "message": null,
       "saved_at": null,
       "needs_check": false
+    },
+    "tiktok": {
+      "state": "done",
+      "result_count": 10,
+      "message": null,
+      "saved_at": null,
+      "needs_check": false
     }
   },
   "results": [
@@ -57,51 +64,52 @@
       "is_source": false,
       "listing": {
         "platform": "taobao",
-        "product_id": "1100506348599",
-        "title": "\u968f\u8eabWiFi6\u79fb\u52a8\u65e0\u7ebf\u7f51\u7edc2026\u65b0\u6b3e\u5168\u7f51\u901a\u6d41\u91cf\u51fa\u5dee\u65c5\u884c\u5168\u56fd\u901a\u7528",
-        "product_url": "https://item.taobao.com/item.htm?id=1100506348599",
-        "price": "35.00",
+        "product_id": "1069946137082",
+        "title": "3C\u8ba4\u8bc1\u76f4\u63d2\u80f6\u56ca\u5145\u7535\u5b9d\u8ff7\u4f60\u81ea\u5e26\u7ebf\u7535\u6e90\u4fbf\u643a\u9002\u7528\u4e8e\u534e\u4e3a\u82f9\u679c\u5c0f\u7c73\u5b89\u5353",
+        "product_url": "https://item.taobao.com/item.htm?id=1069946137082",
+        "price": "100.00",
         "currency": "CNY",
         "original_price": null,
         "shop_vouchers": [],
         "shipping_fee": null,
-        "image_url": "https://g-search3.alicdn.com/img/bao/uploaded/i4/i3/2217234830653/O1CN01jnwKFZ4jr7G0oLxI_!!2217234830653.jpg",
+        "image_url": "https://g-search3.alicdn.com/img/bao/uploaded/i4/i2/2037130915/O1CN014FyywatrtoI49oPo_!!2037130915.png",
         "brand_model": null,
         "specifications": {},
-        "category": null,
-        "seller": "sdbdyc",
+        "category": "electronics",
+        "seller": "\u94f6\u9970\u4e16\u754c\u7a97",
         "has_variants": false,
         "rating": null,
         "rating_count": null,
-        "sold_count": 7,
+        "sold_count": 1000,
         "official_store": null,
         "ships_from": "China",
         "ships_locally": false,
         "delivery_min_days": 10,
         "delivery_max_days": 20,
-        "retrieved_at": "2026-11-27T16:40:55.018048Z"
+        "retrieved_at": "2026-11-27T22:24:11.434039Z"
       },
       "match": {
         "title": 0.0,
-        "image": 0.3453,
+        "image": 0.225,
         "specification": null,
         "brand_model": null,
-        "confidence": 0.1973,
+        "confidence": 0.1286,
         "low_confidence": true,
         "strong": false,
-        "reasons": []
+        "reasons": [],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "CNY",
-        "item_price_myr": "21.53",
+        "item_price_myr": "61.52",
         "discount_myr": "0.00",
         "voucher_myr": "0.00",
-        "after_discount_myr": "21.53",
+        "after_discount_myr": "61.52",
         "sst_rate": "0.08",
-        "sst_myr": "1.72",
+        "sst_myr": "4.92",
         "shipping_myr": "15.69",
         "shipping_estimated": true,
-        "total_myr": "38.94",
+        "total_myr": "82.13",
         "fx": {
           "from_currency": "CNY",
           "to_currency": "MYR",
@@ -109,6 +117,16 @@
           "retrieved_at": "2026-11-27T00:02:31Z",
           "is_stale": false
         }
+      },
+      "review_insight": {
+        "source": "rules",
+        "rating": null,
+        "count": 0,
+        "distribution": {},
+        "summary": "No reviews yet.",
+        "pros": [],
+        "cons": [],
+        "sample_size": 0
       }
     },
     {
@@ -117,51 +135,52 @@
       "is_source": false,
       "listing": {
         "platform": "taobao",
-        "product_id": "1081657170986",
-        "title": "3C\u65e0\u7ebf\u78c1\u5438\u5145\u7535\u5b9d\u8d85\u8584\u91d1\u5c5eMagsafe\u5916\u63a5\u7535\u6c60\u5feb\u5145\u4fbf\u643a\u82f9\u679c\u5b89\u5353\u901a\u7528",
-        "product_url": "https://item.taobao.com/item.htm?id=1081657170986",
-        "price": "60.59",
+        "product_id": "972122091505",
+        "title": "\u8d85\u5c0f\u7684\u5145\u7535\u5b9d\u81ea\u5e26\u7ebf\u53ef\u643a\u5e26\u4e0a\u98de\u673a\u4fbf\u643a\u8d85\u8584\u7535\u6e90\u5c0f\u5de7\u9ad8\u7aef\u793c\u54c1\u5b9a\u5236",
+        "product_url": "https://item.taobao.com/item.htm?id=972122091505",
+        "price": "100.00",
         "currency": "CNY",
         "original_price": null,
         "shop_vouchers": [],
         "shipping_fee": null,
-        "image_url": "https://g-search1.alicdn.com/img/bao/uploaded/i4/i3/2215144959064/O1CN01oFaNipuQt0I1chua_!!2215144959064.jpg",
+        "image_url": "https://g-search1.alicdn.com/img/bao/uploaded/i4/i4/1706210896/O1CN01Z64IcR1IUPxiju6ab_!!1706210896.jpg",
         "brand_model": null,
         "specifications": {},
         "category": "electronics",
-        "seller": "tb5091576826",
+        "seller": "\u707f\u7a7a\u95f4year",
         "has_variants": false,
         "rating": null,
         "rating_count": null,
-        "sold_count": 700,
+        "sold_count": 8000,
         "official_store": null,
         "ships_from": "China",
         "ships_locally": false,
         "delivery_min_days": 10,
         "delivery_max_days": 20,
-        "retrieved_at": "2026-11-27T16:40:55.018203Z"
+        "retrieved_at": "2026-11-27T22:24:11.433978Z"
       },
       "match": {
         "title": 0.0,
-        "image": 0.3225,
+        "image": 0.1647,
         "specification": null,
         "brand_model": null,
-        "confidence": 0.1843,
+        "confidence": 0.0941,
         "low_confidence": true,
         "strong": false,
-        "reasons": []
+        "reasons": [],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "CNY",
-        "item_price_myr": "37.27",
+        "item_price_myr": "61.52",
         "discount_myr": "0.00",
         "voucher_myr": "0.00",
-        "after_discount_myr": "37.27",
+        "after_discount_myr": "61.52",
         "sst_rate": "0.08",
-        "sst_myr": "2.98",
+        "sst_myr": "4.92",
         "shipping_myr": "15.69",
         "shipping_estimated": true,
-        "total_myr": "55.94",
+        "total_myr": "82.13",
         "fx": {
           "from_currency": "CNY",
           "to_currency": "MYR",
@@ -169,10 +188,85 @@
           "retrieved_at": "2026-11-27T00:02:31Z",
           "is_stale": false
         }
+      },
+      "review_insight": {
+        "source": "rules",
+        "rating": null,
+        "count": 0,
+        "distribution": {},
+        "summary": "No reviews yet.",
+        "pros": [],
+        "cons": [],
+        "sample_size": 0
       }
     },
     {
       "rank": 3,
+      "is_best_deal": false,
+      "is_source": false,
+      "listing": {
+        "platform": "lazada",
+        "product_id": "4537110811",
+        "title": "good quality of phone 3110 classic mobile phone with duel sim and memory port camera",
+        "product_url": "https://www.lazada.com.my/products/pdp-i4537110811-s25626938066.html",
+        "price": "73.00",
+        "currency": "MYR",
+        "original_price": "85.00",
+        "shop_vouchers": [],
+        "shipping_fee": null,
+        "image_url": "https://my-live-01.slatic.net/p/cdeae648a0e3a4813f91a6be5e0fa7f5.jpg",
+        "brand_model": null,
+        "specifications": {},
+        "category": "electronics",
+        "seller": "Gazmos Galore",
+        "has_variants": false,
+        "rating": 5.0,
+        "rating_count": 1,
+        "sold_count": 24,
+        "official_store": null,
+        "ships_from": "Wp Kuala Lumpur",
+        "ships_locally": true,
+        "delivery_min_days": 2,
+        "delivery_max_days": 5,
+        "retrieved_at": "2026-11-27T22:24:09.080816Z"
+      },
+      "match": {
+        "title": 0.2892,
+        "image": 0.1667,
+        "specification": null,
+        "brand_model": null,
+        "confidence": 0.2192,
+        "low_confidence": true,
+        "strong": false,
+        "reasons": [],
+        "price_warning": null
+      },
+      "landed_cost": {
+        "currency_in": "MYR",
+        "item_price_myr": "85.00",
+        "discount_myr": "12.00",
+        "voucher_myr": "0.00",
+        "after_discount_myr": "73.00",
+        "sst_rate": "0.08",
+        "sst_myr": "5.84",
+        "shipping_myr": "4.90",
+        "shipping_estimated": true,
+        "total_myr": "83.74",
+        "fx": null
+      },
+      "review_insight": {
+        "source": "rules",
+        "rating": 5.0,
+        "count": 1,
+        "distribution": {},
+        "summary": "5.0 stars from 1 reviews; 100% of recent reviews are positive.",
+        "pros": [],
+        "cons": [],
+        "sample_size": 1
+      }
+    },
+    {
+      "rank": 4,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -199,7 +293,7 @@
         "ships_locally": false,
         "delivery_min_days": 10,
         "delivery_max_days": 20,
-        "retrieved_at": "2026-11-27T16:40:55.018008Z"
+        "retrieved_at": "2026-11-27T22:24:11.433876Z"
       },
       "match": {
         "title": 0.334,
@@ -209,7 +303,8 @@
         "confidence": 0.208,
         "low_confidence": true,
         "strong": false,
-        "reasons": []
+        "reasons": [],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "CNY",
@@ -229,29 +324,30 @@
           "retrieved_at": "2026-11-27T00:02:31Z",
           "is_stale": false
         }
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 4,
+      "rank": 5,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
         "platform": "aliexpress",
-        "product_id": "1005007096221203",
-        "title": "Smartphone Global firmware HONOR 8X Smartphone Global Firmware CPU Haisi Qilin 710 6.5-Inch Rear Camera 20MP Fingerprint Recognition Used Phone",
-        "product_url": "https://www.aliexpress.com/item/1005007096221203.html",
-        "price": "253.78",
+        "product_id": "1005006863801633",
+        "title": "Smartphone Mini SERVO KING9000 4G LTE Mini Smartphone Android 16GB ROM Dual SIM Face Unlock Camera WiFi Play Store 3.0\" Pocket Small Cellphone",
+        "product_url": "https://www.aliexpress.com/item/1005006863801633.html",
+        "price": "163.27",
         "currency": "MYR",
-        "original_price": "407.11",
+        "original_price": "353.03",
         "shop_vouchers": [],
         "shipping_fee": "0",
-        "image_url": "https://ae-pic-a1.aliexpress-media.com/kf/Sc31849c481a54f969e532cd5d2bb0ee9X.jpg",
+        "image_url": "https://ae-pic-a1.aliexpress-media.com/kf/S7977168b5fee43d0acedd08552caa263g.jpg",
         "brand_model": null,
         "specifications": {},
         "category": "electronics",
         "seller": null,
         "has_variants": false,
-        "rating": 4.4,
+        "rating": 4.9,
         "rating_count": null,
         "sold_count": 1000,
         "official_store": "Choice",
@@ -259,34 +355,36 @@
         "ships_locally": false,
         "delivery_min_days": 5,
         "delivery_max_days": 10,
-        "retrieved_at": "2026-11-27T16:40:57.539089Z"
+        "retrieved_at": "2026-11-27T22:24:12.771265Z"
       },
       "match": {
-        "title": 0.2757,
-        "image": 0.2335,
+        "title": 0.3467,
+        "image": 0.3473,
         "specification": null,
         "brand_model": null,
-        "confidence": 0.2516,
+        "confidence": 0.347,
         "low_confidence": true,
         "strong": false,
-        "reasons": []
+        "reasons": [],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
-        "item_price_myr": "407.11",
-        "discount_myr": "153.33",
+        "item_price_myr": "353.03",
+        "discount_myr": "189.76",
         "voucher_myr": "0.00",
-        "after_discount_myr": "253.78",
+        "after_discount_myr": "163.27",
         "sst_rate": "0.08",
-        "sst_myr": "20.30",
+        "sst_myr": "13.06",
         "shipping_myr": "0.00",
         "shipping_estimated": false,
-        "total_myr": "274.08",
+        "total_myr": "176.33",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 5,
+      "rank": 6,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -313,7 +411,7 @@
         "ships_locally": false,
         "delivery_min_days": 7,
         "delivery_max_days": 15,
-        "retrieved_at": "2026-11-27T16:40:57.539198Z"
+        "retrieved_at": "2026-11-27T22:24:12.770986Z"
       },
       "match": {
         "title": 0.3558,
@@ -323,7 +421,8 @@
         "confidence": 0.3852,
         "low_confidence": true,
         "strong": false,
-        "reasons": []
+        "reasons": [],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -337,61 +436,8 @@
         "shipping_estimated": false,
         "total_myr": "274.26",
         "fx": null
-      }
-    },
-    {
-      "rank": 6,
-      "is_best_deal": false,
-      "is_source": false,
-      "listing": {
-        "platform": "shopee",
-        "product_id": "54321685853",
-        "title": "2026 New GT10 PRO Smartphone \u2013 Android Phone with 16GB RAM + 1TB Storage, Google Play Store, Optimized for Photography a",
-        "product_url": "https://shopee.com.my/product/1937882573/54321685853",
-        "price": "259.80",
-        "currency": "MYR",
-        "original_price": "519.60",
-        "shop_vouchers": [],
-        "shipping_fee": null,
-        "image_url": "https://down-my.img.susercontent.com/file/my-11134207-820lb-mvlkfisl5mvad5",
-        "brand_model": null,
-        "specifications": {},
-        "category": "electronics",
-        "seller": "Garrix3C.MY",
-        "has_variants": false,
-        "rating": 5.0,
-        "rating_count": 1,
-        "sold_count": 2,
-        "official_store": null,
-        "ships_from": "Selangor",
-        "ships_locally": true,
-        "delivery_min_days": 2,
-        "delivery_max_days": 5,
-        "retrieved_at": "2026-11-27T16:40:59.117760Z"
       },
-      "match": {
-        "title": 0.2563,
-        "image": 0.1015,
-        "specification": null,
-        "brand_model": null,
-        "confidence": 0.1678,
-        "low_confidence": true,
-        "strong": false,
-        "reasons": []
-      },
-      "landed_cost": {
-        "currency_in": "MYR",
-        "item_price_myr": "519.60",
-        "discount_myr": "259.80",
-        "voucher_myr": "0.00",
-        "after_discount_myr": "259.80",
-        "sst_rate": "0.08",
-        "sst_myr": "20.78",
-        "shipping_myr": "4.90",
-        "shipping_estimated": true,
-        "total_myr": "285.48",
-        "fx": null
-      }
+      "review_insight": null
     },
     {
       "rank": 7,
@@ -421,7 +467,7 @@
         "ships_locally": true,
         "delivery_min_days": 2,
         "delivery_max_days": 5,
-        "retrieved_at": "2026-11-27T16:40:59.117869Z"
+        "retrieved_at": "2026-11-27T22:24:13.506619Z"
       },
       "match": {
         "title": 0.3182,
@@ -431,7 +477,8 @@
         "confidence": 0.2159,
         "low_confidence": true,
         "strong": false,
-        "reasons": []
+        "reasons": [],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -445,7 +492,8 @@
         "shipping_estimated": true,
         "total_myr": "285.59",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
       "rank": 8,
@@ -475,7 +523,7 @@
         "ships_locally": true,
         "delivery_min_days": 2,
         "delivery_max_days": 5,
-        "retrieved_at": "2026-11-27T16:40:59.118011Z"
+        "retrieved_at": "2026-11-27T22:24:13.506597Z"
       },
       "match": {
         "title": 0.2882,
@@ -485,7 +533,8 @@
         "confidence": 0.2662,
         "low_confidence": true,
         "strong": false,
-        "reasons": []
+        "reasons": [],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -499,118 +548,291 @@
         "shipping_estimated": true,
         "total_myr": "356.87",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
       "rank": 9,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
-        "platform": "aliexpress",
-        "product_id": "1005009641103119",
-        "title": "Unihertz Tank 4 Pro Unihertz by 8849 Tank 4 Pro 5G Phone Built-in 720P Projector Dimensity 8300 16GB/18GB 3k AMOLED 11600mAh IP68/IP69",
-        "product_url": "https://www.aliexpress.com/item/1005009641103119.html",
-        "price": "2786.93",
+        "platform": "shopee",
+        "product_id": "40886871017",
+        "title": "NOTE30 Best-Selling 7.3-inch HD Punch-Hole Display Android Smartphone \u2013 Great for Photography, Supports All 4G Networks",
+        "product_url": "https://shopee.com.my/product/1937882573/40886871017",
+        "price": "330.90",
         "currency": "MYR",
-        "original_price": "7145.99",
+        "original_price": "661.80",
         "shop_vouchers": [],
-        "shipping_fee": "0",
-        "image_url": "https://ae-pic-a1.aliexpress-media.com/kf/Sb42a47ac37524abaa930b25ffb106ee3A.jpg",
+        "shipping_fee": null,
+        "image_url": "https://down-my.img.susercontent.com/file/my-11134207-820l5-mvoeh4da1a87d4",
         "brand_model": null,
         "specifications": {},
         "category": "electronics",
-        "seller": null,
+        "seller": "Garrix3C.MY",
         "has_variants": false,
-        "rating": 5.0,
+        "rating": null,
         "rating_count": null,
-        "sold_count": 48,
+        "sold_count": 1,
         "official_store": null,
-        "ships_from": "Overseas",
-        "ships_locally": false,
-        "delivery_min_days": 7,
-        "delivery_max_days": 15,
-        "retrieved_at": "2026-11-27T16:40:57.539717Z"
+        "ships_from": "Selangor",
+        "ships_locally": true,
+        "delivery_min_days": 2,
+        "delivery_max_days": 5,
+        "retrieved_at": "2026-11-27T22:24:13.506706Z"
       },
       "match": {
-        "title": 0.3025,
-        "image": 0.6298,
+        "title": 0.4997,
+        "image": 0.0,
         "specification": null,
         "brand_model": null,
-        "confidence": 0.4895,
+        "confidence": 0.2142,
         "low_confidence": true,
         "strong": false,
-        "reasons": []
+        "reasons": [],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
-        "item_price_myr": "7145.99",
-        "discount_myr": "4359.06",
+        "item_price_myr": "661.80",
+        "discount_myr": "330.90",
         "voucher_myr": "0.00",
-        "after_discount_myr": "2786.93",
+        "after_discount_myr": "330.90",
         "sst_rate": "0.08",
-        "sst_myr": "222.95",
-        "shipping_myr": "0.00",
-        "shipping_estimated": false,
-        "total_myr": "3009.88",
+        "sst_myr": "26.47",
+        "shipping_myr": "4.90",
+        "shipping_estimated": true,
+        "total_myr": "362.27",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
       "rank": 10,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
-        "platform": "lazada",
-        "product_id": "4667665270",
-        "title": "Samsung Galaxy Z Flip7 (12+256GB / 12+512GB) Smartphone",
-        "product_url": "https://www.lazada.com.my/products/pdp-i4667665270-s26200614535.html",
-        "price": "3199.00",
+        "platform": "tiktok",
+        "product_id": "1738530930392401846",
+        "title": "OUKITEL G6 24GB+256GB 10600mAh, telefon pintar Android 16 dengan skrin HD 6.52 inci, kamera utama 64 MP + 8 MP, kuasa pengecasan 18W, menyokong pengecasan terbalik dan NFC",
+        "product_url": "https://shop.tiktok.com/my/pdp/1738530930392401846",
+        "price": "757.00",
         "currency": "MYR",
-        "original_price": "5879.00",
+        "original_price": "961.00",
         "shop_vouchers": [],
         "shipping_fee": null,
-        "image_url": "https://my-live-01.slatic.net/p/75f3af06533d4bf04f3273d33b672489.jpg",
-        "brand_model": "Samsung",
+        "image_url": "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/4b3db908aca04055a0ba7bd463ce7764~tplv-aphluv4xwc-crop-webp:1254:1254.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839",
+        "brand_model": "OUKITEL",
         "specifications": {},
-        "category": "electronics",
-        "seller": "Senheng",
+        "category": null,
+        "seller": "OUKITEL 3C Store",
         "has_variants": false,
-        "rating": 4.98,
-        "rating_count": 46,
-        "sold_count": 240,
-        "official_store": "LazMall",
-        "ships_from": "Selangor",
+        "rating": null,
+        "rating_count": null,
+        "sold_count": null,
+        "official_store": null,
+        "ships_from": "Malaysia",
         "ships_locally": true,
         "delivery_min_days": 2,
         "delivery_max_days": 5,
-        "retrieved_at": "2026-11-27T16:40:53.176703Z"
+        "retrieved_at": "2026-11-27T22:24:14.177692Z"
       },
       "match": {
-        "title": 0.4272,
-        "image": 0.0,
+        "title": 0.2417,
+        "image": 0.1813,
         "specification": null,
         "brand_model": null,
-        "confidence": 0.1831,
+        "confidence": 0.2072,
         "low_confidence": true,
         "strong": false,
-        "reasons": []
+        "reasons": [],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
-        "item_price_myr": "5879.00",
-        "discount_myr": "2680.00",
+        "item_price_myr": "961.00",
+        "discount_myr": "204.00",
         "voucher_myr": "0.00",
-        "after_discount_myr": "3199.00",
+        "after_discount_myr": "757.00",
         "sst_rate": "0.08",
-        "sst_myr": "255.92",
+        "sst_myr": "60.56",
         "shipping_myr": "4.90",
         "shipping_estimated": true,
-        "total_myr": "3459.82",
+        "total_myr": "822.46",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
       "rank": 11,
+      "is_best_deal": false,
+      "is_source": false,
+      "listing": {
+        "platform": "tiktok",
+        "product_id": "1730699553631143899",
+        "title": "Best selling Y29 45w camera mobile phones RAM 16GB+ROM 1TB Cell Phone dual SIM card Big Screen new 5G smartphones",
+        "product_url": "https://shop.tiktok.com/my/pdp/smartphone-baru-5g-layar-besar-ram-16gb-rom-1tb-dual-sim/1730699553631143899",
+        "price": "870.30",
+        "currency": "MYR",
+        "original_price": null,
+        "shop_vouchers": [],
+        "shipping_fee": null,
+        "image_url": "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/25f5c28aae4b4551a4557ba650835d69~tplv-aphluv4xwc-crop-webp:1500:1500.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839",
+        "brand_model": "Oem",
+        "specifications": {},
+        "category": "electronics",
+        "seller": "BEH CHOON THIAM",
+        "has_variants": false,
+        "rating": 3.7,
+        "rating_count": 3,
+        "sold_count": 11,
+        "official_store": null,
+        "ships_from": "Malaysia",
+        "ships_locally": true,
+        "delivery_min_days": 2,
+        "delivery_max_days": 5,
+        "retrieved_at": "2026-11-27T22:24:14.177561Z"
+      },
+      "match": {
+        "title": 0.3963,
+        "image": 0.4963,
+        "specification": null,
+        "brand_model": null,
+        "confidence": 0.4534,
+        "low_confidence": true,
+        "strong": false,
+        "reasons": [],
+        "price_warning": null
+      },
+      "landed_cost": {
+        "currency_in": "MYR",
+        "item_price_myr": "870.30",
+        "discount_myr": "0.00",
+        "voucher_myr": "0.00",
+        "after_discount_myr": "870.30",
+        "sst_rate": "0.08",
+        "sst_myr": "69.62",
+        "shipping_myr": "4.90",
+        "shipping_estimated": true,
+        "total_myr": "944.82",
+        "fx": null
+      },
+      "review_insight": null
+    },
+    {
+      "rank": 12,
+      "is_best_deal": false,
+      "is_source": false,
+      "listing": {
+        "platform": "aliexpress",
+        "product_id": "1005013664619069",
+        "title": "OUKITEL WP55 S 4G Rugged Phone 8GB/12GB 512GB 6.6\" FHD+ 120Hz Display 64MP 11000mAh 33W Android NFC Cellphone",
+        "product_url": "https://www.aliexpress.com/item/1005013664619069.html",
+        "price": "954.49",
+        "currency": "MYR",
+        "original_price": "1908.98",
+        "shop_vouchers": [],
+        "shipping_fee": "0",
+        "image_url": "https://ae-pic-a1.aliexpress-media.com/kf/Sfb6d529feb0c46f0b5d456353b869345L.jpg",
+        "brand_model": null,
+        "specifications": {},
+        "category": "electronics",
+        "seller": null,
+        "has_variants": false,
+        "rating": null,
+        "rating_count": null,
+        "sold_count": null,
+        "official_store": null,
+        "ships_from": "Overseas",
+        "ships_locally": false,
+        "delivery_min_days": 7,
+        "delivery_max_days": 15,
+        "retrieved_at": "2026-11-27T22:24:12.771366Z"
+      },
+      "match": {
+        "title": 0.3842,
+        "image": 0.5395,
+        "specification": null,
+        "brand_model": null,
+        "confidence": 0.4729,
+        "low_confidence": true,
+        "strong": false,
+        "reasons": [],
+        "price_warning": null
+      },
+      "landed_cost": {
+        "currency_in": "MYR",
+        "item_price_myr": "1908.98",
+        "discount_myr": "954.49",
+        "voucher_myr": "0.00",
+        "after_discount_myr": "954.49",
+        "sst_rate": "0.08",
+        "sst_myr": "76.36",
+        "shipping_myr": "0.00",
+        "shipping_estimated": false,
+        "total_myr": "1030.85",
+        "fx": null
+      },
+      "review_insight": null
+    },
+    {
+      "rank": 13,
+      "is_best_deal": false,
+      "is_source": false,
+      "listing": {
+        "platform": "tiktok",
+        "product_id": "1737115805210346909",
+        "title": "[NEW] HONOR X9e Pro 5G Smartphone 24(8+16)GB+256GB | 24(8+16)GB+512GB | Extreme 11,000 mAh Massive Battery | Extreme Armor-Tough Drop-Resistance | Extreme Ultra-Tough Water-Resistance",
+        "product_url": "https://shop.tiktok.com/my/pdp/1737115805210346909",
+        "price": "2169.33",
+        "currency": "MYR",
+        "original_price": null,
+        "shop_vouchers": [],
+        "shipping_fee": null,
+        "image_url": "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/0d11676073404118b4d8b6868e365e14~tplv-aphluv4xwc-crop-webp:1254:1254.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839",
+        "brand_model": "HONOR",
+        "specifications": {},
+        "category": "electronics",
+        "seller": "HONOR Malaysia",
+        "has_variants": false,
+        "rating": 5.0,
+        "rating_count": 349,
+        "sold_count": 1381,
+        "official_store": null,
+        "ships_from": "Malaysia",
+        "ships_locally": true,
+        "delivery_min_days": 2,
+        "delivery_max_days": 5,
+        "retrieved_at": "2026-11-27T22:24:14.177712Z"
+      },
+      "match": {
+        "title": 0.3435,
+        "image": 0.116,
+        "specification": null,
+        "brand_model": null,
+        "confidence": 0.2135,
+        "low_confidence": true,
+        "strong": false,
+        "reasons": [],
+        "price_warning": null
+      },
+      "landed_cost": {
+        "currency_in": "MYR",
+        "item_price_myr": "2169.33",
+        "discount_myr": "0.00",
+        "voucher_myr": "0.00",
+        "after_discount_myr": "2169.33",
+        "sst_rate": "0.08",
+        "sst_myr": "173.55",
+        "shipping_myr": "4.90",
+        "shipping_estimated": true,
+        "total_myr": "2347.78",
+        "fx": null
+      },
+      "review_insight": null
+    },
+    {
+      "rank": 14,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -631,13 +853,13 @@
         "has_variants": false,
         "rating": 4.97,
         "rating_count": 29,
-        "sold_count": 68,
+        "sold_count": 69,
         "official_store": "LazMall",
         "ships_from": "Selangor",
         "ships_locally": true,
         "delivery_min_days": 2,
         "delivery_max_days": 5,
-        "retrieved_at": "2026-11-27T16:40:53.176668Z"
+        "retrieved_at": "2026-11-27T22:24:09.080637Z"
       },
       "match": {
         "title": 0.1237,
@@ -647,7 +869,8 @@
         "confidence": 0.1886,
         "low_confidence": true,
         "strong": false,
-        "reasons": []
+        "reasons": [],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -661,10 +884,11 @@
         "shipping_estimated": true,
         "total_myr": "4431.82",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 12,
+      "rank": 15,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -685,13 +909,13 @@
         "has_variants": false,
         "rating": 4.91,
         "rating_count": 122,
-        "sold_count": 315,
+        "sold_count": 318,
         "official_store": "LazMall",
         "ships_from": "Selangor",
         "ships_locally": true,
         "delivery_min_days": 2,
         "delivery_max_days": 5,
-        "retrieved_at": "2026-11-27T16:40:53.176771Z"
+        "retrieved_at": "2026-11-27T22:24:09.080759Z"
       },
       "match": {
         "title": 0.1207,
@@ -701,7 +925,8 @@
         "confidence": 0.2025,
         "low_confidence": true,
         "strong": false,
-        "reasons": []
+        "reasons": [],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -715,11 +940,23 @@
         "shipping_estimated": true,
         "total_myr": "5079.82",
         "fx": null
-      }
+      },
+      "review_insight": null
     }
   ],
   "warnings": [],
   "error": null,
-  "created_at": "2026-11-27T16:40:50.504904Z",
-  "completed_at": "2026-11-27T16:41:02.539143Z"
+  "language": "en",
+  "enrichment": "done",
+  "advice": {
+    "source": "local",
+    "headline": "Check other listings before choosing.",
+    "points": [
+      "Pricee recommends checking multiple listings to find the best deal.",
+      "The platform does not have any specific recommendations."
+    ],
+    "pick_rank": null
+  },
+  "created_at": "2026-11-27T22:24:06.574989Z",
+  "completed_at": "2026-11-27T22:24:16.648000Z"
 }

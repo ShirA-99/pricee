@@ -2,9 +2,9 @@
 
 ## 5.1 OVERVIEW
 
-This chapter describes how Pricee was developed. Section 5.2 lists the tools and the configuration needed to run the system. Sections 5.3 to 5.6 present the four parts that make Pricee unique, each with its development approach, the code that realises it and the advantages of the approach: multi-modal AI matching, the landed-cost engine, photo identification, and polite, resilient retrieval from the marketplaces. Section 5.7 then walks through the remaining system requirements, Section 5.8 records how and why the implementation departed from the proposal, and Section 5.9 summarises the chapter.
+This chapter describes how Pricee was developed. Section 5.2 lists the tools and the configuration needed to run the system. Sections 5.3 to 5.6 present four parts that make Pricee unique, each with its development approach, the code that realises it and the advantages of the approach: multi-modal AI matching, the landed-cost engine, photo identification, and polite, resilient retrieval from the marketplaces. Section 5.7 then walks through the remaining system requirements, including the features of version 2.0 (the TikTok Shop connector, the "too cheap" warning, the basket, the interface languages and Share to Pricee). Section 5.8 presents the fifth unique part, review insights and buying advice grounded in rules, Section 5.9 records how and why the implementation departed from the proposal, and Section 5.10 summarises the chapter.
 
-Development followed the Agile approach of Section 1.4: each increment (backend core, marketplace connectors, AI matcher and photo search, evaluation, client, then refinements from testing) was working and tested before the next began. The code is kept in one Git repository with a continuous-integration workflow that lints, type-checks and tests every push. Diagram 5.1 and Diagram 5.2 update the class and sequence diagrams of Chapter 3 (Diagrams 3.4 and 3.5) to the system as built: four marketplace adapters wrapped by a cache and a governor, and an asynchronous job that the client polls.
+Development followed the Agile approach of Section 1.4: each increment (backend core, marketplace connectors, AI matcher and photo search, evaluation, client, refinements from testing, then the version 2.0 features) was working and tested before the next began. The code is kept in one Git repository with a continuous-integration workflow that lints, type-checks and tests every push. Diagram 5.1 and Diagram 5.2 update the class and sequence diagrams of Chapter 3 (Diagrams 3.4 and 3.5) to the system as built: five marketplace adapters wrapped by a cache and a governor, an asynchronous job that the client polls, and the enrichment step that follows the ranking.
 
 ![Diagram 5.1: As-built class diagram](diagrams/as-built/pricee_class_as_built.png){width=6.3}
 
@@ -22,11 +22,12 @@ Table 5.1 lists the main tools and the versions used for the final system.
 | Web framework | FastAPI 0.163.1, Uvicorn 0.54.0, Pydantic 2.14.3 | Asynchronous REST API, validation, OpenAPI documentation |
 | Browser automation | Playwright 1.65.2, patchright 1.64.4, Google Chrome 158 | Reading marketplace pages and their own JSON data |
 | HTTP | httpx 0.28.1 | Exchange rates, Google Cloud Vision, image downloads |
-| AI models | sentence-transformers 6.3.0 (all-MiniLM-L6-v2, clip-ViT-B-32), transformers 5.23.0 (Helsinki-NLP/opus-mt-zh-en), PyTorch 2.15.0 (CPU) | Title and image embeddings, Chinese-to-English translation |
+| AI models | sentence-transformers 6.3.0 (all-MiniLM-L6-v2, clip-ViT-B-32), transformers 5.23.0 (Helsinki-NLP/opus-mt-zh-en, Qwen/Qwen2.5-1.5B-Instruct), PyTorch 2.15.0 (CPU) | Title and image embeddings, Chinese-to-English translation, local rewording of buying advice |
+| Language model API (optional) | Anthropic Python SDK 2.14.0 (Claude, model `claude-opus-5-5`) | Rewording buying advice and review summaries when an API key is set |
 | Vector search | faiss-cpu 1.16.0 | Nearest-neighbour search over product-image embeddings |
 | Photo identification | Google Cloud Vision API (Web Detection) | Naming a product photo, Google Lens-style |
 | Exchange rates | ExchangeRate-API open endpoint | CNY and USD to MYR, refreshed hourly |
-| Client | Expo SDK 58, React Native 0.88.1, React 19.3.0, expo-router 58, TypeScript 6.0.3 | One code base for the web and Android |
+| Client | Expo SDK 58, React Native 0.88.1, React 19.3.0, expo-router 58, TypeScript 6.0.3, react-native-svg 15.16.0, expo-localization 58.0.5, expo-share-intent 9.0.0 | One code base for the web and Android; logo, interface languages, Android share target |
 | Build and delivery | EAS Build, EAS Update, Cloudflare quick tunnel | Android APK, over-the-air updates, phone access to the backend |
 | Quality | pytest 9.2.0, Ruff 0.17.5, ESLint 9, `tsc --noEmit`, GitHub Actions | Tests, linting, type checking, continuous integration |
 {widths=1.3,2.9,2.1}
@@ -34,7 +35,7 @@ Table: Table 5.1: Development tools and versions
 
 ### 5.2.2 BACKEND CONFIGURATION
 
-The backend is installed in a Python virtual environment. The AI models are an optional extra (`pip install -e ".[ml,dev]"` with the CPU build of PyTorch, about 1 GB); without them the backend falls back to lexical matching and photo search is disabled. The three models (about 700 MB) download on first start. Every setting is read from environment variables with the prefix `PRICEE_`, or from `backend/.env`; Table 5.2 lists the ones that shape the system's behaviour.
+The backend is installed in a Python virtual environment. The AI models are an optional extra (`pip install -e ".[ml,dev]"` with the CPU build of PyTorch, about 1 GB); without them the backend falls back to lexical matching and photo search is disabled. The three matching models (about 700 MB) download on first start, and the local advice writer, Qwen2.5-1.5B-Instruct (Qwen Team, 2024), about 3 GB more the first time it is used; Claude is used instead when `pip install -e ".[ai]"` has been run and an Anthropic API key is set. Every setting is read from environment variables with the prefix `PRICEE_`, or from `backend/.env`; Table 5.2 lists the ones that shape the system's behaviour.
 
 | Setting | Default | Meaning |
 |---|---|---|
@@ -44,18 +45,21 @@ The backend is installed in a Python virtual environment. The AI models are an o
 | `FX_CACHE_TTL_SECONDS` | 3600 | Exchange rates refreshed hourly |
 | `SOURCE_TIMEOUT_SECONDS`, `ADAPTER_TIMEOUT_SECONDS` | 15, 20 | Time limits for reading the source product and for each marketplace search |
 | `LISTING_CACHE_TTL_SECONDS`, `STALE_CACHE_SECONDS` | 3600, 86400 | Results reused for an hour, kept a day as a fallback |
-| `POLITENESS_GAP_SECONDS` | Shopee 6, Taobao 4, Lazada 3, AliExpress 2 | Minimum gap between requests to each marketplace |
+| `POLITENESS_GAP_SECONDS` | Shopee 6, TikTok Shop 5, Taobao 4, Lazada 3, AliExpress 2 | Minimum gap between requests to each marketplace |
 | `HOURLY_REQUEST_BUDGET` | 90 | Requests per marketplace per hour |
 | `BROWSER_CDP_URL` | (empty) | Attach to the logged-in Pricee Chrome |
 | `GOOGLE_VISION_API_KEY`, `GOOGLE_VISION_MONTHLY_LIMIT` | (empty), 900 | Photo identification and its monthly cap |
 | `MAX_IMAGE_BYTES` | 5242880 | 5 MB upload limit (FR-02) |
 | `ACCESS_KEY` | (empty) | Required for requests through the tunnel |
+| `SUSPICIOUS_PRICE_RATIO` | 0.5 | "Too cheap" below this share of the strong matches' median total |
+| `REVIEW_INSIGHTS_TOP`, `ENRICHMENT_TIMEOUT_SECONDS` | 3, 60 | Results whose reviews are read, and the time allowed for reading them |
+| `ANTHROPIC_API_KEY`, `AI_MODEL`, `LOCAL_LLM_MODEL` | (empty), claude-opus-5-5, Qwen/Qwen2.5-1.5B-Instruct | Advice writers: Claude if a key is set, then the local model, else rules only |
 {widths=2.6,1.6,2.1}
 Table: Table 5.2: Main backend settings
 
 ### 5.2.3 MARKETPLACE BROWSER CONFIGURATION
 
-Shopee and Taobao refuse automated and logged-out browsers with a login wall or a verification check. Pricee therefore attaches to a normal Google Chrome that the operator starts with `scripts/start_chrome.py` (its own profile, with the debugging port bound to 127.0.0.1) and logs in to spare marketplace accounts. The backend connects to it through the Chrome DevTools Protocol when `PRICEE_BROWSER_CDP_URL=http://127.0.0.1:9222` is set; without it, the backend launches its own browser and searches only Lazada and AliExpress. Pricee never sees the passwords and never solves a verification check automatically.
+Shopee, Taobao and TikTok Shop refuse automated and logged-out browsers with a login wall or a verification check (TikTok Shop's search asks for a login). Pricee therefore attaches to a normal Google Chrome that the operator starts with `scripts/start_chrome.py` (its own profile, with the debugging port bound to 127.0.0.1) and logs in to spare marketplace accounts. The backend connects to it through the Chrome DevTools Protocol when `PRICEE_BROWSER_CDP_URL=http://127.0.0.1:9222` is set; without it, the backend launches its own browser and searches only Lazada and AliExpress. Pricee never sees the passwords and never solves a verification check automatically.
 
 ### 5.2.4 CLIENT, ANDROID AND REMOTE ACCESS CONFIGURATION
 
@@ -270,7 +274,7 @@ return views.map((v, i) => ({ ...v, rank: i + 1, isBestDeal: i === 0 && v.match.
 
 ### 5.4.3 ADVANTAGES OF THE APPROACH
 
-- **Exact and verifiable.** Decimal arithmetic with per-component rounding gives totals that agree with an independent recalculation to the cent: all 132 ranked results of the live session matched (Section 6.2.2).
+- **Exact and verifiable.** Decimal arithmetic with per-component rounding gives totals that agree with an independent recalculation to the cent: all 177 ranked results of the live session matched (Section 6.2.2).
 - **Transparent.** Each value carries its source: observed shipping versus estimated, the exchange rate and its time, the voucher applied.
 - **Configurable.** The SST rate, shipping rules and category weights are configuration, so they can be corrected when official rates change without touching the code (NFR-08).
 - **Resilient.** A failed exchange-rate refresh falls back to the last known rate, flagged in the interface, instead of failing the comparison.
@@ -315,17 +319,17 @@ async def describe(self, image: bytes, name: str | None = None) -> SourceProduct
 
 ### 5.5.3 ADVANTAGES OF THE APPROACH
 
-Web Detection names exact products from the photos that sellers and reviewers publish, which the local index and zero-shot labels cannot; the fallbacks keep photo search working without a key, offline from Google, or after the monthly cap. Offering alternatives turns a wrong guess into a one-tap correction (Figures 4.10 and 4.11), and matching against the photo itself prevents a wrong name from producing a confident recommendation. Photos are kept in memory only for the comparison and are sent to Google only to identify them.
+Web Detection names exact products from the photos that sellers and reviewers publish, which the local index and zero-shot labels cannot; the fallbacks keep photo search working without a key, offline from Google, or after the monthly cap. Offering alternatives turns a wrong guess into a one-tap correction (Figures 4.11 and 4.12), and matching against the photo itself prevents a wrong name from producing a confident recommendation. Photos are kept in memory only for the comparison and are sent to Google only to identify them.
 
 ## 5.6 UNIQUENESS OF SYSTEM 4: POLITE AND RESILIENT RETRIEVAL
 
 ### 5.6.1 DEVELOPMENT APPROACH
 
-The technical feasibility study (Section 3.1.9) found that the official marketplace APIs serve sellers and affiliates rather than a buyer's marketplace-wide view, and recommended isolating each platform behind a `PlatformAdapter` so that its retrieval route could change without affecting the matcher or the cost engine (NFR-07). The final connectors read each marketplace's own public data in a real browser driven by Playwright (Microsoft, 2026): Shopee's `search_items` and product JSON, Lazada's catalogue JSON and product-page data, Taobao's search JSONP (prices in CNY), and the data embedded in AliExpress search pages with the Malaysia region and ringgit prices.
+The technical feasibility study (Section 3.1.9) found that the official marketplace APIs serve sellers and affiliates rather than a buyer's marketplace-wide view, and recommended isolating each platform behind a `PlatformAdapter` so that its retrieval route could change without affecting the matcher or the cost engine (NFR-07). The final connectors read each marketplace's own public data in a real browser driven by Playwright (Microsoft, 2026): Shopee's `search_items` and product JSON, Lazada's catalogue JSON and product-page data, Taobao's search JSONP (prices in CNY), the data embedded in AliExpress search pages with the Malaysia region and ringgit prices, and the page data of the TikTok Shop Malaysia storefront at shop.tiktok.com (Section 5.7.7).
 
 Reading public pages must not overload the marketplaces or look like an attack, so every adapter is wrapped twice:
 
-- A **GovernedAdapter** makes Pricee behave like one considerate shopper per marketplace: one request at a time, a minimum gap lengthened at random (Shopee 6 s, Taobao 4 s, Lazada 3 s, AliExpress 2 s), and an hourly budget of 90 requests. Reading the shopper's own product goes ahead of searches. When a marketplace shows a verification check or a login page, the governor pauses it for 10 minutes, doubling on repeated checks up to 2 hours; a check watcher brings that tab to the front of the Pricee Chrome, notices when a person has solved it, and resumes. Checks are never solved automatically and there are no rotating proxies.
+- A **GovernedAdapter** makes Pricee behave like one considerate shopper per marketplace: one request at a time, a minimum gap lengthened at random (Shopee 6 s, TikTok Shop 5 s, Taobao 4 s, Lazada 3 s, AliExpress 2 s), and an hourly budget of 90 requests. Reading the shopper's own product goes ahead of searches, and reading reviews for the review insights comes last. When a marketplace shows a verification check or a login page, the governor pauses it for 10 minutes, doubling on repeated checks up to 2 hours; a check watcher brings that tab to the front of the Pricee Chrome, notices when a person has solved it, and resumes. Checks are never solved automatically and there are no rotating proxies.
 - A **CachedAdapter** reuses results for an hour and keeps them for a day. When a live search times out, fails or meets a check, it returns the saved results instead, labelled with their age ("Saved results from 12 min ago"). Identical searches running at the same time share one request.
 
 Shopee detected plain Playwright even in a logged-in Chrome, because Playwright enables a DevTools domain that pages can observe. The connectors therefore use patchright, a Playwright build that avoids this, while keeping the normal Chrome, profile and user agent; Pricee never pretends to be a different machine.
@@ -341,8 +345,12 @@ class PlatformAdapter(ABC):
         """Return candidate listings for the query; an empty list means no results."""
 
     async def get_product(self, source: ParsedSourceUrl, refresh: bool = False) -> ProductListing:
-        """Fetch the full listing behind a source link. Only Shopee and Lazada accept source links."""
+        """Fetch the full listing behind a source link (Shopee, Lazada and TikTok Shop accept source links)."""
         raise NotImplementedError(f"{self.platform} links are not supported as a source.")
+
+    async def get_reviews(self, listing: ProductListing) -> "ReviewSet":
+        """A listing's rating breakdown and recent reviews (review insights). Optional per marketplace."""
+        raise NotImplementedError(f"{self.platform} reviews are not supported.")
 ```
 
 ```python caption="Code 5.11: One request at a time per marketplace, with a gap, an hourly budget and a cool-down (backend/app/adapters/governor.py)"
@@ -389,7 +397,7 @@ def _fallback(self, exc: BaseException, saved: _Entry | None) -> StaleResults | 
 
 ### 5.6.3 ADVANTAGES OF THE APPROACH
 
-During the evaluation session of Section 6.2.3, all four marketplaces answered every one of 11 consecutive comparisons with no verification check. The adapter contract kept the matcher, cost engine and interface unchanged while connectors were rewritten several times (for example the move to patchright), and the cache makes repeated searches instant and keeps a marketplace contributing, with an age label, while it is paused.
+During the evaluation session of Section 6.2.3, the five marketplaces answered 59 of the 60 searches in 12 consecutive comparisons. The one verification check, from AliExpress, left that comparison running with the other four marketplaces, and AliExpress answered normally again for the following searches. The adapter contract kept the matcher, cost engine and interface unchanged while connectors were rewritten several times (for example the move to patchright), and the cache makes repeated searches instant and keeps a marketplace contributing, with an age label, while it is paused.
 
 ## 5.7 SYSTEM REQUIREMENTS
 
@@ -401,17 +409,20 @@ A link is checked against an allow-list of domains, short links are followed to 
 
 #### 5.7.1.2 Code Development
 
-```python caption="Code 5.13: Recognising Shopee and Lazada product links (backend/app/extraction/url_parser.py)"
-SHORT_LINK_HOSTS = {"shp.ee", "s.shopee.com.my", "s.lazada.com.my", "c.lazada.com.my"}
+```python caption="Code 5.13: Recognising Shopee, Lazada and TikTok Shop product links (backend/app/extraction/url_parser.py)"
+SHORT_LINK_HOSTS = {"shp.ee", "s.shopee.com.my", "s.lazada.com.my", "c.lazada.com.my", "vt.tiktok.com",
+                    "vm.tiktok.com"}
 _SHOPEE_SLUG = re.compile(r"-i\.(\d+)\.(\d+)")          # shopee.com.my/Some-Name-i.<shop>.<item>
 _SHOPEE_PRODUCT = re.compile(r"^/product/(\d+)/(\d+)")  # shopee.com.my/product/<shop>/<item>
 _LAZADA_ITEM = re.compile(r"-i(\d+)(?:-s(\d+))?\.html")  # lazada.com.my/products/name-i<item>(-s<sku>).html
+_TIKTOK_PRODUCT = re.compile(r"/(?:pdp(?:/[^/?#]+)?|view/product|product)/(\d{12,})")  # shop.tiktok.com/my/pdp/<slug>/<id>
 
 def parse_source_url(url: str, allowed_domains: list[str]) -> ParsedSourceUrl:
     host, path = _split(url)
     if not any(_host_matches(host, d) for d in allowed_domains):
         raise InvalidSourceUrl(
-            "Only Shopee Malaysia (shopee.com.my) and Lazada Malaysia (lazada.com.my) links are supported.")
+            "Only Shopee Malaysia (shopee.com.my), Lazada Malaysia (lazada.com.my) and TikTok Shop "
+            "(shop.tiktok.com) product links are supported.")
     if _host_matches(host, "shopee.com.my"):
         match = _SHOPEE_PRODUCT.search(path) or _SHOPEE_SLUG.search(path)
         if not match:
@@ -447,7 +458,7 @@ async def compare_image(file: UploadFile, request: Request, refresh: bool = Fals
 
 #### 5.7.3.1 Development Approach
 
-Every comparison endpoint returns `202 Accepted` with a job identifier at once and runs the comparison as a background task. The four marketplace searches run concurrently with `asyncio.gather`, each under its own 20-second limit; whenever one finishes, its listings are scored and costed and the whole ranking is republished on the job. A timeout, a failure or a verification check only marks that marketplace's status and adds a warning. The client polls the job every second, so results appear as soon as the first marketplace answers.
+Every comparison endpoint returns `202 Accepted` with a job identifier at once and runs the comparison as a background task. The five marketplace searches run concurrently with `asyncio.gather`, each under its own 20-second limit; whenever one finishes, its listings are scored and costed and the whole ranking is republished on the job. A timeout, a failure or a verification check only marks that marketplace's status and adds a warning. The client polls the job every second, so results appear as soon as the first marketplace answers.
 
 #### 5.7.3.2 Code Development
 
@@ -506,7 +517,7 @@ Before ranking, listings with the same platform and product identifier, or the s
 
 #### 5.7.5.1 Development Approach
 
-On Android, Pricee asks the system to open the product URL in each of the marketplace's app packages in turn (declared in the Android manifest's `queries` element, which Android 11 and later require); if no app accepts it, the listing opens in a Chrome Custom Tab. On the web a new tab opens, and mobile browsers pass it to the marketplace app through App Links.
+On Android, Pricee asks the system to open the product URL in each of the marketplace's app packages in turn (for TikTok Shop, the TikTok apps `com.ss.android.ugc.trill` and `com.zhiliaoapp.musically`) (declared in the Android manifest's `queries` element, which Android 11 and later require); if no app accepts it, the listing opens in a Chrome Custom Tab. On the web a new tab opens, and mobile browsers pass it to the marketplace app through App Links.
 
 #### 5.7.5.2 Code Development
 
@@ -534,7 +545,7 @@ export async function openListing(platform: PlatformId, url: string): Promise<vo
 
 #### 5.7.6.1 Development Approach
 
-Pricee has no accounts. Recent searches, the watchlist, the shopper's vouchers, the server address and the theme are kept in the device's local storage. Uploaded photos stay in memory for their comparison only. When the backend is reachable through the tunnel, every API request must carry the access key; requests made directly on the PC (the local web app) are exempt, while tunnelled requests, which Cloudflare marks with its own headers, are not. The key is compared in constant time.
+Pricee has no accounts. Recent searches, the watchlist, the basket, the shopper's vouchers, the server address, the theme and the language are kept in the device's local storage. Review insights and buying advice use only public listing and review data; when Claude rewords them, only those public facts and three review snippets of at most 120 characters are sent. Uploaded photos stay in memory for their comparison only. When the backend is reachable through the tunnel, every API request must carry the access key; requests made directly on the PC (the local web app) are exempt, while tunnelled requests, which Cloudflare marks with its own headers, are not. The key is compared in constant time.
 
 #### 5.7.6.2 Code Development
 
@@ -555,24 +566,231 @@ async def check(request: Request, call_next: CallNext) -> Response:
     return JSONResponse({"detail": MESSAGE}, status_code=401)
 ```
 
-## 5.8 CHANGES FROM THE PROPOSAL
+### 5.7.7 TIKTOK SHOP CONNECTOR (FR-01, FR-05)
+
+#### 5.7.7.1 Development Approach
+
+TikTok Shop was dropped from the first release because tiktok.com search in Malaysia returns only videos (Section 5.9). Its web storefront, shop.tiktok.com (TikTok Shop, 2026c), was examined again for version 2.0 in the logged-in Pricee Chrome: its search page (`/my/s?q=…`, which asks for a login) and its product pages (`/my/pdp/<name>/<id>`) render from a JSON document embedded in the page, `__MODERN_ROUTER_DATA__`, which holds the same product cards and product details that the page displays. The connector opens the page in the attached Chrome, reads that JSON once it is present (checking every 0.5 s for up to 12 s, with one reload), and parses the search component (`feed_list_search_word`) or the product component (`product_info`): title, price, original price, shipping fee, delivery days, rating and review count, units sold, shop and brand. A verification check is recognised only by a login or verification address or a visible check dialog, because every page loads the check script in the background; checks are left to the person at the Pricee Chrome, as for the other marketplaces.
+
+One pricing detail needed a rule. Some product cards show a first-order price for new customers at 90% or more off (for example RM1.44 for a RM100 product). Like AliExpress's new-user deals, such a price is not available to every shopper, so the connector uses the normal one-unit price instead (Code 5.20). TikTok links shared from the app are short links (`vt.tiktok.com`), which are followed to the product page before the identifier is read. Shipping that a card does not state is estimated with the domestic rate used for Shopee and Lazada.
+
+#### 5.7.7.2 Code Development
+
+```python caption="Code 5.19: Reading a TikTok Shop page's own data in the Pricee Chrome (backend/app/adapters/tiktok.py)"
+async def _state(self, url: str) -> dict[str, Any]:
+    async with self._browser.page("tiktok") as page:
+        await page.goto(url, wait_until="domcontentloaded", referer=HOME_URL)
+        raw = await self._read_state(page)
+        if not raw:  # a slow first load: one reload, as a shopper would
+            await page.reload(wait_until="domcontentloaded")
+            raw = await self._read_state(page)
+        if not raw:
+            raise AdapterError("TikTok Shop didn't load this page in time.")
+    return json.loads(raw)
+
+async def _read_state(self, page: Page) -> str | None:
+    for _ in range(24):
+        await self._raise_if_check(page)   # login/verify address or a visible check: pause, never solve
+        raw = await evaluate_in_page(page, READ_STATE_JS)   # the page's __MODERN_ROUTER_DATA__ JSON
+        if raw:
+            return raw
+        await page.wait_for_timeout(500)
+    return None
+```
+
+```python caption="Code 5.20: TikTok Shop prices: new-customer prices at 90% off or more are not counted (backend/app/adapters/tiktok.py)"
+NEW_CUSTOMER_DISCOUNT = Decimal("0.9")
+
+for item in data.get("products") or []:
+    info = item.get("product_price_info") or {}
+    if info.get("currency_name", "MYR") != "MYR" or not item.get("product_id") or not item.get("title"):
+        continue
+    price = _money(info.get("sale_price_decimal"))
+    if price is None or _discount(info) >= NEW_CUSTOMER_DISCOUNT:
+        price = _money(info.get("single_product_price_decimal")) or price
+```
+
+### 5.7.8 "TOO CHEAP" WARNING (FR-11)
+
+#### 5.7.8.1 Development Approach
+
+A listing that matches strongly but costs a fraction of the others is more likely fake, used, a part or a different variant than a bargain. After matching and costing, the service takes the median true total of the strong matches; a listing below half of it (configurable) is flagged with a reason and loses its strong status, so it ranks with the possible matches and cannot be the Best Deal or enter the basket. The rule needs at least three strong matches, and it does nothing when more than a third of them would be flagged: testing showed that in that case the expensive "strong" matches are the odd ones (for example power banks matched by title to a search for chargers), not the cheap ones.
+
+#### 5.7.8.2 Code Development
+
+```python caption="Code 5.21: Flagging strong matches priced far below the others (backend/app/services/comparison.py)"
+def _flag_too_cheap(self, candidates: list[_Candidate]) -> None:
+    strong = [c.cost.total_myr for c in candidates if c.match.strong]
+    if len(strong) < 3:
+        return
+    typical = statistics.median(strong)
+    limit = typical * Decimal(str(self._settings.suspicious_price_ratio))
+    flagged = [c for c in candidates
+               if not c.is_source and not c.match.low_confidence and c.cost.total_myr < limit]
+    if len(flagged) > len(strong) / 3:   # outliers are a minority
+        return
+    for c in flagged:
+        c.match.price_warning = (f"Price far below the other matches (RM{c.cost.total_myr} vs typical "
+                                 f"RM{typical:.2f}): it could be fake, used or a different variant")
+        c.match.strong = False
+```
+
+### 5.7.9 BASKET
+
+#### 5.7.9.1 Development Approach
+
+The basket is computed on the device from the strong matches stored with each product, so it needs no new server endpoint and no account. The "cheapest overall" plan takes the cheapest option for every product; one plan per marketplace is added when that marketplace has an option for every product. Within a plan, products bought from the same seller on the same marketplace are one order, so only the highest of their shipping fees is paid; sellers without a name are never merged. Plans are sorted by total.
+
+#### 5.7.9.2 Code Development
+
+```typescript caption="Code 5.22: Planning the cheapest way to buy the whole basket (app/src/lib/basket.ts)"
+export function planBasket(items: BasketItem[]): { plans: BasketPlan[]; unmatched: BasketItem[] } {
+  const matched = items.filter((i) => i.options.length > 0);
+  const unmatched = items.filter((i) => i.options.length === 0);
+  if (!matched.length) return { plans: [], unmatched };
+  const cheapest = (options: BasketOption[]) => options.reduce((a, b) => (b.totalSen < a.totalSen ? b : a));
+  const plans = [plan('cheapest', 'cheapest', matched.map((item) => ({ item, option: cheapest(item.options) })))];
+  for (const platform of new Set(matched.flatMap((i) => i.options.map((o) => o.platform)))) {
+    const choices = matched.map((item) => {
+      const here = item.options.filter((o) => o.platform === platform);
+      return { item, option: here.length ? cheapest(here) : undefined };
+    });
+    if (choices.every((c) => c.option)) plans.push(plan(`platform:${platform}`, 'platform', choices, platform));
+  }
+  plans.sort((a, b) => a.totalSen - b.totalSen || (a.kind === 'cheapest' ? -1 : 1));
+  return { plans, unmatched };
+}
+```
+
+### 5.7.10 INTERFACE LANGUAGES
+
+#### 5.7.10.1 Development Approach
+
+The client uses the English text itself as the translation key, so a missing Malay or Chinese entry shows English rather than a blank. A small module keeps the current language (from the device locale through expo-localization, or the shopper's choice saved on the device), translates with placeholders such as `{n}`, and notifies subscribers when the language changes. Every component that reads the theme colours also subscribes to the language, so a change re-renders the page in place. The React Compiler was switched off because its automatic memoisation kept already-translated text from updating. Each API request carries an `Accept-Language` header, from which the backend chooses the language of the buying advice and review insights.
+
+#### 5.7.10.2 Code Development
+
+```typescript caption="Code 5.23: Translation with English keys and live switching (app/src/i18n/index.ts)"
+export function t(text: string, vars?: Record<string, string | number>): string {
+  const translated = DICTIONARIES[current][text] ?? text;   // English is the key and the fallback
+  return vars ? translated.replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? `{${k}}`)) : translated;
+}
+
+export function setLanguage(language: Language, persist = true): void {
+  if (language === current) return;
+  current = language;
+  listeners.forEach((l) => l());
+  if (persist) AsyncStorage.setItem(STORAGE_KEY, language).catch(() => {});
+}
+
+export function useLanguage(): Language {
+  return useSyncExternalStore(subscribe, getLanguage, getLanguage);
+}
+```
+
+### 5.7.11 SHARE TO PRICEE (ANDROID)
+
+#### 5.7.11.1 Development Approach
+
+The Android app registers as a share target for text and images through the expo-share-intent config plugin, which adds the intent filters to the generated manifest at build time (iOS is disabled). When something is shared to Pricee, the first link in the shared text is compared if it is a Shopee, Lazada or TikTok link; otherwise a shared image starts a photo search and other text a name search. Expo Router's native-intent hook sends the internal share link to the home screen instead of a "not found" page.
+
+#### 5.7.11.2 Code Development
+
+```typescript caption="Code 5.24: Starting a comparison from something shared to Pricee (app/src/components/ShareIntentHandler.native.tsx)"
+const text = (shareIntent.text ?? '').trim();
+const link = shareIntent.webUrl ?? text.match(LINK)?.[0] ?? null;
+const image = shareIntent.files?.find((f) => f.mimeType?.startsWith('image/'));
+if (link && looksLikeLink(link)) {
+  const jobId = await compareLink(link);
+  router.push({ pathname: '/results/[jobId]', params: { jobId, url: link } });
+} else if (image) {
+  await startPhotoComparison({ uri: image.path, name: image.fileName ?? 'shared-photo.jpg', mimeType: image.mimeType });
+} else if (text.length >= 2) {
+  const query = (shareIntent.meta?.title ?? text).slice(0, 150);
+  const jobId = await compareText(query);
+  router.push({ pathname: '/results/[jobId]', params: { jobId, q: query } });
+}
+```
+
+## 5.8 UNIQUENESS OF SYSTEM 5: REVIEW INSIGHTS AND GROUNDED BUYING ADVICE
+
+### 5.8.1 DEVELOPMENT APPROACH
+
+Shoppers weigh reviews and delivery as well as price, but reading reviews on five marketplaces is slow. Version 2.0 adds an enrichment step that runs after the ranking is complete, so it never delays the comparison:
+
+1. **Reviews.** For the top three results, each marketplace's connector reads the product page and captures the review data the page itself requests while the shopper would scroll: Shopee's ratings API, Lazada's and AliExpress's review lists, and TikTok Shop's product data; Taobao gives the rating only. This runs through the governor at the lowest priority, one marketplace page at a time, and is cached for 24 hours.
+2. **Rules decide the facts.** A rule-based writer turns the ranking and the reviews into the advice and the insights: the recommended listing and why, the saving against the shopper's link, a faster or better-rated alternative and its extra cost, estimated shipping to check, listings flagged too cheap, the star distribution, the share of positive recent reviews, and the aspects buyers praise or complain about, found with keyword lists in English, Malay and Chinese. The text is written in the shopper's language from templates, and is shown at once.
+3. **A language model only rewords.** If a writer is available, the facts and three short review snippets are sent to it with a fixed JSON schema and a system prompt that forbids new facts. Claude is used when an Anthropic API key is set (structured output, low effort (Anthropic, 2026), with the API's server-side fallback on a policy decline); otherwise Qwen2.5-1.5B-Instruct (Qwen Team, 2024) runs locally on the CPU with greedy decoding and at most 256 new tokens. A reply is accepted only if **every number in it appears in the facts** (the grounding check, Code 5.25), and a review summary is reworded only when at least three review texts exist. Any refusal, timeout, malformed reply or failed check leaves the rule text in place, and each text records who wrote it, which the interface shows.
+
+This order (rules, then optional rewording, then a check) was chosen after testing the local model alone: asked to summarise reviews freely, Qwen2.5-1.5B invented review content for a product with only two reviews. Restricting it to rewording supplied facts, and rejecting any number it did not receive, removed that failure.
+
+### 5.8.2 CODE DEVELOPMENT
+
+```python caption="Code 5.25: Rewording is kept only when it is grounded in the facts (backend/app/ai/__init__.py)"
+def grounded(text: str, facts: str) -> bool:
+    """True when every number in `text` also appears in `facts`: the writers may reword, not invent figures."""
+    known = {n.replace(",", "") for n in _NUMBER.findall(facts)}
+    return all(n.replace(",", "") in known for n in _NUMBER.findall(text))
+
+for writer in self._writers:                      # Claude (if a key is set), then the local Qwen model
+    try:
+        async with asyncio.timeout(self._timeout):
+            reply = await writer.write(prompt)
+    except Exception:
+        reply = None
+    if not reply:
+        continue
+    advice_facts = " ".join([advice.headline, *advice.points])
+    headline = reply["headline"].strip()
+    points = [p.strip() for p in reply.get("points", []) if isinstance(p, str) and p.strip()][:3]
+    if headline and grounded(headline, advice_facts) and all(grounded(p, advice_facts) for p in points):
+        advice = advice.model_copy(update={"source": writer.name, "headline": headline,
+                                           "points": points or advice.points})
+```
+
+```python caption="Code 5.26: The optional Claude writer: structured output, low effort, refusals fall back to the rules (backend/app/ai/writers.py)"
+response = await self._client.beta.messages.create(
+    model=self._model,                                  # claude-opus-5-5 by default
+    max_tokens=4000,
+    betas=["server-side-fallback-2026-07-01"],
+    fallbacks="default",          # on a policy decline the API re-runs the request on a fallback model
+    system=SYSTEM,
+    messages=[{"role": "user", "content": prompt}],
+    output_config={"effort": "low", "format": {"type": "json_schema", "schema": SCHEMA}},
+)
+if response.stop_reason == "refusal":
+    return None
+text = next((b.text for b in response.content if b.type == "text"), "")
+return parse_reply(text)
+```
+
+### 5.8.3 ADVANTAGES OF THE APPROACH
+
+- **Cannot invent facts.** Prices, ratings, review counts and savings come from rules over observed data; a model's wording is discarded if it contains any number it was not given.
+- **Works without cost or a network service.** With no API key the local model runs on the same PC, and without either the rule text is complete on its own. In testing, the rule-based advice appeared about six seconds after the ranking and Qwen's rewording after about 80 seconds (Section 6.2.3).
+- **Honest about authorship.** Each card states whether its wording came from Pricee's rules, Qwen or Claude.
+- **Multilingual.** The same facts are written in English, Malay or Chinese.
+- **Limitation.** Qwen2.5-1.5B mostly restates the rule text with small changes in wording, so its benefit over the rules is small; its value is as a free fallback. Claude was tested only through the writer interface with stand-in replies, because no API key was available.
+
+## 5.9 CHANGES FROM THE PROPOSAL
 
 Chapters 1 to 3 are presented as they were submitted. Table 5.3 records where the final system departs from them and why. Each change was a response to evidence gathered while building and testing, and none reduces the five objectives.
 
 | Change | Reason | Impact |
 |---|---|---|
-| TikTok Shop removed (5 → 4 marketplaces) | TikTok Shop Malaysia has no product search on the web (tiktok.com search returns videos) and its shop pages are behind a CAPTCHA; product search is available only to sellers through the Partner API | Survey users of TikTok Shop (40.4%) are not served; the adapter contract allows it to be added if API access is granted |
+| TikTok Shop dropped in version 1.0, re-added in version 2.0 | tiktok.com search in Malaysia returns only videos and the Partner API serves sellers; version 2.0 reads the TikTok Shop web storefront (shop.tiktok.com) in the logged-in Chrome instead | All five planned marketplaces are compared; TikTok Shop needs a logged-in account and is paced like the others (Section 5.7.7) |
 | React PWA → Expo (React Native) for web and Android | 51.1% of respondents preferred a mobile app; Expo gives a real Android app (camera, marketplace-app intents) and the web app from one code base | Android and web share all screens and logic; iOS was not built |
 | Official APIs → public-data connectors in a logged-in Chrome | The feasibility study found the APIs serve sellers' own shops or partners, not a buyer's marketplace-wide view (Shopee, 2026b; Lazada, 2024b; Taobao Open Platform, 2026; TikTok Shop, 2026b); no API keys were available | Needs a logged-in Chrome for Shopee and Taobao and polite pacing (Section 5.6) |
-| Proxy rotation → per-marketplace governor | Rotating proxies to evade limits would be inappropriate; pacing like one shopper and pausing on checks respects the marketplaces | Slower bursts, but no verification checks in the evaluation session |
+| Proxy rotation → per-marketplace governor | Rotating proxies to evade limits would be inappropriate; pacing like one shopper and pausing on checks respects the marketplaces | Slower bursts; one verification check in 60 marketplace searches in the evaluation session |
 | Pinecone → local FAISS index | The prototype runs on one PC; a managed service added cost without benefit at this scale | Index held locally (1,680 listings at the time of writing) |
 | CLIP-only photo search → Google Cloud Vision first | An index filled from earlier searches rarely contains a new product; Web Detection names exact models | Needs an API key (free tier, capped at 900 a month); CLIP and FAISS remain as fallbacks |
 | Rules and tiers added to the 40/30/20/10 score | Sibling models (A1688 vs A1685) and sizes (10,000 vs 20,000 mAh) were confused by embeddings | F1 +0.08 (cross-validated); only strong matches are recommended |
 | 200 planned evaluation pairs → 173 labelled pairs | 174 pairs were built from 36 queries; one was marked "unsure" and excluded | Evaluation is slightly smaller than planned (Section 6.2.1) |
 | Name search, compare, watchlist, recent searches, own vouchers, trust and delivery filters added | Testing showed shoppers often start from a name, and the survey asked for saved comparisons and voucher accuracy | Delivered on the device without accounts, keeping the MVP's privacy boundary |
+| Version 2.0: review insights, buying advice, "too cheap" warning, basket, Bahasa Melayu and Chinese, Share to Pricee, new logo | Price alone did not answer "which should I buy?"; very cheap strong matches were a risk; shoppers buy several items and read several languages; most shop inside marketplace apps | Rules decide every fact and language models only reword them (Section 5.8); the basket and languages need no account; an optional Claude key adds API cost |
 {widths=1.8,2.6,1.9}
 Table: Table 5.3: Changes from the proposal and their reasons
 
-## 5.9 SUMMARY
+## 5.10 SUMMARY
 
-This chapter described the development of Pricee: the tools and configuration (Section 5.2), the four unique parts of the system with their code and advantages (Sections 5.3 to 5.6), the remaining requirements from link parsing to remote access (Section 5.7) and the changes from the proposal (Section 5.8). In a nutshell, the system combines pre-trained vision and language models with simple, explainable rules to recognise the same product, prices every listing exactly in ringgit, names photos with Google Cloud Vision, and retrieves marketplace data politely and resiliently behind a common adapter contract. Chapter 6 tests whether these parts work as intended.
+This chapter described the development of Pricee: the tools and configuration (Section 5.2), five unique parts of the system with their code and advantages (Sections 5.3 to 5.6 and 5.8), the remaining requirements from link parsing to the version 2.0 features (Section 5.7) and the changes from the proposal (Section 5.9). In a nutshell, the system combines pre-trained vision and language models with simple, explainable rules to recognise the same product, prices every listing exactly in ringgit, names photos with Google Cloud Vision, retrieves data from five marketplaces politely and resiliently behind a common adapter contract, and explains its recommendation with review insights and advice whose facts are always decided by rules. Chapter 6 tests whether these parts work as intended.

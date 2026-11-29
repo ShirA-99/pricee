@@ -1,5 +1,5 @@
 {
-  "id": "6fc4c25460c3466486b4b319f259b914",
+  "id": "f632ed6e10d44b26a710b28813d4c05a",
   "input_type": "text",
   "state": "completed",
   "source": {
@@ -44,12 +44,91 @@
       "message": null,
       "saved_at": null,
       "needs_check": false
+    },
+    "tiktok": {
+      "state": "done",
+      "result_count": 10,
+      "message": null,
+      "saved_at": null,
+      "needs_check": false
     }
   },
   "results": [
     {
       "rank": 1,
       "is_best_deal": true,
+      "is_source": false,
+      "listing": {
+        "platform": "tiktok",
+        "product_id": "1733507775420335966",
+        "title": "\u3010CCC Certified, New\u3011Anker Zolo power bank 10000 mAh/20000 mAh, pengecasan pantas 22.5 W dengan kabel USB\u2011C terbina dalam dan paparan digital untuk telefon \u2014 A110D/A110E",
+        "product_url": "https://shop.tiktok.com/my/pdp/anker-zolo-power-bank-10000mah-pengecas-pantas-usb-c-sesuai-untuk-iphone-ipad/1733507775420335966",
+        "price": "73.00",
+        "currency": "MYR",
+        "original_price": "150.00",
+        "shop_vouchers": [],
+        "shipping_fee": null,
+        "image_url": "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/9e25755a18a249e0b8744246e7187631~tplv-aphluv4xwc-crop-webp:800:800.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839",
+        "brand_model": "ANKER",
+        "specifications": {},
+        "category": "electronics",
+        "seller": "AnkerOfficial",
+        "has_variants": false,
+        "rating": 4.9,
+        "rating_count": 360,
+        "sold_count": 1942,
+        "official_store": null,
+        "ships_from": "Malaysia",
+        "ships_locally": true,
+        "delivery_min_days": 2,
+        "delivery_max_days": 5,
+        "retrieved_at": "2026-11-27T22:02:36.698946Z"
+      },
+      "match": {
+        "title": 0.723,
+        "image": null,
+        "specification": null,
+        "brand_model": null,
+        "confidence": 0.723,
+        "low_confidence": false,
+        "strong": true,
+        "reasons": [
+          "Same capacity: 10000 mAh"
+        ],
+        "price_warning": null
+      },
+      "landed_cost": {
+        "currency_in": "MYR",
+        "item_price_myr": "150.00",
+        "discount_myr": "77.00",
+        "voucher_myr": "0.00",
+        "after_discount_myr": "73.00",
+        "sst_rate": "0.08",
+        "sst_myr": "5.84",
+        "shipping_myr": "4.90",
+        "shipping_estimated": true,
+        "total_myr": "83.74",
+        "fx": null
+      },
+      "review_insight": {
+        "source": "rules",
+        "rating": 4.9,
+        "count": 360,
+        "distribution": {},
+        "summary": "4.9 stars from 360 reviews; 100% of recent reviews are positive. Shoppers praise: fast delivery, value for money, works as described.",
+        "pros": [
+          "fast delivery",
+          "value for money",
+          "works as described",
+          "battery and charging"
+        ],
+        "cons": [],
+        "sample_size": 5
+      }
+    },
+    {
+      "rank": 2,
+      "is_best_deal": false,
       "is_source": false,
       "listing": {
         "platform": "shopee",
@@ -81,7 +160,7 @@
         "ships_locally": true,
         "delivery_min_days": 2,
         "delivery_max_days": 5,
-        "retrieved_at": "2026-11-27T16:32:49.088764Z"
+        "retrieved_at": "2026-11-27T22:02:36.095043Z"
       },
       "match": {
         "title": 0.7092,
@@ -91,7 +170,8 @@
         "confidence": 0.7092,
         "low_confidence": false,
         "strong": true,
-        "reasons": []
+        "reasons": [],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -105,10 +185,31 @@
         "shipping_estimated": true,
         "total_myr": "209.02",
         "fx": null
+      },
+      "review_insight": {
+        "source": "rules",
+        "rating": 4.94,
+        "count": 79,
+        "distribution": {
+          "5": 77,
+          "4": 1,
+          "3": 0,
+          "2": 0,
+          "1": 1
+        },
+        "summary": "4.9 stars from 79 reviews; 99% of recent reviews are positive. Shoppers praise: quality, fast delivery, packaging.",
+        "pros": [
+          "quality",
+          "fast delivery",
+          "packaging",
+          "value for money"
+        ],
+        "cons": [],
+        "sample_size": 6
       }
     },
     {
-      "rank": 2,
+      "rank": 3,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -141,7 +242,7 @@
         "ships_locally": true,
         "delivery_min_days": 2,
         "delivery_max_days": 5,
-        "retrieved_at": "2026-11-27T16:32:49.088691Z"
+        "retrieved_at": "2026-11-27T22:02:36.094969Z"
       },
       "match": {
         "title": 0.728,
@@ -151,7 +252,8 @@
         "confidence": 0.728,
         "low_confidence": false,
         "strong": true,
-        "reasons": []
+        "reasons": [],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -165,66 +267,89 @@
         "shipping_estimated": true,
         "total_myr": "217.66",
         "fx": null
-      }
-    },
-    {
-      "rank": 3,
-      "is_best_deal": false,
-      "is_source": false,
-      "listing": {
-        "platform": "lazada",
-        "product_id": "15006150414",
-        "title": "Anker | Magnetic Qi2 Wireless Power Bank 10000mAh",
-        "product_url": "https://www.lazada.com.my/products/pdp-i15006150414-s128679604214.html",
-        "price": "217.12",
-        "currency": "MYR",
-        "original_price": null,
-        "shop_vouchers": [],
-        "shipping_fee": null,
-        "image_url": "https://filebroker-cdn.lazada.com.my/kf/S4dc9c7c5b6ea4f3684c3275a55f7eeea2.png",
-        "brand_model": "Anker",
-        "specifications": {},
-        "category": "electronics",
-        "seller": "ElecHome Concept Store",
-        "has_variants": false,
-        "rating": null,
-        "rating_count": null,
-        "sold_count": 55,
-        "official_store": "LazMall",
-        "ships_from": "Hong Kong",
-        "ships_locally": false,
-        "delivery_min_days": 7,
-        "delivery_max_days": 14,
-        "retrieved_at": "2026-11-27T16:32:43.031430Z"
       },
-      "match": {
-        "title": 0.8448,
-        "image": null,
-        "specification": null,
-        "brand_model": null,
-        "confidence": 0.8448,
-        "low_confidence": false,
-        "strong": true,
-        "reasons": [
-          "Same capacity: 10000 mAh"
-        ]
-      },
-      "landed_cost": {
-        "currency_in": "MYR",
-        "item_price_myr": "217.12",
-        "discount_myr": "0.00",
-        "voucher_myr": "0.00",
-        "after_discount_myr": "217.12",
-        "sst_rate": "0.08",
-        "sst_myr": "17.37",
-        "shipping_myr": "4.90",
-        "shipping_estimated": true,
-        "total_myr": "239.39",
-        "fx": null
+      "review_insight": {
+        "source": "rules",
+        "rating": 4.96,
+        "count": 184,
+        "distribution": {
+          "5": 180,
+          "4": 2,
+          "3": 1,
+          "2": 0,
+          "1": 1
+        },
+        "summary": "5.0 stars from 184 reviews; 99% of recent reviews are positive. Shoppers praise: quality, fast delivery, value for money.",
+        "pros": [
+          "quality",
+          "fast delivery",
+          "value for money",
+          "works as described"
+        ],
+        "cons": [],
+        "sample_size": 6
       }
     },
     {
       "rank": 4,
+      "is_best_deal": false,
+      "is_source": false,
+      "listing": {
+        "platform": "tiktok",
+        "product_id": "1735471963264812213",
+        "title": "\u3010Anker Local MY CCC Certified\u3011 Anker Zolo Powerbank 10000mAh/20000rAh 22.5W Fast Charging Power Bank with Built-in USB-C CableDigital Display for Phone-A110D/ A110E",
+        "product_url": "https://shop.tiktok.com/my/pdp/powerbank-anker-zolo-10000mah-20000mah-cepat-selamat/1735471963264812213",
+        "price": "68.99",
+        "currency": "MYR",
+        "original_price": "150.00",
+        "shop_vouchers": [],
+        "shipping_fee": null,
+        "image_url": "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/36ac784aa9764579af2c24e15d18d76f~tplv-aphluv4xwc-crop-webp:800:800.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839",
+        "brand_model": "ANKER",
+        "specifications": {},
+        "category": "electronics",
+        "seller": "Anker Official Malaysia",
+        "has_variants": false,
+        "rating": 4.9,
+        "rating_count": 170,
+        "sold_count": 854,
+        "official_store": null,
+        "ships_from": "Malaysia",
+        "ships_locally": true,
+        "delivery_min_days": 2,
+        "delivery_max_days": 5,
+        "retrieved_at": "2026-11-27T22:02:36.699016Z"
+      },
+      "match": {
+        "title": 0.6573,
+        "image": null,
+        "specification": null,
+        "brand_model": null,
+        "confidence": 0.6573,
+        "low_confidence": false,
+        "strong": false,
+        "reasons": [
+          "Same capacity: 10000 mAh"
+        ],
+        "price_warning": null
+      },
+      "landed_cost": {
+        "currency_in": "MYR",
+        "item_price_myr": "150.00",
+        "discount_myr": "81.01",
+        "voucher_myr": "0.00",
+        "after_discount_myr": "68.99",
+        "sst_rate": "0.08",
+        "sst_myr": "5.52",
+        "shipping_myr": "4.90",
+        "shipping_estimated": true,
+        "total_myr": "79.41",
+        "fx": null
+      },
+      "review_insight": null
+    },
+    {
+      "rank": 5,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -250,14 +375,14 @@
         "seller": "Anker  Official  Store",
         "has_variants": false,
         "rating": 4.93,
-        "rating_count": 10240,
-        "sold_count": 7379,
+        "rating_count": 10243,
+        "sold_count": 7383,
         "official_store": "Shopee Mall",
         "ships_from": "Selangor",
         "ships_locally": true,
         "delivery_min_days": 2,
         "delivery_max_days": 5,
-        "retrieved_at": "2026-11-27T16:32:49.088626Z"
+        "retrieved_at": "2026-11-27T22:02:36.094856Z"
       },
       "match": {
         "title": 0.6933,
@@ -269,7 +394,8 @@
         "strong": false,
         "reasons": [
           "Same capacity: 10000 mAh"
-        ]
+        ],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -283,10 +409,11 @@
         "shipping_estimated": true,
         "total_myr": "106.96",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 5,
+      "rank": 6,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -313,7 +440,7 @@
         "ships_locally": false,
         "delivery_min_days": 7,
         "delivery_max_days": 14,
-        "retrieved_at": "2026-11-27T16:32:43.031329Z"
+        "retrieved_at": "2026-11-27T22:02:31.113207Z"
       },
       "match": {
         "title": 0.685,
@@ -325,7 +452,8 @@
         "strong": false,
         "reasons": [
           "Same capacity: 10000 mAh"
-        ]
+        ],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -339,10 +467,11 @@
         "shipping_estimated": true,
         "total_myr": "125.32",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 6,
+      "rank": 7,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -369,7 +498,7 @@
         "ships_locally": true,
         "delivery_min_days": 2,
         "delivery_max_days": 5,
-        "retrieved_at": "2026-11-27T16:32:43.031504Z"
+        "retrieved_at": "2026-11-27T22:02:31.113114Z"
       },
       "match": {
         "title": 0.6998,
@@ -381,7 +510,8 @@
         "strong": false,
         "reasons": [
           "Same capacity: 10000 mAh"
-        ]
+        ],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -395,10 +525,67 @@
         "shipping_estimated": true,
         "total_myr": "155.02",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 7,
+      "rank": 8,
+      "is_best_deal": false,
+      "is_source": false,
+      "listing": {
+        "platform": "lazada",
+        "product_id": "14999568545",
+        "title": "[CCC Certified] Anker Zolo Power Bank (30W, 10000mAh)",
+        "product_url": "https://www.lazada.com.my/products/pdp-i14999568545-s128627833231.html",
+        "price": "139.00",
+        "currency": "MYR",
+        "original_price": "148.00",
+        "shop_vouchers": [],
+        "shipping_fee": null,
+        "image_url": "https://my-live-01.slatic.net/p/c9691ec71e017d5508b644c78ae2318c.jpg",
+        "brand_model": "Anker",
+        "specifications": {},
+        "category": "electronics",
+        "seller": "Anker Authorised Store",
+        "has_variants": false,
+        "rating": null,
+        "rating_count": null,
+        "sold_count": null,
+        "official_store": "LazMall",
+        "ships_from": "Selangor",
+        "ships_locally": true,
+        "delivery_min_days": 2,
+        "delivery_max_days": 5,
+        "retrieved_at": "2026-11-27T22:02:31.113018Z"
+      },
+      "match": {
+        "title": 0.6568,
+        "image": null,
+        "specification": null,
+        "brand_model": null,
+        "confidence": 0.6568,
+        "low_confidence": false,
+        "strong": false,
+        "reasons": [],
+        "price_warning": null
+      },
+      "landed_cost": {
+        "currency_in": "MYR",
+        "item_price_myr": "148.00",
+        "discount_myr": "9.00",
+        "voucher_myr": "0.00",
+        "after_discount_myr": "139.00",
+        "sst_rate": "0.08",
+        "sst_myr": "11.12",
+        "shipping_myr": "4.90",
+        "shipping_estimated": true,
+        "total_myr": "155.02",
+        "fx": null
+      },
+      "review_insight": null
+    },
+    {
+      "rank": 9,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -425,7 +612,7 @@
         "ships_locally": false,
         "delivery_min_days": 7,
         "delivery_max_days": 15,
-        "retrieved_at": "2026-11-27T16:32:42.514298Z"
+        "retrieved_at": "2026-11-27T22:02:29.486903Z"
       },
       "match": {
         "title": 0.6175,
@@ -437,7 +624,8 @@
         "strong": false,
         "reasons": [
           "Same capacity: 10000 mAh"
-        ]
+        ],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
@@ -451,79 +639,82 @@
         "shipping_estimated": true,
         "total_myr": "173.19",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 8,
+      "rank": 10,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
-        "platform": "aliexpress",
-        "product_id": "1005010270399089",
-        "title": "Anker Power Bank 10000mAh Ultra Slim 7.5W Wireless Magnetic Portable Charger 30W Wired Backup Battery for iPhone 12-17 Android",
-        "product_url": "https://www.aliexpress.com/item/1005010270399089.html",
-        "price": "287.50",
+        "platform": "tiktok",
+        "product_id": "1731236563572590430",
+        "title": "Anker MagGo Power Bank, Qi2 Certified 15W Ultra-Fast Portable Charger, 10,000mAh Battery Pack with Smart Display and Foldable Stand-A1654",
+        "product_url": "https://shop.tiktok.com/my/pdp/anker-maggo-power-bank-10000mah-pengecas-qi2-15w-paparan-pintar/1731236563572590430",
+        "price": "224.24",
         "currency": "MYR",
-        "original_price": null,
+        "original_price": "344.00",
         "shop_vouchers": [],
         "shipping_fee": null,
-        "image_url": "https://ae-pic-a1.aliexpress-media.com/kf/S0e6ea9c4c9f24cae97a8a7f927870b5fH.jpg",
-        "brand_model": null,
+        "image_url": "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/fdfa62e61e4b4d778726d18139420481~tplv-aphluv4xwc-crop-webp:800:800.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=a6e80448&idc=my2&from=2378011839",
+        "brand_model": "ANKER",
         "specifications": {},
         "category": "electronics",
-        "seller": null,
+        "seller": "AnkerOfficial",
         "has_variants": false,
-        "rating": null,
-        "rating_count": null,
-        "sold_count": 21,
+        "rating": 4.8,
+        "rating_count": 163,
+        "sold_count": 650,
         "official_store": null,
-        "ships_from": "Overseas",
-        "ships_locally": false,
-        "delivery_min_days": 7,
-        "delivery_max_days": 15,
-        "retrieved_at": "2026-11-27T16:32:42.514582Z"
+        "ships_from": "Malaysia",
+        "ships_locally": true,
+        "delivery_min_days": 2,
+        "delivery_max_days": 5,
+        "retrieved_at": "2026-11-27T22:02:36.699114Z"
       },
       "match": {
-        "title": 0.5497,
+        "title": 0.6247,
         "image": null,
         "specification": null,
         "brand_model": null,
-        "confidence": 0.5497,
+        "confidence": 0.6247,
         "low_confidence": false,
         "strong": false,
         "reasons": [
           "Same capacity: 10000 mAh"
-        ]
+        ],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
-        "item_price_myr": "287.50",
-        "discount_myr": "0.00",
+        "item_price_myr": "344.00",
+        "discount_myr": "119.76",
         "voucher_myr": "0.00",
-        "after_discount_myr": "287.50",
+        "after_discount_myr": "224.24",
         "sst_rate": "0.08",
-        "sst_myr": "23.00",
-        "shipping_myr": "8.00",
+        "sst_myr": "17.94",
+        "shipping_myr": "4.90",
         "shipping_estimated": true,
-        "total_myr": "318.50",
+        "total_myr": "247.08",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 9,
+      "rank": 11,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
         "platform": "aliexpress",
-        "product_id": "1005013619700875",
-        "title": "Anker Ultra Slim A1113 Magnetic Power Bank 10000mAh 15W Wireless Charger 30W Wired Fast Charge 3C Certified Portable Charger",
-        "product_url": "https://www.aliexpress.com/item/1005013619700875.html",
-        "price": "375.58",
+        "product_id": "1005013590824055",
+        "title": "Anker A1259 Nano 10000mAh Portable Power Bank Built in Cable 30W PD Fast Charging Powerbank LCD Digital Display",
+        "product_url": "https://www.aliexpress.com/item/1005013590824055.html",
+        "price": "235.01",
         "currency": "MYR",
-        "original_price": "426.79",
+        "original_price": "267.06",
         "shop_vouchers": [],
         "shipping_fee": null,
-        "image_url": "https://ae-pic-a1.aliexpress-media.com/kf/Sdc0078ba70ae4b86a27324374ed27a2bF.jpg",
+        "image_url": "https://ae-pic-a1.aliexpress-media.com/kf/S7fc122f3ebdf4927b9fd984f3a906a67x.jpg",
         "brand_model": null,
         "specifications": {},
         "category": "electronics",
@@ -537,36 +728,96 @@
         "ships_locally": false,
         "delivery_min_days": 7,
         "delivery_max_days": 15,
-        "retrieved_at": "2026-11-27T16:32:42.514694Z"
+        "retrieved_at": "2026-11-27T22:02:29.487314Z"
       },
       "match": {
-        "title": 0.6195,
+        "title": 0.635,
         "image": null,
         "specification": null,
         "brand_model": null,
-        "confidence": 0.6195,
+        "confidence": 0.635,
         "low_confidence": false,
         "strong": false,
         "reasons": [
           "Same capacity: 10000 mAh"
-        ]
+        ],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "MYR",
-        "item_price_myr": "426.79",
-        "discount_myr": "51.21",
+        "item_price_myr": "267.06",
+        "discount_myr": "32.05",
         "voucher_myr": "0.00",
-        "after_discount_myr": "375.58",
+        "after_discount_myr": "235.01",
         "sst_rate": "0.08",
-        "sst_myr": "30.05",
+        "sst_myr": "18.80",
         "shipping_myr": "8.00",
         "shipping_estimated": true,
-        "total_myr": "413.63",
+        "total_myr": "261.81",
         "fx": null
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 10,
+      "rank": 12,
+      "is_best_deal": false,
+      "is_source": false,
+      "listing": {
+        "platform": "aliexpress",
+        "product_id": "1005013104609141",
+        "title": "Anker Black Myth Co\u2011branded 3\u2011in\u20111 Power Bank,3C Certified,10000mAh 30W Air\u2011Safe Portable Outdoor Storage Power Charger",
+        "product_url": "https://www.aliexpress.com/item/1005013104609141.html",
+        "price": "274.28",
+        "currency": "MYR",
+        "original_price": "338.62",
+        "shop_vouchers": [],
+        "shipping_fee": null,
+        "image_url": "https://ae-pic-a1.aliexpress-media.com/kf/Sd2f68a1394484aa6afe05cfe128b51a65.png",
+        "brand_model": null,
+        "specifications": {},
+        "category": "electronics",
+        "seller": null,
+        "has_variants": false,
+        "rating": null,
+        "rating_count": null,
+        "sold_count": 1,
+        "official_store": null,
+        "ships_from": "Overseas",
+        "ships_locally": false,
+        "delivery_min_days": 7,
+        "delivery_max_days": 15,
+        "retrieved_at": "2026-11-27T22:02:29.487191Z"
+      },
+      "match": {
+        "title": 0.6597,
+        "image": null,
+        "specification": null,
+        "brand_model": null,
+        "confidence": 0.6597,
+        "low_confidence": false,
+        "strong": false,
+        "reasons": [
+          "Same capacity: 10000 mAh"
+        ],
+        "price_warning": null
+      },
+      "landed_cost": {
+        "currency_in": "MYR",
+        "item_price_myr": "338.62",
+        "discount_myr": "64.34",
+        "voucher_myr": "0.00",
+        "after_discount_myr": "274.28",
+        "sst_rate": "0.08",
+        "sst_myr": "21.94",
+        "shipping_myr": "8.00",
+        "shipping_estimated": true,
+        "total_myr": "304.22",
+        "fx": null
+      },
+      "review_insight": null
+    },
+    {
+      "rank": 13,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
@@ -579,7 +830,7 @@
         "original_price": null,
         "shop_vouchers": [],
         "shipping_fee": null,
-        "image_url": "https://g-search3.alicdn.com/img/bao/uploaded/i4/i2/2215740009230/O1CN01cXSFWvh4mVH1chua_!!2215740009230.jpg",
+        "image_url": "https://g-search1.alicdn.com/img/bao/uploaded/i4/i2/2215740009230/O1CN01cXSFWvh4mVH1chua_!!2215740009230.jpg",
         "brand_model": null,
         "specifications": {},
         "category": "electronics",
@@ -593,7 +844,7 @@
         "ships_locally": false,
         "delivery_min_days": 10,
         "delivery_max_days": 20,
-        "retrieved_at": "2026-11-27T16:32:48.594594Z"
+        "retrieved_at": "2026-11-27T22:02:33.996079Z"
       },
       "match": {
         "title": 0.4708,
@@ -605,7 +856,8 @@
         "strong": false,
         "reasons": [
           "Same capacity: 10000 mAh"
-        ]
+        ],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "CNY",
@@ -625,23 +877,86 @@
           "retrieved_at": "2026-11-27T00:02:31Z",
           "is_stale": false
         }
-      }
+      },
+      "review_insight": null
     },
     {
-      "rank": 11,
+      "rank": 14,
       "is_best_deal": false,
       "is_source": false,
       "listing": {
         "platform": "taobao",
-        "product_id": "718561888804",
-        "title": "\u30103C\u8ba4\u8bc1\u53ef\u4e0a\u98de\u673a \u3011Anker\u5b89\u514b30W\u81ea\u5e26\u7ebf\u5145\u7535\u5b9d10000\u6beb\u5b89\u5feb\u5145\u8ff7\u4f60\u5c0f\u5de7\u4fbf\u643a\u9002\u914d16iPhone15Pro",
-        "product_url": "https://item.taobao.com/item.htm?id=718561888804",
-        "price": "199.00",
+        "product_id": "1099892157614",
+        "title": "Anker\u5b89\u514b\u4e09\u5408\u4e00\u5145\u7535\u5b9d\u5feb\u5145\u81ea\u5e26\u7ebf10000\u6beb\u5b89\u9002\u7528\u82f9\u679c\u534e\u4e3a\u5b89\u5353\u624b\u673a",
+        "product_url": "https://item.taobao.com/item.htm?id=1099892157614",
+        "price": "189.00",
         "currency": "CNY",
         "original_price": null,
         "shop_vouchers": [],
         "shipping_fee": null,
-        "image_url": "https://g-search3.alicdn.com/img/bao/uploaded/i4/i3/2215810050149/O1CN01b1PGse1CyIAMn73zJ_!!4611686018427381861-0-item_pic.jpg",
+        "image_url": "https://g-search1.alicdn.com/img/bao/uploaded/i4/i3/2216752772603/O1CN01vikz68zTEAB1chua_!!2216752772603.png",
+        "brand_model": null,
+        "specifications": {},
+        "category": "electronics",
+        "seller": "tb4994223074",
+        "has_variants": false,
+        "rating": null,
+        "rating_count": null,
+        "sold_count": 18,
+        "official_store": null,
+        "ships_from": "China",
+        "ships_locally": false,
+        "delivery_min_days": 10,
+        "delivery_max_days": 20,
+        "retrieved_at": "2026-11-27T22:02:33.996134Z"
+      },
+      "match": {
+        "title": 0.3793,
+        "image": null,
+        "specification": null,
+        "brand_model": null,
+        "confidence": 0.3793,
+        "low_confidence": true,
+        "strong": false,
+        "reasons": [],
+        "price_warning": null
+      },
+      "landed_cost": {
+        "currency_in": "CNY",
+        "item_price_myr": "116.27",
+        "discount_myr": "0.00",
+        "voucher_myr": "0.00",
+        "after_discount_myr": "116.27",
+        "sst_rate": "0.08",
+        "sst_myr": "9.30",
+        "shipping_myr": "15.69",
+        "shipping_estimated": true,
+        "total_myr": "141.26",
+        "fx": {
+          "from_currency": "CNY",
+          "to_currency": "MYR",
+          "rate": "0.615195",
+          "retrieved_at": "2026-11-27T00:02:31Z",
+          "is_stale": false
+        }
+      },
+      "review_insight": null
+    },
+    {
+      "rank": 15,
+      "is_best_deal": false,
+      "is_source": false,
+      "listing": {
+        "platform": "taobao",
+        "product_id": "942938880348",
+        "title": "\u30103C\u8ba4\u8bc1\u53ef\u4e0a\u98de\u673a\u3011Anker\u5b89\u514b\u4f38\u7f29\u7ebf\u5145\u7535\u5b9d\u9002\u7528\u82f9\u679ciphone17\u79fb\u52a8\u7535\u6e9010000\u6beb\u5b89\u5c0f\u5de7\u4fbf\u643a2025\u65b0\u6b3e45W\u5feb\u5145",
+        "product_url": "https://item.taobao.com/item.htm?id=942938880348",
+        "price": "289.00",
+        "currency": "CNY",
+        "original_price": null,
+        "shop_vouchers": [],
+        "shipping_fee": null,
+        "image_url": "https://g-search2.alicdn.com/img/bao/uploaded/i4/i2/2215810050149/O1CN01iAqCx8u2uxC2vH2e_!!4611686018427381861-0-item_pic.jpg",
         "brand_model": null,
         "specifications": {},
         "category": "electronics",
@@ -649,35 +964,36 @@
         "has_variants": false,
         "rating": null,
         "rating_count": null,
-        "sold_count": 100,
+        "sold_count": 200,
         "official_store": "Tmall",
         "ships_from": "China",
         "ships_locally": false,
         "delivery_min_days": 10,
         "delivery_max_days": 20,
-        "retrieved_at": "2026-11-27T16:32:48.594624Z"
+        "retrieved_at": "2026-11-27T22:02:33.996049Z"
       },
       "match": {
-        "title": 0.463,
+        "title": 0.414,
         "image": null,
         "specification": null,
         "brand_model": null,
-        "confidence": 0.463,
+        "confidence": 0.414,
         "low_confidence": true,
         "strong": false,
-        "reasons": []
+        "reasons": [],
+        "price_warning": null
       },
       "landed_cost": {
         "currency_in": "CNY",
-        "item_price_myr": "122.42",
+        "item_price_myr": "177.79",
         "discount_myr": "0.00",
         "voucher_myr": "0.00",
-        "after_discount_myr": "122.42",
+        "after_discount_myr": "177.79",
         "sst_rate": "0.08",
-        "sst_myr": "9.79",
+        "sst_myr": "14.22",
         "shipping_myr": "15.69",
         "shipping_estimated": true,
-        "total_myr": "147.90",
+        "total_myr": "207.70",
         "fx": {
           "from_currency": "CNY",
           "to_currency": "MYR",
@@ -685,71 +1001,23 @@
           "retrieved_at": "2026-11-27T00:02:31Z",
           "is_stale": false
         }
-      }
-    },
-    {
-      "rank": 12,
-      "is_best_deal": false,
-      "is_source": false,
-      "listing": {
-        "platform": "taobao",
-        "product_id": "1049405986624",
-        "title": "Anker\u5b89\u514b\u78c1\u5438\u5145\u7535\u5b9d\u65e0\u7ebf\u5feb\u51453C\u8ba4\u8bc1\u53ef\u4e0a\u98de\u673a2026\u65b0\u6b3e\u65b0\u56fd\u6807\u79fb\u52a8\u7535\u6e90\u5927\u5bb9\u91cf10000\u6beb\u5b89\u9002\u914d\u82f9\u679c\u624b\u673a\u5b89\u5353",
-        "product_url": "https://item.taobao.com/item.htm?id=1049405986624",
-        "price": "399.00",
-        "currency": "CNY",
-        "original_price": null,
-        "shop_vouchers": [],
-        "shipping_fee": null,
-        "image_url": "https://g-search3.alicdn.com/img/bao/uploaded/i4/i1/2222408965578/O1CN01bbKbEGD4n0K2vH2e_!!4611686018427387338-0-item_pic.jpg",
-        "brand_model": null,
-        "specifications": {},
-        "category": "electronics",
-        "seller": "anker\u5b89\u514b\u597d\u6613\u5f97\u4e13\u5356\u5e97",
-        "has_variants": false,
-        "rating": null,
-        "rating_count": null,
-        "sold_count": 6,
-        "official_store": "Tmall",
-        "ships_from": "China",
-        "ships_locally": false,
-        "delivery_min_days": 10,
-        "delivery_max_days": 20,
-        "retrieved_at": "2026-11-27T16:32:48.594655Z"
       },
-      "match": {
-        "title": 0.4833,
-        "image": null,
-        "specification": null,
-        "brand_model": null,
-        "confidence": 0.4833,
-        "low_confidence": true,
-        "strong": false,
-        "reasons": []
-      },
-      "landed_cost": {
-        "currency_in": "CNY",
-        "item_price_myr": "245.46",
-        "discount_myr": "0.00",
-        "voucher_myr": "0.00",
-        "after_discount_myr": "245.46",
-        "sst_rate": "0.08",
-        "sst_myr": "19.64",
-        "shipping_myr": "15.69",
-        "shipping_estimated": true,
-        "total_myr": "280.79",
-        "fx": {
-          "from_currency": "CNY",
-          "to_currency": "MYR",
-          "rate": "0.615195",
-          "retrieved_at": "2026-11-27T00:02:31Z",
-          "is_stale": false
-        }
-      }
+      "review_insight": null
     }
   ],
   "warnings": [],
   "error": null,
-  "created_at": "2026-11-27T16:32:39.205378Z",
-  "completed_at": "2026-11-27T16:32:52.012961Z"
+  "language": "en",
+  "enrichment": "done",
+  "advice": {
+    "source": "rules",
+    "headline": "Buy from TikTok Shop: RM83.74 is the lowest true total among strong matches.",
+    "points": [
+      "Best rated strong match: Shopee, 5.0 stars from 184 reviews.",
+      "Shipping for TikTok Shop is an estimate; check it on the seller's page."
+    ],
+    "pick_rank": 1
+  },
+  "created_at": "2026-11-27T22:02:27.161747Z",
+  "completed_at": "2026-11-27T22:02:40.522691Z"
 }

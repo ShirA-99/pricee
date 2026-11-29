@@ -63,15 +63,16 @@ def main() -> None:
     for platform in ("shopee", "lazada", "tiktok", "taobao", "aliexpress"):
         mine = [r for r in rows if r["platform"] == platform]
         picks: list[dict] = []
+        same = lambda r: any((r["price"], r["orig"], r["ship"]) == (p["price"], p["orig"], p["ship"]) for p in picks)  # noqa: E731
         for choose in (lambda r: Decimal(r["vou"]) > 0,                       # a voucher applied
                        lambda r: r["cur"] != "MYR",                            # a currency conversion
                        lambda r: not r["est"],                                  # stated shipping
                        lambda r: r["est"]):                                     # estimated shipping
-            pool = [r for r in mine if choose(r) and r not in picks]
+            pool = [r for r in mine if choose(r) and not same(r)]
             if pool and len(picks) < 3:
                 picks.append(max(pool, key=lambda r: Decimal(r["disc"])))
         for r in sorted(mine, key=lambda r: -Decimal(r["disc"])):              # then the largest discounts
-            if len(picks) < 3 and r not in picks:
+            if len(picks) < 3 and not same(r):
                 picks.append(r)
         sample += picks
     out = {"checked_all": len(rows), "mismatches_all": sum(not r["ok"] for r in rows),
