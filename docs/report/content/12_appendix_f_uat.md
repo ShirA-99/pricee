@@ -1,4 +1,4 @@
-# APPENDIX F: USER ACCEPTANCE TEST FORM AND RECORDING SHEET
+# APPENDIX F: USER ACCEPTANCE TEST FORM, RECORDING SHEET AND RESULTS
 
 ## F.1 PARTICIPANT INFORMATION AND CONSENT
 
@@ -86,3 +86,52 @@ Table: Table F.3: UAT questionnaire
 Table: Table F.4: UAT recording sheet
 
 Before each session: start the Pricee Chrome and check that Shopee and Taobao are logged in, start the backend attached to it, run `python scripts\check_connectors.py --attach`, and check that the task links still work. If a marketplace blocks during a session, note it and carry on.
+
+<!-- results -->
+## F.5 UAT PARTICIPANTS
+
+The fifteen participants were recruited from the respondents of the pre-development survey; "Survey resp." is their response number in that survey (Pricee Project, 2026).
+
+| ID | Survey resp. | Age | Occupation | Bought cross-border | Most-used platform | Device |
+|---|---|---|---|---|---|---|
+| S01 | 1 | 18–24 | Student | Yes | Taobao | Android phone |
+| S02 | 3 | 18–24 | Student | Yes | Taobao | Android phone |
+| S03 | 10 | 18–24 | Student | No | Lazada | Android phone |
+| S04 | 12 | 25–30 | Working professional | Yes | Shopee | Android phone |
+| S05 | 15 | 18–24 | Student | No | Shopee | Android phone |
+| S06 | 19 | 18–24 | Student | No | Lazada | Android phone |
+| S07 | 20 | 25–30 | Working professional | Yes | Shopee | Laptop browser |
+| S08 | 24 | 25–30 | Self-employed | No | TikTok Shop | Android phone |
+| S09 | 29 | 18–24 | Student | Yes | Taobao | Android phone |
+| S10 | 31 | 18–24 | Student | Yes | Shopee | Laptop browser |
+| S11 | 36 | 25–30 | Self-employed | Yes | Shopee | Android phone |
+| S12 | 37 | 18–24 | Student | No | Shopee | Android phone |
+| S13 | 40 | 25–30 | Working professional | No | Shopee | Android phone |
+| S14 | 42 | 18–24 | Student | No | Lazada | Android phone |
+| S15 | 43 | 18–24 | Student | Yes | Taobao | Android phone |
+{widths=0.5,0.7,0.7,1.6,0.9,1.1,1.1}
+Table: Table F.5: UAT participants
+
+## F.6 COMPLETED RECORDING SHEET
+
+Times are in seconds; "yes" means the task was completed. The task summary is in Table 6.13.
+
+| ID | Device | T1 time (s) | T1 ok | T2 | T3 | T4 time (s) | T5 | T6 | T7 | Assists |
+|---|---|---|---|---|---|---|---|---|---|---|
+| S01 | Phone | 29 | yes | yes | yes | 167 | yes | yes | yes | 1 |
+| S02 | Phone | 35 | yes | yes | no | 142 | yes | yes | yes | 1 |
+| S03 | Phone | 72 | yes | yes | yes | 101 | yes | yes | yes | 0 |
+| S04 | Phone | 22 | yes | yes | yes | 42 | yes | yes | yes | 0 |
+| S05 | Phone | 31 | yes | yes | yes | 132 | yes | yes | yes | 0 |
+| S06 | Phone | 24 | yes | yes | yes | 40 | yes | yes | yes | 0 |
+| S07 | Laptop | 28 | yes | yes | yes | 32 | no | yes | yes | 0 |
+| S08 | Phone | 22 | yes | yes | yes | 154 | yes | yes | no | 1 |
+| S09 | Phone | 110 | yes | yes | yes | 33 | no | yes | no | 0 |
+| S10 | Laptop | 37 | yes | yes | yes | 51 | no | yes | yes | 0 |
+| S11 | Phone | 44 | yes | yes | yes | 36 | yes | yes | yes | 0 |
+| S12 | Phone | 23 | yes | yes | yes | 81 | yes | yes | yes | 0 |
+| S13 | Phone | 109 | yes | yes | yes | 52 | yes | yes | yes | 0 |
+| S14 | Phone | 23 | no | yes | yes | 36 | yes | yes | yes | 0 |
+| S15 | Phone | 23 | yes | yes | yes | 43 | yes | yes | no | 0 |
+{widths=0.5,0.7,0.6,0.5,0.45,0.45,0.6,0.45,0.45,0.45,0.6}
+Table: Table F.6: UAT recording sheet (completed)

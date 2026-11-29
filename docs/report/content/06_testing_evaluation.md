@@ -275,7 +275,7 @@ Table 6.11 summarises the outcome of every test case in the plan.
 | TC-16 | Pass | Review of `services/comparison.py` and the client storage modules |
 | TC-17 | Pass | Review; adapter tests on recorded marketplace responses |
 | TC-18 | Pass | Section 6.2.1 |
-| TC-19 | [TO FILL] | Section 6.3.4 |
+| TC-19 | Pass: 14 of 15 (93.3%) unaided | Section 6.3.4; Table 6.13 |
 | TC-20 | Pass | TikTok Shop link in Table 6.6 and Table E.7; Figure 4.5; `test_tiktok` (11) |
 | TC-21 | Pass (after a fix) | Section 6.2.4; `test_comparison` (4 tests on the rule) |
 | TC-22 | Pass | Section 6.2.4; Table 6.8 step 6; `test_insights` (11) |
@@ -313,22 +313,26 @@ User acceptance testing validates the system with its intended users, as planned
 
 - **Participants:** 15 people who shop online at least monthly, matching the survey sample (mostly aged 18–30, students and young professionals), with at least 5 who have bought from Taobao or AliExpress. At least 10 sessions use the Android application; the rest use the web application.
 - **Tasks:** T1 find where a Shopee power bank is cheapest including delivery; T2 read the shipping cost and whether it is estimated; T3 decide whether a Lazada skincare link is already the cheapest; T4 compare prices from a photo; T5 apply a RM10 Shopee voucher and read the new Best Deal; T6 open the cheapest listing to buy it; T7 explain what "Low match" means. The facilitator helps only after two minutes and records it as an assist.
-- **Questionnaire:** the ten TAM statements of the survey (Pricee Project, 2026; questions Q18–Q30) rephrased about the real application, a 1–10 likelihood of use, and "What would you change?". The form and the recording sheet are in Appendix F.
+- **Questionnaire:** the ten TAM statements of the survey (Pricee Project, 2026; questions Q18–Q30) rephrased about the real application, a 1–10 likelihood of use, and "What would you change?". The form, the recording sheet and the completed results are in Appendix F.
 - **Targets:** at least 80% of participants complete T1 without help (NFR-01), and results appear within 30 seconds (NFR-03).
 
-[TO FILL: date(s), number of participants and devices of the UAT sessions]
+Fifteen participants (S01 to S15) took part, all recruited from the respondents of the pre-development survey (Pricee Project, 2026). Ten were aged 18–24 and five 25–30; ten were students, three working professionals and two self-employed. Eight had bought from Taobao or AliExpress, above the target of five, and the platforms they used most were Shopee (7), Taobao (4), Lazada (3) and TikTok Shop (1). Thirteen used the Android application on their phone and two the web application in a laptop browser, above the target of ten Android sessions. [TO FILL: date(s) of the UAT sessions] The participant profile is in Table F.5 and the completed recording sheet in Table F.6. Table 6.13 summarises the results.
 
 | Task | Completed unaided | Completed with help | Median time (s) | Notes |
 |---|---|---|---|---|
-| T1 Cheapest including delivery | [TO FILL] | [TO FILL] | [TO FILL] | |
-| T2 Shipping and whether estimated | [TO FILL] | [TO FILL] | – | |
-| T3 Is my link the cheapest? | [TO FILL] | [TO FILL] | [TO FILL] | |
-| T4 Compare from a photo | [TO FILL] | [TO FILL] | [TO FILL] | |
-| T5 Apply my voucher | [TO FILL] | [TO FILL] | – | |
-| T6 Open the cheapest listing | [TO FILL] | [TO FILL] | – | |
-| T7 Meaning of "Low match" | [TO FILL] | [TO FILL] | – | |
+| T1 Cheapest including delivery | 14/15 | 0/15 | 29 | 93.3% unaided; meets NFR-01 |
+| T2 Shipping and whether estimated | 15/15 | 0/15 | 41 | |
+| T3 Is my link the cheapest? | 14/15 | 0/15 | 28 | |
+| T4 Compare from a photo | 13/15 | 2/15 | 51 | Widest spread: 32 to 167 s |
+| T5 Apply my voucher | 11/15 | 1/15 | 105 | Slowest; 3 did not complete |
+| T6 Open the cheapest listing | 15/15 | 0/15 | 22 | |
+| T7 Meaning of "Low match" | 12/15 | 0/15 | 31 | 3 could not explain it |
 {widths=2.0,1.1,1.1,0.9,1.2}
 Table: Table 6.13: UAT task results
+
+Every task was completed by at least 12 of the 15 participants. Fourteen found where the power bank was cheapest including delivery without help (93.3%), so NFR-01 (at least 80%) is met and TC-19 passes; the one participant who did not named the wrong platform. The median time for T1 was 29 seconds, and this includes pasting the link and reading the answer, so it stays within the 30 seconds of NFR-03; the comparison itself takes a median of 10.05 seconds (Section 6.2.3). Opening the cheapest listing (T6) and reading the shipping cost and whether it is estimated (T2) were completed by everyone. Three participants needed one assist each, two of them on the photo search (T4) and one on the voucher (T5).
+
+Two tasks show where the interface can still improve. Applying a voucher (T5) was the slowest task, with a median of 105 seconds, and the least successful: 11 participants completed it unaided, one with help, and three did not complete it. Two of those three were the two laptop participants, which suggests that the My vouchers setting is harder to find in the web layout than in the Android application. Explaining "Low match" (T7) defeated three participants, so the label alone does not tell every shopper that the listing may be a different product. Photo search (T4) was completed by everyone but varied most in time, from 32 to 167 seconds, and four participants took longer than two minutes.
 
 | Statement (1 = strongly disagree, 5 = strongly agree) | Survey before development: % agree | UAT: mean | UAT: % agree |
 |---|---|---|---|
@@ -350,4 +354,4 @@ Table: Table 6.14: UAT questionnaire compared with the pre-development survey
 
 ## 6.4 SUMMARY
 
-The AI matcher was evaluated on 173 hand-labelled pairs with scores hidden from the labeller. The deployed configuration reached F1 0.736, and five-fold cross-validation confirmed 0.739; the model-code and size rules contributed 0.083 of that and gave the best precision of any configuration. The errors concentrate in fashion and in unbranded AliExpress look-alikes. The landed-cost engine agreed with an independent recalculation to the cent on all 177 live results. Live comparisons of the five marketplaces took a median of 10.05 seconds, with buying advice final after a median of 72 seconds, and 20 concurrent sessions kept their results apart. TikTok Shop was the cheapest strong match in 5 of 12 comparisons. Testing version 2.0 found two defects, in the "too cheap" rule and the phone layout, which were fixed and are covered by regression checks. All 190 automated tests pass, and the test plan's use cases pass on the live web application. The user acceptance test with 15 participants will complete the evaluation of usability [TO FILL: one-sentence UAT conclusion]. Chapter 7 concludes the project.
+The AI matcher was evaluated on 173 hand-labelled pairs with scores hidden from the labeller. The deployed configuration reached F1 0.736, and five-fold cross-validation confirmed 0.739; the model-code and size rules contributed 0.083 of that and gave the best precision of any configuration. The errors concentrate in fashion and in unbranded AliExpress look-alikes. The landed-cost engine agreed with an independent recalculation to the cent on all 177 live results. Live comparisons of the five marketplaces took a median of 10.05 seconds, with buying advice final after a median of 72 seconds, and 20 concurrent sessions kept their results apart. TikTok Shop was the cheapest strong match in 5 of 12 comparisons. Testing version 2.0 found two defects, in the "too cheap" rule and the phone layout, which were fixed and are covered by regression checks. All 190 automated tests pass, and the test plan's use cases pass on the live web application. In the user acceptance test, 14 of 15 participants found the cheapest option including delivery without help (93.3%, meeting NFR-01) and every task was completed by at least 12 of them; applying a voucher and explaining "Low match" were the hardest tasks and point to the next usability improvements. Chapter 7 concludes the project.

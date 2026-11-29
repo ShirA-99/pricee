@@ -26,7 +26,7 @@ A complete user manual is provided in Appendix D. Part 1 is the installation and
 - **Estimated inputs.** The shipping rates are prototype values from published rate tables, and the 8% SST is a configurable prototype assumption; the actual tax treatment of imported low-value goods differs and must be confirmed (Royal Malaysian Customs Department, 2023). Only public vouchers are visible to Pricee.
 - **Single-PC deployment.** The backend, the Pricee Chrome and the tunnel run on the developer's PC, which must stay on, and the tunnel address changes when it restarts. Each marketplace is searched one request at a time, so many simultaneous shoppers would queue.
 - **Evaluation scope.** The matching evaluation has 173 pairs labelled by one person (the plan was 200), and none with a Shopee candidate. Fashion and household products, which rarely carry model codes, match less accurately.
-- **Time.** The development phase ran from September to November 2026 alongside other courses, so iOS, accounts and server-side price alerts were left out of the scope deliberately. [TO FILL: UAT is pending / was completed on …]
+- **Time.** The development phase ran from September to November 2026 alongside other courses, so iOS, accounts and server-side price alerts were left out of the scope deliberately. The user acceptance test therefore had 15 participants, enough to reveal usability problems but too few for statistical comparisons between groups such as Android and web users.
 
 ## 7.5 FUTURE ENHANCEMENTS
 
@@ -36,6 +36,7 @@ A complete user manual is provided in Appendix D. Part 1 is the installation and
 - **A larger, shared evaluation set.** Extend the pairs to include Shopee and TikTok Shop candidates and at least the planned 200 pairs, labelled by two people with agreement measured, and re-run the evaluation after every change of weights or rules. Evaluate the buying advice with shoppers (is the recommendation followed, is the explanation trusted) and compare the rule text, Qwen and Claude.
 - **Live shipping and tax data.** Read shipping options from each listing for the shopper's postcode and replace the rule table with current courier and forwarder rates, with the correct tax for imported goods.
 - **Accounts and alerts as an option.** Offer optional accounts that sync the watchlist across devices and send price-drop notifications, keeping the no-account mode as the default.
+- **Usability fixes from the UAT.** Make My vouchers reachable from the results page, especially in the web layout, where it was hardest to find (Section 6.3.4), and explain "Low match" next to the label itself rather than only under "Why this match?".
 - **iOS.** Build the iOS application from the same code, including the share extension that Android already has.
 - **Smarter baskets.** Use each marketplace's real multi-item shipping and store vouchers with minimum spends that a whole basket can reach, and suggest moving one product to another seller when that lowers the total.
 
@@ -49,7 +50,7 @@ Pricee meets the five objectives of Section 1.2, with the qualifications shown i
 | 2. Multi-modal AI product matching with combined text, image and specification scores | Achieved. CLIP 40%, MiniLM 30%, specifications 20%, brand/model 10%, plus model-code and size rules and three match tiers | Weaker for products without model codes; learn product-line names |
 | 3. Landed-cost computation in MYR | Achieved. Price, public discounts and vouchers, own vouchers, timestamped FX, SST and shipping; exact to the cent; extended to a basket of products | Shipping rates and SST are configurable prototype values to be confirmed |
 | 4. Search by product image with CLIP embeddings | Achieved and extended. Google Cloud Vision Web Detection first, then FAISS and CLIP zero-shot; candidates scored against the photo | Needs an API key for best results; monthly cap of 900 photos |
-| 5. Test matching accuracy and landed-cost correctness with precision, recall and F1 | Achieved. 173 labelled pairs, F1 0.736 (0.739 cross-validated); 177 of 177 landed costs agree with recalculation; UAT [TO FILL] | Enlarge the evaluation set to 200+ pairs including Shopee and TikTok Shop |
+| 5. Test matching accuracy and landed-cost correctness with precision, recall and F1 | Achieved. 173 labelled pairs, F1 0.736 (0.739 cross-validated); 177 of 177 landed costs agree with recalculation; in the UAT 14 of 15 participants found the cheapest option unaided | Enlarge the evaluation set to 200+ pairs including Shopee and TikTok Shop |
 {widths=1.9,2.6,1.8}
 Table: Table 7.1: Summary of Pricee: objectives and outcomes
 

@@ -861,8 +861,9 @@ def build() -> Path:
 def build_uat() -> list[Path]:
     """The UAT form and recording sheet (Appendix F) as printable stand-alone documents in report/uat."""
     text = (CONTENT / "12_appendix_f_uat.md").read_text(encoding="utf-8")
+    text = text.split("<!-- results -->")[0]   # the completed results stay in the report only
     form, sheet = text.split("<!-- sheet -->")
-    form = form.replace("# APPENDIX F: USER ACCEPTANCE TEST FORM AND RECORDING SHEET",
+    form = form.replace("# APPENDIX F: USER ACCEPTANCE TEST FORM, RECORDING SHEET AND RESULTS",
                         "# PRICEE USER ACCEPTANCE TEST")
     outputs = []
     for name, body, landscape in (("Pricee_UAT_Form.docx", form, False),
