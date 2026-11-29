@@ -34,7 +34,8 @@ ICON_NAMES = [
     "ticket-outline", "airplane-outline", "help-circle-outline", "phone-portrait-outline", "book-outline",
     "warning-outline", "close-circle-outline", "trending-down-outline", "logo-android", "cube-outline",
     "bookmark-outline", "funnel-outline", "images-outline", "pricetag-outline", "checkmark-done-outline",
-    "phone-portrait", "code-slash-outline", "trending-up-outline",
+    "phone-portrait", "code-slash-outline", "trending-up-outline", "chatbubbles-outline", "basket-outline",
+    "language-outline", "share-social-outline",
 ]
 COLOURS = {"white": "#FFFFFF", "forest": "#0B3B2E", "green": "#16A34A", "red": "#C00000"}
 
@@ -105,7 +106,7 @@ async def shots() -> None:
         await page.wait_for_timeout(2500)
         # (earlier screens stay mounted but hidden, so only visible elements count)
         top = await page.get_by_text("Comparing what is in your photo").filter(visible=True).first.bounding_box()
-        bottom = await page.get_by_text("Compared 4 platforms").filter(visible=True).first.bounding_box()
+        bottom = await page.get_by_text("Compared 5 platforms").filter(visible=True).first.bounding_box()
         left = await page.get_by_text("YOUR PHOTO").filter(visible=True).first.bounding_box()
         await page.screenshot(path=SHOTS / "photo.png", clip={
             "x": left["x"] - 28, "y": top["y"] - 34, "width": 1060, "height": bottom["y"] - top["y"] + 18})

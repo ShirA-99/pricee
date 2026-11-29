@@ -363,7 +363,7 @@ PROBLEMS = [
 SURVEY = [(95.7, "compare prices across platforms"), (70.2, "later found it cheaper elsewhere"),
           (48.9, "check every app by hand"), (87.2, "look beyond the item price")]
 OBJECTIVES = [
-    ("link-outline", "Read a Shopee or Lazada link and search four marketplaces for it."),
+    ("link-outline", "Read a Shopee, Lazada or TikTok Shop link and search five marketplaces."),
     ("sparkles-outline", "Match the same product with AI: photo, title, specs and brand."),
     ("receipt-outline", "Work out the true landed cost in ringgit, every fee included."),
     ("camera-outline", "Search by photo, Google Lens-style, with Cloud Vision and CLIP."),
@@ -373,20 +373,20 @@ RECEIPT = [("Item price (MYR)", "RM368.12", INK), ("Discount", "−RM19.56", DEE
            ("After discount", "RM348.56", INK), ("SST (8%)", "RM27.88", INK), ("Shipping to MY", "RM45.00", INK)]
 STEPS = [
     ("search-outline", "Search by name, link or photo", "Type it, paste a link or snap a photo"),
-    ("layers-outline", "Four marketplaces at once", "Live and in parallel, cached for an hour"),
+    ("layers-outline", "Five marketplaces at once", "Live and in parallel, cached for an hour"),
     ("sparkles-outline", "AI finds the same product", "Strong, possible and low matches"),
     ("receipt-outline", "Counts the true total", "Shipping, SST, vouchers and currency"),
     ("cart-outline", "Buy in the marketplace app", "One tap opens the listing"),
 ]
 FEATURES = [
-    ("git-compare-outline", "Side-by-side compare"), ("bookmark-outline", "Price watch & history"),
-    ("analytics-outline", "Why this match"), ("funnel-outline", "Trust & delivery filters"),
-    ("images-outline", "Drag, drop or paste photos"), ("phone-portrait-outline", "Android app & web"),
+    ("chatbubbles-outline", "AI buying advice & reviews"), ("basket-outline", "Basket of several products"),
+    ("warning-outline", "\"Too cheap\" warning"), ("language-outline", "English, Malay, Chinese"),
+    ("share-social-outline", "Share to Pricee (Android)"), ("git-compare-outline", "Compare & price watch"),
 ]
 WEIGHTS = [("Photo", 40), ("Title", 30), ("Specs", 20), ("Brand", 10)]
 STATS = [("0.74", "analytics-outline", "F1 score, cross-validated on 173 hand-labelled pairs"),
-         ("~10 s", "speedometer-outline", "to compare all four marketplaces live"),
-         ("4", "storefront-outline", "marketplaces searched live, in parallel"),
+         ("~10 s", "speedometer-outline", "to compare all five marketplaces live"),
+         ("5", "storefront-outline", "marketplaces searched live, in parallel"),
          ("+0.08", "trending-up-outline", "F1 gained by model-code and size rules")]
 STRENGTHS = ["Ranks by true total, not sticker price", "No account needed; history stays on device",
              "One codebase for Android and web"]
@@ -457,15 +457,20 @@ def build(template: Path, out: Path) -> None:
         text(slide, cx + 1.05, y, cw - 1.05, label, pt=19, weight="semibold", color=WHITE, h=1.05, anchor="m")
         cx += cw + 0.3
     y += 1.05 + 0.45
-    pill_w, pill_h, gap = 7.6, 1.6, 0.5
-    for i, p in enumerate(("shopee", "lazada", "taobao", "aliexpress")):
+    pill_w, pill_h, gap = 6.3, 1.6, 0.5
+    for i, p in enumerate(("shopee", "lazada", "tiktok", "taobao", "aliexpress")):
         px = hx + i * (pill_w + gap)
         box(slide, px, y, pill_w, pill_h, fill=WHITE, radius=pill_h / 2, shade={"blur": 0.6, "dist": 0.15,
                                                                                  "alpha": 0.25})
-        fit_logo(slide, p, px + pill_w / 2, y + pill_h / 2, pill_w - 2.0, pill_h - 0.7)
+        if p == "tiktok":  # a square icon, so the name goes beside it (as in the app)
+            fit_logo(slide, p, px + 1.25, y + pill_h / 2, 0.9, 0.9)
+            text(slide, px + 1.85, y, pill_w - 2.1, "TikTok Shop", pt=20, weight="bold", color=INK, h=pill_h,
+                 anchor="m")
+        else:
+            fit_logo(slide, p, px + pill_w / 2, y + pill_h / 2, pill_w - 1.6, pill_h - 0.7)
     y += pill_h + 0.35
     y += text(slide, hx, y, hw, [[("Built with  ", {"weight": "semibold", "color": LIGHT}),
-                                  ("FastAPI · Playwright · CLIP · MiniLM · FAISS · Google Cloud Vision · Expo",
+                                  ("FastAPI · Playwright · CLIP · MiniLM · FAISS · Cloud Vision · Qwen2.5 · Expo",
                                    {"weight": "regular", "color": ON_FOREST})]], pt=18)
     fits("hero text", y, band_bottom - 0.25)
 
