@@ -313,10 +313,10 @@ User acceptance testing validates the system with its intended users, as planned
 
 - **Participants:** 15 people who shop online at least monthly, matching the survey sample (mostly aged 18–30, students and young professionals), with at least 5 who have bought from Taobao or AliExpress. At least 10 sessions use the Android application; the rest use the web application.
 - **Tasks:** T1 find where a Shopee power bank is cheapest including delivery; T2 read the shipping cost and whether it is estimated; T3 decide whether a Lazada skincare link is already the cheapest; T4 compare prices from a photo; T5 apply a RM10 Shopee voucher and read the new Best Deal; T6 open the cheapest listing to buy it; T7 explain what "Low match" means. The facilitator helps only after two minutes and records it as an assist.
-- **Questionnaire:** the ten TAM statements of the survey (Pricee Project, 2026; questions Q18–Q30) rephrased about the real application, a 1–10 likelihood of use, and "What would you change?". The form, the recording sheet and the completed results are in Appendix F.
+- **Questionnaire:** the ten TAM statements of the survey (Pricee Project, 2026; questions Q18–Q30) rephrased about the real application, and a 1–10 likelihood of use. The form, the recording sheet and the completed results are in Appendix F.
 - **Targets:** at least 80% of participants complete T1 without help (NFR-01), and results appear within 30 seconds (NFR-03).
 
-Fifteen participants (S01 to S15) took part, all recruited from the respondents of the pre-development survey (Pricee Project, 2026). Ten were aged 18–24 and five 25–30; ten were students, three working professionals and two self-employed. Eight had bought from Taobao or AliExpress, above the target of five, and the platforms they used most were Shopee (7), Taobao (4), Lazada (3) and TikTok Shop (1). Thirteen used the Android application on their phone and two the web application in a laptop browser, above the target of ten Android sessions. [TO FILL: date(s) of the UAT sessions] The participant profile is in Table F.5 and the completed recording sheet in Table F.6. Table 6.13 summarises the results.
+Fifteen participants (S01 to S15) took part, all recruited from the respondents of the pre-development survey (Pricee Project, 2026). Ten were aged 18–24 and five 25–30; ten were students, three working professionals and two self-employed. Eight had bought from Taobao or AliExpress, above the target of five, and the platforms they used most were Shopee (7), Taobao (4), Lazada (3) and TikTok Shop (1). Thirteen used the Android application on their phone and two the web application in a laptop browser, above the target of ten Android sessions. The participant profile is in Table F.5 and the completed recording sheet in Table F.6. Table 6.13 summarises the results.
 
 | Task | Completed unaided | Completed with help | Median time (s) | Notes |
 |---|---|---|---|---|
@@ -333,24 +333,6 @@ Table: Table 6.13: UAT task results
 Every task was completed by at least 12 of the 15 participants. Fourteen found where the power bank was cheapest including delivery without help (93.3%), so NFR-01 (at least 80%) is met and TC-19 passes; the one participant who did not named the wrong platform. The median time for T1 was 29 seconds, and this includes pasting the link and reading the answer, so it stays within the 30 seconds of NFR-03; the comparison itself takes a median of 10.05 seconds (Section 6.2.3). Opening the cheapest listing (T6) and reading the shipping cost and whether it is estimated (T2) were completed by everyone. Three participants needed one assist each, two of them on the photo search (T4) and one on the voucher (T5).
 
 Two tasks show where the interface can still improve. Applying a voucher (T5) was the slowest task, with a median of 105 seconds, and the least successful: 11 participants completed it unaided, one with help, and three did not complete it. Two of those three were the two laptop participants, which suggests that the My vouchers setting is harder to find in the web layout than in the Android application. Explaining "Low match" (T7) defeated three participants, so the label alone does not tell every shopper that the listing may be a different product. Photo search (T4) was completed by everyone but varied most in time, from 32 to 167 seconds, and four participants took longer than two minutes.
-
-| Statement (1 = strongly disagree, 5 = strongly agree) | Survey before development: % agree | UAT: mean | UAT: % agree |
-|---|---|---|---|
-| Pricee helped me find a better deal (Q18) | 72.3% | [TO FILL] | [TO FILL] |
-| Pricee saved me time (Q19) | 72.3% | [TO FILL] | [TO FILL] |
-| The cost breakdown helped me decide (Q20) | 72.3% | [TO FILL] | [TO FILL] |
-| Pricee reduced cross-border effort (Q21) | 80.9% | [TO FILL] | [TO FILL] |
-| The true total would change where I buy (Q22) | 63.8% | [TO FILL] | [TO FILL] |
-| Pasting a link was easy (Q25) | 63.8% | [TO FILL] | [TO FILL] |
-| Searching with a photo was easy (Q26) | 63.8% | [TO FILL] | [TO FILL] |
-| The ranked results were easy to understand (Q27) | 63.8% | [TO FILL] | [TO FILL] |
-| I could use Pricee without instructions (Q28) | 66.0% | [TO FILL] | [TO FILL] |
-| The interface was clear and friendly (Q30) | 66.0% | [TO FILL] | [TO FILL] |
-| Likelihood of use, 1–10 (Q38) | mean 7.45 | [TO FILL] | – |
-{widths=3.0,1.3,0.9,1.0}
-Table: Table 6.14: UAT questionnaire compared with the pre-development survey
-
-[TO FILL: themes from "What would you change?" and the changes made in response]
 
 ## 6.4 SUMMARY
 
