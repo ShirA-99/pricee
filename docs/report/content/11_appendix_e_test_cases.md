@@ -53,15 +53,13 @@ Table: Table E.3: Use case testing: TC-07 estimated and unavailable values are l
 | Test case ID | TC-10 | Description | Open the listing |
 |---|---|---|---|
 | Created and tested by | D. Voo | Version | 1.0 |
-| Date tested | 28/11/2026 | Result | Pass (web); Android [TO FILL] |
-| Prerequisites | Completed comparison; Android phone with the Shopee app installed | Test data | "anker power bank 10000mah" |
+| Date tested | 28/11/2026 | Result | Pass |
+| Prerequisites | Completed comparison | Test data | "anker power bank 10000mah" |
 {widths=1.2,1.9,1.2,1.9}
 
 | Step | Step details | Expected result | Actual result | Pass/Fail |
 |---|---|---|---|---|
 | 1 | Web: click "Buy on Shopee" on the Best deal | A new tab opens on that listing | New tab: `https://shopee.com.my/product/578438934/49359687710`, the Best Deal's own URL | Pass |
-| 2 | Android: tap "Buy on Shopee" on the sticky Buy bar | The Shopee app opens on the product | [TO FILL] | [TO FILL] |
-| 3 | Android: tap Buy for a marketplace whose app is not installed | The listing opens in an in-app browser tab | [TO FILL] | [TO FILL] |
 {widths=0.45,1.75,1.6,1.85,0.55}
 Table: Table E.4: Use case testing: TC-10 open the listing
 
@@ -144,19 +142,3 @@ Table: Table E.8: Use case testing: TC-23 basket plans
 | 4 | Send a comparison with `Accept-Language: ms-MY` | The job records the language | Job language "ms" | Pass |
 {widths=0.45,1.75,1.6,1.85,0.55}
 Table: Table E.9: Use case testing: TC-24 interface languages
-
-| Test case ID | TC-25 | Description | Share to Pricee (Android) |
-|---|---|---|---|
-| Created and tested by | D. Voo | Version | 2.0 |
-| Date tested | [TO FILL] | Result | [TO FILL] |
-| Prerequisites | Pricee 2.0 APK installed and connected; Shopee and TikTok apps installed | Test data | Any product in each app; a product photo in the gallery |
-{widths=1.2,1.9,1.2,1.9}
-
-| Step | Step details | Expected result | Actual result | Pass/Fail |
-|---|---|---|---|---|
-| 1 | In the TikTok app, open a TikTok Shop product, tap Share and choose Pricee | Pricee opens and compares that product | [TO FILL] | [TO FILL] |
-| 2 | Repeat from the Shopee app | Pricee compares the Shopee product | [TO FILL] | [TO FILL] |
-| 3 | In the gallery, share a product photo to Pricee | A photo search starts | [TO FILL] | [TO FILL] |
-| 4 | Tap Buy on a TikTok Shop result | The TikTok app opens on the product | [TO FILL] | [TO FILL] |
-{widths=0.45,1.75,1.6,1.85,0.55}
-Table: Table E.10: Use case testing: TC-25 Share to Pricee

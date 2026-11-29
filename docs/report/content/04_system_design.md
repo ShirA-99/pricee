@@ -231,7 +231,7 @@ Because the backend runs on a PC, the phone needs a way to reach it on any netwo
 
 89.4% of respondents would use Pricee on a smartphone and 51.1% preferred a mobile application (Section 3.1.7). The Android application is built from the same code as the web application, so it offers every interface above, adapted to the phone.
 
-![Figure 4.20: Pricee on an Android phone](android:)
+![Figure 4.20: Pricee on an Android phone: a Lazada link compared across the five marketplaces, with the Best deal and buying advice](screens/android_phone.png){width=2.4}
 
 ### 4.11.2 AVAILABLE FEATURES AND SERVICES
 

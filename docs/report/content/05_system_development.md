@@ -4,7 +4,7 @@
 
 This chapter describes how Pricee was developed. Section 5.2 lists the tools and the configuration needed to run the system. Sections 5.3 to 5.6 present four parts that make Pricee unique, each with its development approach, the code that realises it and the advantages of the approach: multi-modal AI matching, the landed-cost engine, photo identification, and polite, resilient retrieval from the marketplaces. Section 5.7 then walks through the remaining system requirements, including the features of version 2.0 (the TikTok Shop connector, the "too cheap" warning, the basket, the interface languages and Share to Pricee). Section 5.8 presents the fifth unique part, review insights and buying advice grounded in rules, Section 5.9 records how and why the implementation departed from the proposal, and Section 5.10 summarises the chapter.
 
-Development followed the Agile approach of Section 1.4: each increment (backend core, marketplace connectors, AI matcher and photo search, evaluation, client, refinements from testing, then the version 2.0 features) was working and tested before the next began. The code is kept in one Git repository with a continuous-integration workflow that lints, type-checks and tests every push. Diagram 5.1 and Diagram 5.2 update the class and sequence diagrams of Chapter 3 (Diagrams 3.4 and 3.5) to the system as built: five marketplace adapters wrapped by a cache and a governor, an asynchronous job that the client polls, and the enrichment step that follows the ranking.
+Development followed the Agile approach of Section 1.4: each increment (backend core, marketplace connectors, AI matcher and photo search, evaluation, client, refinements from testing, then the version 2.0 features) was working and tested before the next began. The code is kept in one Git repository (https://github.com/ShirA-99/pricee) with a continuous-integration workflow that lints, type-checks and tests every push. Diagram 5.1 and Diagram 5.2 update the class and sequence diagrams of Chapter 3 (Diagrams 3.4 and 3.5) to the system as built: five marketplace adapters wrapped by a cache and a governor, an asynchronous job that the client polls, and the enrichment step that follows the ranking.
 
 ![Diagram 5.1: As-built class diagram](diagrams/as-built/pricee_class_as_built.png){width=6.3}
 
@@ -517,24 +517,37 @@ Before ranking, listings with the same platform and product identifier, or the s
 
 #### 5.7.5.1 Development Approach
 
-On Android, Pricee asks the system to open the product URL in each of the marketplace's app packages in turn (for TikTok Shop, the TikTok apps `com.ss.android.ugc.trill` and `com.zhiliaoapp.musically`) (declared in the Android manifest's `queries` element, which Android 11 and later require); if no app accepts it, the listing opens in a Chrome Custom Tab. On the web a new tab opens, and mobile browsers pass it to the marketplace app through App Links.
+On Android, Pricee first checks whether one of the marketplace's apps is installed (the packages, for TikTok Shop `com.ss.android.ugc.trill` and `com.zhiliaoapp.musically`, are declared in the Android manifest's `queries` element, which Android 11 and later require). If one is, the product URL is opened as a new task, so the marketplace app comes to the front as an app of its own rather than inside Pricee; because Shopee, Lazada, TikTok and AliExpress verify their web domains for their apps (App Links), Android hands the link straight to the installed app. Otherwise, and for Taobao, whose links are not verified, the listing opens in a Chrome Custom Tab. Testing on a phone showed why the new task matters: the first version named the app's package, which the intent library ignores without a screen name, and launched the link for a result, so the app opened inside Pricee's task (Section 6.3.3). On the web a new tab opens, and mobile browsers pass it to the marketplace app through App Links.
 
 #### 5.7.5.2 Code Development
 
-```typescript caption="Code 5.17: Opening a listing in the marketplace app, or else an in-app browser tab (app/src/lib/openListing.ts)"
+```typescript caption="Code 5.17: Opening a listing in the marketplace app as its own app, or else an in-app browser tab (app/src/lib/openListing.ts)"
+const FLAG_ACTIVITY_NEW_TASK = 0x10000000;
+
+async function appInstalled(packages: string[]): Promise<boolean> {
+  for (const packageName of packages) {
+    try {
+      await IntentLauncher.getApplicationIconAsync(packageName);   // throws if not installed
+      return true;
+    } catch {
+      // try the next package
+    }
+  }
+  return false;
+}
+
 export async function openListing(platform: PlatformId, url: string): Promise<void> {
   if (Platform.OS === 'web') {
     window.open(url, '_blank', 'noopener,noreferrer');
     return;
   }
-  if (Platform.OS === 'android') {
-    for (const packageName of PLATFORMS[platform].androidPackages) {
-      try {
-        await IntentLauncher.startActivityAsync('android.intent.action.VIEW', { data: url, packageName });
-        return;
-      } catch {
-        // app not installed (or refused the link): try the next package, then the browser
-      }
+  if (Platform.OS === 'android' && (await appInstalled(PLATFORMS[platform].androidPackages))) {
+    try {   // a new task, routed by App Links to the marketplace app
+      await IntentLauncher.startActivityAsync('android.intent.action.VIEW',
+        { data: url, flags: FLAG_ACTIVITY_NEW_TASK });
+      return;
+    } catch {
+      // nothing could open the link: fall back to the in-app browser tab
     }
   }
   await WebBrowser.openBrowserAsync(url);

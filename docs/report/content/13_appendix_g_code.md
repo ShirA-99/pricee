@@ -1,6 +1,6 @@
 # APPENDIX G: CODE LISTINGS
 
-This appendix lists the four source files at the centre of Pricee, in full, as they are in the repository. The complete source code (backend, client, evaluation and these report scripts) is in the project repository and on the submitted media.
+This appendix lists the four source files at the centre of Pricee, in full, as they are in the repository. The complete source code (backend, client, evaluation and these report scripts) is in the project repository at https://github.com/ShirA-99/pricee and on the submitted media.
 
 ## G.1 MATCH SCORING AND RULES
 
