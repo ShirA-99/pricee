@@ -188,10 +188,28 @@ npx eas-cli update --channel preview --message "what changed"
 
 A new build is only needed for native changes: new native libraries, permissions, the icon or splash screen.
 
-## Scope (MVP)
+### Review insights and buying advice (version 2.0)
 
-The MVP covers link and image search, five-platform matching, landed-cost ranking, cost breakdown and partial results.
-There are no user accounts, history, saved items or price alerts.
+After the ranking, Pricee reads the reviews of the top three results and writes buying advice. **Rules decide every
+fact**; a language model may only reword them, and any reworded text containing a number that is not in the facts is
+discarded. Writers, in order:
+
+| Writer | When | Setup |
+|---|---|---|
+| Claude | `PRICEE_ANTHROPIC_API_KEY` is set (billed per use; a Claude Pro subscription does not include the API) | `pip install -e ".[ai]"`; model `PRICEE_AI_MODEL` (default `claude-opus-5-5`) |
+| Qwen2.5-1.5B-Instruct, locally on the CPU | the ML extra is installed (about 3 GB downloaded on first use) | `PRICEE_LOCAL_LLM_MODEL` (empty to turn it off) |
+| Rules only | always available | none |
+
+The card in the app says which writer produced the wording. The advice and review summaries follow the app's
+language (`Accept-Language`: English, Malay or Chinese).
+
+## Scope
+
+Version 1.0 (the MVP) covers link and image search, multi-platform matching, landed-cost ranking, cost breakdown and
+partial results. Version 2.0 adds TikTok Shop (five marketplaces), review insights and buying advice, a "too cheap"
+warning, a basket of several products, Share to Pricee on Android, the interface in Bahasa Melayu and Chinese, and a
+new logo. There are no user accounts; recent searches, the watchlist, the basket and settings stay on the device, and
+there are no server-side price alerts.
 
 Only publicly visible discounts and shop vouchers are applied automatically. Users can optionally enter their own
 voucher amounts on the device.
