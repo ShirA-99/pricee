@@ -5,7 +5,13 @@ import json
 from decimal import Decimal
 from pathlib import Path
 
-from app.adapters.reviews import load_json, parse_aliexpress_reviews, parse_lazada_reviews, parse_shopee_reviews
+from app.adapters.reviews import (
+    from_listing,
+    load_json,
+    parse_aliexpress_reviews,
+    parse_lazada_reviews,
+    parse_shopee_reviews,
+)
 from app.ai import Enricher, rules
 from app.ai.writers import parse_reply
 from app.extraction.url_parser import parse_source_url
@@ -163,3 +169,23 @@ async def test_local_writer_skips_instead_of_queueing() -> None:
     writer._model = object()  # noqa: SLF001 - pretend it is loaded
     async with writer._run_lock:  # noqa: SLF001 - another generation is running
         assert await writer.write("prompt") is None
+
+
+def test_missing_review_texts_say_why() -> None:
+    taobao = from_listing(listing(Platform.TAOBAO, "1", TITLE, "50.00", rating=4.8, rating_count=120))
+    assert "Taobao shows ratings only" in rules.review_insight(taobao).summary
+    slow = from_listing(listing(Platform.SHOPEE, "2", TITLE, "50.00", rating=4.9, rating_count=300), "not_read")
+    assert "couldn't be read this time" in rules.review_insight(slow).summary
+    assert "未能读取" in rules.review_insight(slow, "zh").summary
+
+
+async def test_a_failed_review_read_is_marked_not_read(settings, fx) -> None:
+    class SlowReviews(FakeAdapter):
+        async def get_reviews(self, listing):
+            raise TimeoutError
+
+    source = listing(Platform.SHOPEE, "100", TITLE, "129.00", product_url="https://shopee.com.my/product/1/100",
+                     shipping_fee=Decimal("4.90"), rating=4.9, rating_count=50)
+    job = await comparison(settings, fx, [SlowReviews(Platform.SHOPEE, [], source=source)], enricher=Enricher([]))
+    insight = next(r.review_insight for r in job.results if r.review_insight)
+    assert "couldn't be read this time" in insight.summary

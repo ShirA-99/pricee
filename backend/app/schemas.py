@@ -6,6 +6,7 @@ Money is held as Decimal and serialised as a string in JSON so no precision is l
 from datetime import UTC, datetime
 from decimal import Decimal
 from enum import StrEnum
+from typing import Literal
 
 from pydantic import BaseModel, Field
 
@@ -59,6 +60,9 @@ class ReviewSet(BaseModel):
     count: int = 0
     distribution: dict[int, int] = {}
     reviews: list[Review] = []
+    # Why there are no review texts, when there are none: the marketplace doesn't show them ("not_offered", e.g.
+    # Taobao) or they couldn't be read this time ("not_read": slow page, check, busy). Shown differently to shoppers.
+    missing_texts: Literal["not_offered", "not_read"] | None = None
     fetched_at: datetime = Field(default_factory=utcnow)
 
 

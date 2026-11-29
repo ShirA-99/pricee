@@ -316,6 +316,7 @@ class ComparisonService:
                 except Exception as exc:  # check, busy, slow or changed page: use what the search showed
                     log.warning("Reviews unavailable for %s %s: %s", result.listing.platform,
                              result.listing.product_id, exc)
+                    return from_listing(result.listing, "not_read")
             return from_listing(result.listing)
 
         async def platform_reviews(results: list[RankedResult]) -> dict[int, ReviewSet]:

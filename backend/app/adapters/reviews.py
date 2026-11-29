@@ -27,7 +27,7 @@ def load_json(text: str) -> Any:
 
 
 async def capture_reviews(browser: BrowserPool, key: str, url: str, needle: str,
-                          has_reviews: Callable[[Any], bool], timeout: float = 10) -> Any:
+                          has_reviews: Callable[[Any], bool], timeout: float = 18) -> Any:
     """Open the product page, scroll like a shopper until a review call with reviews in it arrives, and return its
     JSON. Pages also make review calls that carry only the summary (or nothing): the last of those is returned if
     no call with reviews comes in time (a product with no reviews yet)."""
@@ -119,7 +119,8 @@ def parse_aliexpress_reviews(data: dict[str, Any], listing: ProductListing) -> R
                      distribution=distribution, reviews=reviews[:MAX_REVIEWS])
 
 
-def from_listing(listing: ProductListing) -> ReviewSet:
-    """What the search result already says (rating and count), for marketplaces without a review reader."""
+def from_listing(listing: ProductListing, missing_texts: str = "not_offered") -> ReviewSet:
+    """What the search result already says (rating and count): for marketplaces without a review reader, or when
+    the review page couldn't be read (`missing_texts="not_read"`)."""
     return ReviewSet(platform=listing.platform, product_id=listing.product_id, rating=listing.rating,
-                     count=listing.rating_count or 0)
+                     count=listing.rating_count or 0, missing_texts=missing_texts)

@@ -38,7 +38,9 @@ TEXT = {
         "estimated": "Shipping for {platform} is an estimate; check it on the seller's page.",
         "too_cheap": "{n} listing(s) look too cheap compared with the rest and were left out of the recommendation.",
         "reviews": "{rating} stars from {count} reviews; {positive}% of recent reviews are positive.",
-        "reviews_rating_only": "{rating} stars from {count} reviews (review texts not available).",
+        "reviews_rating_only": "{rating} stars from {count} reviews ({platform} shows ratings only, not review texts).",
+        "reviews_not_read": "{rating} stars from {count} reviews (the review texts couldn't be read this time; "
+                            "Refresh prices tries again).",
         "no_reviews": "No reviews yet.",
         "praise": "Shoppers praise: {list}.",
         "complain": "Complaints mention: {list}.",
@@ -53,7 +55,10 @@ TEXT = {
         "estimated": "Kos penghantaran untuk {platform} ialah anggaran; semak di halaman penjual.",
         "too_cheap": "{n} penyenaraian kelihatan terlalu murah berbanding yang lain dan tidak disyorkan.",
         "reviews": "{rating} bintang daripada {count} ulasan; {positive}% ulasan terkini positif.",
-        "reviews_rating_only": "{rating} bintang daripada {count} ulasan (teks ulasan tiada).",
+        "reviews_rating_only": "{rating} bintang daripada {count} ulasan ({platform} hanya menunjukkan penilaian, "
+                               "bukan teks ulasan).",
+        "reviews_not_read": "{rating} bintang daripada {count} ulasan (teks ulasan tidak dapat dibaca kali ini; "
+                            "Muat semula harga akan mencuba lagi).",
         "no_reviews": "Belum ada ulasan.",
         "praise": "Pembeli memuji: {list}.",
         "complain": "Aduan menyebut: {list}.",
@@ -67,7 +72,8 @@ TEXT = {
         "estimated": "{platform} 的运费为估算值，请在卖家页面确认。",
         "too_cheap": "有 {n} 个商品价格明显低于其他商品，未被推荐。",
         "reviews": "{count} 条评价，{rating} 星；近期评价中 {positive}% 为好评。",
-        "reviews_rating_only": "{count} 条评价，{rating} 星（无法读取评价内容）。",
+        "reviews_rating_only": "{count} 条评价，{rating} 星（{platform} 只显示评分，不显示评价内容）。",
+        "reviews_not_read": "{count} 条评价，{rating} 星（这次未能读取评价内容；点击“刷新价格”可重试）。",
         "no_reviews": "暂无评价。",
         "praise": "买家称赞：{list}。",
         "complain": "差评提到：{list}。",
@@ -120,7 +126,8 @@ def review_insight(reviews: ReviewSet, language: str = "en") -> ReviewInsight:
     if not reviews.count and not texts:
         summary = _t(language, "no_reviews")
     elif positive is None:
-        summary = _t(language, "reviews_rating_only", rating=rating, count=reviews.count)
+        key = "reviews_not_read" if reviews.missing_texts == "not_read" else "reviews_rating_only"
+        summary = _t(language, key, rating=rating, count=reviews.count, platform=NAMES[reviews.platform])
     else:
         summary = _t(language, "reviews", rating=rating, count=reviews.count or len(texts), positive=positive)
     if pros:
