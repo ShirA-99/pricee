@@ -166,6 +166,12 @@ class LocalWriter:
     async def write(self, prompt: str) -> dict[str, Any] | None:
         if not self.ready:  # still loading in the background: the rules answer this time
             return None
+        # One generation at a time, and never a queue: a waiting generation would keep the CPU busy for a minute
+        # each while new comparisons need it for matching (found in the simulated UAT, where back-to-back
+        # comparisons slowed to 30-90 s). When busy, the rule-based text stands.
+        if self._run_lock.locked():
+            log.info("Local writer busy; rule-based text kept")
+            return None
         async with self._run_lock:
             text = await asyncio.to_thread(self._generate, prompt)
         reply = parse_reply(text)

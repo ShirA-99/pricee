@@ -154,3 +154,12 @@ async def test_advice_and_insights_in_malay_and_chinese(settings, fx) -> None:
                                  Review(rating=5, text="包装不错")])
     insight = rules.review_insight(reviews, "zh")
     assert "条评价" in insight.summary and "买家称赞" in insight.summary
+
+
+async def test_local_writer_skips_instead_of_queueing() -> None:
+    from app.ai.writers import LocalWriter
+
+    writer = LocalWriter("unused")
+    writer._model = object()  # noqa: SLF001 - pretend it is loaded
+    async with writer._run_lock:  # noqa: SLF001 - another generation is running
+        assert await writer.write("prompt") is None
