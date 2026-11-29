@@ -203,8 +203,7 @@ The use case tests were run on the live system on 28 November 2026 (web applicat
 
 | Test case ID | TC-01 | Description | Compare by product name |
 |---|---|---|---|
-| Created by | D. Voo | Reviewed by | [TO FILL] |
-| Version | 1.0 | Tester | D. Voo |
+| Created and tested by | D. Voo | Version | 1.0 |
 | Date tested | 28/11/2026 | Result | Pass |
 | Prerequisites | Backend running and attached to the logged-in Pricee Chrome; all five marketplaces "Ready" | Test data | "anker power bank 10000mah" |
 {widths=1.2,1.9,1.2,1.9}
@@ -222,8 +221,7 @@ Table: Table 6.8: Use case testing: TC-01 compare by product name
 
 | Test case ID | TC-03 | Description | Reject unusable links |
 |---|---|---|---|
-| Created by | D. Voo | Reviewed by | [TO FILL] |
-| Version | 1.0 | Tester | D. Voo |
+| Created and tested by | D. Voo | Version | 1.0 |
 | Date tested | 28/11/2026 | Result | Pass |
 | Prerequisites | Backend running | Test data | Four unusable links (below) |
 {widths=1.2,1.9,1.2,1.9}
@@ -239,8 +237,7 @@ Table: Table 6.9: Use case testing: TC-03 reject unusable links
 
 | Test case ID | TC-04 | Description | Compare from a photo, including a wrong identification |
 |---|---|---|---|
-| Created by | D. Voo | Reviewed by | [TO FILL] |
-| Version | 1.0 | Tester | D. Voo |
+| Created and tested by | D. Voo | Version | 1.0 |
 | Date tested | 28/11/2026 | Result | Pass |
 | Prerequisites | Backend with the AI models and a Google Cloud Vision key | Test data | Photo of an Anker 25,000 mAh power bank |
 {widths=1.2,1.9,1.2,1.9}

@@ -844,7 +844,7 @@ def build() -> Path:
     drop_empty_tail(appendix)
     composer.append(appendix)
     for name in ("10_appendix_d_user_manual.md", "11_appendix_e_test_cases.md", "12_appendix_f_uat.md",
-                 "13_appendix_g_code.md", "14_appendix_h_turnitin.md"):
+                 "13_appendix_g_code.md"):
         render_file(doc, name)
     bookmark_end(doc)
 

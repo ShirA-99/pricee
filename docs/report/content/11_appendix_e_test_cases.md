@@ -4,8 +4,7 @@ This appendix completes the test design specifications of Section 6.3.2. All tes
 
 | Test case ID | TC-02 | Description | Compare from a Shopee link |
 |---|---|---|---|
-| Created by | D. Voo | Reviewed by | [TO FILL] |
-| Version | 1.0 | Tester | D. Voo |
+| Created and tested by | D. Voo | Version | 1.0 |
 | Date tested | 28/11/2026 | Result | Pass |
 | Prerequisites | Backend attached to the logged-in Pricee Chrome | Test data | `https://shopee.com.my/product/578438934/49359687710` (Anker Nano Power Bank 10000mAh 45W, model A1638) |
 {widths=1.2,1.9,1.2,1.9}
@@ -21,8 +20,7 @@ Table: Table E.1: Use case testing: TC-02 compare from a Shopee link
 
 | Test case ID | TC-05 | Description | Reject unusable uploads and names |
 |---|---|---|---|
-| Created by | D. Voo | Reviewed by | [TO FILL] |
-| Version | 1.0 | Tester | D. Voo |
+| Created and tested by | D. Voo | Version | 1.0 |
 | Date tested | 28/11/2026 | Result | Pass |
 | Prerequisites | Backend running | Test data | A 5.0 MB + 10 byte JPEG; a text file named `notes.png`; the name "a" |
 {widths=1.2,1.9,1.2,1.9}
@@ -38,8 +36,7 @@ Table: Table E.2: Use case testing: TC-05 reject unusable uploads and names
 
 | Test case ID | TC-07 | Description | Estimated and unavailable values are labelled |
 |---|---|---|---|
-| Created by | D. Voo | Reviewed by | [TO FILL] |
-| Version | 1.0 | Tester | D. Voo |
+| Created and tested by | D. Voo | Version | 1.0 |
 | Date tested | 28/11/2026 | Result | Pass |
 | Prerequisites | A completed comparison with Taobao results | Test data | "anker power bank 10000mah" |
 {widths=1.2,1.9,1.2,1.9}
@@ -55,8 +52,7 @@ Table: Table E.3: Use case testing: TC-07 estimated and unavailable values are l
 
 | Test case ID | TC-10 | Description | Open the listing |
 |---|---|---|---|
-| Created by | D. Voo | Reviewed by | [TO FILL] |
-| Version | 1.0 | Tester | D. Voo |
+| Created and tested by | D. Voo | Version | 1.0 |
 | Date tested | 28/11/2026 | Result | Pass (web); Android [TO FILL] |
 | Prerequisites | Completed comparison; Android phone with the Shopee app installed | Test data | "anker power bank 10000mah" |
 {widths=1.2,1.9,1.2,1.9}
@@ -71,8 +67,7 @@ Table: Table E.4: Use case testing: TC-10 open the listing
 
 | Test case ID | TC-11 | Description | Own voucher re-ranks the results |
 |---|---|---|---|
-| Created by | D. Voo | Reviewed by | [TO FILL] |
-| Version | 1.0 | Tester | D. Voo |
+| Created and tested by | D. Voo | Version | 1.0 |
 | Date tested | 28/11/2026 | Result | Pass |
 | Prerequisites | Completed comparison, table view | Test data | Lazada voucher of RM60 |
 {widths=1.2,1.9,1.2,1.9}
@@ -87,8 +82,7 @@ Table: Table E.5: Use case testing: TC-11 own voucher re-ranks the results
 
 | Test case ID | TC-13 | Description | Responsive layout |
 |---|---|---|---|
-| Created by | D. Voo | Reviewed by | [TO FILL] |
-| Version | 1.0 | Tester | D. Voo |
+| Created and tested by | D. Voo | Version | 1.0 |
 | Date tested | 28/11/2026 | Result | Pass |
 | Prerequisites | Web application | Test data | Viewports 360 × 780 (mobile, touch) and 1440 × 900 |
 {widths=1.2,1.9,1.2,1.9}
@@ -105,8 +99,7 @@ Table: Table E.6: Use case testing: TC-13 responsive layout
 
 | Test case ID | TC-20 | Description | Compare from a TikTok Shop link |
 |---|---|---|---|
-| Created by | D. Voo | Reviewed by | [TO FILL] |
-| Version | 2.0 | Tester | D. Voo |
+| Created and tested by | D. Voo | Version | 2.0 |
 | Date tested | 28/11/2026 | Result | Pass |
 | Prerequisites | Backend attached to the Pricee Chrome, logged in to TikTok | Test data | `https://shop.tiktok.com/my/pdp/1733507775420335966` (Anker Zolo Power Bank 10000 mAh) |
 {widths=1.2,1.9,1.2,1.9}
@@ -122,8 +115,7 @@ Table: Table E.7: Use case testing: TC-20 compare from a TikTok Shop link
 
 | Test case ID | TC-23 | Description | Basket plans |
 |---|---|---|---|
-| Created by | D. Voo | Reviewed by | [TO FILL] |
-| Version | 2.0 | Tester | D. Voo |
+| Created and tested by | D. Voo | Version | 2.0 |
 | Date tested | 28/11/2026 | Result | Pass |
 | Prerequisites | Comparisons of the two products below completed | Test data | "anker power bank 10000mah" and "baseus 65w gan charger" |
 {widths=1.2,1.9,1.2,1.9}
@@ -139,8 +131,7 @@ Table: Table E.8: Use case testing: TC-23 basket plans
 
 | Test case ID | TC-24 | Description | Interface languages |
 |---|---|---|---|
-| Created by | D. Voo | Reviewed by | [TO FILL] |
-| Version | 2.0 | Tester | D. Voo |
+| Created and tested by | D. Voo | Version | 2.0 |
 | Date tested | 28/11/2026 | Result | Pass |
 | Prerequisites | Web application in English | Test data | "anker power bank 10000mah" |
 {widths=1.2,1.9,1.2,1.9}
@@ -156,8 +147,7 @@ Table: Table E.9: Use case testing: TC-24 interface languages
 
 | Test case ID | TC-25 | Description | Share to Pricee (Android) |
 |---|---|---|---|
-| Created by | D. Voo | Reviewed by | [TO FILL] |
-| Version | 2.0 | Tester | D. Voo |
+| Created and tested by | D. Voo | Version | 2.0 |
 | Date tested | [TO FILL] | Result | [TO FILL] |
 | Prerequisites | Pricee 2.0 APK installed and connected; Shopee and TikTok apps installed | Test data | Any product in each app; a product photo in the gallery |
 {widths=1.2,1.9,1.2,1.9}
