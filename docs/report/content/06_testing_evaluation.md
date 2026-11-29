@@ -138,7 +138,7 @@ NFR-03 requires full or partial results within 30 seconds and visible progress w
 | Name: casio f-91w watch | 4.37 | 9.84 | 72.01 | 5 of 5 | TikTok Shop RM44.86 (76%) |
 | Name: philips air fryer | 1.86 | 6.62 | 84.85 | 5 of 5 | TikTok Shop RM237.10 (83%) |
 | Name: lock&lock water bottle 1l | 2.35 | 6.95 | 89.17 | 5 of 5 | Shopee RM12.28 (96%) |
-| Name: cosrx snail 96 mucin essence 100ml | 3.14 | 8.13 | 71.30 | 5 of 5 | TikTok Shop RM13.92 (100%)*; Shopee RM37.17 after the fix |
+| Name: cosrx snail 96 mucin essence 100ml | 3.14 | 8.13 | 71.30 | 5 of 5 | TikTok Shop RM13.92 (100%); Shopee RM37.17 after the fix (Section 6.2.4) |
 | Name: cetaphil gentle skin cleanser 500ml | 2.50 | 8.23 | 64.39 | 5 of 5 | Shopee RM23.15 (100%) |
 | Shopee link (Anker Nano A1638) | 2.53 | 13.09 | 71.25 | 5 of 5 | AliExpress RM165.10 (70%) |
 | TikTok Shop link (Anker Zolo 10,000 mAh) | 1.26 | 18.61 | 97.29 | 4 of 5 (AliExpress check) | Shopee RM106.96 (90%) |
