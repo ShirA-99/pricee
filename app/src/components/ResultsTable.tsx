@@ -1,9 +1,11 @@
+import { Ionicons } from '@expo/vector-icons';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { formatRM } from '@/lib/money';
 import { PLATFORMS } from '@/lib/platforms';
 import type { ListingKey, ResultView } from '@/lib/ranking';
+import type { SortOrder } from '@/lib/refine';
 import { space, useColors } from '@/theme';
 
 import { MatchBadge } from './MatchBadge';
@@ -26,11 +28,18 @@ const COLUMNS = [
 
 const MIN_WIDTH = 860;
 
+/** Column headers that sort the table when pressed. */
+const SORTABLE: Partial<Record<(typeof COLUMNS)[number]['key'], SortOrder>> = {
+  rank: 'total', total: 'total', discount: 'discount', shipping: 'shipping', match: 'match',
+};
+
 /** Wide-screen ranked table; selecting a row shows its breakdown beside the table. */
-export function ResultsTable({ results, selected, onSelect }: {
+export function ResultsTable({ results, selected, onSelect, sort, onSort }: {
   results: ResultView[];
   selected: ListingKey | undefined;
   onSelect: (key: ListingKey) => void;
+  sort?: SortOrder;
+  onSort?: (sort: SortOrder) => void;
 }) {
   const c = useColors();
   // A horizontal ScrollView measures children with unlimited width, so long titles would stretch the table off
@@ -43,11 +52,28 @@ export function ResultsTable({ results, selected, onSelect }: {
         style={[styles.table, { width: Math.max(width, MIN_WIDTH), borderColor: c.border, backgroundColor: c.surface }]}
         role="table">
         <View style={[styles.row, styles.header, { borderColor: c.border }]} role="row">
-          {COLUMNS.map((col) => (
-            <Text key={col.key} role="columnheader" style={[styles.cell, styles.headerText, { flex: col.flex, color: c.text }]}>
-              {t(col.label)}
-            </Text>
-          ))}
+          {COLUMNS.map((col) => {
+            const order = SORTABLE[col.key];
+            if (!order || !onSort) {
+              return (
+                <Text key={col.key} role="columnheader" style={[styles.cell, styles.headerText, { flex: col.flex, color: c.text }]}>
+                  {t(col.label)}
+                </Text>
+              );
+            }
+            const active = sort === order;
+            return (
+              <Pressable key={col.key} role="columnheader" onPress={() => onSort(order)} accessibilityRole="button"
+                accessibilityLabel={t('Sort by {column}', { column: t(col.label) })} accessibilityState={{ selected: active }}
+                style={[styles.cell, styles.sortHeader, { flex: col.flex }]}>
+                <Text style={[styles.headerText, { color: active ? c.primary : c.text }]}>{t(col.label)}</Text>
+                {active && col.key !== 'rank' && (
+                  <Ionicons name={order === 'total' || order === 'shipping' ? 'arrow-up' : 'arrow-down'} size={12}
+                    color={c.primary} aria-hidden />
+                )}
+              </Pressable>
+            );
+          })}
         </View>
         {results.map((r) => {
           const isSelected = r.key === selected;
@@ -113,6 +139,7 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', borderBottomWidth: 1, paddingVertical: space.md, cursor: 'pointer' },
   header: { paddingVertical: space.sm },
   headerText: { fontSize: 13, fontWeight: '700' },
+  sortHeader: { flexDirection: 'row', alignItems: 'center', gap: 3 },
   cell: { paddingHorizontal: space.sm, flexBasis: 0 },
   rankCell: { alignItems: 'center' },
   money: { fontSize: 14, fontVariant: ['tabular-nums'] },

@@ -23,13 +23,14 @@ import { WhyMatch } from './WhyMatch';
 import { t } from '@/i18n';
 
 /** A result as a storefront product card: photo, rank, platform, true total, match; breakdown on demand. */
-export function ResultCard({ view, selected, expanded, onSelect, compared = false, onCompare }: {
+export function ResultCard({ view, selected, expanded, onSelect, compared = false, onCompare, note }: {
   view: ResultView;
   selected: boolean;
   expanded: boolean; // show the breakdown inside the card (phones)
   onSelect: () => void;
   compared?: boolean; // ticked for side-by-side comparison
   onCompare?: () => void;
+  note?: string; // e.g. the Best value reason
 }) {
   const c = useColors();
   const name = PLATFORMS[view.listing.platform].name;
@@ -53,6 +54,12 @@ export function ResultCard({ view, selected, expanded, onSelect, compared = fals
         <Text style={[styles.title, { color: c.text }]} numberOfLines={2}>{view.listing.title}</Text>
         <TrustLines view={view} />
         <Text style={[styles.total, { color: view.isBestDeal ? c.success : c.text }]}>{formatRM(cost.totalSen)}</Text>
+        {note && (
+          <View style={styles.note}>
+            <Ionicons name="sparkles-outline" size={13} color={c.primary} aria-hidden />
+            <Text style={[styles.noteText, { color: c.primary }]}>{note}</Text>
+          </View>
+        )}
         <Text style={[styles.small, { color: c.textMuted }]} numberOfLines={2}>
           {t('Item')} {formatRM(cost.afterDiscountSen)} · {t('Ship')} {formatRM(cost.shippingSen)}
           {cost.shippingEstimated ? ` (${t('est.')})` : ''} · SST {formatRM(cost.sstSen)}
@@ -176,6 +183,8 @@ const styles = StyleSheet.create({
   dimmed: { opacity: 0.85 },
   matchRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: space.sm },
   trust: { gap: 3 },
+  note: { flexDirection: 'row', alignItems: 'flex-start', gap: 4 },
+  noteText: { fontSize: 12, lineHeight: 16, fontWeight: '700', flexShrink: 1 },
   compare: { flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 36, paddingHorizontal: 4 },
   compareText: { fontSize: 12, fontWeight: '700' },
   trustRow: { flexDirection: 'row', alignItems: 'center', gap: 6, flexWrap: 'wrap' },

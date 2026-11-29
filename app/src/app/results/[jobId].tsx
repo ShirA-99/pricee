@@ -14,7 +14,7 @@ import { FadeInUp, Skeleton } from '@/components/motion';
 import { PlatformLogo } from '@/components/PlatformLogo';
 import { PlatformProgress } from '@/components/PlatformProgress';
 import { BlockedCard, ResultCard, ResultSkeleton } from '@/components/ResultCard';
-import { RefineBar } from '@/components/RefineBar';
+import { chipLabel, RefineBar } from '@/components/RefineBar';
 import { ResultsTable } from '@/components/ResultsTable';
 import { Page } from '@/components/shell/Page';
 import { SourceCard } from '@/components/SourceCard';
@@ -30,7 +30,10 @@ import { PLATFORM_ORDER, PLATFORMS } from '@/lib/platforms';
 import { matchTier, rankWithMyVouchers, type ListingKey, type MatchTier, type ResultView } from '@/lib/ranking';
 import { formatDateTime } from '@/lib/time';
 import { useComparison } from '@/lib/useComparison';
-import { refine, type Refinement, type SortOrder } from '@/lib/refine';
+import {
+  activeChips, bestRelaxation, cheapestStrong, EMPTY_FILTERS, refine, removeChip, valueReason, type Filters,
+  type SortOrder,
+} from '@/lib/refine';
 import { useMyVouchers } from '@/lib/useMyVouchers';
 import { rememberSearch } from '@/lib/useRecentSearches';
 import { recordPrice, unwatch, useWatchlist, watch, watchId } from '@/lib/useWatchlist';
@@ -52,14 +55,10 @@ export default function ResultsScreen() {
   const toggleCompare = (key: string) => setCompareKeys((keys) => (keys.includes(key)
     ? keys.filter((k) => k !== key)
     : [...keys, key].slice(-3))); // at most three: a fourth replaces the oldest
-  const [refinements, setRefinements] = useState<Set<Refinement>>(() => new Set());
+  // Filters and sort start afresh for every comparison (nothing is remembered between products).
+  const [filters, setFilters] = useState<Filters>(EMPTY_FILTERS);
   const [sort, setSort] = useState<SortOrder>('total');
-  const toggleRefinement = (id: Refinement) => setRefinements((current) => {
-    const next = new Set(current);
-    if (next.has(id)) next.delete(id);
-    else next.add(id);
-    return next;
-  });
+  const [strongFirst, setStrongFirst] = useState(true);
   const [view, setView] = useState<'cards' | 'table'>('cards');
   const [refreshing, setRefreshing] = useState(false);
   const photo = jobId ? photoFor(jobId) : undefined;
@@ -75,8 +74,18 @@ export default function ResultsScreen() {
   const isDemo = results.some((r) => r.listing.title.startsWith('[DEMO]'));
   const voucherPlatforms = PLATFORM_ORDER.filter((p) => results.some((r) => r.listing.platform === p));
   const byTier = filter === 'all' ? results : results.filter((r) => matchTier(r.match) === filter);
-  const shown = refine(byTier, refinements, sort);
-  const refined = refinements.size > 0 || sort !== 'total';
+  const shown = refine(byTier, filters, sort, strongFirst);
+  const chips = activeChips(filters);
+  const refined = chips.length > 0 || sort !== 'total' || !strongFirst;
+  const relax = shown.length === 0 && chips.length > 0 ? bestRelaxation(byTier, filters) : null;
+  // When the filters hide the Best Deal, say what the preference costs.
+  const bestHidden = !!best && chips.length > 0 && byTier.includes(best) && !shown.includes(best);
+  const cheapestShown = cheapestStrong(shown);
+  const valueNote = (r: ResultView) => (sort === 'value' ? valueText(valueReason(r, cheapestShown)) : undefined);
+  const compareTop = () => {
+    setCompareKeys(shown.slice(0, 3).map((r) => r.key));
+    setComparing(true);
+  };
   const compareItems = compareKeys.map((k) => results.find((r) => r.key === k)).filter((r) => r !== undefined);
   const counts = { all: results.length, strong: 0, possible: 0, low: 0 };
   results.forEach((r) => { counts[matchTier(r.match)] += 1; });
@@ -234,7 +243,9 @@ export default function ResultsScreen() {
             </View>
           </View>
           {results.length > 0 && (
-            <RefineBar results={byTier} active={refinements} onToggle={toggleRefinement} sort={sort} onSort={setSort} />
+            <RefineBar results={byTier} filters={filters} onChange={setFilters} sort={sort} onSort={setSort}
+              strongFirst={strongFirst} onStrongFirst={setStrongFirst}
+              onCompareTop={filters.onePerMarketplace && shown.length > 1 ? compareTop : undefined} />
           )}
           <Text style={[styles.explain, { color: c.textMuted }]}>
             {refined
@@ -242,12 +253,24 @@ export default function ResultsScreen() {
               : t('Ranked by the lowest true total in MYR (item, discounts, shop vouchers, shipping, currency and SST): strong matches first, then possible matches to check, then low matches.')}
           </Text>
 
+          {bestHidden && best && shown.length > 0 && (
+            <Notice>
+              {cheapestShown
+                ? t('Cheapest with your filters: {total} on {platform}, {extra} more than the Best Deal ({best} on {bestPlatform}).', {
+                  total: formatRM(cheapestShown.cost.totalSen), platform: PLATFORMS[cheapestShown.listing.platform].name,
+                  extra: formatRM(cheapestShown.cost.totalSen - best.cost.totalSen), best: formatRM(best.cost.totalSen),
+                  bestPlatform: PLATFORMS[best.listing.platform].name })
+                : t('No strong match meets your filters. The Best Deal is {best} on {bestPlatform}.', {
+                  best: formatRM(best.cost.totalSen), bestPlatform: PLATFORMS[best.listing.platform].name })}
+            </Notice>
+          )}
+
           {job?.warnings.filter((w) => !blocked.some(([p]) => w.includes(PLATFORMS[p].name))).map((w) => (
             <Notice key={w} tone="warning">{w}</Notice>
           ))}
 
           {view === 'table' && shown.length > 0 ? (
-            <ResultsTable results={shown} selected={selectedView?.key} onSelect={setSelected} />
+            <ResultsTable results={shown} selected={selectedView?.key} onSelect={setSelected} sort={sort} onSort={setSort} />
           ) : (
             <Grid minItemWidth={210} maxColumns={wide ? 3 : 2}>
               {[
@@ -255,11 +278,11 @@ export default function ResultsScreen() {
                   <FadeInUp key={r.key} delay={Math.min(i, 6) * 50} style={styles.fill}>
                     <ResultCard view={r} selected={wide && r.key === selectedView?.key} expanded={!wide && r.key === selected}
                       onSelect={() => setSelected(!wide && r.key === selected ? undefined : r.key)}
-                      compared={compareKeys.includes(r.key)} onCompare={() => toggleCompare(r.key)} />
+                      compared={compareKeys.includes(r.key)} onCompare={() => toggleCompare(r.key)} note={valueNote(r)} />
                   </FadeInUp>
                 )),
-                ...(filter === 'all' ? Array.from({ length: Math.min(running, 3) }, (_, i) => <ResultSkeleton key={`s${i}`} />) : []),
-                ...(filter === 'all' ? blocked.map(([p, s]) => (
+                ...(filter === 'all' && !refined ? Array.from({ length: Math.min(running, 3) }, (_, i) => <ResultSkeleton key={`s${i}`} />) : []),
+                ...(filter === 'all' && chips.length === 0 ? blocked.map(([p, s]) => (
                   <BlockedCard key={`b${p}`} platform={p} needsCheck={s.needs_check}
                     message={s.message ?? t('{platform} is unavailable right now.', { platform: PLATFORMS[p].name })} />
                 )) : []),
@@ -271,14 +294,27 @@ export default function ResultsScreen() {
               <Ionicons name="search-outline" size={34} color={c.textMuted} />
               <Text style={[styles.emptyTitle, { color: c.text }]}>{t('No comparable listings were found')}</Text>
               <Text style={[styles.noteText, { color: c.textMuted }]}>
-                Try a shorter product name (brand and model, e.g. &quot;Anker A1638&quot;), another link, or a
-                photo of the product.
+                {t('Try a shorter product name (brand and model, e.g. "Anker A1638"), another link, or a photo of the product.')}
               </Text>
               <Button label={t('New search')} icon="search" onPress={() => { router.navigate('/'); focusSearch(); }} />
             </Card>
           )}
           {!searching && results.length > 0 && shown.length === 0 && (
-            <Notice>{t('No results match these filters. Clear a filter to see more.')}</Notice>
+            <Card style={styles.empty}>
+              <Ionicons name="funnel-outline" size={30} color={c.textMuted} />
+              <Text style={[styles.noteText, { color: c.textMuted, textAlign: 'center' }]}>
+                {t('No results match these filters. Clear a filter to see more.')}
+              </Text>
+              <View style={[styles.row, { justifyContent: 'center' }]}>
+                {relax && (
+                  <Button label={t('Remove “{filter}” to see {count}', {
+                    filter: relax.chip.kind === 'text' ? relax.chip.text : chipLabel(relax.chip), count: relax.count })}
+                    icon="close" onPress={() => setFilters(removeChip(filters, relax.chip))} />
+                )}
+                <Button variant="outline" label={t('Clear all filters')} icon="refresh"
+                  onPress={() => setFilters({ ...EMPTY_FILTERS })} />
+              </View>
+            </Card>
           )}
 
           {job && <ExchangeRateNote job={job} />}
@@ -309,6 +345,18 @@ export default function ResultsScreen() {
       onRemove={(key) => setCompareKeys((keys) => keys.filter((k) => k !== key))} />
     </View>
   );
+}
+
+/** The Best value line on a card: how it compares with the cheapest strong match shown. */
+function valueText(reason: ReturnType<typeof valueReason>): string | undefined {
+  if (!reason) return undefined;
+  if (reason.kind === 'cheapest') return t('Cheapest strong match');
+  const amount = formatRM(reason.extraSen);
+  if (!reason.facts.length) return t('{amount} more than the cheapest', { amount });
+  const facts = reason.facts.map((f) => (f.kind === 'rating' ? `${f.rating.toFixed(1)}★`
+    : f.kind === 'official' ? t('official store')
+      : f.days <= 1 ? t('arrives tomorrow') : t('arrives in {days} days', { days: f.days })));
+  return t('{amount} more than the cheapest, but {facts}', { amount, facts: facts.join(', ') });
 }
 
 /** Phones: the best deal stays one tap away while scrolling through results. */
