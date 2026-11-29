@@ -29,5 +29,5 @@ export function PlatformLogo({ platform, size = 22 }: { platform: PlatformId; si
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   plate: { backgroundColor: '#FFFFFF', borderRadius: 4, paddingHorizontal: 4, paddingVertical: 2 },
-  name: { fontSize: 14, fontWeight: '600' },
+  name: { fontSize: 14, fontWeight: '600', flexShrink: 1 }, // wraps in narrow cells on Android as it does on the web
 });
