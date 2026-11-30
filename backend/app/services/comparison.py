@@ -36,6 +36,7 @@ from app.schemas import (
     SourceProduct,
 )
 from app.services.deals import DealLog
+from app.services.popular import PopularLog
 
 if TYPE_CHECKING:  # the ML stack is optional
     from app.ai import Enricher
@@ -99,6 +100,7 @@ class ComparisonService:
         deals: DealLog | None = None,
         governors: dict[Platform, PlatformGovernor] | None = None,
         enricher: "Enricher | None" = None,
+        popular: "PopularLog | None" = None,
     ) -> None:
         self._adapters = adapters
         self._matcher = matcher
@@ -108,6 +110,7 @@ class ComparisonService:
         self._deals = deals
         self._governors = governors or {}
         self._enricher = enricher
+        self._popular = popular
         self._fallback = BasicMatcher(settings)
         # Last outcome per platform, for the header status dots (GET /api/health).
         self._last_status: dict[Platform, tuple[PlatformState, str | None, datetime]] = {}
@@ -296,6 +299,8 @@ class ComparisonService:
             self._last_status[platform] = (status.state, status.message, job.completed_at)
         if self._deals is not None:
             self._deals.record(job)
+        if self._popular is not None:
+            self._popular.record(job)
         await self._enrich(job)
 
     async def _enrich(self, job: ComparisonJob) -> None:

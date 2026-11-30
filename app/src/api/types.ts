@@ -175,6 +175,7 @@ export interface FeaturedProduct {
   brand_model: string | null;
   price: string | null;
   currency: CurrencyCode | null;
+  query?: string | null; // well-known products: the card runs this name search; price is its lowest true total
 }
 
 export interface Deal {

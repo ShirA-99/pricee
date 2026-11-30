@@ -6,7 +6,7 @@ from pydantic import BaseModel, Field
 
 from app.api.image_url import ImageUrlError, fetch_image, resolve_host
 from app.extraction.url_parser import InvalidSourceUrl, parse_source_url, resolve_source_url
-from app.schemas import ComparisonJob, InputType, Platform
+from app.schemas import ComparisonJob, Currency, InputType, Platform
 from app.services.container import Services
 from app.services.deals import Deal
 from app.services.featured import FeaturedProduct, listing_from_meta, pick_featured
@@ -80,8 +80,17 @@ async def resume_platform(platform: Platform, request: Request) -> dict[str, Any
 @router.get("/featured")
 async def featured(request: Request, category: str | None = None, limit: int = Query(12, ge=1, le=24)
                    ) -> list[FeaturedProduct]:
-    index = _services(request).visual_index
-    return pick_featured(index.items(), category, limit) if index is not None else []
+    services = _services(request)
+    # Well-known products with a recent comparison first; listings Pricee has seen fill any remaining places.
+    popular = [FeaturedProduct(platform=e.platform, product_id=e.product_id, title=e.title, image_url=e.image_url,
+                               product_url=e.product_url, category=e.category, price=e.best_total_myr,
+                               currency=Currency.MYR, query=e.query)
+               for e in services.popular.entries(category) if e.image_url][:limit]
+    index = services.visual_index
+    seen = {(p.platform, p.product_id) for p in popular}
+    rest = [p for p in (pick_featured(index.items(), category, limit) if index is not None else [])
+            if (p.platform, p.product_id) not in seen]
+    return popular + rest[: limit - len(popular)]
 
 
 @router.get("/deals")

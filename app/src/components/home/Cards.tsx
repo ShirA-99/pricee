@@ -54,9 +54,11 @@ export function ProductCard({ product, loading, onCompare }: {
   const show = (to: number) => Platform.OS === 'web' && Animated.timing(reveal, { toValue: to,
     duration: reduced ? 0 : 180, useNativeDriver: false }).start();
   const price = product.price ? Number(product.price) : null;
+  // a well-known product shows its short name; its price is the lowest true total its last comparison found
+  const name = product.query ?? product.title;
   return (
     <HoverCard onPress={onCompare} onHoverIn={() => show(1)} onHoverOut={() => show(0)} accessibilityRole="button"
-      accessibilityLabel={`Compare prices for ${product.title}`}
+      accessibilityLabel={`Compare prices for ${name}`}
       style={[styles.product, { backgroundColor: c.surface, borderColor: c.border }]}>
       <View style={[styles.productImageBox, { backgroundColor: '#FFFFFF' }]}>
         <ListingImage uri={product.image_url} style={styles.productImage} transition={200} label={product.title} />
@@ -72,9 +74,10 @@ export function ProductCard({ product, loading, onCompare }: {
         </Animated.View>
       </View>
       <View style={styles.productBody}>
-        <Text style={[styles.productTitle, { color: c.text }]} numberOfLines={2}>{product.title}</Text>
+        <Text style={[styles.productTitle, { color: c.text }, product.query ? styles.productName : null]}
+          numberOfLines={2}>{name}</Text>
         <Text style={[styles.productPrice, { color: price ? c.primary : c.textMuted }]}>
-          {price ? t('from {price}', { price: product.currency === 'MYR' ? formatRM(toSen(price))
+          {price && product.query ? t('Lowest total {price}', { price: formatRM(toSen(price)) }) : price ? t('from {price}', { price: product.currency === 'MYR' ? formatRM(toSen(price))
             : `${SYMBOL[product.currency ?? ''] ?? `${product.currency} `}${price.toFixed(2)}` }) : t('Compare prices')}
         </Text>
       </View>
@@ -142,6 +145,7 @@ const styles = StyleSheet.create({
   compareText: { fontSize: 13, fontWeight: '800' },
   productBody: { padding: space.md, gap: 6 },
   productTitle: { fontSize: 13, lineHeight: 18, minHeight: 36 },
+  productName: { fontSize: 15, fontWeight: '700' },
   productPrice: { fontSize: 15, fontWeight: '800' },
   deal: { borderWidth: 1, borderRadius: radius.lg, overflow: 'hidden', ...fillHeight },
   dealImageBox: { width: '100%', aspectRatio: 1.25, padding: space.md },

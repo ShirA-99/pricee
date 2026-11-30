@@ -400,4 +400,5 @@ export const zh: Record<string, string> = {
   "{n} listings checked": "已检查 {n} 个商品",
   "from {price}": "{price} 起",
   "{done} of {n} marketplaces done": "已完成 {done}/{n} 个平台",
+  "Lowest total {price}": "最低总价 {price}",
 };

@@ -28,6 +28,7 @@ from app.services.checks import CheckWatcher
 from app.services.comparison import ComparisonService
 from app.services.deals import DealLog
 from app.services.jobs import JobStore
+from app.services.popular import PopularLog
 
 log = logging.getLogger(__name__)
 
@@ -42,6 +43,7 @@ class Services:
     visual_index: Any = None
     warm_up: Callable[[], None] | None = None  # loads the ML models; run in a thread at startup
     deals: DealLog = field(default_factory=DealLog)
+    popular: PopularLog = field(default_factory=PopularLog)
     checks: CheckWatcher | None = None  # resumes marketplaces once a verification check is solved
 
     async def close(self) -> None:
@@ -180,7 +182,9 @@ def build_services(
         warm_up = _chain(warm_up, load_writer)
 
     deals = DealLog(cache)  # persisted with the listing cache when there is one
+    popular = PopularLog(cache)
     governors = {p: g.governor for p, g in governed.items()}
-    comparison = ComparisonService(adapters, matcher, cost_engine, settings, visual, deals, governors, enricher)
+    comparison = ComparisonService(adapters, matcher, cost_engine, settings, visual, deals, governors, enricher,
+                                   popular)
     return Services(settings=settings, jobs=JobStore(), comparison=comparison, browser=browser, cache=cache,
-                    visual_index=index, warm_up=warm_up, deals=deals, checks=checks)
+                    visual_index=index, warm_up=warm_up, deals=deals, checks=checks, popular=popular)

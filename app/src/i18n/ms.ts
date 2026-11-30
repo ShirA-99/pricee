@@ -400,4 +400,5 @@ export const ms: Record<string, string> = {
   "{n} listings checked": "{n} senarai disemak",
   "from {price}": "dari {price}",
   "{done} of {n} marketplaces done": "{done} daripada {n} pasaran selesai",
+  "Lowest total {price}": "Jumlah terendah {price}",
 };

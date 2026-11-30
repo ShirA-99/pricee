@@ -4,7 +4,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Linking, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 
-import { compareProduct, getDeals, getFeatured } from '@/api/client';
+import { compareProduct, compareText, getDeals, getFeatured } from '@/api/client';
 import type { Deal, FeaturedProduct } from '@/api/types';
 import { Grid } from '@/components/Grid';
 import { ListingImage } from '@/components/ListingImage';
@@ -84,8 +84,13 @@ export default function HomeScreen() {
     setComparing(`${p.platform}:${p.product_id}`);
     setError(null);
     try {
-      const jobId = await compareProduct(p.platform, p.product_id);
-      router.push({ pathname: '/results/[jobId]', params: { jobId, product: `${p.platform}:${p.product_id}` } });
+      if (p.query) {
+        const jobId = await compareText(p.query);
+        router.push({ pathname: '/results/[jobId]', params: { jobId, q: p.query } });
+      } else {
+        const jobId = await compareProduct(p.platform, p.product_id);
+        router.push({ pathname: '/results/[jobId]', params: { jobId, product: `${p.platform}:${p.product_id}` } });
+      }
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     } finally {

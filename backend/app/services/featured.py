@@ -20,6 +20,9 @@ class FeaturedProduct(BaseModel):
     brand_model: str | None = None
     price: Decimal | None = None
     currency: Currency | None = None
+    # Set for the well-known products (services/popular.py): the card runs this name search, and price is the
+    # lowest true total its last comparison found.
+    query: str | None = None
 
 
 def pick_featured(items: list[dict[str, Any]], category: str | None, limit: int, seed: str | None = None
