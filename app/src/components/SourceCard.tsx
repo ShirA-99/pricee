@@ -17,7 +17,7 @@ import { t } from '@/i18n';
 
 /** What is being compared: the linked product, or the shopper's photo and how it was identified. */
 export function SourceCard({ source, photo, onRefresh, refreshing, watched, onToggleWatch, inBasket, onToggleBasket,
-  onShare, children }: {
+  searching, onShare, children }: {
   source: SourceProduct;
   photo?: PickedImage;
   onRefresh?: () => void;
@@ -26,6 +26,7 @@ export function SourceCard({ source, photo, onRefresh, refreshing, watched, onTo
   onToggleWatch?: () => void; // links and names can be watched; photos can't be re-checked later
   inBasket?: boolean;
   onToggleBasket?: () => void;
+  searching?: boolean; // the basket needs the full results, so its button is shown disabled until then
   onShare?: () => void; // share the best deal once there is one
   children?: React.ReactNode; // e.g. the platform progress
 }) {
@@ -54,11 +55,12 @@ export function SourceCard({ source, photo, onRefresh, refreshing, watched, onTo
   return (
     <Card style={styles.card}>
       <View style={styles.top}>
-        <View style={[styles.imageBox, { backgroundColor: '#FFFFFF', borderColor: c.border }]}>
+        <View style={[styles.imageBox, !image && !isPhoto && styles.iconBox,
+          { backgroundColor: image ? '#FFFFFF' : c.primarySoft, borderColor: c.border }]}>
           {image ? (
             <Image source={image} contentFit="contain" style={styles.image} accessibilityLabel={isPhoto ? t('Your photo') : source.title} />
           ) : (
-            <Ionicons name={isPhoto ? 'image-outline' : isName ? 'search' : 'cube-outline'} size={40}
+            <Ionicons name={isPhoto ? 'image-outline' : isName ? 'search' : 'cube-outline'} size={isPhoto ? 40 : 26}
               color={isName ? c.primary : c.textMuted} />
           )}
           {isPhoto && (
@@ -71,7 +73,7 @@ export function SourceCard({ source, photo, onRefresh, refreshing, watched, onTo
         <View style={styles.body}>
           <Text style={[styles.caption, { color: c.textMuted }]}>
             {isPhoto ? t('Comparing what is in your photo')
-              : isName ? t('Searching every marketplace for')
+              : isName ? (searching ? t('Searching every marketplace for') : t('Results for'))
               : t('Comparing your {platform} link', { platform: platform ? PLATFORMS[platform].name : '' })}
           </Text>
           <Text role="heading" style={[styles.title, { color: c.text }]} numberOfLines={3}>{source.title}</Text>
@@ -84,32 +86,33 @@ export function SourceCard({ source, photo, onRefresh, refreshing, watched, onTo
               <Text style={[styles.note, { color: c.primary }]}>{t(source.note)}</Text>
             </View>
           ) : null}
-          <View style={styles.actions}>
-            {platform && source.product_url ? (
-              <Button variant="outline" size="sm" label={t('View on {platform}', { platform: PLATFORMS[platform].name })} icon="open-outline"
-                onPress={() => openListing(platform, source.product_url!)} />
-            ) : null}
-            {onRefresh ? (
-              <Button variant="outline" size="sm" label={t('Refresh prices')} icon="refresh" loading={refreshing}
-                onPress={onRefresh}
-                accessibilityHint={t('Fetches live prices again instead of using prices from the last hour')} />
-            ) : null}
-            {onToggleWatch ? (
-              <Button variant={watched ? 'success' : 'outline'} size="sm" label={watched ? t('Watching') : t('Watch price')}
-                icon={watched ? 'bookmark' : 'bookmark-outline'} onPress={onToggleWatch}
-                accessibilityHint={t('Keeps this product on this device with its price history')} />
-            ) : null}
-            {onToggleBasket ? (
-              <Button variant={inBasket ? 'success' : 'outline'} size="sm" label={inBasket ? t('In basket') : t('Add to basket')}
-                icon={inBasket ? 'basket' : 'basket-outline'} onPress={onToggleBasket}
-                accessibilityHint={t('Adds this product to your basket to find the cheapest way to buy several products')} />
-            ) : null}
-            {onShare ? (
-              <Button variant="ghost" size="sm" label={t('Share')} icon="share-social-outline" onPress={onShare}
-                accessibilityHint={t('Shares the best deal and its link')} />
-            ) : null}
-          </View>
         </View>
+      </View>
+      <View style={styles.actions}>
+        {platform && source.product_url ? (
+          <Button variant="outline" size="sm" label={t('View on {platform}', { platform: PLATFORMS[platform].name })} icon="open-outline"
+            onPress={() => openListing(platform, source.product_url!)} />
+        ) : null}
+        {onRefresh ? (
+          <Button variant="outline" size="sm" label={t('Refresh prices')} icon="refresh" loading={refreshing}
+            onPress={onRefresh}
+            accessibilityHint={t('Fetches live prices again instead of using prices from the last hour')} />
+        ) : null}
+        {onToggleWatch ? (
+          <Button variant={watched ? 'success' : 'outline'} size="sm" label={watched ? t('Watching') : t('Watch price')}
+            icon={watched ? 'bookmark' : 'bookmark-outline'} onPress={onToggleWatch}
+            accessibilityHint={t('Keeps this product on this device with its price history')} />
+        ) : null}
+        {onToggleBasket ? (
+          <Button variant={inBasket ? 'success' : 'outline'} size="sm" label={inBasket ? t('In basket') : t('Add to basket')}
+            icon={inBasket ? 'basket' : 'basket-outline'} onPress={onToggleBasket} disabled={searching}
+            accessibilityHint={searching ? t('Available when the search finishes')
+              : t('Adds this product to your basket to find the cheapest way to buy several products')} />
+        ) : null}
+        {onShare ? (
+          <Button variant="ghost" size="sm" label={t('Share')} icon="share-social-outline" onPress={onShare}
+            accessibilityHint={t('Shares the best deal and its link')} />
+        ) : null}
       </View>
 
       {isPhoto && source.alternatives.length > 0 && photo && (
@@ -142,17 +145,18 @@ const styles = StyleSheet.create({
   top: { flexDirection: 'row', flexWrap: 'wrap', gap: space.lg },
   imageBox: { width: 132, height: 132, borderRadius: radius.lg, borderWidth: 1, alignItems: 'center',
     justifyContent: 'center', overflow: 'hidden' },
+  iconBox: { width: 56, height: 56, borderWidth: 0 },
   image: { width: '100%', height: '100%' },
   photoBadge: { position: 'absolute', bottom: 6, left: 6, flexDirection: 'row', alignItems: 'center', gap: 4,
     paddingHorizontal: 6, paddingVertical: 2, borderRadius: radius.pill },
   photoBadgeText: { color: '#FFFFFF', fontSize: 10, fontWeight: '800', letterSpacing: 0.5 },
-  body: { flex: 1, minWidth: 220, gap: 6 },
+  body: { flex: 1, minWidth: 200, gap: 6 },
   caption: { fontSize: 13, fontWeight: '600' },
   title: { fontSize: 19, lineHeight: 25, fontWeight: '800' },
   brand: { fontSize: 13 },
   noteRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 6 },
   note: { flex: 1, fontSize: 13, fontWeight: '600' },
-  actions: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, marginTop: space.xs },
+  actions: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
   alternatives: { gap: space.sm },
   altLabel: { fontSize: 14, fontWeight: '700' },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },

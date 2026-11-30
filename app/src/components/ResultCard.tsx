@@ -65,7 +65,9 @@ export function ResultCard({ view, selected, expanded, onSelect, compared = fals
           {cost.shippingEstimated ? ` (${t('est.')})` : ''} · SST {formatRM(cost.sstSen)}
         </Text>
         <PriceWarning match={view.match} />
-        {view.insight && <ReviewInsights insight={view.insight} />}
+        {view.insight && (view.insight.count > 0 || view.insight.pros.length > 0 || view.insight.cons.length > 0) && (
+          <ReviewInsights insight={view.insight} />
+        )}
         <View style={styles.matchRow}>
           <MatchBadge match={view.match} isSource={view.isSource} />
           {!view.isSource && (

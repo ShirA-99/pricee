@@ -209,7 +209,7 @@ export default function ResultsScreen() {
               <SourceCard source={job.source} photo={photo} onRefresh={url || q ? refresh : undefined} refreshing={refreshing}
                 watched={watchKey ? isWatched(watchKey) : false} onToggleWatch={watchKey ? toggleWatch : undefined}
                 inBasket={watchKey ? basket.has(watchKey) : false}
-                onToggleBasket={watchKey && job?.state === 'completed' ? toggleBasket : undefined}
+                onToggleBasket={watchKey ? toggleBasket : undefined} searching={job?.state !== 'completed'}
                 onShare={best && !searching ? share : undefined}>
                 {progress}
               </SourceCard>
@@ -252,7 +252,7 @@ export default function ResultsScreen() {
           <Text style={[styles.explain, { color: c.textMuted }]}>
             {refined
               ? t('Showing {shown} of {total}. Rank numbers still show each result\'s place by true total.', { shown: shown.length, total: byTier.length })
-              : t('Ranked by the lowest true total in MYR (item, discounts, shop vouchers, shipping, currency and SST): strong matches first, then possible matches to check, then low matches.')}
+              : t('Ranked by true total in RM (price, discounts, vouchers, shipping and SST). Strong matches first.')}
           </Text>
 
           {bestHidden && best && shown.length > 0 && (

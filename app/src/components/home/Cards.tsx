@@ -40,6 +40,8 @@ export function CategoryTile({ category, selected, onPress }: {
   );
 }
 
+const SYMBOL: Record<string, string> = { CNY: '¥', USD: 'US$' };
+
 /** 'Popular to compare' card: real listing photo, platform, title, price; hover reveals the compare button. */
 export function ProductCard({ product, loading, onCompare }: {
   product: FeaturedProduct;
@@ -72,8 +74,8 @@ export function ProductCard({ product, loading, onCompare }: {
       <View style={styles.productBody}>
         <Text style={[styles.productTitle, { color: c.text }]} numberOfLines={2}>{product.title}</Text>
         <Text style={[styles.productPrice, { color: price ? c.primary : c.textMuted }]}>
-          {price && product.currency === 'MYR' ? `from ${formatRM(toSen(price))}` : price
-            ? `from ${product.currency} ${price.toFixed(2)}` : t('Compare prices')}
+          {price ? t('from {price}', { price: product.currency === 'MYR' ? formatRM(toSen(price))
+            : `${SYMBOL[product.currency ?? ''] ?? `${product.currency} `}${price.toFixed(2)}` }) : t('Compare prices')}
         </Text>
       </View>
     </HoverCard>

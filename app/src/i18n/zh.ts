@@ -394,4 +394,10 @@ export const zh: Record<string, string> = {
   "No strong match meets your filters. The Best Deal is {best} on {bestPlatform}.": "没有高度匹配符合您的筛选条件。最佳优惠是 {bestPlatform} 上的 {best}。",
   "Try a shorter product name (brand and model, e.g. \"Anker A1638\"), another link, or a photo of the product.": "试试更短的商品名称（品牌和型号，例如“Anker A1638”）、其他链接或商品照片。",
   "Compare {product} again": "再次比较 {product}",
+  "Results for": "搜索结果：",
+  "Available when the search finishes": "搜索完成后可用",
+  "Ranked by true total in RM (price, discounts, vouchers, shipping and SST). Strong matches first.": "按真实总价（马币）排序（价格、折扣、优惠券、运费和 SST）。高度匹配优先。",
+  "{n} listings checked": "已检查 {n} 个商品",
+  "from {price}": "{price} 起",
+  "{done} of {n} marketplaces done": "已完成 {done}/{n} 个平台",
 };

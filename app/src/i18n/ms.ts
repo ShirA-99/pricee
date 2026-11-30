@@ -394,4 +394,10 @@ export const ms: Record<string, string> = {
   "No strong match meets your filters. The Best Deal is {best} on {bestPlatform}.": "Tiada padanan kukuh yang memenuhi penapis anda. Tawaran terbaik ialah {best} di {bestPlatform}.",
   "Try a shorter product name (brand and model, e.g. \"Anker A1638\"), another link, or a photo of the product.": "Cuba nama produk yang lebih pendek (jenama dan model, cth. \"Anker A1638\"), pautan lain atau foto produk.",
   "Compare {product} again": "Bandingkan {product} semula",
+  "Results for": "Keputusan untuk",
+  "Available when the search finishes": "Tersedia apabila carian selesai",
+  "Ranked by true total in RM (price, discounts, vouchers, shipping and SST). Strong matches first.": "Disusun mengikut jumlah sebenar dalam RM (harga, diskaun, baucar, penghantaran dan SST). Padanan kukuh dahulu.",
+  "{n} listings checked": "{n} senarai disemak",
+  "from {price}": "dari {price}",
+  "{done} of {n} marketplaces done": "{done} daripada {n} pasaran selesai",
 };

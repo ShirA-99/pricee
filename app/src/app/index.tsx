@@ -146,7 +146,7 @@ export default function HomeScreen() {
           ))}
         </View>
         {featured === null ? (
-          <Grid minItemWidth={160} maxColumns={6}>
+          <Grid minItemWidth={140} maxColumns={6}>
             {Array.from({ length: 6 }, (_, i) => <Skeleton key={i} style={styles.productSkeleton} />)}
           </Grid>
         ) : featured.length === 0 ? (
@@ -156,7 +156,7 @@ export default function HomeScreen() {
               : t('Products appear here once Pricee has compared or indexed some listings. Paste a link or search by photo to get started.')}
           </Notice>
         ) : (
-          <Grid minItemWidth={160} maxColumns={6}>
+          <Grid minItemWidth={140} maxColumns={6}>
             {featured.map((p, i) => (
               <FadeInUp key={`${p.platform}:${p.product_id}`} delay={Math.min(i, 8) * 40} style={styles.fill}>
                 <ProductCard product={p} loading={comparing === `${p.platform}:${p.product_id}`} onCompare={() => compare(p)} />
