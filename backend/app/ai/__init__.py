@@ -74,7 +74,9 @@ class Enricher:
                 advice = advice.model_copy(update={"source": writer.name, "headline": headline,
                                                    "points": points or advice.points})
             else:
-                log.warning("%s advice not grounded in the facts; rule text kept", writer.name)
+                unknown = [n for s in [headline, *points] for n in _NUMBER.findall(s) if not grounded(n, advice_facts)]
+                log.warning("%s advice not grounded in the facts (numbers %s, headline %r, points %r); rule text "
+                            "kept", writer.name, unknown or "none", headline, points)
             for item in reply.get("reviews", []) if isinstance(reply.get("reviews"), list) else []:
                 rank = item.get("rank") if isinstance(item, dict) else None
                 summary = (item.get("summary") or "").strip() if isinstance(item, dict) else ""
