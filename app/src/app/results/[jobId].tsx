@@ -326,7 +326,6 @@ export default function ResultsScreen() {
         {wide && (
           <View style={styles.side}>
             {bestDeal}
-            {selectedView && <BreakdownCard view={selectedView} />}
             {vouchersPanel}
             <Card>
               <View style={styles.row}>
@@ -337,6 +336,9 @@ export default function ResultsScreen() {
                 {t('Prices, discounts and delivery fees change often, and estimated shipping may differ from checkout. Check the seller\'s page before you buy.')}
               </Text>
             </Card>
+            {/* Only the selected listing's breakdown stays in view while the results scroll: pinning the whole column
+                hid everything below the window until the end of the page. */}
+            {selectedView && <View style={styles.pinned}><BreakdownCard view={selectedView} /></View>}
           </View>
         )}
       </View>
@@ -459,8 +461,8 @@ const styles = StyleSheet.create({
   // grows beside the side column on wide screens; content-sized in the phone's column (flex: 1 would collapse)
   main: { flexGrow: 1, flexShrink: 1, gap: space.md, minWidth: 0 },
   // On the web the side column (best deal, breakdown) stays in view while the results scroll.
-  side: { width: 350, gap: space.md, ...(Platform.OS === 'web'
-    ? ({ position: 'sticky', top: space.lg, alignSelf: 'flex-start' } as object) : {}) },
+  side: { width: 350, gap: space.md, alignSelf: 'stretch' },
+  pinned: Platform.OS === 'web' ? ({ position: 'sticky', top: space.lg } as object) : {},
   screen: { flex: 1 },
   buyBar: { position: 'absolute', left: 0, right: 0, bottom: 0, flexDirection: 'row', alignItems: 'center',
     justifyContent: 'space-between', gap: space.md, paddingHorizontal: space.lg, paddingVertical: space.sm,
