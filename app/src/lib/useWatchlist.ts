@@ -14,19 +14,20 @@ export interface PricePoint {
   platform: PlatformId;
 }
 
-/** A product the shopper is watching, kept on this device only. Links and names can be re-checked. */
+/** A product the shopper is watching, kept on this device only. Links, names and popular products can be re-checked. */
 export interface WatchItem {
-  id: string; // 'link:<url>' or 'text:<name>'
-  kind: 'link' | 'text';
+  id: string; // 'link:<url>', 'text:<name>' or 'product:<platform>:<product id>'
+  kind: 'link' | 'text' | 'product';
   url?: string;
   query?: string;
+  product?: string; // '<platform>:<product id>' of a 'Popular to compare' product
   title: string;
   imageUrl?: string | null;
   addedAt: string;
   history: PricePoint[];
 }
 
-export function watchId(kind: 'link' | 'text', value: string): string {
+export function watchId(kind: 'link' | 'text' | 'product', value: string): string {
   return `${kind}:${kind === 'text' ? value.trim().toLowerCase() : value.trim()}`;
 }
 

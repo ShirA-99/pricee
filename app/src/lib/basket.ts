@@ -22,10 +22,11 @@ export interface BasketOption {
 
 /** A product in the basket, kept on this device only, with the options its comparison found. */
 export interface BasketItem {
-  id: string; // same as the watchlist id: 'link:<url>' or 'text:<name>'
-  kind: 'link' | 'text';
+  id: string; // same as the watchlist id: 'link:<url>', 'text:<name>' or 'product:<platform>:<product id>'
+  kind: 'link' | 'text' | 'product';
   url?: string;
   query?: string;
+  product?: string; // '<platform>:<product id>' of a 'Popular to compare' product
   title: string;
   imageUrl?: string | null;
   addedAt: string;

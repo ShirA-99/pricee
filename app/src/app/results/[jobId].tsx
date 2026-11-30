@@ -44,7 +44,7 @@ type Filter = 'all' | MatchTier;
 
 export default function ResultsScreen() {
   const c = useColors();
-  const { jobId, url, q } = useLocalSearchParams<{ jobId: string; url?: string; q?: string }>();
+  const { jobId, url, q, product } = useLocalSearchParams<{ jobId: string; url?: string; q?: string; product?: string }>();
   const { job, error } = useComparison(jobId);
   const { vouchers, setVoucher } = useMyVouchers();
   const wide = useWindowDimensions().width >= WIDE_BREAKPOINT;
@@ -64,7 +64,8 @@ export default function ResultsScreen() {
   const photo = jobId ? photoFor(jobId) : undefined;
   const { isWatched } = useWatchlist();
   const basket = useBasket();
-  const watchKey = url ? watchId('link', url) : q ? watchId('text', q) : null;
+  const watchKey = url ? watchId('link', url) : q ? watchId('text', q) : product ? watchId('product', product) : null;
+  const kind = url ? 'link' : q ? 'text' : 'product';
 
   const results = useMemo(() => rankWithMyVouchers(job?.results ?? [], vouchers), [job?.results, vouchers]);
   const best = results.find((r) => r.isBestDeal);
@@ -104,6 +105,7 @@ export default function ResultsScreen() {
       title: job.source.title,
       url: url ?? undefined,
       query: job.input_type === 'text' ? (q ?? job.source.title) : undefined,
+      product: product ?? undefined,
       imageUrl: job.source.image_url ?? best?.listing.image_url ?? null,
       best: best ? { platform: best.listing.platform, totalSen: best.cost.totalSen, title: best.listing.title } : undefined,
       savingSen: best && source && !best.isSource ? source.cost.totalSen - best.cost.totalSen : undefined,
@@ -114,7 +116,7 @@ export default function ResultsScreen() {
       recordPrice(watchKey, { at: job.completed_at ?? new Date().toISOString(), totalSen: best.cost.totalSen,
         platform: best.listing.platform }, best.listing.image_url);
     }
-  }, [job, url, q, best, source, watchKey]);
+  }, [job, url, q, product, best, source, watchKey]);
 
   const [shareNote, setShareNote] = useState<string | null>(null);
   const share = async () => {
@@ -130,7 +132,7 @@ export default function ResultsScreen() {
       unwatch(watchKey);
       return;
     }
-    watch({ id: watchKey, kind: url ? 'link' : 'text', url: url ?? undefined, query: q ?? undefined,
+    watch({ id: watchKey, kind, url: url ?? undefined, query: q ?? undefined, product: product ?? undefined,
       title: job.source.title, imageUrl: job.source.image_url ?? best?.listing.image_url ?? null },
     best && job.state === 'completed' ? { at: job.completed_at ?? new Date().toISOString(),
       totalSen: best.cost.totalSen, platform: best.listing.platform } : undefined);
@@ -142,7 +144,7 @@ export default function ResultsScreen() {
       removeFromBasket(watchKey);
       return;
     }
-    putInBasket({ id: watchKey, kind: url ? 'link' : 'text', url: url ?? undefined, query: q ?? undefined,
+    putInBasket({ id: watchKey, kind, url: url ?? undefined, query: q ?? undefined, product: product ?? undefined,
       title: job.source.title, imageUrl: job.source.image_url ?? best?.listing.image_url ?? null,
       options: optionsFrom(results) });
   };

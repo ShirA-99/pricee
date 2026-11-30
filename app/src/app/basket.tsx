@@ -3,7 +3,7 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { compareLink, compareText, getComparison } from '@/api/client';
+import { compareText, getComparison } from '@/api/client';
 import { ListingImage } from '@/components/ListingImage';
 import { PlatformLogo } from '@/components/PlatformLogo';
 import { Page } from '@/components/shell/Page';
@@ -11,6 +11,7 @@ import { Button, Card, Notice, SectionTitle, Tag } from '@/components/ui';
 import {
   clearBasket, optionsFrom, planBasket, putInBasket, removeFromBasket, useBasket, type BasketItem, type BasketPlan,
 } from '@/lib/basket';
+import { startAgain } from '@/lib/searchAgain';
 import { formatRM } from '@/lib/money';
 import { openListing } from '@/lib/openListing';
 import { PLATFORMS } from '@/lib/platforms';
@@ -23,7 +24,7 @@ import { t } from '@/i18n';
 const PAUSE_MS = 4000; // between re-checks, so no marketplace sees a burst
 
 async function recheck(item: BasketItem): Promise<void> {
-  const jobId = item.kind === 'link' && item.url ? await compareLink(item.url, true) : await compareText(item.query ?? item.title, true);
+  const jobId = (await startAgain(item, true)) ?? (await compareText(item.title, true));
   for (let i = 0; i < 90; i++) {
     const job = await getComparison(jobId);
     if (job.state === 'completed') {
@@ -120,7 +121,7 @@ function PlanCard({ plan, best, savingSen }: { plan: BasketPlan; best: boolean; 
         <View style={styles.right}>
           {best && <Tag tone="success" icon="trophy" label={t('Best plan')} />}
           <Text style={[styles.total, { color: best ? c.success : c.text }]}>{formatRM(plan.totalSen)}</Text>
-          {savingSen > 0 && <Text style={[styles.muted, { color: c.success }]}>{t('{amount} less than the dearest plan', { amount: formatRM(savingSen) })}</Text>}
+          {savingSen > 0 && <Text style={[styles.muted, styles.saving, { color: c.success }]}>{t('{amount} less than the dearest plan', { amount: formatRM(savingSen) })}</Text>}
         </View>
       </View>
       {plan.lines.map((line) => (
@@ -145,7 +146,9 @@ const styles = StyleSheet.create({
   title: { fontSize: 17, fontWeight: '800' },
   plan: { gap: space.sm, marginTop: space.md },
   planHead: { flexDirection: 'row', gap: space.md, alignItems: 'flex-start' },
-  right: { alignItems: 'flex-end', gap: 4 },
+  // the price column never takes more than half the card, so plan names don't break mid-word on a phone
+  right: { alignItems: 'flex-end', gap: 4, maxWidth: '50%' },
+  saving: { textAlign: 'right' },
   total: { fontSize: 22, fontWeight: '900' },
   line: { flexDirection: 'row', alignItems: 'center', gap: space.sm, borderTopWidth: 1, paddingTop: space.sm },
   lineTitle: { flex: 1, fontSize: 13 },

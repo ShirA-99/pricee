@@ -13,6 +13,7 @@ export interface RecentSearch {
   title: string;
   url?: string; // link searches can be compared again
   query?: string; // name searches can be run again
+  product?: string; // '<platform>:<product id>': 'Popular to compare' products can be compared again
   imageUrl?: string | null;
   best?: { platform: PlatformId; totalSen: number; title: string };
   savingSen?: number;

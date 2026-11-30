@@ -3,7 +3,6 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Animated, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { compareLink, compareText } from '@/api/client';
 import { Grid } from '@/components/Grid';
 import { ListingImage } from '@/components/ListingImage';
 import { FadeInUp, useReducedMotion } from '@/components/motion';
@@ -12,6 +11,7 @@ import { PriceHistory } from '@/components/PriceHistory';
 import { Page } from '@/components/shell/Page';
 import { Button, Card, Notice, SectionTitle, Tag, type IconName } from '@/components/ui';
 import { formatRM } from '@/lib/money';
+import { canSearchAgain, openResults, startAgain } from '@/lib/searchAgain';
 import { focusSearch } from '@/lib/searchFocus';
 import { ago } from '@/lib/time';
 import { useRecentSearches, type RecentSearch } from '@/lib/useRecentSearches';
@@ -120,21 +120,18 @@ function RecentCard({ item, onRemove }: { item: RecentSearch; onRemove: () => vo
   const removeAnimated = () => Animated.timing(out, { toValue: 0, duration: reduced ? 0 : 220,
     useNativeDriver: Platform.OS !== 'web' }).start(onRemove);
 
+  const searchable = canSearchAgain(item);
   const again = async () => {
-    if (!item.url && !item.query) {
+    if (busy) return;
+    if (!searchable) {
       router.navigate('/');
       return;
     }
     setBusy(true);
     setError(null);
     try {
-      if (item.url) {
-        const jobId = await compareLink(item.url);
-        router.push({ pathname: '/results/[jobId]', params: { jobId, url: item.url } });
-      } else if (item.query) {
-        const jobId = await compareText(item.query);
-        router.push({ pathname: '/results/[jobId]', params: { jobId, q: item.query } });
-      }
+      const jobId = await startAgain(item);
+      if (jobId) openResults(jobId, item);
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     } finally {
@@ -146,7 +143,9 @@ function RecentCard({ item, onRemove }: { item: RecentSearch; onRemove: () => vo
     <Animated.View style={[styles.fill, { opacity: out, transform: [{ translateX: out.interpolate({ inputRange: [0, 1],
       outputRange: [40, 0] }) }] }]}>
       <Card style={styles.card}>
-        <View style={styles.cardTop}>
+        <Pressable style={({ pressed }) => [styles.cardTop, pressed && { opacity: 0.6 }]} onPress={again} disabled={busy}
+          accessibilityRole="button"
+          accessibilityLabel={searchable ? t('Compare {product} again', { product: item.title }) : t('Search again with a photo')}>
           <View style={[styles.thumb, { backgroundColor: '#FFFFFF', borderColor: c.border }]}>
             {item.imageUrl ? <ListingImage uri={item.imageUrl} style={styles.thumbImage} iconSize={20} />
               : <Ionicons name={KIND[item.inputType].thumb} size={26} color={c.textMuted} />}
@@ -156,7 +155,7 @@ function RecentCard({ item, onRemove }: { item: RecentSearch; onRemove: () => vo
             <Text style={[styles.title, { color: c.text }]} numberOfLines={2}>{item.title}</Text>
             <Text style={[styles.meta, { color: c.textMuted }]}>{ago(item.at)} · {item.platformsCompared} platforms</Text>
           </View>
-        </View>
+        </Pressable>
         {item.best ? (
           <View style={[styles.best, { backgroundColor: c.primarySoft }]}>
             <Text style={[styles.bestLabel, { color: c.textMuted }]}>{t('Best deal')}</Text>
@@ -169,7 +168,7 @@ function RecentCard({ item, onRemove }: { item: RecentSearch; onRemove: () => vo
         {item.savingSen ? <Tag tone="sale" label={t('Saved {amount} vs your link', { amount: formatRM(item.savingSen) })} /> : null}
         {error && <Notice tone="danger">{error}</Notice>}
         <View style={styles.actions}>
-          <Button size="sm" label={item.url || item.query ? t('Compare again') : t('Search again with a photo')} icon="refresh"
+          <Button size="sm" label={searchable ? t('Compare again') : t('Search again with a photo')} icon="refresh"
             loading={busy} onPress={again} />
           <Button size="sm" variant="ghost" label={t('Remove')} icon="close" onPress={removeAnimated} />
         </View>
@@ -189,13 +188,8 @@ function WatchCard({ item, onRemove }: { item: WatchItem; onRemove: () => void }
     setBusy(true);
     setError(null);
     try {
-      if (item.url) {
-        const jobId = await compareLink(item.url, true);
-        router.push({ pathname: '/results/[jobId]', params: { jobId, url: item.url } });
-      } else if (item.query) {
-        const jobId = await compareText(item.query, true);
-        router.push({ pathname: '/results/[jobId]', params: { jobId, q: item.query } });
-      }
+      const jobId = await startAgain(item, true);
+      if (jobId) openResults(jobId, item);
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     } finally {

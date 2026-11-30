@@ -85,7 +85,7 @@ export default function HomeScreen() {
     setError(null);
     try {
       const jobId = await compareProduct(p.platform, p.product_id);
-      router.push({ pathname: '/results/[jobId]', params: { jobId } });
+      router.push({ pathname: '/results/[jobId]', params: { jobId, product: `${p.platform}:${p.product_id}` } });
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     } finally {

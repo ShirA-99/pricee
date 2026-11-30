@@ -115,11 +115,11 @@ export async function compareImageUrl(url: string): Promise<string> {
   return body.job_id;
 }
 
-export async function compareProduct(platform: PlatformId, productId: string): Promise<string> {
+export async function compareProduct(platform: PlatformId, productId: string, refresh = false): Promise<string> {
   const body = await request<{ job_id: string }>('/api/compare/product', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ platform, product_id: productId }),
+    body: JSON.stringify({ platform, product_id: productId, refresh }),
   });
   return body.job_id;
 }

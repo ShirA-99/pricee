@@ -393,4 +393,5 @@ export const ms: Record<string, string> = {
   "Cheapest with your filters: {total} on {platform}, {extra} more than the Best Deal ({best} on {bestPlatform}).": "Termurah dengan penapis anda: {total} di {platform}, {extra} lebih daripada Tawaran terbaik ({best} di {bestPlatform}).",
   "No strong match meets your filters. The Best Deal is {best} on {bestPlatform}.": "Tiada padanan kukuh yang memenuhi penapis anda. Tawaran terbaik ialah {best} di {bestPlatform}.",
   "Try a shorter product name (brand and model, e.g. \"Anker A1638\"), another link, or a photo of the product.": "Cuba nama produk yang lebih pendek (jenama dan model, cth. \"Anker A1638\"), pautan lain atau foto produk.",
+  "Compare {product} again": "Bandingkan {product} semula",
 };

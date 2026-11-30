@@ -393,4 +393,5 @@ export const zh: Record<string, string> = {
   "Cheapest with your filters: {total} on {platform}, {extra} more than the Best Deal ({best} on {bestPlatform}).": "符合您筛选条件的最低价：{platform} 上的 {total}，比最佳优惠（{bestPlatform} 上的 {best}）贵 {extra}。",
   "No strong match meets your filters. The Best Deal is {best} on {bestPlatform}.": "没有高度匹配符合您的筛选条件。最佳优惠是 {bestPlatform} 上的 {best}。",
   "Try a shorter product name (brand and model, e.g. \"Anker A1638\"), another link, or a photo of the product.": "试试更短的商品名称（品牌和型号，例如“Anker A1638”）、其他链接或商品照片。",
+  "Compare {product} again": "再次比较 {product}",
 };
